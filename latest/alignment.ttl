@@ -1,4 +1,4 @@
-# AgoraOWL 1.3.0 - Third-party vocabulary alignment module (OPTIONAL, NOT imported)
+# AgoraOWL 1.4.0 - Third-party vocabulary alignment module (OPTIONAL, NOT imported)
 #
 # Up to v1.2.1 these rdfs:domain / rdfs:range axioms over FOREIGN properties lived
 # inside AgoraOWL.ttl. Any consumer merging AgoraOWL with the real DCAT / DCMI /
@@ -17,6 +17,14 @@
 #   odrl:operator     range  rdfs:Resource         -> odrl:Operator
 #   odrl:assigner     range  foaf:Agent            -> odrl:Party
 #   dcat:mediaType    range  dct:MediaTypeOrExtent -> dct:MediaType
+#
+# Corrected in v1.4.0:
+#   dqv:computedOn         range  ids:Resource        -> dropped (DQV declares rdfs:Resource; the
+#                                                      narrowing turned any distribution, field mapping
+#                                                      or specification a metric is computed on into
+#                                                      an ids:Resource, hence a dcat:Dataset)
+#   schema:thumbnailUrl    domain ids:Resource        -> dropped (schema.org states only schema:domainIncludes,
+#                                                      never rdfs:domain)
 #
 # Dropped entirely (the source vocabulary refutes them); expressed as SHACL instead:
 #   dct:format             domain dcat:Distribution   (DCMI declares no domain)
@@ -147,8 +155,7 @@ dcat:spatialResolutionInMeters a owl:DatatypeProperty ;
 dcat:temporalResolution a owl:DatatypeProperty ;
     rdfs:range xsd:duration .
 
-dqv:computedOn a owl:ObjectProperty ;
-    rdfs:range ids:Resource .
+dqv:computedOn a owl:ObjectProperty .
 
 dqv:hasQualityMeasurement a owl:ObjectProperty ;
     rdfs:range dqv:QualityMeasurement .
@@ -198,7 +205,6 @@ foaf:name a owl:DatatypeProperty ;
     rdfs:range rdfs:Literal .
 
 schema:thumbnailUrl a owl:DatatypeProperty ;
-    rdfs:domain ids:Resource ;
     rdfs:range xsd:anyURI .
 
 <https://w3id.org/AgoraOWL/alignment/> a owl:Ontology ;
@@ -207,8 +213,8 @@ schema:thumbnailUrl a owl:DatatypeProperty ;
     dct:isPartOf agoraowl: ;
     rdfs:comment "Optional module restating rdfs:domain/rdfs:range axioms of third-party properties used by AgoraOWL. NOT imported by the core ontology."@en,
         "Módulo opcional que reformula los axiomas rdfs:domain/rdfs:range de propiedades de terceros usadas por AgoraOWL. La ontología núcleo NO lo importa."@es ;
-    owl:versionIRI <https://w3id.org/AgoraOWL/alignment/1.3.0> ;
-    owl:versionInfo "1.3.0" .
+    owl:versionIRI <https://w3id.org/AgoraOWL/alignment/1.4.0> ;
+    owl:versionInfo "1.4.0" .
 
 ids:accessURL a owl:DatatypeProperty ;
     rdfs:domain ids:Endpoint ;

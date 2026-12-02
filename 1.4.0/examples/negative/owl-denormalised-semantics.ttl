@@ -1,0 +1,16 @@
+# MUST FAIL: OWL reasoning (1.4.0). Feature of interest and observable property belong to a
+# DataSpecification (their domain since 1.4.0). Copying them onto the asset for faceting makes the
+# asset a DataSpecification, and the two classes are disjoint. The asset reaches its semantics through
+# :hasFieldMapping / :mapsToSpecification. SHACL catches the same mistake without a reasoner
+# (shacl-denormalised-semantics.ttl).
+@prefix :     <https://w3id.org/AgoraOWL/> .
+@prefix ex:   <http://example.org/> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix agrovoc: <http://aims.fao.org/aos/agrovoc/> .
+
+<http://example.org/negative/denormalised-semantics> rdf:type owl:Ontology ;
+    owl:imports <https://w3id.org/AgoraOWL/> .
+
+ex:YieldAsset rdf:type :DataAsset ;
+    :hasObservableProperty agrovoc:c_10176 .

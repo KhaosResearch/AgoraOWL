@@ -1,0 +1,181 @@
+# Participation module (AgoraOWL 1.4.0, proposal of use) - authoring example.
+#
+# Four fictitious organisations that are not yet in a data space declare what they offer and what they
+# need. The first three use only the generic level (kind + topics): enough to suggest that the olive
+# cooperative, the harvesting company and the supermarket chain talk to each other. The fourth refines
+# a data offering into a core OutputProfile, so it can be matched with the same semantics as a DataApp,
+# and has already joined a data space (org:Membership). The fifth participant is a person, not an
+# organisation. The olive offering carries the provenance of its annotation: proposed by a language
+# model from the free text, then reviewed by a person.
+# Topics and sectors are real AGROVOC, EuroVoc and NACE Rev. 2.1 IRIs; their stubs are at the end, as
+# CONTRIBUTING.md asks for examples.
+
+@prefix : <https://w3id.org/AgoraOWL/> .
+@prefix agrovoc: <http://aims.fao.org/aos/agrovoc/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix eurovoc: <http://eurovoc.europa.eu/> .
+@prefix ex: <https://example.org/participation/> .
+@prefix filetype: <http://publications.europa.eu/resource/authority/file-type/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix publishertype: <http://purl.org/adms/publishertype/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix frequency: <http://publications.europa.eu/resource/authority/frequency/> .
+@prefix nace: <http://data.europa.eu/ux2/nace2.1/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# --- 1. Olive cooperative: generic data offering ("olive production data in Excel") -----------------
+
+ex:SierraSur a foaf:Organization ;
+    dct:type publishertype:Company ;
+    foaf:name "Cooperativa Olivarera Sierra Sur (ficticia)"@es .
+
+ex:SierraSurProfile a :ParticipationProfile ;
+    :describesParticipant ex:SierraSur ;
+    dct:created "2026-12-01"^^xsd:date ;
+    dct:description "Somos una cooperativa olivarera. Tenemos diez años de producción de aceituna por parcela en Excel y nos interesa compartirlos."@es ;
+    :activitySector nace:0126 ;                       # 01.26 Cultivo de frutos oleaginosos
+    :seeksRole :DataProviderRole ;
+    :declaresIntent ex:OliveProductionData .
+
+ex:OliveProductionData a :Offering ;
+    :intentKind :DataIntent ;
+    :concerns agrovoc:c_12926 ,                       # Aceituna
+              agrovoc:c_2ac7c9e1 ;                    # Producción agrícola
+    dct:description "Producción de aceituna por parcela de los últimos diez años."@es ;
+    dct:format filetype:XLSX ;
+    prov:wasGeneratedBy ex:OliveAnnotation .
+
+# Provenance: a language model proposed the intent from the free text and a person reviewed it.
+ex:OliveAnnotation a prov:Activity ;
+    prov:wasAssociatedWith ex:AnnotationModel , ex:Reviewer .
+ex:AnnotationModel a prov:SoftwareAgent ;
+    foaf:name "Modelo de lenguaje de anotación (ejemplo)"@es .
+ex:Reviewer a prov:Person ;
+    foaf:name "Persona revisora (ficticia)"@es .
+
+# --- 2. Harvesting company: two service offerings ------------------------------------------------------
+
+ex:AgroServicios a foaf:Organization ;
+    dct:type publishertype:Company ;
+    foaf:name "AgroServicios Olivo (ficticia)"@es .
+
+ex:AgroServiciosProfile a :ParticipationProfile ;
+    :describesParticipant ex:AgroServicios ;
+    dct:created "2026-12-01"^^xsd:date ;
+    :activitySector nace:0161 ;                       # 01.61 Actividades de apoyo a la agricultura
+    :seeksRole :ServiceProviderRole ;
+    :declaresIntent ex:MechanisedHarvest , ex:HarvestPlanning .
+
+ex:MechanisedHarvest a :Offering ;
+    :intentKind :ServiceIntent ;
+    :concerns agrovoc:c_5863 , agrovoc:c_12926 ;      # Recolección, Aceituna
+    dct:description "Recolección mecanizada de aceituna para almazaras y cooperativas."@es .
+
+ex:HarvestPlanning a :Offering ;
+    :intentKind :ServiceIntent ;
+    :concerns agrovoc:c_3500 , eurovoc:2131 ;         # Cosecha, oleicultura
+    dct:description "Planificación de la cosecha de aceituna."@es .
+
+# --- 3. Supermarket chain: a data need -----------------------------------------------------------------
+
+ex:Alba a foaf:Organization ;
+    dct:type publishertype:Company ;
+    foaf:name "Supermercados Alba (ficticia)"@es .
+
+ex:AlbaProfile a :ParticipationProfile ;
+    :describesParticipant ex:Alba ;
+    dct:created "2026-12-01"^^xsd:date ;
+    :activitySector nace:G ;                          # Comercio al por mayor y al por menor
+    :seeksRole :DataRecipientRole ;
+    :declaresIntent ex:HarvestForecastNeed .
+
+ex:HarvestForecastNeed a :Need ;
+    :intentKind :DataIntent ;
+    :concerns agrovoc:c_10170 ;                       # Previsión de cosechas
+    dct:description "Previsión de cosecha de fruta y hortaliza para planificar las compras."@es .
+
+# --- 4. Refrigerated transport: a data offering refined into a core OutputProfile ----------------------
+
+ex:FrioRuta a foaf:Organization ;
+    dct:type publishertype:Company ;
+    foaf:name "FrioRuta Transportes (ficticia)"@es .
+
+# It has already joined a data space. Joining another one would add a second membership with its own
+# identifier; the organisation itself is never re-typed.
+ex:LogisticsDataSpace a :DataSpace ;
+    foaf:name "Espacio de datos logístico (ficticio)"@es .
+
+ex:FrioRutaMembership a org:Membership ;
+    org:member ex:FrioRuta ;
+    org:organization ex:LogisticsDataSpace ;
+    org:role :DataProviderRole ;
+    :participantId "did:web:frioruta.example.org" .
+
+ex:FrioRutaProfile a :ParticipationProfile ;
+    :describesParticipant ex:FrioRuta ;
+    dct:created "2026-11-20"^^xsd:date ;
+    dct:modified "2026-12-01"^^xsd:date ;
+    :activitySector nace:4941 ;                       # 49.41 Transporte de mercancías por carretera
+    :seeksRole :DataProviderRole , :ServiceProviderRole ;
+    :declaresIntent ex:TruckTemperatureData , ex:RefrigeratedTransport .
+
+ex:TruckTemperatureData a :Offering ;
+    :intentKind :DataIntent ;
+    :concerns agrovoc:c_28284 , agrovoc:c_7657 ;      # Cadena de frío, Temperatura
+    dct:description "Temperatura de la carga de los camiones frigoríficos en tiempo real."@es ;
+    dct:format filetype:JSON ;
+    dct:accrualPeriodicity frequency:UPDATE_CONT ;
+    :refinedBy ex:TruckTemperatureOutput .
+
+ex:TruckTemperatureOutput a :OutputProfile ;
+    :hasDataSpecification ex:TruckTemperatureSpec .
+
+ex:TruckTemperatureSpec a :DataSpecification ;
+    :hasFeatureOfInterest agrovoc:c_7984 ;            # Camión
+    :hasObservableProperty agrovoc:c_7657 .           # Temperatura
+
+ex:RefrigeratedTransport a :Offering ;
+    :intentKind :ServiceIntent ;
+    :concerns agrovoc:c_28284 ;                       # Cadena de frío
+    dct:description "Rutas de transporte refrigerado en Andalucía."@es .
+
+# --- 5. A person: a self-employed beekeeper who needs data -----------------------------------------------
+
+ex:Lucia a foaf:Person ;
+    dct:type <http://purl.org/adms/publishertype/PrivateIndividual(s)> ;
+    foaf:name "Lucía, apicultora autónoma (ficticia)"@es .
+
+ex:LuciaProfile a :ParticipationProfile ;
+    :describesParticipant ex:Lucia ;
+    dct:created "2026-12-01"^^xsd:date ;
+    :activitySector nace:0148 ;                       # 01.48 Otras explotaciones de ganado
+    :seeksRole :DataRecipientRole ;
+    :declaresIntent ex:FloweringNeed .
+
+ex:FloweringNeed a :Need ;
+    :intentKind :DataIntent ;
+    :concerns agrovoc:c_2992 ;                        # Floración
+    dct:description "Fechas de floración de cultivos cercanos para mover las colmenas."@es .
+
+# --- Stubs for external concepts --------------------------------------------------------------------------
+
+agrovoc:c_12926 a skos:Concept ; skos:prefLabel "Aceituna"@es , "Olives"@en .
+agrovoc:c_2ac7c9e1 a skos:Concept ; skos:prefLabel "Producción agrícola"@es .
+agrovoc:c_5863 a skos:Concept ; skos:prefLabel "Recolección"@es .
+agrovoc:c_3500 a skos:Concept ; skos:prefLabel "Cosecha"@es .
+agrovoc:c_10170 a skos:Concept ; skos:prefLabel "Previsión de cosechas"@es .
+agrovoc:c_28284 a skos:Concept ; skos:prefLabel "Cadena de frío"@es .
+agrovoc:c_7657 a skos:Concept , :ObservableProperty ; skos:prefLabel "Temperatura"@es .
+agrovoc:c_7984 a skos:Concept , :FeatureOfInterest ; skos:prefLabel "Camión"@es .
+agrovoc:c_2992 a skos:Concept ; skos:prefLabel "Floración"@es .
+eurovoc:2131 a skos:Concept ; skos:prefLabel "oleicultura"@es .
+nace:0126 a skos:Concept ; skos:notation "01.26" ; skos:prefLabel "Cultivo de frutos oleaginosos"@es .
+nace:0161 a skos:Concept ; skos:notation "01.61" ; skos:prefLabel "Actividades de apoyo a la agricultura"@es .
+nace:G a skos:Concept ; skos:notation "G" ; skos:prefLabel "Comercio al por mayor y al por menor"@es .
+nace:0148 a skos:Concept ; skos:notation "01.48" ; skos:prefLabel "Otras explotaciones de ganado"@es .
+nace:4941 a skos:Concept ; skos:notation "49.41" ; skos:prefLabel "Transporte de mercancías por carretera"@es .
+filetype:XLSX a skos:Concept ; skos:prefLabel "XLSX"@en .
+filetype:JSON a skos:Concept ; skos:prefLabel "JSON"@en .
+frequency:UPDATE_CONT a skos:Concept ; skos:prefLabel "continuously updated"@en .

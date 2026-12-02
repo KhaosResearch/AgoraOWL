@@ -1,6 +1,13 @@
 # AgoraOWL - Diagramas de Arquitectura y Capas
 
-Este documento presenta los diagramas que reflejan la arquitectura **simétrica de 4 capas** adoptada en la versión 1.2.1.
+Este documento presenta los diagramas que reflejan la arquitectura **simétrica de 4 capas** adoptada en la versión 1.2.1, actualizados a la v1.4.0.
+
+> **Vigencia (v1.4.0):** las 4 capas se mantienen. La v1.4.0 permite colgar los mapeos del
+> dataset (estructura física única) además de la distribución, deja obsoleto `:hasProfile`,
+> identifica cada especificación por su par (característica de interés, propiedad observable)
+> con `owl:hasKey`, sitúa la clase de datos en los perfiles, mapeos y datasets, y hace de
+> `:DataApp` también un `ids:AppResource`. Los diagramas de abajo ya lo reflejan. Ver
+> [core-review-1.4.0.md](core-review-1.4.0.md).
 
 > **Vigencia (v1.3.0):** esta arquitectura de 4 capas no ha cambiado en v1.3.0. La
 > v1.3.0 añade conformidad OWL 2 DL, axiomas de disyunción y propiedades
@@ -14,12 +21,12 @@ Este documento presenta los diagramas que reflejan la arquitectura **simétrica 
 
 ## 1️⃣ La Arquitectura Simétrica de 4 Capas
 
-AgoraOWL v1.2.1 organiza la información en cuatro niveles para desacoplar totalmente la semántica de la implementación técnica.
+AgoraOWL (desde la v1.2.1) organiza la información en cuatro niveles para desacoplar totalmente la semántica de la implementación técnica.
 
 ```mermaid
 graph TD
     subgraph Capa1 ["Capa 1: Semántica (Reutilizable)"]
-        Spec[":DataSpecification"]
+        Spec[":DataSpecification<br/>(clave: FOI + OP)"]
         OP[":ObservableProperty"]
         FOI[":FeatureOfInterest"]
         Spec -- ":hasObservableProperty" --> OP
@@ -27,12 +34,10 @@ graph TD
     end
 
     subgraph Capa2 ["Capa 2: Estructura y Vinculación (Bridge)"]
-        Prof[":DataProfile"]
         Mapping[":FieldMapping"]
         Unit["qudt:Unit"]
-        DType["xsd:AnyType"]
+        DType["rdfs:Datatype (xsd:*)"]
         ObsMetric[":ObservationMetric"]
-        Prof -- ":hasDataSpecification" --> Spec
         Mapping -- ":mapsToSpecification" --> Spec
         Mapping -- ":hasUnit" --> Unit
         Mapping -- ":hasDataType" --> DType
@@ -40,18 +45,25 @@ graph TD
     end
 
     subgraph Capa3 ["Capa 3: Técnica (DCAT-AP 3.0)"]
+        DS["dcat:Dataset"]
         Dist["dcat:Distribution"]
         Res["Resolución / CRS"]
-        Dist -- ":hasProfile" --> Prof
+        DS -- "dcat:distribution" --> Dist
+        DS -- ":hasFieldMapping (estructura única)" --> Mapping
         Dist -- ":hasFieldMapping" --> Mapping
         Dist -- "Technical Metadata" --> Res
     end
 
     subgraph Capa4 ["Capa 4: Requisitos y Ofertas (Profiles)"]
         App[":DataApp"]
+        Prof[":DataProfile"]
         InProf[":InputProfile"]
         OutProf[":OutputProfile"]
         Cons[":DataConstraint"]
+        DC["Clase de datos (BIGOWL)"]
+        InProf -. "subclase de" .-> Prof
+        OutProf -. "subclase de" .-> Prof
+        Prof -- ":declaresDataClass" --> DC
 
         App -- ":hasInputProfile" --> InProf
         App -- ":hasOutputProfile" --> OutProf
@@ -63,9 +75,9 @@ graph TD
 
 ---
 
-## 2️⃣ Jerarquía de Clases: IDSA → AgoraOWL (v1.2.1)
+## 2️⃣ Jerarquía de Clases: IDSA → AgoraOWL (v1.4.0)
 
-La versión 1.2.1 consolida el perfilado simétrico para aplicaciones e introduce nuevas propiedades de cumplimiento.
+La versión 1.2.1 consolidó el perfilado simétrico para aplicaciones. Desde la v1.4.0, una `:DataApp` es a la vez el software (`ids:DataApp`) y el recurso de catálogo que lo ofrece (`ids:AppResource`).
 
 ```mermaid
 flowchart TD
@@ -74,10 +86,11 @@ flowchart TD
 
     R["ids:Resource"]
     DR["ids:DataResource"]
+    AR["ids:AppResource"]
     DA_IDSA["ids:DataApp"]
 
     R --> DR
-    R --> DA_IDSA
+    R --> AR
 
     DataAsset[":DataAsset"]
     DataApp[":DataApp"]
@@ -90,12 +103,13 @@ flowchart TD
     end
 
     DR --> DataAsset
+    AR --> DataApp
     DA_IDSA --> DataApp
 
     DataApp -- "hasInputProfile" --> InProf
     DataApp -- "hasOutputProfile" --> OutProf
 
-    class R,DR,DA_IDSA idsa
+    class R,DR,AR,DA_IDSA idsa
     class DataAsset,DataApp,FieldMap,DataSpec,InProf,OutProf agoraowl
 ```
 
@@ -103,7 +117,7 @@ flowchart TD
 
 ## 3️⃣ Matchmaking: Simetría entre Oferta y Demanda
 
-En v1.2.1, el matchmaking es bidireccional, permitiendo descubrir qué activos alimentan una App y qué Apps pueden procesar un Activo.
+Desde la v1.2.1, el matchmaking es bidireccional, permitiendo descubrir qué activos alimentan una App y qué Apps pueden procesar un Activo.
 
 ```mermaid
 flowchart LR
@@ -113,17 +127,15 @@ flowchart LR
 
     Asset["📦 DataAsset<br/>(Supply)"]
     Dist["dcat:Distribution"]
-    Prof["📄 DataProfile<br/>(Supply)"]
     Mapping["🔗 FieldMapping"]
-    Spec["🎯 DataSpecification"]
+    Spec["🎯 DataSpecification<br/>(clave: FOI + OP)"]
 
     App["⚙️ DataApp<br/>(Demand)"]
     InProf["📋 InputProfile"]
     Cons["⚠️ DataConstraint"]
 
     Asset -- "dcat:distribution" --> Dist
-    Dist -- "hasProfile" --> Prof
-    Prof -- "hasDataSpecification" --> Spec
+    Asset -- "hasFieldMapping (estructura única)" --> Mapping
     Dist -- "hasFieldMapping" --> Mapping
     Mapping -- "mapsToSpecification" --> Spec
 
@@ -131,14 +143,14 @@ flowchart LR
     InProf -- "hasDataSpecification" --> Spec
     InProf -- "hasConstraint" --> Cons
 
-    class Asset,Dist,Prof,Mapping supply
+    class Asset,Dist,Mapping supply
     class App,InProf,Cons demand
     class Spec bridge
 ```
 
 ---
 
-## 4️⃣ Resumen de Propiedades Clave v1.2.1
+## 4️⃣ Resumen de Propiedades Clave
 
 | Capa            | Clase          | Propiedad               | Significado                                                    |
 | :-------------- | :------------- | :---------------------- | :------------------------------------------------------------- |
@@ -147,11 +159,16 @@ flowchart LR
 | **Requirement** | DataConstraint | `:requiresDataType`     | **(Nuevo v1.2.1)** Exige un tipo de dato específico            |
 | **Requirement** | DataConstraint | `:constraintOperator`   | **(Nuevo v1.2.1)** Operador formal (vía Vocabulario de Clases) |
 | **Offer**       | OutputProfile  | `:hasDataSpecification` | **(Nuevo v1.2.1)** La App produce esta variable                |
+| **Semantic**    | DataSpecification | `owl:hasKey`         | **(Nuevo v1.4.0)** Se identifica por su par (FOI, OP)          |
+| **Binding**     | DataAsset / Distribution | `:hasFieldMapping` | **(v1.4.0)** El mapeo puede colgar del dataset o de una distribución |
+| **Requirement** | DataProfile    | `:declaresDataClass`    | **(v1.4.0)** La clase de datos va en el perfil (puerto), no en la especificación |
 
 ---
 
-## 🎯 Mensaje Clave v1.2.1
+## 🎯 Mensaje Clave
 
 > **Sincronización Técnica y Semántica**
 >
 > Mientras que la v1.1.0 separaba el significado del mapeo, la **v1.2.1** permite que la demanda (Apps) y la oferta (Datasets) hablen el mismo lenguaje técnico a través de restricciones explícitas de tipos de datos y operadores formales, facilitando el encadenamiento automático de servicios en el espacio de datos.
+>
+> La **v1.4.0** hace reutilizables de verdad las especificaciones: una sola por par (característica de interés, propiedad observable), compartida por todos los datasets y apps, con la unidad y la clase de datos en cada uso.

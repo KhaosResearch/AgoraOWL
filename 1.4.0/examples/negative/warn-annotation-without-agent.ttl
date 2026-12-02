@@ -1,0 +1,15 @@
+# MUST WARN (sh:Warning, no Violation): SHACL (participation-shapes.ttl). The intent says it was
+# produced by an annotation activity but not by whom: a language model, a person, or both.
+@prefix :    <https://w3id.org/AgoraOWL/> .
+@prefix ex:  <http://example.org/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix agrovoc: <http://aims.fao.org/aos/agrovoc/> .
+
+ex:P a :ParticipationProfile ; :describesParticipant ex:Org ; :declaresIntent ex:I .
+ex:Org a foaf:Organization ; foaf:name "Org" .
+ex:I a :Offering ; :intentKind :DataIntent ; :concerns agrovoc:c_12926 ;
+    prov:wasGeneratedBy ex:Annotation .
+ex:Annotation a prov:Activity .
+agrovoc:c_12926 a skos:Concept .

@@ -26,7 +26,7 @@
 #################################################################
 
 <https://w3id.org/AgoraOWL/shapes/> a owl:Ontology ;
-    owl:versionInfo "1.3.0" ;
+    owl:versionInfo "1.4.0" ;
     rdfs:label "AgoraOWL authoring shapes"@en ;
     sh:declare [ sh:prefix "agoraowl" ; sh:namespace "https://w3id.org/AgoraOWL/"^^xsd:anyURI ] ;
     sh:declare [ sh:prefix "ids" ; sh:namespace "https://w3id.org/idsa/core/"^^xsd:anyURI ] ;
@@ -97,6 +97,17 @@
 #    SHAPES: Distribution & Field Mapping (v1.2.1)
 #################################################################
 
+:FieldMappingPresenceShape a sh:NodeShape ;
+    sh:targetObjectsOf ids:representation ;
+    rdfs:label "Field mappings on the distribution or its dataset (v1.4.0)"@en ;
+    sh:or (
+        [ sh:path :hasFieldMapping ; sh:minCount 1 ]
+        [ sh:path ( [ sh:alternativePath ( [ sh:inversePath ids:representation ] [ sh:inversePath dcat:distribution ] ) ] :hasFieldMapping ) ;
+          sh:minCount 1 ]
+    ) ;
+    sh:message "At least one :hasFieldMapping is REQUIRED, on the distribution or on its dataset, to link the fields to atomic specifications."@en ;
+    sh:severity sh:Violation .
+
 :TechnicalDataRepresentationShape a sh:NodeShape ;
     sh:targetObjectsOf ids:representation ;
     rdfs:label "Distribution Shape (v1.2.1)"@en ;
@@ -110,18 +121,17 @@
     
     sh:property [
         sh:path :hasFieldMapping ;
-        sh:minCount 1 ;
         sh:class :FieldMapping ;
-        sh:message "v1.2.1 REQUIRES at least one :hasFieldMapping to link atomic specifications."@en ;
-        sh:severity sh:Violation
+        sh:message "Every :hasFieldMapping value MUST be a :FieldMapping."@en ;
     ] ;
 
-    # Technical metadata moved to Distribution
+    # Since 1.4.0 the field mappings may hang from the dataset (one layout) instead of the
+    # distribution: either is enough. See :FieldMappingPresenceShape.
     sh:property [
         sh:path :declaresDataClass ;
         sh:maxCount 1 ;
         sh:class bigdat:Data ;
-        sh:message "Technical data class SHOULD be declared at Distribution level."@en ;
+        sh:message "A distribution declares at most one data class, a bigdat:Data class."@en ;
     ] ;
     
     sh:property [
@@ -169,6 +179,22 @@
         sh:path :hasMetric ;
         sh:class :Metric ;
         sh:message "FieldMapping SHOULD contain quality metrics for its specific field."@en ;
+    ] ;
+
+    # 1.4.0: "at most one" data type and unit, checked without a reasoner (OWL states it with functional
+    # properties, which only a reasoner can enforce).
+    sh:property [
+        sh:path :hasDataType ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:message "A FieldMapping has at most one data type, an XSD datatype IRI."@en ;
+    ] ;
+
+    sh:property [
+        sh:path :hasUnit ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:message "A FieldMapping has at most one unit, a QUDT unit IRI."@en ;
     ] .
 
 #################################################################
@@ -193,6 +219,32 @@
         sh:maxCount 1 ;
         sh:class :ObservableProperty ;
         sh:message "Atomic specification MUST define exactly one Observable Property."@en ;
+    ] .
+
+# 1.4.0: a specification is identified by (FOI, OP) (owl:hasKey in the core). Two IRIs for the same pair
+# in one graph are not an error, but they defeat reuse: the publisher should keep one of them.
+:DataSpecificationReuseShape a sh:NodeShape ;
+    sh:targetClass :DataSpecification ;
+    rdfs:label "Reuse of data specifications"@en , "Reutilización de especificaciones de datos"@es ;
+    sh:severity sh:Warning ;
+    sh:property [
+        sh:path :declaresDataClass ;
+        sh:maxCount 0 ;
+        sh:severity sh:Warning ;
+        sh:message "The data class belongs to the profile (one per app port), the field mapping or the dataset, not to the shared specification: declare :declaresDataClass there."@en ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Specification {?other} has the same Feature of Interest and Observable Property as this one: reuse a single IRI for the pair."@en ;
+        sh:prefixes <https://w3id.org/AgoraOWL/shapes/> ;
+        sh:select """
+            SELECT $this ?other
+            WHERE {
+                $this agoraowl:hasFeatureOfInterest ?foi ; agoraowl:hasObservableProperty ?op .
+                ?other agoraowl:hasFeatureOfInterest ?foi ; agoraowl:hasObservableProperty ?op .
+                FILTER ( isIRI($this) && isIRI(?other) && STR($this) < STR(?other) )
+            }
+        """ ;
     ] .
 
 :InputProfileShape a sh:NodeShape ;

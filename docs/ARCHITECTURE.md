@@ -19,15 +19,16 @@ graph TB
             DCAT["dcat:Dataset<br/>(Discovery)"]
             DR_IDSA["ids:DataResource"]
             DA_IDSA["ids:DataApp"]
+            AR_IDSA["ids:AppResource"]
         end
 
         subgraph AgoraOWL ["AgoraOWL (Deep Semantics)"]
             DA[":DataAsset<br/>(Supply)"]
-            Apps[":SmartDataApp Types<br/>(Demand)"]
+            Apps[":DataApp<br/>(Demand)"]
 
-            subgraph Matchmaking ["v1.2.1 Symmetric Matchmaking"]
-                Spec[":DataSpecification<br/>(Atomic Variable)"]
-                Prof[":DataProfile<br/>(Grouping)"]
+            subgraph Matchmaking ["Symmetric Matchmaking"]
+                Spec[":DataSpecification<br/>(key: FOI + OP)"]
+                Prof[":DataProfile<br/>(superclass of the ports)"]
                 Mapping[":FieldMapping<br/>(Bridge Layer)"]
                 InputProf[":InputProfile<br/>(App Input Port)"]
                 OutputProf[":OutputProfile<br/>(App Output Port)"]
@@ -43,8 +44,7 @@ graph TB
                 FOI[":FeatureOfInterest<br/>(Subject)"]
             end
 
-            Metric[":Metric (v1.2.1)"]
-            Prov_O[":Provenance<br/>(PROV-O)"]
+            Metric[":Metric"]
             Repr[":DataRepresentation<br/>(Distribution)"]
         end
 
@@ -67,13 +67,11 @@ graph TB
 
     AP -->|"described as"| DA_IDSA
     DA_IDSA -->|"specialized by"| Apps
-
-    DA -- "hasFeatureOfInterest" --> FOI
+    AR_IDSA -->|"specialized by"| Apps
 
     DA -- "dcat:distribution" --> Repr
-    Repr -- "hasProfile" --> Prof
-    Prof -- "hasDataSpecification" --> Spec
-    Repr -- "hasFieldMapping" --> Mapping
+    DA -- "hasFieldMapping (single layout)" --> Mapping
+    Repr -- "hasFieldMapping (per-distribution layout)" --> Mapping
     Mapping -- "mapsToSpecification" --> Spec
     Mapping -- "mapsField" --> Field["Physical Field"]
     Mapping -- "hasUnit / hasDataType" --> U["Unit / Type"]
@@ -81,6 +79,8 @@ graph TB
     Apps -- "hasInputProfile" --> InputProf
     InputProf -- "hasDataSpecification" --> Spec
     InputProf -- "hasConstraint" --> Cons
+    InputProf -.->|"subclass of"| Prof
+    OutputProf -.->|"subclass of"| Prof
 
     Apps -- "hasOutputProfile" --> OutputProf
     OutputProf -- "hasDataSpecification" --> Spec
@@ -88,13 +88,14 @@ graph TB
     Spec -- "hasFeatureOfInterest" --> FOI
     Spec -- "hasObservableProperty" --> OP
 
-    Repr -- "technicalMetadata" --> Res
+    Repr -- "resolution / CRS" --> Res
 
     Mapping -- "hasMetric" --> Metric
     Metric -- "hasMetricStandard" --> QUDT["QUDT / SKOS"]
     Metric -- "measuresProperty" --> OP
 
-    DA -.->|"prov:wasGeneratedBy"| Apps
+    DA -.->|"prov:wasGeneratedBy"| Run["prov:Activity"]
+    Run -.->|"prov:wasAssociatedWith"| Apps
     DA -.->|"assetWasDerivedFrom"| DA
 
     Apps -- "implementsComponent" --> Comp
@@ -109,8 +110,8 @@ graph TB
     classDef core fill:#ffffff,stroke:#2e7d32,stroke-width:1px,stroke-dasharray: 5 5
 
     class DS,AP space
-    class DR_IDSA,DA_IDSA idsa
-    class DA,Repr,Apps,Spec,Prof,Mapping,InputProf,Cons,OP,FOI,Metric,Prov_O agoraowl
+    class DR_IDSA,DA_IDSA,AR_IDSA idsa
+    class DA,Repr,Apps,Spec,Prof,Mapping,InputProf,OutputProf,Cons,OP,FOI,Metric agoraowl
     class WF,Comp bigowl
     class CAT,SRV,POL,AGN cred
     class Matchmaking,Metadata,Meaning core
@@ -118,21 +119,21 @@ graph TB
 
 ## 🖼 Architecture diagram
 
-![AgoraOWL architecture — IDS ↔ BIGOWL (v1.2.1)](../images/eda-an-architecture-en.svg)
+![AgoraOWL architecture — IDS ↔ BIGOWL (v1.4.0)](../images/agoraowl-architecture-1.4.0.svg)
 
 _Figure 1: High-level architecture showing how AgoraOWL maps IDSA concepts to BIGOWL components, all wrapped within a CRED / DCAT-AP 3.0 compliant cataloguing layer._
 
-### 🔄 Semantic Matchmaking Flow (v1.2.1 Symmetric)
+### 🔄 Semantic Matchmaking Flow (v1.4.0)
 
 ![Matchmaking flow concept](../images/AgoraOWL-v1-matchmaking-flow.jpeg)
 
-_Figure 2: Conceptual flow showing the interaction between the Semantic, Dataset, Quality, and App layers._
+_Figure 2: Conceptual flow between the supply side (field mappings on the dataset or on a distribution), the demand side (app ports and constraints) and the shared specifications, identified by feature of interest + observable property._
 
-### 🧬 Class Diagram (v1.2.1)
+### 🧬 Class Diagram (v1.4.0)
 
 ![Detailed Class Diagram](../images/AgoraOWL-v1-class-diagram.jpeg)
 
-_Figure 3: Core classes and relationships in the version 1.2.1 symmetric profile architecture._
+_Figure 3: Core classes and relationships in version 1.4.0. The unit lives in the field mapping (and in constraints), the data class in the profile, and a specification is identified by its (feature of interest, observable property) pair._
 
 ### Architecture overview
 
@@ -142,7 +143,7 @@ The figure above shows how AgoraOWL connects real-world data-space assets with s
 
 As of version 1.2.1, AgoraOWL provides an alignment layer for the **Spanish Data Office (CRED)**, the **UNE 0087:2025** standard, and **DCAT-AP 3.0**. Conformance to a specific application profile must be established by running the corresponding official SHACL suite.
 
-- **`dcat:Catalog`**: Acts as the root container for all assets and services within an EDAAn data space instance.
+- **`dcat:Catalog`**: Acts as the root container for all assets and services within a data space.
 - **`dcat:DataService`**: Describes the technical access points (APIs) to the data, effectively wrapping `ids:DataApp` or smart data apps.
 - **`odrl:Policy` / `odrl:Offer`**: Provides a standardized way to describe usage conditions, rights, and prohibitions, replacing generic text with machine-readable rules.
 - **`foaf:Agent`**: Standardizes the representation of publishers, providers, and consumers.
@@ -152,19 +153,26 @@ This layer provides the "Discovery" and "Governance" metadata, while AgoraOWL's 
 
 ### Alignment with the IDSA Information Model
 
-In the IDSA model, **`ids:Resource`** is the generic notion of an asset in the data space. It is refined into:
+In the IDSA model, **`ids:Resource`** is the generic notion of something offered in the data space
+(and, in the IDS Information Model, every `ids:Resource` is a `dcat:Dataset`). It is refined into:
 
 - **`ids:DataResource`**, used to describe data assets (datasets, files, etc.).
-- **`ids:DataApp`**, used to describe data-processing applications or services.
+- **`ids:AppResource`**, the catalogue resource that offers a data app.
 
-In AgoraOWL, these classes are specialised to capture more domain-specific concepts:
+The app itself, as software, is **`ids:DataApp`**, which is not a resource in IDS. In AgoraOWL:
 
-- **`DataAsset`** is aligned with and specialises `ids:DataResource` (supply side).
-- **Smart data app types** specialise `ids:DataApp` (demand side).
+- **`DataAsset`** specialises `ids:DataResource` (supply side).
+- **`DataApp`** specialises both `ids:DataApp` and, since 1.4.0, `ids:AppResource` (demand side): a
+  DataApp published in a data space is also the catalogue entry that offers it. This is exactly how
+  a DSP catalogue presents apps (every offered resource is a `dcat:Dataset`), so the
+  properties whose domain is `ids:Resource` apply to apps as well.
+- Field mappings may hang from the dataset (the asset itself, as in EDC, where an asset
+  has one physical layout) or from a distribution (when distributions of the same dataset differ).
+  `:hasProfile` on datasets or distributions is deprecated in favour of `:hasFieldMapping`.
 
-### Matchmaking Layer: Atomic Specifications and Field Mappings (v1.2.1)
+### Matchmaking Layer: Atomic Specifications and Field Mappings (since v1.2.1)
 
-In version 1.2.1, AgoraOWL consolidates the decoupled architecture that separates semantic meaning from technical schema to enable extreme reusability and symmetric app discovery.
+Since version 1.2.1, AgoraOWL consolidates the decoupled architecture that separates semantic meaning from technical schema to enable extreme reusability and symmetric app discovery.
 
 #### 1. Atomic Data Specifications (`DataSpecification`)
 
@@ -172,21 +180,23 @@ Specifications are now **pure semantic units** that define WHAT is being measure
 
 - `:hasFeatureOfInterest` (generic category, e.g., Olives).
 - `:hasObservableProperty` (semantic concept, e.g., NDVI).
-  They do **NOT** contain column names, units, or metrics.
+  They do **NOT** contain column names, units, data classes or metrics.
 
-#### 2. Data Profiles (`DataProfile` / Dataset layer)
+Since 1.4.0 a specification is **identified by its pair** (`owl:hasKey (:hasFeatureOfInterest :hasObservableProperty)`): two IRIs with the same pair denote the same specification. Reuse an existing IRI for the pair, or mint the deterministic `urn:agoraowl:spec:<hex SHA-256 of "<FOI IRI>\n<OP IRI>">`.
 
-This layer conceptually groups multiple semantic specifications at the distribution level. It represents the "what is inside this dataset as a whole" without referring to technical columns:
+#### 2. Data Profiles (`DataProfile`)
+
+A profile groups specifications. It is the superclass of the app ports (`InputProfile` / `OutputProfile`, below), where it also carries the data class of the port (`:declaresDataClass`), and it can describe a shared group of specifications published once and referenced with `dct:conformsTo` by every dataset that follows it. Datasets and distributions no longer point to a profile (`:hasProfile` is deprecated since 1.4.0): their variables are those of their field mappings.
 
 - `:hasDataSpecification`: Points to the reusable atomic specification.
 
 #### 3. Field Mappings (`FieldMapping`)
 
-This bridge layer connects an atomic specification to a physical file's specific field:
+This bridge layer connects an atomic specification to a specific field of the data. It hangs from the dataset when the dataset has a single physical layout, or from a distribution when distributions of the same dataset differ:
 
 - `:mapsToSpecification`: Points to the reusable atomic specification.
 - `:mapsField`: Specifies the column name or field (e.g., "ndvi_column").
-- `:hasUnit`: Defines the unit of measure (QUDT) used in this specific distribution.
+- `:hasUnit`: Defines the unit of measure (QUDT, `http://qudt.org/vocab/unit/`) used in this dataset or distribution.
 - `:hasDataType`: Defines the XSD data type.
 - `:hasObservationMetric`: Defines the aggregation or statistical metric (e.g., DailyAverage).
 - `:hasMetric`: Links technical quality metrics (e.g., Accuracy).
@@ -200,7 +210,7 @@ Apps define their ports through specialized profiles:
 - `:hasDataSpecification`: Specifies the needed/produced atomic variables.
 - `:hasConstraint`: Defines requirements for units, data types, or thresholds (e.g., `requiresDataType: xsd:float`, `requiresUnit: Celsius`).
 
-This enables high-precision matchmaking where an app's semantic and technical needs are compared against the distribution's profiles and mappings.
+This enables high-precision matchmaking where an app's semantic and technical needs are compared against the field mappings of datasets and distributions.
 
 #### 5. Automatic Discovery (Matchmaking)
 
@@ -208,7 +218,7 @@ By reusing the same semantic variable (`DataSpecification`) across supply (Datas
 
 - **Datasets** declare what specifications they provide via `FieldMapping`.
 - **Apps** specify what specifications they require via `InputProfile`.
-- Discovery is performed by comparing the URIs of the required and provided atomic specifications.
+- Discovery is performed by comparing the required and provided atomic specifications: the same IRI or, equivalently, the same (feature of interest, observable property) pair.
 
 ---
 
@@ -228,12 +238,12 @@ To ensure full semantic interoperability, agents MUST follow these validation st
 
 | Step | Rule | Validation mechanism |
 | :--- | :--- | :--- |
-| **1. Semantic match** | The app's `InputProfile` and the candidate's `FieldMapping` MUST share the same `DataSpecification` IRI. | SPARQL over the catalogue graph |
+| **1. Semantic match** | The app's `InputProfile` and the candidate's `FieldMapping` MUST share the same `DataSpecification` (same IRI or, since 1.4.0, same feature of interest and observable property). | SPARQL over the catalogue graph |
 | **2. Data type** | If the constraint declares `:requiresDataType`, it MUST equal the mapping's `:hasDataType`. | Exact IRI match (XSD datatype IRIs) |
 | **3. Unit** | If the constraint declares `:requiresUnit`, it MUST equal the mapping's `:hasUnit`. | Exact IRI match. Units MUST use the canonical `http://qudt.org/vocab/unit/` namespace; the `www.` variant is a different IRI and silently breaks every match. |
 | **4. Observation metric** | If the constraint declares `:requiresMetric`, it MUST match the mapping's `:hasObservationMetric`. | SKOS `broader` / exact match |
 | **5. Quality threshold** | If the constraint declares `:constraintValue`, it MUST also declare `:constraintOperator`, and the comparison is made against the `:metricValue` of the mapping's `:Metric` whose `:metricType` equals `:constraintMetricType`. Values of `:Accuracy`, `:Completeness`, `:Uniqueness`, `:Consistency` and `:Duplication` are on the closed unit interval `[0,1]`. | SHACL + SPARQL |
-| **6. Format** | If the constraint declares `:requiresFormat` or `:requiresMediaType`, it MUST match `dct:format` / `dcat:mediaType` of the candidate `Distribution`. | Exact IRI match |
+| **6. Format** | If the constraint declares `:requiresFormat` or `:requiresMediaType`, it MUST match `dct:format` / `dcat:mediaType` of the candidate's distribution. | Exact IRI match |
 
 ##### 6.1 Unevaluable constraints (normative)
 
@@ -270,7 +280,7 @@ This model follows three core principles for resilient data space annotation:
 
 ### 2. Profiles as Grouping Units
 
-`DataProfile` (and its specialisations `InputProfile` / `OutputProfile`) allows grouping multiple variables into a single logical unit. An app doesn't just need "data"; it needs a specific _profile_ of variables to function.
+`DataProfile` (and its specialisations `InputProfile` / `OutputProfile`) allows grouping multiple variables into a single logical unit. An app doesn't just need "data"; it needs a specific _profile_ of variables to function. A group of variables shared by many datasets is published once as a profile and referenced with `dct:conformsTo`.
 
 ### 3. Separation of Concerns
 
@@ -279,7 +289,7 @@ By separating the **Meaning** (Specification), **Structure** (FieldMapping), and
 ---
 
 > **Domain-Specific Catalogs: SIEX (FEGA)**
-> Although AgoraOWL follows a "Zero-Local" vocabulary policy, we include a strategic exception for the **[SIEX (Spain)](https://www3.sede.fega.gob.es/bdcsixpor/catalogos)** catalogs. These codes are essential for the Spanish agricultural sector and government aid (CAP/PAC). Since no official RDF version exists, we curate them locally via automated CSV-to-SKOS transformation to support the [EDAAn Data Space](https://agoraowl.agora-datalab.eu/).
+> Although AgoraOWL follows a "Zero-Local" vocabulary policy, we include a strategic exception for the **[SIEX (Spain)](https://www3.sede.fega.gob.es/bdcsixpor/catalogos)** catalogs. These codes are essential for the Spanish agricultural sector and government aid (CAP/PAC). Since no official RDF version exists, we curate them locally via automated CSV-to-SKOS transformation to support Spanish agri-food data spaces.
 
 ### Workflow perspective with BIGOWL
 
@@ -290,7 +300,7 @@ The **BIGOWL** part of the diagram introduces the workflow view:
 
 Smart data apps are linked to this workflow layer by:
 
-- **Smart data app types** **implementComponent**, meaning they realise or execute specific BIGOWL components.
+- **Data apps** are linked by **`:implementsComponent`**, meaning they realise or execute specific BIGOWL components.
 - Components are **part of** a workflow, placing the app in the context of a larger analytical or processing chain.
 
 This alignment allows:
@@ -328,7 +338,7 @@ violations: annotation/data-property punning on `dct:modified`, and `rdfs:Resour
 
 SHACL remains the normative validation layer; OWL reasoning is a schema-coherence
 check, not a data-validation mechanism. See `src/1.3.0/README.md` for the full
-list of corrected axioms and `src/1.3.0/examples/negative/` for the fixtures that
+list of corrected axioms and `src/1.4.0/examples/negative/` for the fixtures that
 now make the reasoner and the SHACL shapes fail on purpose.
 
 ---
@@ -353,9 +363,21 @@ representation therefore says nothing about what partners actually see.
   onto the DSP catalogue graph, reproducing EDC's loss of `@language`/`@type` on
   scalar asset properties (nested node objects survive intact).
 
-See `src/1.3.0/examples/edc/` for a reference payload and its projection, and
+See `src/1.4.0/examples/edc/` for a reference payload and its projection, and
 `src/1.3.0/README.md` for how this was verified against Eclipse EDC Connector
 v0.18.0.
+
+---
+
+## 🧭 What changed in 1.4.0
+
+1.4.0 reviews the core against how annotated assets are published through Eclipse EDC and the
+Dataspace Protocol: field mappings may hang from the dataset, a `DataApp` is also an
+`ids:AppResource`, specifications are identified by (feature of interest, observable property), the
+data class belongs to profiles, field mappings and datasets, and `:hasProfile` is deprecated. It also
+adds an optional participation module for organisations that are not yet in a data space. See
+[`docs/core-review-1.4.0.md`](core-review-1.4.0.md), [`src/1.4.0/README.md`](../src/1.4.0/README.md)
+and [`docs/participation-module.md`](participation-module.md).
 
 ---
 
@@ -399,13 +421,13 @@ and changelog generation.
 
    - **Structure of `main`**:
      - `/src/`
-       - `1.3.0/` (Latest stable ontology and vocabularies)
-       - `1.2.1/`, `1.2.0/`, ... (Previously released versions, kept immutable)
+       - `1.4.0/` (Latest stable ontology, modules and vocabularies)
+       - `1.3.0/`, `1.2.1/`, ... (Previously released versions, kept immutable)
      - `/.github/workflows/` (The CI/CD workflows)
 
 4. **Merging the release-please PR** is what actually cuts the release: it
    bumps `.github/.release-please-manifest.json`, updates `CHANGELOG.md`,
-   creates the git tag (e.g. `v1.3.0`), and publishes a GitHub Release. Only
+   creates the git tag (e.g. `v1.4.0`), and publishes a GitHub Release. Only
    *this* merge is irreversible in the way a public release is — review its
    generated CHANGELOG before merging it.
 
@@ -417,7 +439,7 @@ and changelog generation.
 
    - **Structure**:
      - `/latest/` (A mirror of the most recent version)
-     - `/1.3.0/`, `/1.2.1/`, `/1.2.0/`, ... (One folder per released version)
+     - `/1.4.0/`, `/1.3.0/`, `/1.2.1/`, ... (One folder per released version)
      - `.nojekyll` (Disables Jekyll on GitHub Pages)
 
 ---
@@ -426,39 +448,22 @@ and changelog generation.
 
 This repository includes a Docker-based local validation environment to check the ontology and its vocabularies _before_ creating a new release.
 
-The validation pipeline performs three main checks:
+The validation pipeline (`scripts/local-validate.sh`, the same steps as `.github/workflows/validate.yml`)
+runs against the **latest version folder** under `src/` (e.g. `src/1.4.0/`):
 
-1. **RDF Syntax Validation**
-   - Script: `scripts/check_rdf.py`
-   - Runs inside a Docker container with Python and `rdflib`.
-   - It automatically detects the **latest version folder** under `src/` (e.g. `src/0.0.1/`) and parses all `*.ttl` files in:
-     - `src/<version>/`
-     - `src/<version>/vocabularies/`
-     - `src/<version>/examples/`
-     - `src/<version>/shapes/`
-   - If any file is not well-formed RDF, the script fails with a non-zero exit code and prints a summary.
+1. **RDF syntax** (`scripts/check_rdf.py`): every `*.ttl` file of the version folder, its
+   vocabularies, examples and shapes must parse.
+2. **SHACL** (`scripts/validate_shacl.py`, pySHACL): the examples against the authoring shapes
+   (`shapes/edaan-shapes.ttl`, the participation shapes and the relevant compliance shapes).
+3. **OWL 2 DL profile** (ROBOT `validate-profile`): the core alone, core + `alignment.ttl`, and
+   core + `alignment.ttl` + `participation.ttl`.
+4. **Conformance suite** (`scripts/conformance_suite.py`): positive examples must conform, every
+   `owl-*` and `shacl-*` fixture in `examples/negative/` must be rejected (HermiT for OWL),
+   every `warn-*` fixture must raise a `sh:Warning` and no violation, and RDFS inference with the core
+   must not put any node of an example or of the EDC projection in two disjoint classes.
+5. **OWL consistency** (ROBOT + ELK): `examples/test-consistency.ttl` and `examples/eo-instances.ttl`.
 
-2. **SHACL Validation (pySHACL)**
-   - Tool: [`pyshacl`](https://github.com/RDFLib/pySHACL) (installed in the Docker image).
-   - Validates:
-     - Main ontology: `src/<version>/AgoraOWL.ttl`
-     - Against shapes: `src/<version>/shapes/edaan-shapes.ttl` and the relevant compliance shapes
-     - With test data: `src/<version>/examples/test-consistency.ttl`
-   - The validation runs with:
-     - RDFS inference (`-i rdfs`)
-     - Meta-SHACL checks (`-m`)
-   - The process prints a SHACL validation report and fails if `Conforms: False`.
-
-3. **OWL Consistency Check (ROBOT + ELK)**
-   - Tool: [`ROBOT`](http://robot.obolibrary.org/) with ELK reasoner
-   - Validates:
-     - Main ontology: `src/<version>/AgoraOWL.ttl`
-     - Test instances: `src/<version>/examples/test-consistency.ttl`
-   - Performs:
-     - Consistency checking
-     - Classification
-     - Instance realization
-   - If reasoning fails, the validation script reports an error.
+If any step fails, the script stops with a non-zero exit code.
 
 ### Docker Image
 
@@ -489,13 +494,10 @@ Both scripts:
    docker build -t agoraowl-validator -f Dockerfile .
    ```
 
-2. Detect the latest version under src/ (e.g. src/0.0.1/).
+2. Detect the latest version under `src/` (e.g. `src/1.4.0/`).
 
-3. Run:
-
-- `scripts/check_rdf.py` (RDF syntax validation)
-- `pyshacl` (SHACL validation)
-- `ROBOT reason` (OWL consistency check)
+3. Run the steps listed above. The Windows script (`local-validate.bat`) runs a subset (syntax, SHACL,
+   consistency); use the shell script or the CI workflow for the full set.
 
 If any step fails, the script prints an error message and exits with a non-zero code.
 

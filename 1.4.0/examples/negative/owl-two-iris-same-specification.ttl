@@ -1,0 +1,23 @@
+# MUST FAIL: OWL reasoning (1.4.0). A DataSpecification is identified by its pair (Feature of Interest,
+# Observable Property) through owl:hasKey, so two specification IRIs for "olive + temperature" denote the
+# same specification. Declaring them different is a contradiction. Without the declaration a reasoner
+# simply infers owl:sameAs, which is the intended reuse.
+@prefix :     <https://w3id.org/AgoraOWL/> .
+@prefix ex:   <http://example.org/> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix agrovoc: <http://aims.fao.org/aos/agrovoc/> .
+
+<http://example.org/negative/two-iris-same-specification> rdf:type owl:Ontology ;
+    owl:imports <https://w3id.org/AgoraOWL/> .
+
+agrovoc:c_12926 rdf:type :FeatureOfInterest .
+agrovoc:c_7657 rdf:type :ObservableProperty .
+
+ex:OliveTemperatureA rdf:type :DataSpecification ;
+    :hasFeatureOfInterest agrovoc:c_12926 ;
+    :hasObservableProperty agrovoc:c_7657 .
+ex:OliveTemperatureB rdf:type :DataSpecification ;
+    :hasFeatureOfInterest agrovoc:c_12926 ;
+    :hasObservableProperty agrovoc:c_7657 .
+ex:OliveTemperatureA owl:differentFrom ex:OliveTemperatureB .

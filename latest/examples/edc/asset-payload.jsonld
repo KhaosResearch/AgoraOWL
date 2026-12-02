@@ -1,6 +1,6 @@
 {
   "_comment": [
-    "AgoraOWL 1.3.0 - Reference EDC Management API payload for a semantically annotated Data Asset.",
+    "AgoraOWL 1.4.0 - Reference EDC Management API payload for a semantically annotated Data Asset.",
     "",
     "This is the SOURCE artefact: POST it to the EDC Management API (/v3/assets) and the connector",
     "will publish it over DSP as the dcat:Dataset shown in ../edc-dsp-catalog.ttl.",

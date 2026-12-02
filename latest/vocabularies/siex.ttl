@@ -10,8 +10,8 @@
 @base <https://w3id.org/AgoraOWL/vocabularies/siex#> .
 
 <https://w3id.org/AgoraOWL/vocabularies/siex> rdf:type owl:Ontology ;
-    owl:versionIRI <https://w3id.org/AgoraOWL/1.3.0/vocabularies/siex> ;
-    owl:versionInfo "1.3.0" ;
+    owl:versionIRI <https://w3id.org/AgoraOWL/1.4.0/vocabularies/siex> ;
+    owl:versionInfo "1.4.0" ;
     dct:isPartOf <https://w3id.org/AgoraOWL/> ;
                                                      dct:description "Ontology for representing SIEX (Sistema de Información de Explotaciones Agrarias) codes as SKOS concepts."@en ,
                                                                      "Ontología para representar códigos SIEX (Sistema de Información de Explotaciones Agrarias) como conceptos SKOS."@es ;

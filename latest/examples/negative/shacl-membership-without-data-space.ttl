@@ -1,0 +1,13 @@
+# MUST FAIL: SHACL (participation-shapes.ttl). A membership points to the :DataSpace node, not to the
+# data space's name as a literal; otherwise memberships in the same data space cannot be compared.
+@prefix :    <https://w3id.org/AgoraOWL/> .
+@prefix ex:  <http://example.org/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix org: <http://www.w3.org/ns/org#> .
+
+ex:Org a foaf:Organization ; foaf:name "Org" .
+ex:M a org:Membership ;
+    org:member ex:Org ;
+    org:organization "Espacio de datos Ágora" ;
+    org:role :DataProviderRole ;
+    :participantId "did:web:org.example.org" .

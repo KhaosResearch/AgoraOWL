@@ -1,106 +1,140 @@
-# AgoraOWL v1.3.0
+# AgoraOWL v1.4.0
 
-**Theme: make the validation layers actually validate, and make the ontology safe to merge.**
+**Theme: check the core against how data spaces actually publish with it, and describe organisations
+before they join a data space.**
 
-v1.2.1 was syntactically clean and passed every check in this repository. The
-problem was what those checks could not see. This release closes four gaps found
-by auditing the ontology against external tooling (ROBOT OWL 2 profile
-validation, HermiT, a diff against the authoritative DCAT / DCMI / ODRL / FOAF
-documents) and against real connector payloads from a running Eclipse EDC
-deployment.
+1.3.0 made the ontology OWL 2 DL and gave the OWL layer discriminating axioms (see
+[`../1.3.0/README.md`](../1.3.0/README.md)). 1.4.0 reviews the core against how real annotated assets
+are published through Eclipse EDC and the Dataspace Protocol, and fixes every place where the two
+disagreed, adapting the ontology rather than the data. The full review, finding by finding, is in
+[`docs/core-review-1.4.0.md`](../../docs/core-review-1.4.0.md).
 
 | Change | Why it was needed |
 | --- | --- |
-| **OWL 2 DL conformance** | v1.2.1 had 13 DL profile violations. `robot validate-profile --profile DL` failed, so strict OWL tooling either rejected the ontology or silently dropped axioms. |
-| **Discriminating axioms** | v1.2.1 declared zero disjointness, zero functional properties and zero `differentFrom`. No reasoner could detect any modelling error: `robot reason` was a smoke test that could not fail on any input. |
-| **Third-party alignment split out** | v1.2.1 asserted ~110 `rdfs:domain`/`rdfs:range` axioms over DCAT, DCMI, ODRL and FOAF properties. 16 of them contradicted the source vocabulary. Anyone merging AgoraOWL with the real ODRL inherited `odrl:permission range odrl:Rule`, collapsing the Permission/Prohibition/Duty distinction that policy engines depend on. |
-| **Executable matchmaking semantics** | The normative table in `docs/ARCHITECTURE.md` referenced terms that did not exist and left "constraint cannot be evaluated" undefined - a case AgoraOWL's own reference example falls into. |
-| **EDC connector profile** | Nothing in the repository described, or validated, the graph a partner actually receives over the Dataspace Protocol. |
+| **Field mappings on the dataset** | `:hasFieldMapping` had domain `dcat:Distribution`, but an EDC asset has a single layout and is published as a `dcat:Dataset` carrying its properties, so field mappings hang from the dataset. With inference every such dataset became a distribution. Domain is now `dcat:Dataset ⊔ dcat:Distribution` (also `:isStreaming`). |
+| **Data apps are catalogue resources** | In a DSP catalogue every offered resource, apps included, is a `dcat:Dataset`; the IDS model calls the catalogue entry of an app an `ids:AppResource`. `:DataApp ⊑ ids:AppResource`. |
+| **Reusable specifications** | Assets re-minted the same (feature of interest, observable property) pair under many IRIs. `:DataSpecification owl:hasKey (:hasFeatureOfInterest :hasObservableProperty)`, a deterministic IRI scheme, and a SHACL warning for duplicates. |
+| **More discriminating OWL** | `owl:AllDifferent` over operators, enforcement policies, observation metrics and metric types; `MetricType`, `ObservationMetric`, `ConstraintOperator`, `ConstraintEnforcement`, `DataAsset`, `DataApp` join the structural disjointness. |
+| **Domain and range fixes** | `anonymizationTechnique` (intersection of domains), `hasMetric` (missing `DataApp`), `hasFeatureOfInterest` / `hasObservableProperty` (domain `DataSpecification`), `reportingEntity` (`foaf:Agent`), QUDT `Unit` class, two narrowings dropped from `alignment.ttl`. |
+| **Participation module (proposal of use)** | New optional module for what organisations offer and need before onboarding. See §4. |
+| **Clean-up** | Valid ADMS publisher type, PROV-O pattern, `:hasProfile` deprecated in favour of `:hasFieldMapping` (and `dct:conformsTo` for shared profiles), `dct:isReplacedBy` on every deprecated term, label fixes, individual short names removed from `context.jsonld` (compaction output is unchanged). |
 
----
+Every change was checked against a corpus of 71 real annotated assets from data spaces in operation,
+typed as a DSP catalogue presents them: they stay consistent (HermiT) and get no new SHACL violation.
 
 ## What is in this folder
 
 | File | Role |
 | --- | --- |
-| `AgoraOWL.ttl` | The core ontology. **OWL 2 DL conformant.** Asserts no logical axiom over any third-party property. |
-| `alignment.ttl` | **New.** Optional, opt-in module holding the corrected third-party `domain`/`range` axioms. The core does not import it. |
-| `context.jsonld` | **New.** The JSON-LD context. Publish it at `https://w3id.org/AgoraOWL/context.jsonld`. |
-| `shapes/edaan-shapes.ttl` | Authoring shapes. Extended to cover the 9 classes and the governance properties that had no shape at all in v1.2.1. |
-| `shapes/edc-connector-shapes.ttl` | **New.** The wire profile: validates the `dcat:Dataset` an EDC connector publishes over DSP. Self-contained. |
-| `shapes/idsa-shapes.ttl` | **Rewritten.** The v1.2.1 file contained zero shapes and 26 imports of files that do not exist. |
-| `shapes/compliance/dcat-ap-es/` | Official Spanish Government shapes, unchanged. |
-| `examples/edc/` | **New.** A reference EDC Management API payload and the DSP catalogue projection it produces. |
-| `examples/negative/` | **New.** Fixtures that MUST be rejected, one per validation layer. |
+| `AgoraOWL.ttl` | The core ontology. OWL 2 DL conformant. |
+| `alignment.ttl` | Optional third-party `domain`/`range` axioms, faithful to their source vocabularies. Not imported by the core. |
+| `context.jsonld` | The JSON-LD context, published at `https://w3id.org/AgoraOWL/1.4.0/context.jsonld` (versioned, recommended) and `https://w3id.org/AgoraOWL/context.jsonld` (latest). |
+| `participation.ttl` | **New, proposal of use.** Optional module: offerings and needs of organisations that want to join a data space. |
+| `participation.context.jsonld` | **New.** JSON-LD context for the participation module only, so `context.jsonld` (used by EDC) is unaffected. |
+| `shapes/edaan-shapes.ttl` | Authoring shapes. New: specification reuse warning, warning for a data class stated on a specification, data type and unit cardinality, field mappings accepted on the dataset. |
+| `shapes/edc-connector-shapes.ttl` | The wire profile: validates the `dcat:Dataset` an EDC connector publishes over DSP. |
+| `shapes/participation-shapes.ttl` | **New.** Shapes for the participation module. |
+| `shapes/idsa-shapes.ttl` | IDS profile shapes. |
+| `shapes/dcat-ap-alignment.ttl`, `shapes/cred-alignment-shapes.ttl` | DCAT-AP and quality (CRED) alignment shapes. |
+| `shapes/compliance/` | The official DCAT-AP and DCAT-AP-ES shapes, unmodified. |
+| `vocabularies/` | Bridge vocabularies: `observed-properties.ttl` (observable properties with labels, acronyms and alignments) and `siex.ttl`. Not imported by the core. |
+| `examples/` | Authoring examples, the EDC payload and its DSP projection, and `participation-example.ttl`. |
+| `examples/negative/` | Fixtures that MUST be rejected (`owl-*`, `shacl-*`) or MUST warn (`warn-*`). |
 
----
+## 1. Aligned with how EDC and DSP publish assets
 
-## 1. OWL 2 DL conformance
+```turtle
+# A data asset as a DSP catalogue presents it (an EDC asset published as a dcat:Dataset)
+<urn:asset:yield> a ids:Resource , dcat:Dataset , :DataAsset ;
+    :hasFieldMapping [ a :FieldMapping ; :mapsField "yield_kg" ;
+                       :mapsToSpecification <urn:agoraowl:spec:…> ; :hasUnit unit:KiloGM ] .
 
-```bash
-robot validate-profile --profile DL --input src/1.3.0/AgoraOWL.ttl
-# OWL 2 DL Profile Report: [Ontology and imports closure in profile]
+# and for an app: the same catalogue typing
+<urn:asset:yield-predict> a ids:Resource , dcat:Dataset , :DataApp ;
+    :hasInputProfile [ a :InputProfile ; :hasDataSpecification <urn:agoraowl:spec:…> ] .
 ```
 
-The 13 violations in v1.2.1 came from two causes, both fixed:
+Up to 1.3.0, the first graph made the reasoner conclude that the asset was also a
+`dcat:Distribution`, and the second one was unexpected for every property whose domain is
+`ids:Resource`. Both are now intended. The conformance suite has a new inference check: RDFS with the
+core must never put a node of an example, or of the EDC projection, in two disjoint classes
+(including `dcat:Dataset` and `dcat:Distribution`).
 
-* `dct:modified` was declared both `owl:AnnotationProperty` and
-  `owl:DatatypeProperty`. Annotation/data punning is forbidden in OWL 2 DL. The
-  data property declaration is gone.
-* `rdfs:Resource` and `rdfs:Datatype` were declared as `owl:Class` and used as
-  ranges of `odrl:action`, `odrl:leftOperand`, `odrl:operator`, `dcat:accessURL`,
-  `dcat:endpointURL`, `:hasDataType` and `:requiresDataType`. Using reserved
-  vocabulary as a class is not OWL 2 DL. Ranges now point at the real classes,
-  or are omitted and enforced in SHACL.
+## 2. Reusable specifications
 
-The core **and** core + `alignment.ttl` are both DL conformant.
+A `DataSpecification` is the pair (feature of interest, observable property): *apple + size*. The unit
+is not part of it (it lives in the `FieldMapping` or the `DataConstraint`), so the same specification
+matches a dataset in millimetres and one in centimetres, and the unit constraint decides.
 
-## 2. The OWL layer can now fail
-
-New in the core: `owl:AllDisjointClasses` over
-`{DataSpecification, FieldMapping, DataProfile, DataConstraint, Metric}` and over
-`{DataAsset, DataApp}`, `InputProfile owl:disjointWith OutputProfile`, and ten
-functional properties (`mapsToSpecification`, `mapsField`, `hasUnit`,
-`hasDataType`, `hasObservableProperty`, `hasFeatureOfInterest`, `metricType`,
-`metricValue`, `constraintValue`, `constraintOperator`).
-
-`examples/negative/owl-*.ttl` are graphs that HermiT must reject. They pass under
-v1.2.1 and fail under v1.3.0 - which is the point.
-
-**SHACL remains the normative validation layer.** OWL reasoning is a schema
-coherence check, not a data validation mechanism, and this release stops the
-repository from presenting it as one.
-
-## 3. Alignment is opt-in
-
-```bash
-# core only - no axioms over anyone else's properties
-robot merge --input src/1.3.0/AgoraOWL.ttl ...
-
-# with the restated third-party axioms
-robot merge --input src/1.3.0/AgoraOWL.ttl --input src/1.3.0/alignment.ttl ...
+```turtle
+:DataSpecification owl:hasKey ( :hasFeatureOfInterest :hasObservableProperty ) .
 ```
 
-Corrections applied while moving (each diffed against the authoritative
-document): `odrl:permission` → `odrl:Permission`, `odrl:prohibition` →
-`odrl:Prohibition`, `odrl:obligation` → `odrl:Duty`, `odrl:action` →
-`odrl:Action`, `odrl:leftOperand` → `odrl:LeftOperand`, `odrl:operator` →
-`odrl:Operator`, `odrl:assigner` → `odrl:Party`, `dcat:mediaType` →
-`dct:MediaType`. Dropped because the source refutes them: `dct:format domain`,
-`foaf:name domain`, `dct:accrualPeriodicity domain`.
+Two named specifications with the same pair are therefore the same specification. To reuse one:
+point `:mapsToSpecification` / `:hasDataSpecification` at an existing IRI, or mint the deterministic
+`urn:agoraowl:spec:<hex SHA-256 of "<FOI IRI>\n<OP IRI>">`, which every connector computes alike.
+A group of specifications shared by many datasets (a "weather station" profile) is published once
+as a `DataProfile` and referenced with `dct:conformsTo`.
 
-## 4. Matchmaking is now executable
+## 3. A more discriminating OWL layer
 
-New terms: `:ConstraintEnforcement` with `:Mandatory` / `:Preferred`,
-`:constraintEnforcement`, `:requiresFormat`, `:requiresMediaType`,
-`:UnitIntervalMetric`, plus the `:Consistency` and `:Duplication` metric types
-that real connector quality blobs already emit.
+New negative fixtures, each rejected by HermiT and accepted by 1.3.0:
+`owl-metric-type-as-measurement` (`:hasMetric :Completeness`), `owl-two-operators`,
+`owl-denormalised-semantics` (observable property copied onto the asset) and
+`owl-two-iris-same-specification`.
 
-A constraint that cannot be evaluated because the candidate publishes no
-evidence rejects the match when it is `:Mandatory`, and only lowers the ranking
-otherwise. The default is `:Preferred`. See `docs/ARCHITECTURE.md` §6.1.
+## 4. Participation module (proposal of use)
 
-## 5. Eclipse EDC connector profile
+The core describes resources that already exist in a data space. Before an
+organisation joins there is nothing to describe yet, only an **intention**:
+"we can offer olive production data in Excel", "we are looking for a
+harvest-forecasting service". `participation.ttl` describes those intentions so
+organisations can be matched with each other before onboarding, and keeps the
+trace to the `DataAsset` or `DataApp` that later realises each offering.
+
+```turtle
+ex:SierraSurProfile a :ParticipationProfile ;
+    :describesParticipant ex:SierraSur ;
+    :activitySector nace:0126 ;                  # NACE Rev. 2.1
+    :seeksRole :DataProviderRole ;
+    :declaresIntent ex:OliveProductionData .
+
+ex:OliveProductionData a :Offering ;
+    :intentKind :DataIntent ;                    # data | service | software | collaboration
+    :concerns agrovoc:c_12926 ;                  # AGROVOC "olives"
+    dct:format filetype:XLSX .                   # optional hint
+```
+
+* **Two levels.** Kind and topic are enough to match. A data intent can
+  optionally be refined with core profiles: an `:Offering` only by
+  `:OutputProfile`, a `:Need` only by `:InputProfile`, so detailed intents are
+  matched with exactly the DataApp semantics.
+* **No side effects on the core.** It uses its own `:concerns` and
+  `:activitySector` instead of `:topic` / `:hasDomainSector`, whose domain would
+  classify an intention as an IDS resource.
+* **Who takes part.** The participant is a `foaf:Agent`: a `foaf:Organization`
+  (company, cooperative, university, public body...) or a `foaf:Person`. The kind
+  of organisation is `dct:type` with the ADMS publisher-type vocabulary, as in
+  DCAT-AP; no `Company` class is minted. Joining a data space is a W3C ORG
+  `org:Membership` (member, `:DataSpace`, role, period and `:participantId`, the
+  DID or EDC participantId), so the agent keeps its IRI and is never re-typed.
+* **Provenance without new terms.** An intent may be `prov:wasGeneratedBy` a
+  `prov:Activity` associated with a `prov:SoftwareAgent` (a language model that
+  proposed it) and/or a `prov:Person` (who wrote or reviewed it). `dct:created`
+  and `dct:modified` date the profile.
+* **The OWL layer can fail.** Disjoint union Offering/Need, disjointness with the
+  core structural layers and with `foaf:Agent`, `org:Membership` and `:DataSpace`
+  (a profile is never the organisation itself), functional `:intentKind`,
+  `:describesParticipant` and `:participantId`, inverse-functional
+  `:declaresIntent`, `owl:AllDifferent` over the minted concepts. Five OWL and six
+  SHACL negative fixtures prove it, and two warning fixtures test the SHOULD-level
+  rules (a role sought with no intent that backs it, an annotation with no agent).
+* **Verified:** core + participation and core + alignment + participation are
+  OWL 2 DL conformant and consistent (HermiT).
+
+Rationale, modelling choices and a worked example: [`docs/participation-module.md`](../../docs/participation-module.md).
+
+## 5. Eclipse EDC connector profile (unchanged since 1.3.0)
 
 An EDC asset and the DCAT dataset a partner receives are **not the same graph**.
 In the DSP catalogue the connector types the node `dcat:Dataset` and lifts every
@@ -109,8 +143,8 @@ In the DSP catalogue the connector types the node `dcat:Dataset` and lifts every
 
 ```bash
 # turn a Management API payload into the graph partners actually see
-python3 scripts/edc_catalog_projection.py src/1.3.0/examples/edc/asset-payload.jsonld \
-        --local-context src/1.3.0/context.jsonld -o /tmp/catalog.ttl
+python3 scripts/edc_catalog_projection.py src/1.4.0/examples/edc/asset-payload.jsonld \
+        --local-context src/1.4.0/context.jsonld -o /tmp/catalog.ttl
 ```
 
 Two EDC behaviours are load-bearing and are documented inline in
@@ -126,23 +160,26 @@ Two EDC behaviours are load-bearing and are documented inline in
   intact. Do not expect DCAT-AP-ES multilingual conformance from the DSP
   catalogue output.
 
-Verified against Eclipse EDC Connector v0.18.0.
+Verified against Eclipse EDC Connector v0.18.0 (1.3.0); the context was checked again on EDC 1.0.0-RC4 for 1.4.0.
 
-### Registering AgoraOWL as a dataspace profile (EDC 0.18+)
+### Registering AgoraOWL as a dataspace profile
 
 ```properties
 edc.dataspace.profiles.agora.name=agora
 edc.dataspace.profiles.agora.protocol.version=2025-1
 edc.dataspace.profiles.agora.protocol.binding=http
 edc.dataspace.profiles.agora.protocol.namespace=https://w3id.org/dspace/2025/1/
-edc.dataspace.profiles.agora.jsonld.context.urls=https://w3id.org/dspace/2025/1/context.jsonld,https://w3id.org/AgoraOWL/context.jsonld
+edc.dataspace.profiles.agora.jsonld.context.urls=https://w3id.org/dspace/2025/1/context.jsonld,https://w3id.org/AgoraOWL/1.4.0/context.jsonld
 ```
 
-EDC registers those contexts and uses them to compact outgoing DSP messages, so
-partners receive readable, resolvable AgoraOWL terms. `jsonLdContextsUrl` does
-not exist before 0.18.
-
----
+The context compacts correctly together with the DSP 2025-1 context in EDC's own JSON-LD processor
+(Titanium 1.7.0). The context published with the 1.3.0 release did not: it carried an empty-string
+term that made every DSP 2025-1 response fail with `INVALID_TERM_DEFINITION`; it was fixed in place
+shortly after the release. Checked on 2026-12-02 on a running EDC 1.0.0-RC4 connector: the datasets of
+its DSP 2025-1 catalogue carry exactly the same RDF with the remote context as with plain `agoraowl:`
+prefixes. Note that enabling the context changes the JSON keys partners see (`hasFieldMapping`
+instead of `agoraowl:hasFieldMapping`), so clients that read keys literally instead of expanding the
+JSON-LD must be ready for it. Prefer the versioned URL, as above: the latest one changes with every release.
 
 ## Validation
 
@@ -150,12 +187,13 @@ not exist before 0.18.
 python3 scripts/check_rdf.py             # syntax
 python3 scripts/validate_shacl.py        # SHACL, all profiles
 python3 scripts/conformance_suite.py     # positives AND negatives
-bash    scripts/local-validate.sh        # everything, in Docker
+bash    scripts/local-validate.sh        # syntax, SHACL and OWL in Docker
 ```
 
 `conformance_suite.py` is the one that matters: it asserts that the positive
 examples conform **and** that every fixture in `examples/negative/` is rejected
-by the layer that owns it. Set `AGORAOWL_ROBOT_JAR` to run the OWL fixtures.
+by the layer that owns it (`warn-*.ttl` fixtures must instead raise a
+`sh:Warning` and no `sh:Violation`). Set `AGORAOWL_ROBOT_JAR` to run the OWL fixtures.
 
 ### Known limitation of the upstream DCAT-AP-ES shapes
 

@@ -1,0 +1,13 @@
+# MUST FAIL: OWL reasoning (participation module). A :Need may only be refined by InputProfiles
+# (allValuesFrom), and InputProfile and OutputProfile are disjoint in the core.
+@prefix :    <https://w3id.org/AgoraOWL/> .
+@prefix ex:  <http://example.org/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+
+<http://example.org/negative/need-refined-by-output> rdf:type owl:Ontology ;
+    owl:imports <https://w3id.org/AgoraOWL/> , <https://w3id.org/AgoraOWL/participation> .
+
+ex:ForecastNeed rdf:type :Need ;
+    :refinedBy ex:WrongProfile .
+ex:WrongProfile rdf:type :OutputProfile .

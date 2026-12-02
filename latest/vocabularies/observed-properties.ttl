@@ -10,8 +10,8 @@
 
 
 observed-properties: rdf:type owl:Ontology ;
-    owl:versionIRI <https://w3id.org/AgoraOWL/1.3.0/vocabularies/observed-properties> ;
-    owl:versionInfo "1.3.0" ;
+    owl:versionIRI <https://w3id.org/AgoraOWL/1.4.0/vocabularies/observed-properties> ;
+    owl:versionInfo "1.4.0" ;
     dct:isPartOf <https://w3id.org/AgoraOWL/> ;
     dct:title "Observed Properties Vocabulary - Bridge Alignments"@en ,
               "Vocabulario de Propiedades Observadas - Alineaciones Puente"@es ;

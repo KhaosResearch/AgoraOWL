@@ -2,7 +2,7 @@
 @prefix dcat: <http://www.w3.org/ns/dcat#> .
 @prefix dct: <http://purl.org/dc/terms/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix qudt: <http://qudt.org/vocab/unit/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -53,7 +53,7 @@
             a :FieldMapping ;
             :mapsToSpecification <https://example.org/energy/SpecActivePower> ;
             :mapsField "p_kw" ;
-            :hasUnit qudt:KiloW ;
+            :hasUnit unit:KiloW ;
             :hasDataType xsd:float 
         ]
     ] .
@@ -61,7 +61,7 @@
 <http://datos.gob.es/recurso/sector-publico/org/Organismo/U01100001> a foaf:Agent ;
     foaf:name "Universidad de Málaga - Khaos Research Group"@en , "Universidad de Málaga - Grupo de Investigación Khaos"@es ;
     dct:identifier "U01100001" ;
-    dct:type <http://purl.org/adms/publishertype/AcademicInstitution> .
+    dct:type <http://purl.org/adms/publishertype/Academia-ScientificOrganisation> .
 
 theme:ENER a skos:Concept ; skos:prefLabel "Energy"@en .
 <http://datos.gob.es/kos/sector-publico/sector/energia> a skos:Concept ; skos:prefLabel "Energía"@es .

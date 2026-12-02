@@ -18,7 +18,7 @@
   dct:conformsTo <https://www.w3.org/TR/shacl> ;
   dct:description "Este archivo incluye las importaciones necesarias para las listas de códigos utilizadas en el perfil de aplicación DCAT-AP-ES."@es ;
   dct:description "This file includes the necessary imports for the code lists used in the DCAT-AP-ES application profile."@en ;
-  owl:versionInfo "1.3.0" ;
+  owl:versionInfo "1.4.0" ;
   dct:modified "2025-10-20"^^xsd:date ;
   dct:publisher <http://datos.gob.es/recurso/sector-publico/org/Organismo/E0DAT0001> ;
   cc:attributionURL <https://datos.gob.es/> ;

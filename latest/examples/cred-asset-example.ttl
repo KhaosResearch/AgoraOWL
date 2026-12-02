@@ -18,7 +18,7 @@
 @prefix agrovoc: <http://aims.fao.org/aos/agrovoc/> .
 @prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
 @prefix es-sector: <http://datos.gob.es/kos/sector-publico/sector/> .
-@prefix qudt: <http://qudt.org/vocab/unit/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix locn: <http://www.w3.org/ns/locn#> .
 @prefix gsp: <http://www.opengis.net/ont/geosparql#> .
@@ -78,7 +78,7 @@
 <http://datos.gob.es/recurso/sector-publico/org/Organismo/U01100001> a foaf:Agent ;
     foaf:name "Universidad de Málaga - Khaos Research Group"@en , "Universidad de Málaga - Grupo de Investigación Khaos"@es ;
     dct:identifier "U01100001" ;
-    dct:type <http://purl.org/adms/publishertype/AcademicInstitution> .
+    dct:type <http://purl.org/adms/publishertype/Academia-ScientificOrganisation> .
 
 # ─────────────────────────────────────────────────────────────
 #  3. DATASET
@@ -102,9 +102,9 @@
     dcat:theme theme:AGRI , theme:ENVI , <http://datos.gob.es/kos/sector-publico/sector/medio-rural-pesca> ;
     dcat:keyword "olivar"@es , "NDVI"@en , "teledetección"@es , "remote sensing"@en ;
     dct:accrualPeriodicity <http://publications.europa.eu/resource/authority/frequency/DAILY> ;
-    owl:versionInfo "1.3.0" ;
+    owl:versionInfo "1.4.0" ;
     dcatap:applicableLegislation <https://www.boe.es/eli/es/rd/2023/12/19/1089> ;
-    dcat:landingPage <https://datos.juntadeandalucia.es/olivar-monitoring> ;
+    dcat:landingPage <https://example.org/olivar-monitoring> ;
     dcat:distribution <https://w3id.org/AgoraOWL/examples/cred/distribution/olive-csv> ;
     ids:representation <https://w3id.org/AgoraOWL/examples/cred/distribution/olive-csv> ;
     dcat:contactPoint [ 
@@ -132,7 +132,7 @@
               "Olive grove CSV distribution"@en ;
     dct:description "Archivo CSV con datos tabulares de monitorización de olivar"@es ,
                     "CSV file with tabular olive grove monitoring data"@en ;
-    dcat:accessURL <https://datos.juntadeandalucia.es/api/v1/olivar/download> ;
+    dcat:accessURL <https://example.org/api/v1/olivar/download> ;
     dcat:mediaType <https://www.iana.org/assignments/media-types/text/csv> ;
     dct:format <http://publications.europa.eu/resource/authority/file-type/CSV> ;
     dct:license <http://publications.europa.eu/resource/authority/licence/CC_BY_4_0> ;
@@ -150,7 +150,7 @@
         a :FieldMapping ;
         :mapsToSpecification <https://w3id.org/AgoraOWL/examples/cred/spec/ndvi-daily-spec> ;
         :mapsField "ndvi_daily" ;
-        :hasUnit qudt:UNITLESS ;
+        :hasUnit unit:UNITLESS ;
         :hasDataType xsd:float ;
         :hasObservationMetric :DailyAverage ;
         :hasMetric <https://w3id.org/AgoraOWL/examples/cred/metric/olive-record-count> ,
@@ -174,7 +174,8 @@
     :metricType :Completeness ;
     :metricName "completeness" ;
     :metricValue "0.97"^^xsd:decimal ;
-    :hasMetricStandard <http://qudt.org/vocab/unit/PERCENT> ;
+    # Completeness is a :UnitIntervalMetric: a fraction in [0,1], so its unit is UNITLESS, not PERCENT.
+    :hasMetricStandard <http://qudt.org/vocab/unit/UNITLESS> ;
     :computedAt "2026-03-01T10:00:00"^^xsd:dateTime ;
     dqv:computedOn <https://w3id.org/AgoraOWL/examples/cred/dataset/olive-grove-monitoring> .
 

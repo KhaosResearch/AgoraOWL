@@ -11,7 +11,7 @@
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix theme: <http://publications.europa.eu/resource/authority/data-theme/> .
 @prefix es-sector: <http://datos.gob.es/kos/sector-publico/sector/> .
-@prefix qudt: <http://qudt.org/vocab/unit/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
 @prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
 @prefix ids: <https://w3id.org/idsa/core/> .
@@ -31,7 +31,7 @@
 <http://datos.gob.es/recurso/sector-publico/org/Organismo/U01100001> a foaf:Agent ;
     foaf:name "Universidad de Málaga - Khaos Research Group"@en , "Universidad de Málaga - Grupo de Investigación Khaos"@es ;
     dct:identifier "U01100001" ;
-    dct:type <http://purl.org/adms/publishertype/AcademicInstitution> .
+    dct:type <http://purl.org/adms/publishertype/Academia-ScientificOrganisation> .
 
 # --- Specifications ---
 test:NDVISpecification a :DataSpecification ;
@@ -133,7 +133,7 @@ test:ValidRepresentation a :DataRepresentation, dcat:Distribution ;
         a :FieldMapping ;
         :mapsField "ndvi_col" ;
         :mapsToSpecification test:NDVISpecification ;
-        :hasUnit qudt:UNITLESS ;
+        :hasUnit unit:UNITLESS ;
         :hasDataType xsd:float 
     ] .
 

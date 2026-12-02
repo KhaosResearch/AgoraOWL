@@ -1,21 +1,21 @@
 <https://w3id.org/AgoraOWL/> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Ontology> .
-<https://w3id.org/AgoraOWL/> <http://www.w3.org/2002/07/owl#versionIRI> <https://w3id.org/AgoraOWL/1.3.0> .
+<https://w3id.org/AgoraOWL/> <http://www.w3.org/2002/07/owl#versionIRI> <https://w3id.org/AgoraOWL/1.4.0> .
 <https://w3id.org/AgoraOWL/> <http://data.europa.eu/r5r/availability> <http://publications.europa.eu/resource/authority/planned-availability/AVAILABLE> .
-<https://w3id.org/AgoraOWL/> <http://purl.org/dc/terms/abstract> "Lightweight ontology for data spaces. Version 1.3.0 makes the core OWL 2 DL conformant, adds the disjointness and functional-property axioms that let a reasoner actually detect a modelling error, moves every axiom over third-party properties into an optional alignment module so merging AgoraOWL with DCAT, DCMI, ODRL or FOAF no longer changes their meaning, and closes the matchmaking specification with an explicit enforcement policy for constraints that cannot be evaluated. The modeling follows alignment with DCAT-AP-ES, the CRED model, and the IDSA Information Model to ensure cross-domain semantic interoperability."@en .
-<https://w3id.org/AgoraOWL/> <http://purl.org/dc/terms/abstract> "Ontología ligera para espacios de datos. La versión 1.3.0 lleva el núcleo al perfil OWL 2 DL, añade los axiomas de disyunción y de propiedades funcionales que permiten a un razonador detectar realmente un error de modelado, traslada todo axioma sobre propiedades de terceros a un módulo de alineamiento opcional para que fusionar AgoraOWL con DCAT, DCMI, ODRL o FOAF no altere su significado, y cierra la especificación de emparejamiento con una política explícita para las restricciones que no se pueden evaluar. El modelado se ha diseñado siguiendo el alineamiento con DCAT-AP-ES, el modelo CRED y el Information Model de IDSA para asegurar la interoperabilidad semántica entre dominios."@es .
-<https://w3id.org/AgoraOWL/> <http://purl.org/dc/terms/bibliographicCitation> "Salvachúa Galimberti, M. J.; Khaos Research. (2026). AgoraOWL: An ontology for annotating data-space assets aligned with IDSA and BIGOWL. Version 1.3.0." .
+<https://w3id.org/AgoraOWL/> <http://purl.org/dc/terms/abstract> "Lightweight ontology for data spaces. Version 1.4.0 aligns the core with how assets are published through Eclipse EDC and the Dataspace Protocol (field mappings on the dataset, data apps as catalogue resources), makes a DataSpecification identifiable by its feature of interest and observable property so it can be reused by IRI, lets the reasoner catch more modelling errors with distinct controlled values and wider disjointness, and adds an optional participation module to describe what organisations offer and need before they join a data space. The modeling follows alignment with DCAT-AP-ES, the CRED model, and the IDSA Information Model to ensure cross-domain semantic interoperability."@en .
+<https://w3id.org/AgoraOWL/> <http://purl.org/dc/terms/abstract> "Ontología ligera para espacios de datos. La versión 1.4.0 alinea el núcleo con cómo se publican los activos a través de Eclipse EDC y el Dataspace Protocol (mapeos de campo en el dataset, apps de datos como recursos de catálogo), hace que una DataSpecification se identifique por su característica de interés y su propiedad observable para poder reutilizarla por IRI, permite al razonador detectar más errores de modelado con valores controlados distintos y más disyunciones, y añade un módulo opcional de participación para describir qué ofrecen y qué necesitan las organizaciones antes de unirse a un espacio de datos. El modelado se ha diseñado siguiendo el alineamiento con DCAT-AP-ES, el modelo CRED y el Information Model de IDSA para asegurar la interoperabilidad semántica entre dominios."@es .
+<https://w3id.org/AgoraOWL/> <http://purl.org/dc/terms/bibliographicCitation> "Salvachúa Galimberti, M. J.; Khaos Research. (2026). AgoraOWL: An ontology for annotating data-space assets aligned with IDSA and BIGOWL. Version 1.4.0." .
 <https://w3id.org/AgoraOWL/> <http://purl.org/dc/terms/created> "2025-10-10"^^<http://www.w3.org/2001/XMLSchema#date> .
 <https://w3id.org/AgoraOWL/> <http://purl.org/dc/terms/modified> "2026-09-07"^^<http://www.w3.org/2001/XMLSchema#date> .
 <https://w3id.org/AgoraOWL/> <http://purl.org/vocab/vann/preferredNamespacePrefix> "agoraowl" .
 <https://w3id.org/AgoraOWL/> <http://purl.org/vocab/vann/preferredNamespaceUri> "https://w3id.org/AgoraOWL/" .
 <https://w3id.org/AgoraOWL/> <http://www.w3.org/2000/01/rdf-schema#label> "AgoraOWL"@en .
 <https://w3id.org/AgoraOWL/> <http://www.w3.org/2000/01/rdf-schema#label> "AgoraOWL"@es .
-<https://w3id.org/AgoraOWL/> <http://www.w3.org/2002/07/owl#priorVersion> <https://w3id.org/AgoraOWL/1.2.1> .
-<https://w3id.org/AgoraOWL/> <http://www.w3.org/2002/07/owl#versionInfo> "1.3.0" .
+<https://w3id.org/AgoraOWL/> <http://www.w3.org/2002/07/owl#priorVersion> <https://w3id.org/AgoraOWL/1.3.0> .
+<https://w3id.org/AgoraOWL/> <http://www.w3.org/2002/07/owl#versionInfo> "1.4.0" .
 <https://w3id.org/AgoraOWL/> <https://schema.org/codeRepository> <https://github.com/KhaosResearch/AgoraOWL> .
-<https://w3id.org/AgoraOWL/> <https://schema.org/image> <https://raw.githubusercontent.com/KhaosResearch/AgoraOWL/refs/heads/main/images/eda-an-architecture-en.svg> .
-<https://w3id.org/AgoraOWL/> <https://w3id.org/widoco/vocab#introduction> "AgoraOWL proporciona un vocabulario compacto pero expresivo para describir la semántica operacional de los espacios de datos. La versión 1.3.0 se centra en que las capas de validación validen de verdad y en que la ontología se pueda fusionar sin efectos colaterales.\n\n### Novedades de la v1.3.0\n- **Conformidad OWL 2 DL**: el núcleo pasa `robot validate-profile --profile DL` sin violaciones. Antes tenía 13, así que las herramientas OWL estrictas lo rechazaban o descartaban axiomas en silencio.\n- **La capa OWL ya discrimina**: se añaden axiomas de disyunción entre las capas estructurales y diez propiedades funcionales. Hasta la 1.2.1 no había ni una disyunción ni una propiedad funcional, de modo que ningún razonador podía detectar error alguno.\n- **Alineamiento opcional (`alignment.ttl`)**: los axiomas `rdfs:domain`/`rdfs:range` sobre propiedades ajenas salen del núcleo. Ocho contradecían a su vocabulario fuente y se han corregido.\n- **Emparejamiento ejecutable**: `:constraintEnforcement` (`:Mandatory`/`:Preferred`), `:requiresFormat`, `:requiresMediaType` y `:UnitIntervalMetric` cierran los huecos que dejaban indefinido el resultado del emparejamiento.\n- **Perfil de conector EDC**: shapes que validan el `dcat:Dataset` que un conector Eclipse EDC publica por DSP, que no es el mismo grafo que el asset del Management API.\n\n### Arquitectura Desacoplada\n1. **DataSpecification (Semántica)**: Unidad atómica reutilizable (FOI + Observable Property).\n2. **FieldMapping (Puente)**: Vincula semántica con campos físicos, unidades y métricas de calidad.\n3. **Profiles (Requisitos)**: `InputProfile` y `OutputProfile` definen los requisitos/ofertas semánticas de las Apps."@es .
-<https://w3id.org/AgoraOWL/> <https://w3id.org/widoco/vocab#introduction> "AgoraOWL provides a compact yet expressive vocabulary to describe the operational semantics of data spaces. Version 1.3.0 is about making the validation layers actually validate, and making the ontology safe to merge.\n\n### What's new in v1.3.0\n- **OWL 2 DL conformance**: the core passes `robot validate-profile --profile DL` with no violations. It had 13, so strict OWL tooling either rejected it or silently dropped axioms.\n- **The OWL layer can now fail**: disjointness across the structural layers plus ten functional properties. Up to v1.2.1 there was not a single disjointness or functional axiom, so no reasoner could detect any modelling error at all.\n- **Optional alignment module (`alignment.ttl`)**: `rdfs:domain`/`rdfs:range` axioms over third-party properties leave the core. Eight of them contradicted their source vocabulary and were corrected.\n- **Executable matchmaking**: `:constraintEnforcement` (`:Mandatory`/`:Preferred`), `:requiresFormat`, `:requiresMediaType` and `:UnitIntervalMetric` close the gaps that left the outcome of a match undefined.\n- **EDC connector profile**: shapes validating the `dcat:Dataset` an Eclipse EDC connector publishes over DSP, which is not the same graph as the Management API asset.\n\n### Decoupled Architecture\n1. **DataSpecification (Semantics)**: Atomic reusable unit (FOI + Observable Property).\n2. **FieldMapping (Bridge)**: Links semantics to physical fields, units, and quality metrics.\n3. **Profiles (Requirements)**: `InputProfile` and `OutputProfile` define the semantic requirements/offers of Apps."@en .
+<https://w3id.org/AgoraOWL/> <https://schema.org/image> <https://raw.githubusercontent.com/KhaosResearch/AgoraOWL/refs/heads/main/images/agoraowl-architecture-1.4.0.svg> .
+<https://w3id.org/AgoraOWL/> <https://w3id.org/widoco/vocab#introduction> "AgoraOWL proporciona un vocabulario compacto pero expresivo para describir la semántica operacional de los espacios de datos. La versión 1.4.0 revisa el núcleo contra cómo se publican de verdad los activos en los espacios de datos y abre la puerta a describir a las organizaciones antes de que entren en un espacio de datos.\n\n### Novedades de la v1.4.0\n- **Alineado con los conectores EDC**: `:hasFieldMapping` se puede colgar del dataset (un activo de EDC tiene una única estructura física) o de una distribución, y una `:DataApp` es también un `ids:AppResource`, como la publica el catálogo DSP. Antes, la inferencia convertía cada asset publicado en una distribución.\n- **Especificaciones reutilizables de verdad**: una `:DataSpecification` se identifica por su par (característica de interés, propiedad observable) con `owl:hasKey`; \"Manzana + Tamaño\" es una sola especificación, y la unidad sigue en el mapeo.\n- **La capa OWL discrimina más**: valores controlados distintos (operadores, políticas, tipos de métrica) y más disyunciones; usar una definición de métrica como medición ya es una contradicción.\n- **Módulo de participación (opcional, propuesta de uso)**: `participation.ttl` describe ofertas y necesidades de organizaciones candidatas, su pertenencia a espacios de datos con W3C ORG y la procedencia de su anotación.\n- **Limpieza**: unidades QUDT, valor ADMS correcto, patrón PROV-O, sustitutos legibles por máquina para cada término obsoleto.\n\n### Arquitectura Desacoplada\n1. **DataSpecification (Semántica)**: Unidad atómica reutilizable (FOI + Observable Property).\n2. **FieldMapping (Puente)**: Vincula semántica con campos físicos, unidades y métricas de calidad.\n3. **Profiles (Requisitos)**: `InputProfile` y `OutputProfile` definen los requisitos/ofertas semánticas de las Apps."@es .
+<https://w3id.org/AgoraOWL/> <https://w3id.org/widoco/vocab#introduction> "AgoraOWL provides a compact yet expressive vocabulary to describe the operational semantics of data spaces. Version 1.4.0 checks the core against how assets are actually published in data spaces and opens the door to describing organisations before they join a data space.\n\n### What's new in v1.4.0\n- **Aligned with EDC connectors**: `:hasFieldMapping` may hang from the dataset (an EDC asset has a single physical layout) or from a distribution, and a `:DataApp` is also an `ids:AppResource`, as the DSP catalogue publishes it. Before, inference turned every published asset into a distribution.\n- **Truly reusable specifications**: a `:DataSpecification` is identified by its (feature of interest, observable property) pair with `owl:hasKey`; \"Apple + Size\" is one specification, and the unit stays in the mapping.\n- **A more discriminating OWL layer**: distinct controlled values (operators, policies, metric types) and wider disjointness; using a metric definition as a measurement is now a contradiction.\n- **Participation module (optional, proposal of use)**: `participation.ttl` describes the offerings and needs of candidate organisations, their membership in data spaces with W3C ORG and the provenance of their annotation.\n- **Clean-up**: QUDT units, a valid ADMS value, the PROV-O pattern, machine-readable replacements for every deprecated term.\n\n### Decoupled Architecture\n1. **DataSpecification (Semantics)**: Atomic reusable unit (FOI + Observable Property).\n2. **FieldMapping (Bridge)**: Links semantics to physical fields, units, and quality metrics.\n3. **Profiles (Requirements)**: `InputProfile` and `OutputProfile` define the semantic requirements/offers of Apps."@en .
 # 
 # 
 # #################################################################
@@ -36,6 +36,9 @@
 # 
 # http://purl.org/dc/terms/created
 <http://purl.org/dc/terms/created> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/isReplacedBy
+<http://purl.org/dc/terms/isReplacedBy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
 # 
 # http://purl.org/dc/terms/modified
 <http://purl.org/dc/terms/modified> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
@@ -361,8 +364,8 @@
 # 
 # http://www.w3.org/ns/prov#wasGeneratedBy
 <http://www.w3.org/ns/prov#wasGeneratedBy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
-<http://www.w3.org/ns/prov#wasGeneratedBy> <http://www.w3.org/2000/01/rdf-schema#comment> "Links a resource to the activity or DataApp that generated it. In AgoraOWL, typically links a DataAsset to the DataApp that produced it. Compatible with DCAT-AP-ES (prov:Activity) and AgoraOWL (agoraowl:DataApp)."@en .
-<http://www.w3.org/ns/prov#wasGeneratedBy> <http://www.w3.org/2000/01/rdf-schema#comment> "Vincula un recurso con la actividad o DataApp que lo generó. En AgoraOWL, típicamente vincula un DataAsset con la DataApp que lo produjo. Compatible con DCAT-AP-ES (prov:Activity) y AgoraOWL (agoraowl:DataApp)."@es .
+<http://www.w3.org/ns/prov#wasGeneratedBy> <http://www.w3.org/2000/01/rdf-schema#comment> "Links a resource to the prov:Activity that generated it (PROV-O, DCAT-AP-ES). When a DataApp produced a DataAsset, the app is the agent of that activity: asset prov:wasGeneratedBy [ a prov:Activity ; prov:wasAssociatedWith app ; prov:used input ]. Do not point it at the DataApp itself: PROV-O gives it the range prov:Activity, so merging with PROV-O would turn the app into an activity."@en .
+<http://www.w3.org/ns/prov#wasGeneratedBy> <http://www.w3.org/2000/01/rdf-schema#comment> "Vincula un recurso con la prov:Activity que lo generó (PROV-O, DCAT-AP-ES). Si una DataApp produjo un DataAsset, la app es el agente de esa actividad: activo prov:wasGeneratedBy [ a prov:Activity ; prov:wasAssociatedWith app ; prov:used entrada ]. No lo apunte a la DataApp: PROV-O le da el rango prov:Activity, así que al combinar con PROV-O la app pasaría a ser una actividad."@es .
 <http://www.w3.org/ns/prov#wasGeneratedBy> <http://www.w3.org/2000/01/rdf-schema#label> "fue generado por"@es .
 <http://www.w3.org/ns/prov#wasGeneratedBy> <http://www.w3.org/2000/01/rdf-schema#label> "was generated by"@en .
 # 
@@ -396,6 +399,7 @@
 # https://w3id.org/AgoraOWL/conformsToSchema
 <https://w3id.org/AgoraOWL/conformsToSchema> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
 <https://w3id.org/AgoraOWL/conformsToSchema> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://purl.org/dc/terms/conformsTo> .
+<https://w3id.org/AgoraOWL/conformsToSchema> <http://purl.org/dc/terms/isReplacedBy> <http://purl.org/dc/terms/conformsTo> .
 <https://w3id.org/AgoraOWL/conformsToSchema> <http://www.w3.org/2000/01/rdf-schema#comment> "DEPRECATED: Use dcat:Distribution with dct:conformsTo instead. Links a profile to a formal technical schema (e.g., JSON Schema, XSD, SQL DDL)."@en .
 <https://w3id.org/AgoraOWL/conformsToSchema> <http://www.w3.org/2000/01/rdf-schema#comment> "OBSOLETO: Use dcat:Distribution con dct:conformsTo en su lugar. Vincula un perfil con un esquema técnico formal (p. ej., JSON Schema, XSD, SQL DDL)."@es .
 <https://w3id.org/AgoraOWL/conformsToSchema> <http://www.w3.org/2000/01/rdf-schema#label> "conforms to schema (deprecated)"@en .
@@ -453,6 +457,8 @@
 <https://w3id.org/AgoraOWL/consumesResource> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
 <https://w3id.org/AgoraOWL/consumesResource> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/BIGOWLWorkflows/Component> .
 <https://w3id.org/AgoraOWL/consumesResource> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/ns/dcat#Distribution> .
+<https://w3id.org/AgoraOWL/consumesResource> <http://purl.org/dc/terms/isReplacedBy> <https://w3id.org/AgoraOWL/consumesAppRepresentation> .
+<https://w3id.org/AgoraOWL/consumesResource> <http://purl.org/dc/terms/isReplacedBy> <https://w3id.org/AgoraOWL/consumesDataRepresentation> .
 <https://w3id.org/AgoraOWL/consumesResource> <http://www.w3.org/2000/01/rdf-schema#comment> "DEPRECATED: Use consumesDataRepresentation or consumesAppRepresentation instead. Links a BIGOWL Component to an IDSA Representation it consumes as input."@en .
 <https://w3id.org/AgoraOWL/consumesResource> <http://www.w3.org/2000/01/rdf-schema#comment> "OBSOLETO: Use consumesDataRepresentation o consumesAppRepresentation en su lugar. Vincula un Componente BIGOWL con una Representación IDSA que consume como entrada."@es .
 <https://w3id.org/AgoraOWL/consumesResource> <http://www.w3.org/2000/01/rdf-schema#label> "consume representación (obsoleto)"@es .
@@ -462,8 +468,8 @@
 # https://w3id.org/AgoraOWL/declaresDataClass
 <https://w3id.org/AgoraOWL/declaresDataClass> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
 <https://w3id.org/AgoraOWL/declaresDataClass> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/BIGOWLData/Data> .
-<https://w3id.org/AgoraOWL/declaresDataClass> <http://www.w3.org/2000/01/rdf-schema#comment> "Links a DataSpecification to a BIGOWL Data class (e.g., bigdat:TabularDataSet, bigdat:Image)."@en .
-<https://w3id.org/AgoraOWL/declaresDataClass> <http://www.w3.org/2000/01/rdf-schema#comment> "Vincula un DataSpecification con una clase de Datos BIGOWL (p. ej., bigdat:TabularDataSet, bigdat:Image)."@es .
+<https://w3id.org/AgoraOWL/declaresDataClass> <http://www.w3.org/2000/01/rdf-schema#comment> "Links data to the BIGOWL Data class of its representation (e.g., bigdat:TabularDataSet, bigdat:Image, locn:Geometry): a dataset or distribution as a whole, a FieldMapping, or a DataProfile (for apps, one InputProfile or OutputProfile per port). Since 1.4.0 it SHOULD NOT be stated on a DataSpecification: a specification is identified by (feature of interest, observable property) and shared by every dataset and app that uses the pair, while the data class belongs to each usage, like the unit. Matchmakers still read it on specifications for compatibility."@en .
+<https://w3id.org/AgoraOWL/declaresDataClass> <http://www.w3.org/2000/01/rdf-schema#comment> "Vincula los datos con la clase de Datos BIGOWL de su representación (p. ej., bigdat:TabularDataSet, bigdat:Image, locn:Geometry): un dataset o distribución en su conjunto, un FieldMapping o un DataProfile (en las apps, un InputProfile u OutputProfile por puerto). Desde 1.4.0 NO DEBERÍA declararse en una DataSpecification: una especificación se identifica por (característica de interés, propiedad observable) y la comparten todos los datasets y apps que usan el par, mientras que la clase de datos pertenece a cada uso, como la unidad. Los matchmakers la siguen leyendo en especificaciones por compatibilidad."@es .
 <https://w3id.org/AgoraOWL/declaresDataClass> <http://www.w3.org/2000/01/rdf-schema#label> "declara clase de datos"@es .
 <https://w3id.org/AgoraOWL/declaresDataClass> <http://www.w3.org/2000/01/rdf-schema#label> "declares data class"@en .
 # 
@@ -555,6 +561,7 @@ _:genid9 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/20
 <https://w3id.org/AgoraOWL/hasDataConstraint> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://w3id.org/AgoraOWL/hasConstraint> .
 <https://w3id.org/AgoraOWL/hasDataConstraint> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/AgoraOWL/InputProfile> .
 <https://w3id.org/AgoraOWL/hasDataConstraint> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/AgoraOWL/DataConstraint> .
+<https://w3id.org/AgoraOWL/hasDataConstraint> <http://purl.org/dc/terms/isReplacedBy> <https://w3id.org/AgoraOWL/hasConstraint> .
 <https://w3id.org/AgoraOWL/hasDataConstraint> <http://www.w3.org/2000/01/rdf-schema#comment> "LEGACY: Use :hasConstraint instead. Links an input requirement to a specific quality threshold that must be met by the data."@en .
 <https://w3id.org/AgoraOWL/hasDataConstraint> <http://www.w3.org/2000/01/rdf-schema#comment> "LEGADO: Use :hasConstraint en su lugar. Vincula un requisito de entrada con un umbral de calidad específico que deben cumplir los datos."@es .
 <https://w3id.org/AgoraOWL/hasDataConstraint> <http://www.w3.org/2000/01/rdf-schema#label> "has quality constraint (legacy)"@en .
@@ -600,18 +607,27 @@ _:genid12 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 # https://w3id.org/AgoraOWL/hasFeatureOfInterest
 <https://w3id.org/AgoraOWL/hasFeatureOfInterest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
 <https://w3id.org/AgoraOWL/hasFeatureOfInterest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#FunctionalProperty> .
+<https://w3id.org/AgoraOWL/hasFeatureOfInterest> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/AgoraOWL/DataSpecification> .
 <https://w3id.org/AgoraOWL/hasFeatureOfInterest> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/AgoraOWL/FeatureOfInterest> .
-<https://w3id.org/AgoraOWL/hasFeatureOfInterest> <http://www.w3.org/2000/01/rdf-schema#comment> "Links a DataAsset, Metric, or DataSpecification to the entity or phenomenon it concerns (e.g., a specific crop or product). Used to define atomic semantic specifications."@en .
-<https://w3id.org/AgoraOWL/hasFeatureOfInterest> <http://www.w3.org/2000/01/rdf-schema#comment> "Vincula un activo de datos, métrica o Perfil de Datos con la entidad o fenómeno sobre el que versa (p. ej., un cultivo específico). Se usa para definir especificaciones semánticas atómicas."@es .
+<https://w3id.org/AgoraOWL/hasFeatureOfInterest> <http://www.w3.org/2000/01/rdf-schema#comment> "Links a DataSpecification to the entity or phenomenon it concerns (e.g., a specific crop or product). Assets and apps reach it through :hasFieldMapping / :mapsToSpecification or their profiles; a metric points to what it measures with :measuresProperty."@en .
+<https://w3id.org/AgoraOWL/hasFeatureOfInterest> <http://www.w3.org/2000/01/rdf-schema#comment> "Vincula una DataSpecification con la entidad o fenómeno sobre el que versa (p. ej., un cultivo concreto). Los activos y las apps llegan a ella a través de :hasFieldMapping / :mapsToSpecification o de sus perfiles; una métrica indica lo que mide con :measuresProperty."@es .
 <https://w3id.org/AgoraOWL/hasFeatureOfInterest> <http://www.w3.org/2000/01/rdf-schema#label> "has feature of interest"@en .
 <https://w3id.org/AgoraOWL/hasFeatureOfInterest> <http://www.w3.org/2000/01/rdf-schema#label> "tiene característica de interés"@es .
 # 
 # https://w3id.org/AgoraOWL/hasFieldMapping
 <https://w3id.org/AgoraOWL/hasFieldMapping> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
-<https://w3id.org/AgoraOWL/hasFieldMapping> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.w3.org/ns/dcat#Distribution> .
+<https://w3id.org/AgoraOWL/hasFieldMapping> <http://www.w3.org/2000/01/rdf-schema#domain> _:genid15 .
+_:genid15 <http://www.w3.org/2002/07/owl#unionOf> _:genid17 .
+_:genid17 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid16 .
+_:genid16 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:genid16 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://www.w3.org/ns/dcat#Distribution> .
+_:genid16 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid17 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://www.w3.org/ns/dcat#Dataset> .
+_:genid17 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid15 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://w3id.org/AgoraOWL/hasFieldMapping> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/AgoraOWL/FieldMapping> .
-<https://w3id.org/AgoraOWL/hasFieldMapping> <http://www.w3.org/2000/01/rdf-schema#comment> "Links a distribution to a FieldMapping, which maps an atomic semantic profile to a specific field in the physical file."@en .
-<https://w3id.org/AgoraOWL/hasFieldMapping> <http://www.w3.org/2000/01/rdf-schema#comment> "Vincula una distribución con un FieldMapping, que mapea un perfil semántico atómico a un campo específico en el archivo físico."@es .
+<https://w3id.org/AgoraOWL/hasFieldMapping> <http://www.w3.org/2000/01/rdf-schema#comment> "Links a dataset or one of its distributions to a FieldMapping, which maps an atomic DataSpecification to a specific field of the data. Attach them to the dataset when it has a single physical layout (as an Eclipse EDC asset, published as a dcat:Dataset of the DSP catalogue), and to a dcat:Distribution when distributions of the same dataset have different layouts."@en .
+<https://w3id.org/AgoraOWL/hasFieldMapping> <http://www.w3.org/2000/01/rdf-schema#comment> "Vincula un dataset o una de sus distribuciones con un FieldMapping, que mapea una DataSpecification atómica a un campo concreto de los datos. Cuélguelos del dataset cuando tenga una única estructura física (como un activo de Eclipse EDC, publicado como dcat:Dataset del catálogo DSP), y de una dcat:Distribution cuando distribuciones del mismo dataset tengan estructuras distintas."@es .
 <https://w3id.org/AgoraOWL/hasFieldMapping> <http://www.w3.org/2000/01/rdf-schema#label> "has field mapping"@en .
 <https://w3id.org/AgoraOWL/hasFieldMapping> <http://www.w3.org/2000/01/rdf-schema#label> "tiene mapeo de campo"@es .
 # 
@@ -626,24 +642,27 @@ _:genid12 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 # 
 # https://w3id.org/AgoraOWL/hasMetric
 <https://w3id.org/AgoraOWL/hasMetric> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
-<https://w3id.org/AgoraOWL/hasMetric> <http://www.w3.org/2000/01/rdf-schema#domain> _:genid15 .
-_:genid15 <http://www.w3.org/2002/07/owl#unionOf> _:genid19 .
-_:genid19 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid18 .
-_:genid18 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid17 .
-_:genid17 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid16 .
-_:genid16 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
-_:genid16 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/FieldMapping> .
-_:genid16 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid17 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/DataSpecification> .
-_:genid17 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid18 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/DataAsset> .
-_:genid18 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid19 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://www.w3.org/ns/dcat#Distribution> .
+<https://w3id.org/AgoraOWL/hasMetric> <http://www.w3.org/2000/01/rdf-schema#domain> _:genid18 .
+_:genid18 <http://www.w3.org/2002/07/owl#unionOf> _:genid23 .
+_:genid23 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid22 .
+_:genid22 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid21 .
+_:genid21 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid20 .
+_:genid20 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid19 .
+_:genid19 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:genid19 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/FieldMapping> .
 _:genid19 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid15 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+_:genid20 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/DataSpecification> .
+_:genid20 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid21 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/DataAsset> .
+_:genid21 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid22 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/DataApp> .
+_:genid22 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid23 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://www.w3.org/ns/dcat#Distribution> .
+_:genid23 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid18 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://w3id.org/AgoraOWL/hasMetric> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/AgoraOWL/Metric> .
-<https://w3id.org/AgoraOWL/hasMetric> <http://www.w3.org/2000/01/rdf-schema#comment> "Links a FieldMapping, DataSpecification, DataAsset, or Distribution to a quality, performance, or descriptive metric."@en .
-<https://w3id.org/AgoraOWL/hasMetric> <http://www.w3.org/2000/01/rdf-schema#comment> "Vincula un FieldMapping, DataSpecification, DataAsset o Distribution con una métrica de calidad, rendimiento o descriptiva."@es .
+<https://w3id.org/AgoraOWL/hasMetric> <http://www.w3.org/2000/01/rdf-schema#comment> "Links a FieldMapping, DataSpecification, DataAsset, DataApp or Distribution to a quality, performance, or descriptive metric. DataApp is included because :hasPerformanceMetric is a sub-property."@en .
+<https://w3id.org/AgoraOWL/hasMetric> <http://www.w3.org/2000/01/rdf-schema#comment> "Vincula un FieldMapping, DataSpecification, DataAsset, DataApp o Distribution con una métrica de calidad, rendimiento o descriptiva. DataApp se incluye porque :hasPerformanceMetric es subpropiedad."@es .
 <https://w3id.org/AgoraOWL/hasMetric> <http://www.w3.org/2000/01/rdf-schema#label> "has metric"@en .
 <https://w3id.org/AgoraOWL/hasMetric> <http://www.w3.org/2000/01/rdf-schema#label> "tiene métrica"@es .
 # 
@@ -657,8 +676,9 @@ _:genid15 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 # https://w3id.org/AgoraOWL/hasMetricUnit
 <https://w3id.org/AgoraOWL/hasMetricUnit> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
 <https://w3id.org/AgoraOWL/hasMetricUnit> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/AgoraOWL/Metric> .
-<https://w3id.org/AgoraOWL/hasMetricUnit> <http://www.w3.org/2000/01/rdf-schema#comment> "DEPRECATED: Use :hasMetricStandard instead. The unit of measurement for the metric value referencing a URI (e.g., qudt:KiloGM, unit:PERCENT)."@en .
-<https://w3id.org/AgoraOWL/hasMetricUnit> <http://www.w3.org/2000/01/rdf-schema#comment> "OBSOLETO: Use :hasMetricStandard en su lugar. La unidad de medida para el valor de la métrica referenciando una URI (p. ej., qudt:KiloGM, unit:PERCENT)."@es .
+<https://w3id.org/AgoraOWL/hasMetricUnit> <http://purl.org/dc/terms/isReplacedBy> <https://w3id.org/AgoraOWL/hasMetricStandard> .
+<https://w3id.org/AgoraOWL/hasMetricUnit> <http://www.w3.org/2000/01/rdf-schema#comment> "DEPRECATED: Use :hasMetricStandard instead. The unit of measurement for the metric value referencing a URI (e.g., unit:KiloGM, unit:PERCENT)."@en .
+<https://w3id.org/AgoraOWL/hasMetricUnit> <http://www.w3.org/2000/01/rdf-schema#comment> "OBSOLETO: Use :hasMetricStandard en su lugar. La unidad de medida para el valor de la métrica referenciando una URI (p. ej., unit:KiloGM, unit:PERCENT)."@es .
 <https://w3id.org/AgoraOWL/hasMetricUnit> <http://www.w3.org/2000/01/rdf-schema#label> "has metric unit (deprecated)"@en .
 <https://w3id.org/AgoraOWL/hasMetricUnit> <http://www.w3.org/2000/01/rdf-schema#label> "tiene unidad de métrica (obsoleto)"@es .
 <https://w3id.org/AgoraOWL/hasMetricUnit> <http://www.w3.org/2002/07/owl#deprecated> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
@@ -666,9 +686,10 @@ _:genid15 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 # https://w3id.org/AgoraOWL/hasObservableProperty
 <https://w3id.org/AgoraOWL/hasObservableProperty> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
 <https://w3id.org/AgoraOWL/hasObservableProperty> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#FunctionalProperty> .
+<https://w3id.org/AgoraOWL/hasObservableProperty> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/AgoraOWL/DataSpecification> .
 <https://w3id.org/AgoraOWL/hasObservableProperty> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/AgoraOWL/ObservableProperty> .
-<https://w3id.org/AgoraOWL/hasObservableProperty> <http://www.w3.org/2000/01/rdf-schema#comment> "Links a DataAsset, Metric, or DataSpecification to the specific characteristic or phenomenon being measured. Used to define atomic semantic specifications."@en .
-<https://w3id.org/AgoraOWL/hasObservableProperty> <http://www.w3.org/2000/01/rdf-schema#comment> "Vincula un activo de datos, métrica o Perfil de Datos con el fenómeno o característica específica que se mide. Se usa para definir especificaciones semánticas atómicas."@es .
+<https://w3id.org/AgoraOWL/hasObservableProperty> <http://www.w3.org/2000/01/rdf-schema#comment> "Links a DataSpecification to the characteristic being measured. Assets and apps reach it through :hasFieldMapping / :mapsToSpecification or their profiles; a metric points to what it measures with :measuresProperty."@en .
+<https://w3id.org/AgoraOWL/hasObservableProperty> <http://www.w3.org/2000/01/rdf-schema#comment> "Vincula una DataSpecification con la característica que se mide. Los activos y las apps llegan a ella a través de :hasFieldMapping / :mapsToSpecification o de sus perfiles; una métrica indica lo que mide con :measuresProperty."@es .
 <https://w3id.org/AgoraOWL/hasObservableProperty> <http://www.w3.org/2000/01/rdf-schema#label> "has observable property"@en .
 <https://w3id.org/AgoraOWL/hasObservableProperty> <http://www.w3.org/2000/01/rdf-schema#label> "tiene propiedad observable"@es .
 # 
@@ -702,12 +723,22 @@ _:genid15 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 # 
 # https://w3id.org/AgoraOWL/hasProfile
 <https://w3id.org/AgoraOWL/hasProfile> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
-<https://w3id.org/AgoraOWL/hasProfile> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.w3.org/ns/dcat#Distribution> .
+<https://w3id.org/AgoraOWL/hasProfile> <http://www.w3.org/2000/01/rdf-schema#domain> _:genid24 .
+_:genid24 <http://www.w3.org/2002/07/owl#unionOf> _:genid26 .
+_:genid26 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid25 .
+_:genid25 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:genid25 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://www.w3.org/ns/dcat#Distribution> .
+_:genid25 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid26 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://www.w3.org/ns/dcat#Dataset> .
+_:genid26 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid24 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://w3id.org/AgoraOWL/hasProfile> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/AgoraOWL/DataProfile> .
-<https://w3id.org/AgoraOWL/hasProfile> <http://www.w3.org/2000/01/rdf-schema#comment> "Links a Distribution to a DataProfile grouping multiple DataSpecifications. For field-level semantic linking, prefer using :hasFieldMapping instead."@en .
-<https://w3id.org/AgoraOWL/hasProfile> <http://www.w3.org/2000/01/rdf-schema#comment> "Vincula una Distribución con un DataProfile que agrupa múltiples DataSpecifications. Para vinculación semántica a nivel de campo, prefiera usar :hasFieldMapping."@es .
-<https://w3id.org/AgoraOWL/hasProfile> <http://www.w3.org/2000/01/rdf-schema#label> "has profile"@en .
-<https://w3id.org/AgoraOWL/hasProfile> <http://www.w3.org/2000/01/rdf-schema#label> "tiene perfil"@es .
+<https://w3id.org/AgoraOWL/hasProfile> <http://purl.org/dc/terms/isReplacedBy> <https://w3id.org/AgoraOWL/hasFieldMapping> .
+<https://w3id.org/AgoraOWL/hasProfile> <http://www.w3.org/2000/01/rdf-schema#comment> "DEPRECATED: use :hasFieldMapping. Links a dataset or distribution to a DataProfile grouping DataSpecifications without saying which field carries each one, so it is strictly less informative than :hasFieldMapping and matchmakers ignore it. Reuse does not need it: DataSpecifications are reused by pointing :mapsToSpecification at the same specification IRI, and a dataset that follows a published, reusable group of specifications (a profile shared by many datasets) states it with dct:conformsTo <profile IRI>, the DCAT way to declare conformance. Data apps keep using :hasInputProfile / :hasOutputProfile."@en .
+<https://w3id.org/AgoraOWL/hasProfile> <http://www.w3.org/2000/01/rdf-schema#comment> "OBSOLETO: use :hasFieldMapping. Vincula un dataset o distribución con un DataProfile que agrupa DataSpecifications sin indicar qué campo lleva cada una, así que aporta estrictamente menos que :hasFieldMapping y los matchmakers lo ignoran. La reutilización no lo necesita: las DataSpecifications se reutilizan apuntando :mapsToSpecification a la misma IRI de especificación, y un dataset que sigue un grupo de especificaciones publicado y reutilizable (un perfil compartido por muchos datasets) lo declara con dct:conformsTo <IRI del perfil>, la forma DCAT de declarar conformidad. Las apps de datos siguen usando :hasInputProfile / :hasOutputProfile."@es .
+<https://w3id.org/AgoraOWL/hasProfile> <http://www.w3.org/2000/01/rdf-schema#label> "has profile (deprecated)"@en .
+<https://w3id.org/AgoraOWL/hasProfile> <http://www.w3.org/2000/01/rdf-schema#label> "tiene perfil (obsoleto)"@es .
+<https://w3id.org/AgoraOWL/hasProfile> <http://www.w3.org/2002/07/owl#deprecated> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
 # 
 # https://w3id.org/AgoraOWL/hasSchemaType
 <https://w3id.org/AgoraOWL/hasSchemaType> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
@@ -739,9 +770,9 @@ _:genid15 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 <https://w3id.org/AgoraOWL/hasUnit> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
 <https://w3id.org/AgoraOWL/hasUnit> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#FunctionalProperty> .
 <https://w3id.org/AgoraOWL/hasUnit> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/AgoraOWL/FieldMapping> .
-<https://w3id.org/AgoraOWL/hasUnit> <http://www.w3.org/2000/01/rdf-schema#range> <http://qudt.org/vocab/unit/Unit> .
-<https://w3id.org/AgoraOWL/hasUnit> <http://www.w3.org/2000/01/rdf-schema#comment> "Links a FieldMapping to the QUDT unit of measurement for the physical field (e.g., qudt:DEG_C, qudt:PERCENT)."@en .
-<https://w3id.org/AgoraOWL/hasUnit> <http://www.w3.org/2000/01/rdf-schema#comment> "Vincula un FieldMapping con la unidad de medida QUDT del campo físico (p. ej., qudt:DEG_C, qudt:PERCENT)."@es .
+<https://w3id.org/AgoraOWL/hasUnit> <http://www.w3.org/2000/01/rdf-schema#range> <http://qudt.org/schema/qudt/Unit> .
+<https://w3id.org/AgoraOWL/hasUnit> <http://www.w3.org/2000/01/rdf-schema#comment> "Links a FieldMapping to the QUDT unit of measurement for the physical field (e.g., unit:DEG_C, unit:PERCENT)."@en .
+<https://w3id.org/AgoraOWL/hasUnit> <http://www.w3.org/2000/01/rdf-schema#comment> "Vincula un FieldMapping con la unidad de medida QUDT del campo físico (p. ej., unit:DEG_C, unit:PERCENT)."@es .
 <https://w3id.org/AgoraOWL/hasUnit> <http://www.w3.org/2000/01/rdf-schema#label> "has unit"@en .
 <https://w3id.org/AgoraOWL/hasUnit> <http://www.w3.org/2000/01/rdf-schema#label> "tiene unidad"@es .
 # 
@@ -757,15 +788,15 @@ _:genid15 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 # https://w3id.org/AgoraOWL/legalContact
 <https://w3id.org/AgoraOWL/legalContact> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
 <https://w3id.org/AgoraOWL/legalContact> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/ns/dcat#contactPoint> .
-<https://w3id.org/AgoraOWL/legalContact> <http://www.w3.org/2000/01/rdf-schema#domain> _:genid20 .
-_:genid20 <http://www.w3.org/2002/07/owl#unionOf> _:genid22 .
-_:genid22 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid21 .
-_:genid21 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
-_:genid21 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/idsa/core/Resource> .
-_:genid21 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid22 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/DataApp> .
-_:genid22 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid20 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/AgoraOWL/legalContact> <http://www.w3.org/2000/01/rdf-schema#domain> _:genid27 .
+_:genid27 <http://www.w3.org/2002/07/owl#unionOf> _:genid29 .
+_:genid29 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid28 .
+_:genid28 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:genid28 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/idsa/core/Resource> .
+_:genid28 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid29 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/DataApp> .
+_:genid29 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid27 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://w3id.org/AgoraOWL/legalContact> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2006/vcard/ns#Kind> .
 <https://w3id.org/AgoraOWL/legalContact> <http://www.w3.org/2000/01/rdf-schema#comment> "A specific contact point for legal inquiries about the asset or DataApp."@en .
 <https://w3id.org/AgoraOWL/legalContact> <http://www.w3.org/2000/01/rdf-schema#comment> "Un punto de contacto específico para consultas legales sobre el activo o DataApp."@es .
@@ -779,8 +810,8 @@ _:genid20 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 <https://w3id.org/AgoraOWL/mapsToSpecification> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/AgoraOWL/DataSpecification> .
 <https://w3id.org/AgoraOWL/mapsToSpecification> <http://www.w3.org/2000/01/rdf-schema#comment> "Links a FieldMapping to the atomic reusable DataSpecification it instantiates for a specific field."@en .
 <https://w3id.org/AgoraOWL/mapsToSpecification> <http://www.w3.org/2000/01/rdf-schema#comment> "Vincula un FieldMapping con el DataSpecification atómico reutilizable que instancia para un campo específico."@es .
-<https://w3id.org/AgoraOWL/mapsToSpecification> <http://www.w3.org/2000/01/rdf-schema#label> "binds profile"@en .
-<https://w3id.org/AgoraOWL/mapsToSpecification> <http://www.w3.org/2000/01/rdf-schema#label> "vincula perfil"@es .
+<https://w3id.org/AgoraOWL/mapsToSpecification> <http://www.w3.org/2000/01/rdf-schema#label> "mapea a especificación"@es .
+<https://w3id.org/AgoraOWL/mapsToSpecification> <http://www.w3.org/2000/01/rdf-schema#label> "maps to specification"@en .
 # 
 # https://w3id.org/AgoraOWL/measuresProperty
 <https://w3id.org/AgoraOWL/measuresProperty> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
@@ -833,6 +864,7 @@ _:genid20 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 <https://w3id.org/AgoraOWL/producesProfile> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
 <https://w3id.org/AgoraOWL/producesProfile> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/AgoraOWL/DataApp> .
 <https://w3id.org/AgoraOWL/producesProfile> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/AgoraOWL/DataSpecification> .
+<https://w3id.org/AgoraOWL/producesProfile> <http://purl.org/dc/terms/isReplacedBy> <https://w3id.org/AgoraOWL/hasOutputProfile> .
 <https://w3id.org/AgoraOWL/producesProfile> <http://www.w3.org/2000/01/rdf-schema#comment> "DEPRECATED: Use :hasOutputProfile and :hasDataSpecification instead. Links a DataApp to a DataSpecification it produces as output."@en .
 <https://w3id.org/AgoraOWL/producesProfile> <http://www.w3.org/2000/01/rdf-schema#comment> "OBSOLETO: Use :hasOutputProfile y :hasDataSpecification en su lugar. Vincula una DataApp con un DataSpecification que produce como salida."@es .
 <https://w3id.org/AgoraOWL/producesProfile> <http://www.w3.org/2000/01/rdf-schema#label> "produce perfil (obsoleto)"@es .
@@ -843,6 +875,8 @@ _:genid20 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 <https://w3id.org/AgoraOWL/producesResource> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
 <https://w3id.org/AgoraOWL/producesResource> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/BIGOWLWorkflows/Component> .
 <https://w3id.org/AgoraOWL/producesResource> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/ns/dcat#Distribution> .
+<https://w3id.org/AgoraOWL/producesResource> <http://purl.org/dc/terms/isReplacedBy> <https://w3id.org/AgoraOWL/producesAppRepresentation> .
+<https://w3id.org/AgoraOWL/producesResource> <http://purl.org/dc/terms/isReplacedBy> <https://w3id.org/AgoraOWL/producesDataRepresentation> .
 <https://w3id.org/AgoraOWL/producesResource> <http://www.w3.org/2000/01/rdf-schema#comment> "DEPRECATED: Use producesDataRepresentation or producesAppRepresentation instead. Links a BIGOWL Component to an IDSA Representation it produces as output."@en .
 <https://w3id.org/AgoraOWL/producesResource> <http://www.w3.org/2000/01/rdf-schema#comment> "OBSOLETO: Use producesDataRepresentation o producesAppRepresentation en su lugar. Vincula un Componente BIGOWL con una Representación IDSA que produce como salida."@es .
 <https://w3id.org/AgoraOWL/producesResource> <http://www.w3.org/2000/01/rdf-schema#label> "produce representación (obsoleto)"@es .
@@ -853,6 +887,7 @@ _:genid20 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 <https://w3id.org/AgoraOWL/realizesWorkflow> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
 <https://w3id.org/AgoraOWL/realizesWorkflow> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/AgoraOWL/DataApp> .
 <https://w3id.org/AgoraOWL/realizesWorkflow> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.opmw.org/ontology/WorkflowTemplate> .
+<https://w3id.org/AgoraOWL/realizesWorkflow> <http://purl.org/dc/terms/isReplacedBy> <https://w3id.org/AgoraOWL/implementsComponent> .
 <https://w3id.org/AgoraOWL/realizesWorkflow> <http://www.w3.org/2000/01/rdf-schema#comment> "DEPRECATED: A DataApp implements a Component, not a Workflow.\n\nUse :implementsComponent instead to link a DataApp to the BIGOWL Component it implements.\nA Workflow is a pipeline composed of multiple Components connected via Tasks.\n\nIf you need to indicate workflow membership, consider using bigwf:hasComponent (inverse)."@en .
 <https://w3id.org/AgoraOWL/realizesWorkflow> <http://www.w3.org/2000/01/rdf-schema#comment> "OBSOLETO: Una DataApp implementa un Component, no un Workflow.\n\nUse :implementsComponent para vincular una DataApp con el Component BIGOWL que implementa.\nUn Workflow es un pipeline compuesto por múltiples Components conectados via Tasks."@es .
 <https://w3id.org/AgoraOWL/realizesWorkflow> <http://www.w3.org/2000/01/rdf-schema#label> "realiza flujo de trabajo (obsoleto)"@es .
@@ -861,18 +896,18 @@ _:genid20 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 # 
 # https://w3id.org/AgoraOWL/reportingEntity
 <https://w3id.org/AgoraOWL/reportingEntity> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
-<https://w3id.org/AgoraOWL/reportingEntity> <http://www.w3.org/2000/01/rdf-schema#domain> _:genid23 .
-_:genid23 <http://www.w3.org/2002/07/owl#unionOf> _:genid25 .
-_:genid25 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid24 .
-_:genid24 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
-_:genid24 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/QualityReport> .
-_:genid24 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid25 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/CertificationReport> .
-_:genid25 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid23 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<https://w3id.org/AgoraOWL/reportingEntity> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/ns/org#Organization> .
-<https://w3id.org/AgoraOWL/reportingEntity> <http://www.w3.org/2000/01/rdf-schema#comment> "La organización que emitió el informe de calidad o certificación."@es .
-<https://w3id.org/AgoraOWL/reportingEntity> <http://www.w3.org/2000/01/rdf-schema#comment> "The organization that issued the quality or certification report."@en .
+<https://w3id.org/AgoraOWL/reportingEntity> <http://www.w3.org/2000/01/rdf-schema#domain> _:genid30 .
+_:genid30 <http://www.w3.org/2002/07/owl#unionOf> _:genid32 .
+_:genid32 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid31 .
+_:genid31 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:genid31 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/QualityReport> .
+_:genid31 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid32 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/CertificationReport> .
+_:genid32 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid30 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/AgoraOWL/reportingEntity> <http://www.w3.org/2000/01/rdf-schema#range> <http://xmlns.com/foaf/0.1/Agent> .
+<https://w3id.org/AgoraOWL/reportingEntity> <http://www.w3.org/2000/01/rdf-schema#comment> "El agente que emitió el informe de calidad o certificación: una organización, una persona o una herramienta automática de calidad."@es .
+<https://w3id.org/AgoraOWL/reportingEntity> <http://www.w3.org/2000/01/rdf-schema#comment> "The agent that issued the quality or certification report: an organisation, a person or an automated quality tool."@en .
 <https://w3id.org/AgoraOWL/reportingEntity> <http://www.w3.org/2000/01/rdf-schema#label> "entidad reportadora"@es .
 <https://w3id.org/AgoraOWL/reportingEntity> <http://www.w3.org/2000/01/rdf-schema#label> "reporting entity"@en .
 # 
@@ -913,16 +948,17 @@ _:genid23 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 # 
 # https://w3id.org/AgoraOWL/requiresProfile
 <https://w3id.org/AgoraOWL/requiresProfile> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
-<https://w3id.org/AgoraOWL/requiresProfile> <http://www.w3.org/2000/01/rdf-schema#domain> _:genid26 .
-_:genid26 <http://www.w3.org/2002/07/owl#unionOf> _:genid28 .
-_:genid28 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid27 .
-_:genid27 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
-_:genid27 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/InputProfile> .
-_:genid27 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid28 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/DataApp> .
-_:genid28 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid26 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/AgoraOWL/requiresProfile> <http://www.w3.org/2000/01/rdf-schema#domain> _:genid33 .
+_:genid33 <http://www.w3.org/2002/07/owl#unionOf> _:genid35 .
+_:genid35 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid34 .
+_:genid34 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:genid34 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/InputProfile> .
+_:genid34 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid35 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/DataApp> .
+_:genid35 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid33 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://w3id.org/AgoraOWL/requiresProfile> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/AgoraOWL/DataSpecification> .
+<https://w3id.org/AgoraOWL/requiresProfile> <http://purl.org/dc/terms/isReplacedBy> <https://w3id.org/AgoraOWL/hasInputProfile> .
 <https://w3id.org/AgoraOWL/requiresProfile> <http://www.w3.org/2000/01/rdf-schema#comment> "DEPRECATED: Use :hasInputProfile and :hasDataSpecification instead. Links a DataApp or InputProfile to a DataSpecification it requires as input."@en .
 <https://w3id.org/AgoraOWL/requiresProfile> <http://www.w3.org/2000/01/rdf-schema#comment> "OBSOLETO: Use :hasInputProfile y :hasDataSpecification en su lugar. Vincula una DataApp o InputProfile con un DataSpecification que requiere como entrada."@es .
 <https://w3id.org/AgoraOWL/requiresProfile> <http://www.w3.org/2000/01/rdf-schema#label> "requiere perfil (obsoleto)"@es .
@@ -932,7 +968,7 @@ _:genid26 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 # https://w3id.org/AgoraOWL/requiresUnit
 <https://w3id.org/AgoraOWL/requiresUnit> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
 <https://w3id.org/AgoraOWL/requiresUnit> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/AgoraOWL/DataConstraint> .
-<https://w3id.org/AgoraOWL/requiresUnit> <http://www.w3.org/2000/01/rdf-schema#range> <http://qudt.org/vocab/unit/Unit> .
+<https://w3id.org/AgoraOWL/requiresUnit> <http://www.w3.org/2000/01/rdf-schema#range> <http://qudt.org/schema/qudt/Unit> .
 <https://w3id.org/AgoraOWL/requiresUnit> <http://www.w3.org/2000/01/rdf-schema#comment> "Especifica la unidad de medida (QUDT) requerida por una DataConstraint para el emparejamiento."@es .
 <https://w3id.org/AgoraOWL/requiresUnit> <http://www.w3.org/2000/01/rdf-schema#comment> "Specifies the unit of measurement (QUDT) required by a DataConstraint for matchmaking."@en .
 <https://w3id.org/AgoraOWL/requiresUnit> <http://www.w3.org/2000/01/rdf-schema#label> "requiere unidad"@es .
@@ -943,22 +979,22 @@ _:genid26 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 <https://w3id.org/AgoraOWL/spatialGranularityConcept> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/idsa/core/Resource> .
 <https://w3id.org/AgoraOWL/spatialGranularityConcept> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2004/02/skos/core#Concept> .
 <https://w3id.org/AgoraOWL/spatialGranularityConcept> <http://www.w3.org/2000/01/rdf-schema#comment> "Links a resource to a SKOS concept describing its spatial granularity.\n\nRECOMMENDED vocabularies (DCAT-AP 3.0.1):\n- EU NUTS: http://publications.europa.eu/resource/authority/nuts\n- INSPIRE Codelists: http://inspire.ec.europa.eu/codelist/\n- ISO 3166 (Countries): http://publications.europa.eu/resource/authority/country\n\nExamples: NUTS level 1 (country), NUTS level 2 (region), NUTS level 3 (province)."@en .
-<https://w3id.org/AgoraOWL/spatialGranularityConcept> <http://www.w3.org/2000/01/rdf-schema#comment> "Vincula un recurso con un concepto SKOS que describe su granularidad espacial.\n\nVocabularios RECOMENDADOS (DCAT-AP 3.0.1):\n- EU NUTS: http://publications.europa.eu/resource/authority/nuts\n- INSPIRE Codelsits: http://inspire.ec.europa.eu/codelist/\n- ISO 3166 (Countries): http://publications.europa.eu/resource/authority/country\n\nEjemplos: NUTS nivel 1 (país), NUTS nivel 2 (región), NUTS nivel 3 (provincia)."@es .
+<https://w3id.org/AgoraOWL/spatialGranularityConcept> <http://www.w3.org/2000/01/rdf-schema#comment> "Vincula un recurso con un concepto SKOS que describe su granularidad espacial.\n\nVocabularios RECOMENDADOS (DCAT-AP 3.0.1):\n- EU NUTS: http://publications.europa.eu/resource/authority/nuts\n- INSPIRE Codelists: http://inspire.ec.europa.eu/codelist/\n- ISO 3166 (Countries): http://publications.europa.eu/resource/authority/country\n\nEjemplos: NUTS nivel 1 (país), NUTS nivel 2 (región), NUTS nivel 3 (provincia)."@es .
 <https://w3id.org/AgoraOWL/spatialGranularityConcept> <http://www.w3.org/2000/01/rdf-schema#label> "granularidad espacial (concepto)"@es .
 <https://w3id.org/AgoraOWL/spatialGranularityConcept> <http://www.w3.org/2000/01/rdf-schema#label> "spatial granularity (concept)"@en .
 # 
 # https://w3id.org/AgoraOWL/supportContact
 <https://w3id.org/AgoraOWL/supportContact> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
 <https://w3id.org/AgoraOWL/supportContact> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/ns/dcat#contactPoint> .
-<https://w3id.org/AgoraOWL/supportContact> <http://www.w3.org/2000/01/rdf-schema#domain> _:genid29 .
-_:genid29 <http://www.w3.org/2002/07/owl#unionOf> _:genid31 .
-_:genid31 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid30 .
-_:genid30 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
-_:genid30 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/idsa/core/Resource> .
-_:genid30 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid31 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/DataApp> .
-_:genid31 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid29 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/AgoraOWL/supportContact> <http://www.w3.org/2000/01/rdf-schema#domain> _:genid36 .
+_:genid36 <http://www.w3.org/2002/07/owl#unionOf> _:genid38 .
+_:genid38 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid37 .
+_:genid37 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:genid37 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/idsa/core/Resource> .
+_:genid37 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid38 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/DataApp> .
+_:genid38 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid36 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://w3id.org/AgoraOWL/supportContact> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2006/vcard/ns#Kind> .
 <https://w3id.org/AgoraOWL/supportContact> <http://www.w3.org/2000/01/rdf-schema#comment> "Punto de contacto estándar para soporte sobre el activo o DataApp, usando vCard."@es .
 <https://w3id.org/AgoraOWL/supportContact> <http://www.w3.org/2000/01/rdf-schema#comment> "Standard contact point for support about the asset or DataApp, using vCard."@en .
@@ -968,15 +1004,15 @@ _:genid29 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 # https://w3id.org/AgoraOWL/topic
 <https://w3id.org/AgoraOWL/topic> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
 <https://w3id.org/AgoraOWL/topic> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://purl.org/dc/terms/subject> .
-<https://w3id.org/AgoraOWL/topic> <http://www.w3.org/2000/01/rdf-schema#domain> _:genid32 .
-_:genid32 <http://www.w3.org/2002/07/owl#unionOf> _:genid34 .
-_:genid34 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid33 .
-_:genid33 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
-_:genid33 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/idsa/core/Resource> .
-_:genid33 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid34 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/DataApp> .
-_:genid34 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid32 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/AgoraOWL/topic> <http://www.w3.org/2000/01/rdf-schema#domain> _:genid39 .
+_:genid39 <http://www.w3.org/2002/07/owl#unionOf> _:genid41 .
+_:genid41 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid40 .
+_:genid40 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:genid40 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/idsa/core/Resource> .
+_:genid40 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid41 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/DataApp> .
+_:genid41 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid39 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://w3id.org/AgoraOWL/topic> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2004/02/skos/core#Concept> .
 <https://w3id.org/AgoraOWL/topic> <http://www.w3.org/2000/01/rdf-schema#comment> "A sub-property of dct:subject for linking an asset or DataApp to a descriptive SKOS concept (e.g., from AGROVOC)."@en .
 <https://w3id.org/AgoraOWL/topic> <http://www.w3.org/2000/01/rdf-schema#comment> "Una sub-propiedad de dct:subject para vincular un activo o DataApp con un concepto SKOS descriptivo (p. ej., de AGROVOC)."@es .
@@ -985,16 +1021,17 @@ _:genid32 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 # 
 # https://w3id.org/AgoraOWL/usesVocabulary
 <https://w3id.org/AgoraOWL/usesVocabulary> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
-<https://w3id.org/AgoraOWL/usesVocabulary> <http://www.w3.org/2000/01/rdf-schema#domain> _:genid35 .
-_:genid35 <http://www.w3.org/2002/07/owl#unionOf> _:genid37 .
-_:genid37 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid36 .
-_:genid36 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
-_:genid36 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/Metric> .
-_:genid36 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid37 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/DataSpecification> .
-_:genid37 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid35 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/AgoraOWL/usesVocabulary> <http://www.w3.org/2000/01/rdf-schema#domain> _:genid42 .
+_:genid42 <http://www.w3.org/2002/07/owl#unionOf> _:genid44 .
+_:genid44 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid43 .
+_:genid43 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:genid43 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/Metric> .
+_:genid43 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid44 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/DataSpecification> .
+_:genid44 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid42 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://w3id.org/AgoraOWL/usesVocabulary> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2004/02/skos/core#ConceptScheme> .
+<https://w3id.org/AgoraOWL/usesVocabulary> <http://purl.org/dc/terms/isReplacedBy> <https://w3id.org/AgoraOWL/hasMetricStandard> .
 <https://w3id.org/AgoraOWL/usesVocabulary> <http://www.w3.org/2000/01/rdf-schema#comment> "DEPRECATED: Use :hasMetricStandard instead. Links a profile or a metric to a concept scheme (controlled vocabulary) that defines the allowed values for the data (e.g., a SIEX or AGROVOC thesaurus). Useful for categorical columns."@en .
 <https://w3id.org/AgoraOWL/usesVocabulary> <http://www.w3.org/2000/01/rdf-schema#comment> "OBSOLETO: Use :hasMetricStandard en su lugar. Vincula un perfil o una métrica con un esquema de conceptos (vocabulario controlado) que define los valores permitidos para los datos (p. ej., un tesauro SIEX o AGROVOC). Útil para columnas categóricas."@es .
 <https://w3id.org/AgoraOWL/usesVocabulary> <http://www.w3.org/2000/01/rdf-schema#label> "usa vocabulario (obsoleto)"@es .
@@ -1149,6 +1186,7 @@ _:genid35 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 <https://w3id.org/AgoraOWL/accessType> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
 <https://w3id.org/AgoraOWL/accessType> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/idsa/core/Resource> .
 <https://w3id.org/AgoraOWL/accessType> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://w3id.org/AgoraOWL/accessType> <http://purl.org/dc/terms/isReplacedBy> <https://w3id.org/AgoraOWL/accessTypeConcept> .
 <https://w3id.org/AgoraOWL/accessType> <http://www.w3.org/2000/01/rdf-schema#comment> "DEPRECATED: Use :accessTypeConcept instead. Indicates the primary access mode for the resource (e.g., download, compute, ...)."@en .
 <https://w3id.org/AgoraOWL/accessType> <http://www.w3.org/2000/01/rdf-schema#comment> "OBSOLETO: Use :accessTypeConcept en su lugar. Indica el modo de acceso principal para el recurso (p. ej., descarga, cómputo, ...)."@es .
 <https://w3id.org/AgoraOWL/accessType> <http://www.w3.org/2000/01/rdf-schema#label> "access type (deprecated)"@en .
@@ -1167,8 +1205,15 @@ _:genid35 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 # 
 # https://w3id.org/AgoraOWL/anonymizationTechnique
 <https://w3id.org/AgoraOWL/anonymizationTechnique> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
-<https://w3id.org/AgoraOWL/anonymizationTechnique> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/AgoraOWL/DataSpecification> .
-<https://w3id.org/AgoraOWL/anonymizationTechnique> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/idsa/core/Resource> .
+<https://w3id.org/AgoraOWL/anonymizationTechnique> <http://www.w3.org/2000/01/rdf-schema#domain> _:genid45 .
+_:genid45 <http://www.w3.org/2002/07/owl#unionOf> _:genid47 .
+_:genid47 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid46 .
+_:genid46 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:genid46 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/idsa/core/Resource> .
+_:genid46 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid47 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/DataSpecification> .
+_:genid47 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid45 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://w3id.org/AgoraOWL/anonymizationTechnique> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
 <https://w3id.org/AgoraOWL/anonymizationTechnique> <http://www.w3.org/2000/01/rdf-schema#comment> "La técnica utilizada para anonimizar datos personales (p. ej., 'k-anonymity', 'privacidad diferencial')."@es .
 <https://w3id.org/AgoraOWL/anonymizationTechnique> <http://www.w3.org/2000/01/rdf-schema#comment> "The technique used to anonymize personal data (e.g., 'k-anonymity', 'differential privacy')."@en .
@@ -1179,6 +1224,7 @@ _:genid35 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 <https://w3id.org/AgoraOWL/appliesToFeature> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
 <https://w3id.org/AgoraOWL/appliesToFeature> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/AgoraOWL/Metric> .
 <https://w3id.org/AgoraOWL/appliesToFeature> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://w3id.org/AgoraOWL/appliesToFeature> <http://purl.org/dc/terms/isReplacedBy> <https://w3id.org/AgoraOWL/appliesToFeatureConcept> .
 <https://w3id.org/AgoraOWL/appliesToFeature> <http://www.w3.org/2000/01/rdf-schema#comment> "DEPRECATED: Use :appliesToFeatureConcept for formal schema pointers. Indicates the specific feature, column, or attribute to which a metric refers (e.g., 'column_name', 'user.address.city', '$.user.address.city')."@en .
 <https://w3id.org/AgoraOWL/appliesToFeature> <http://www.w3.org/2000/01/rdf-schema#comment> "OBSOLETO: Use :appliesToFeatureConcept para punteros formales a esquema. Indica la característica, columna o atributo específico al que se refiere una métrica (p. ej., 'column_name', 'user.address.city', '$.user.address.city')."@es .
 <https://w3id.org/AgoraOWL/appliesToFeature> <http://www.w3.org/2000/01/rdf-schema#label> "applies to feature (deprecated)"@en .
@@ -1187,15 +1233,15 @@ _:genid35 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 # 
 # https://w3id.org/AgoraOWL/auditLogAvailable
 <https://w3id.org/AgoraOWL/auditLogAvailable> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
-<https://w3id.org/AgoraOWL/auditLogAvailable> <http://www.w3.org/2000/01/rdf-schema#domain> _:genid38 .
-_:genid38 <http://www.w3.org/2002/07/owl#unionOf> _:genid40 .
-_:genid40 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid39 .
-_:genid39 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
-_:genid39 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/idsa/core/Resource> .
-_:genid39 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid40 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/DataApp> .
-_:genid40 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid38 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/AgoraOWL/auditLogAvailable> <http://www.w3.org/2000/01/rdf-schema#domain> _:genid48 .
+_:genid48 <http://www.w3.org/2002/07/owl#unionOf> _:genid50 .
+_:genid50 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid49 .
+_:genid49 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:genid49 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/idsa/core/Resource> .
+_:genid49 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid50 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/DataApp> .
+_:genid50 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid48 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://w3id.org/AgoraOWL/auditLogAvailable> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#boolean> .
 <https://w3id.org/AgoraOWL/auditLogAvailable> <http://www.w3.org/2000/01/rdf-schema#comment> "Indica si los registros de auditoría para el uso del activo o DataApp están disponibles."@es .
 <https://w3id.org/AgoraOWL/auditLogAvailable> <http://www.w3.org/2000/01/rdf-schema#comment> "Indicates if audit logs for the asset or DataApp usage are available."@en .
@@ -1213,15 +1259,15 @@ _:genid38 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 # 
 # https://w3id.org/AgoraOWL/collectionMethod
 <https://w3id.org/AgoraOWL/collectionMethod> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
-<https://w3id.org/AgoraOWL/collectionMethod> <http://www.w3.org/2000/01/rdf-schema#domain> _:genid41 .
-_:genid41 <http://www.w3.org/2002/07/owl#unionOf> _:genid43 .
-_:genid43 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid42 .
-_:genid42 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
-_:genid42 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/idsa/core/Resource> .
-_:genid42 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid43 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/DataApp> .
-_:genid43 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid41 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/AgoraOWL/collectionMethod> <http://www.w3.org/2000/01/rdf-schema#domain> _:genid51 .
+_:genid51 <http://www.w3.org/2002/07/owl#unionOf> _:genid53 .
+_:genid53 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid52 .
+_:genid52 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:genid52 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/idsa/core/Resource> .
+_:genid52 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid53 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/DataApp> .
+_:genid53 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid51 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://w3id.org/AgoraOWL/collectionMethod> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
 <https://w3id.org/AgoraOWL/collectionMethod> <http://www.w3.org/2000/01/rdf-schema#comment> "El método utilizado para recolectar los datos o el modo de adquisición de la App (p. ej., 'sensor', 'encuesta', 'satélite')."@es .
 <https://w3id.org/AgoraOWL/collectionMethod> <http://www.w3.org/2000/01/rdf-schema#comment> "The method used to collect the data or the App's acquisition mode (e.g., 'sensor', 'survey', 'satellite')."@en .
@@ -1250,18 +1296,18 @@ _:genid41 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 # 
 # https://w3id.org/AgoraOWL/containsPersonalData
 <https://w3id.org/AgoraOWL/containsPersonalData> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
-<https://w3id.org/AgoraOWL/containsPersonalData> <http://www.w3.org/2000/01/rdf-schema#domain> _:genid44 .
-_:genid44 <http://www.w3.org/2002/07/owl#unionOf> _:genid47 .
-_:genid47 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid46 .
-_:genid46 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid45 .
-_:genid45 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
-_:genid45 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/idsa/core/Resource> .
-_:genid45 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid46 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/DataSpecification> .
-_:genid46 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid47 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/DataApp> .
-_:genid47 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid44 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/AgoraOWL/containsPersonalData> <http://www.w3.org/2000/01/rdf-schema#domain> _:genid54 .
+_:genid54 <http://www.w3.org/2002/07/owl#unionOf> _:genid57 .
+_:genid57 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid56 .
+_:genid56 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid55 .
+_:genid55 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:genid55 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/idsa/core/Resource> .
+_:genid55 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid56 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/DataSpecification> .
+_:genid56 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid57 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/DataApp> .
+_:genid57 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid54 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://w3id.org/AgoraOWL/containsPersonalData> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#boolean> .
 <https://w3id.org/AgoraOWL/containsPersonalData> <http://www.w3.org/2000/01/rdf-schema#comment> "Indica si el recurso (especificación, activo o App) incluye información de identificación personal (PII) o datos sujetos a GDPR."@es .
 <https://w3id.org/AgoraOWL/containsPersonalData> <http://www.w3.org/2000/01/rdf-schema#comment> "Indicates whether the resource (specification, asset or App) includes Personally Identifiable Information (PII) or data subject to GDPR."@en .
@@ -1270,15 +1316,15 @@ _:genid44 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 # 
 # https://w3id.org/AgoraOWL/isAlive
 <https://w3id.org/AgoraOWL/isAlive> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
-<https://w3id.org/AgoraOWL/isAlive> <http://www.w3.org/2000/01/rdf-schema#domain> _:genid48 .
-_:genid48 <http://www.w3.org/2002/07/owl#unionOf> _:genid50 .
-_:genid50 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid49 .
-_:genid49 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
-_:genid49 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/idsa/core/Resource> .
-_:genid49 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid50 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/DataApp> .
-_:genid50 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid48 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/AgoraOWL/isAlive> <http://www.w3.org/2000/01/rdf-schema#domain> _:genid58 .
+_:genid58 <http://www.w3.org/2002/07/owl#unionOf> _:genid60 .
+_:genid60 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid59 .
+_:genid59 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:genid59 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/idsa/core/Resource> .
+_:genid59 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid60 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/DataApp> .
+_:genid60 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid58 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://w3id.org/AgoraOWL/isAlive> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#boolean> .
 <https://w3id.org/AgoraOWL/isAlive> <http://www.w3.org/2000/01/rdf-schema#comment> "Indica si el activo o la App se mantiene activamente y espera actualizaciones futuras."@es .
 <https://w3id.org/AgoraOWL/isAlive> <http://www.w3.org/2000/01/rdf-schema#comment> "Indicates if the asset or App is actively maintained and expects future updates."@en .
@@ -1287,24 +1333,32 @@ _:genid48 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 # 
 # https://w3id.org/AgoraOWL/isStreaming
 <https://w3id.org/AgoraOWL/isStreaming> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
-<https://w3id.org/AgoraOWL/isStreaming> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.w3.org/ns/dcat#Distribution> .
+<https://w3id.org/AgoraOWL/isStreaming> <http://www.w3.org/2000/01/rdf-schema#domain> _:genid61 .
+_:genid61 <http://www.w3.org/2002/07/owl#unionOf> _:genid63 .
+_:genid63 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid62 .
+_:genid62 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:genid62 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://www.w3.org/ns/dcat#Distribution> .
+_:genid62 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid63 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://www.w3.org/ns/dcat#Dataset> .
+_:genid63 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid61 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://w3id.org/AgoraOWL/isStreaming> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#boolean> .
-<https://w3id.org/AgoraOWL/isStreaming> <http://www.w3.org/2000/01/rdf-schema#comment> "Indica si los datos de esta distribución se proporcionan en tiempo real como un flujo continuo (streaming) en lugar de un conjunto de datos estático."@es .
-<https://w3id.org/AgoraOWL/isStreaming> <http://www.w3.org/2000/01/rdf-schema#comment> "Indicates whether the data in this distribution is provided in real-time as a continuous stream instead of a static dataset."@en .
+<https://w3id.org/AgoraOWL/isStreaming> <http://www.w3.org/2000/01/rdf-schema#comment> "Indica si los datos de este dataset o distribución se proporcionan en tiempo real como un flujo continuo (streaming) en lugar de un conjunto de datos estático."@es .
+<https://w3id.org/AgoraOWL/isStreaming> <http://www.w3.org/2000/01/rdf-schema#comment> "Indicates whether the data of this dataset or distribution is provided in real time as a continuous stream instead of a static dataset."@en .
 <https://w3id.org/AgoraOWL/isStreaming> <http://www.w3.org/2000/01/rdf-schema#label> "es flujo continuo (streaming)"@es .
 <https://w3id.org/AgoraOWL/isStreaming> <http://www.w3.org/2000/01/rdf-schema#label> "is streaming"@en .
 # 
 # https://w3id.org/AgoraOWL/knownLimitations
 <https://w3id.org/AgoraOWL/knownLimitations> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
-<https://w3id.org/AgoraOWL/knownLimitations> <http://www.w3.org/2000/01/rdf-schema#domain> _:genid51 .
-_:genid51 <http://www.w3.org/2002/07/owl#unionOf> _:genid53 .
-_:genid53 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid52 .
-_:genid52 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
-_:genid52 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/idsa/core/Resource> .
-_:genid52 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid53 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/DataApp> .
-_:genid53 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid51 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/AgoraOWL/knownLimitations> <http://www.w3.org/2000/01/rdf-schema#domain> _:genid64 .
+_:genid64 <http://www.w3.org/2002/07/owl#unionOf> _:genid66 .
+_:genid66 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid65 .
+_:genid65 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:genid65 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/idsa/core/Resource> .
+_:genid65 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid66 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/DataApp> .
+_:genid66 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid64 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://w3id.org/AgoraOWL/knownLimitations> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
 <https://w3id.org/AgoraOWL/knownLimitations> <http://www.w3.org/2000/01/rdf-schema#comment> "Descripción legible de cualquier limitación conocida, sesgo o problema de calidad del activo o DataApp."@es .
 <https://w3id.org/AgoraOWL/knownLimitations> <http://www.w3.org/2000/01/rdf-schema#comment> "Human-readable description of any known limitations, biases, or quality issues of the asset or DataApp."@en .
@@ -1325,8 +1379,8 @@ _:genid51 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 <https://w3id.org/AgoraOWL/metricName> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
 <https://w3id.org/AgoraOWL/metricName> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/AgoraOWL/Metric> .
 <https://w3id.org/AgoraOWL/metricName> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
-<https://w3id.org/AgoraOWL/metricName> <http://www.w3.org/2000/01/rdf-schema#comment> "A human-readable name or identifier for the metric (e.g., 'recordCount', 'missing_ratio')."@en .
-<https://w3id.org/AgoraOWL/metricName> <http://www.w3.org/2000/01/rdf-schema#comment> "Un nombre o identificador legible para la métrica (p. ej., 'recordCount', 'missing_ratio')."@es .
+<https://w3id.org/AgoraOWL/metricName> <http://www.w3.org/2000/01/rdf-schema#comment> "A human-readable name or identifier for the metric (e.g., 'recordCount', 'missing_ratio'). Optional since 1.4.0 (at most one): the metric is identified by :metricType."@en .
+<https://w3id.org/AgoraOWL/metricName> <http://www.w3.org/2000/01/rdf-schema#comment> "Un nombre o identificador legible para la métrica (p. ej., 'recordCount', 'missing_ratio'). Opcional desde 1.4.0 (como máximo uno): la métrica se identifica con :metricType."@es .
 <https://w3id.org/AgoraOWL/metricName> <http://www.w3.org/2000/01/rdf-schema#label> "metric name"@en .
 <https://w3id.org/AgoraOWL/metricName> <http://www.w3.org/2000/01/rdf-schema#label> "nombre de métrica"@es .
 # 
@@ -1334,6 +1388,7 @@ _:genid51 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 <https://w3id.org/AgoraOWL/metricUnit> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
 <https://w3id.org/AgoraOWL/metricUnit> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/AgoraOWL/Metric> .
 <https://w3id.org/AgoraOWL/metricUnit> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://w3id.org/AgoraOWL/metricUnit> <http://purl.org/dc/terms/isReplacedBy> <https://w3id.org/AgoraOWL/hasMetricStandard> .
 <https://w3id.org/AgoraOWL/metricUnit> <http://www.w3.org/2000/01/rdf-schema#comment> "DEPRECATED: Use :hasMetricStandard instead. The unit of measurement for the metric value (e.g., '%', 'kg/ha', 'ppm')."@en .
 <https://w3id.org/AgoraOWL/metricUnit> <http://www.w3.org/2000/01/rdf-schema#comment> "OBSOLETO: Use :hasMetricStandard en su lugar. La unidad de medida para el valor de la métrica (p. ej., '%', 'kg/ha', 'ppm')."@es .
 <https://w3id.org/AgoraOWL/metricUnit> <http://www.w3.org/2000/01/rdf-schema#label> "metric unit (deprecated)"@en .
@@ -1362,15 +1417,15 @@ _:genid51 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 # 
 # https://w3id.org/AgoraOWL/paymentModelDescription
 <https://w3id.org/AgoraOWL/paymentModelDescription> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
-<https://w3id.org/AgoraOWL/paymentModelDescription> <http://www.w3.org/2000/01/rdf-schema#domain> _:genid54 .
-_:genid54 <http://www.w3.org/2002/07/owl#unionOf> _:genid56 .
-_:genid56 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid55 .
-_:genid55 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
-_:genid55 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/idsa/core/Resource> .
-_:genid55 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid56 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/DataApp> .
-_:genid56 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid54 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/AgoraOWL/paymentModelDescription> <http://www.w3.org/2000/01/rdf-schema#domain> _:genid67 .
+_:genid67 <http://www.w3.org/2002/07/owl#unionOf> _:genid69 .
+_:genid69 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid68 .
+_:genid68 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:genid68 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/idsa/core/Resource> .
+_:genid68 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid69 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/DataApp> .
+_:genid69 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid67 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://w3id.org/AgoraOWL/paymentModelDescription> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
 <https://w3id.org/AgoraOWL/paymentModelDescription> <http://www.w3.org/2000/01/rdf-schema#comment> "A human-readable description of the pricing or payment model (e.g., 'Monthly Subscription', 'Pay-per-use') for the asset or App."@en .
 <https://w3id.org/AgoraOWL/paymentModelDescription> <http://www.w3.org/2000/01/rdf-schema#comment> "Una descripción legible del modelo de precios o pago (p. ej., 'Suscripción Mensual', 'Pago por uso') para el activo o App."@es .
@@ -1380,6 +1435,9 @@ _:genid54 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 # https://w3id.org/AgoraOWL/profileCRS
 <https://w3id.org/AgoraOWL/profileCRS> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
 <https://w3id.org/AgoraOWL/profileCRS> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://w3id.org/AgoraOWL/profileCRS> <http://purl.org/dc/terms/isReplacedBy> <https://w3id.org/AgoraOWL/hasCRS> .
+<https://w3id.org/AgoraOWL/profileCRS> <http://www.w3.org/2000/01/rdf-schema#comment> "DEPRECATED: use :hasCRS, which points to a SKOS concept of the coordinate reference system instead of a free string."@en .
+<https://w3id.org/AgoraOWL/profileCRS> <http://www.w3.org/2000/01/rdf-schema#comment> "OBSOLETO: use :hasCRS, que apunta a un concepto SKOS del sistema de referencia de coordenadas en lugar de una cadena libre."@es .
 <https://w3id.org/AgoraOWL/profileCRS> <http://www.w3.org/2000/01/rdf-schema#label> "CRS de perfil"@es .
 <https://w3id.org/AgoraOWL/profileCRS> <http://www.w3.org/2000/01/rdf-schema#label> "profile CRS"@en .
 <https://w3id.org/AgoraOWL/profileCRS> <http://www.w3.org/2002/07/owl#deprecated> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
@@ -1387,6 +1445,8 @@ _:genid54 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 # https://w3id.org/AgoraOWL/profileSpatialResolution
 <https://w3id.org/AgoraOWL/profileSpatialResolution> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
 <https://w3id.org/AgoraOWL/profileSpatialResolution> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://w3id.org/AgoraOWL/profileSpatialResolution> <http://purl.org/dc/terms/isReplacedBy> <http://www.w3.org/ns/dcat#spatialResolutionInDegrees> .
+<https://w3id.org/AgoraOWL/profileSpatialResolution> <http://purl.org/dc/terms/isReplacedBy> <http://www.w3.org/ns/dcat#spatialResolutionInMeters> .
 <https://w3id.org/AgoraOWL/profileSpatialResolution> <http://www.w3.org/2000/01/rdf-schema#comment> "Deprecated. Use dcat:spatialResolutionInMeters or dcat:spatialResolutionInDegrees."@en .
 <https://w3id.org/AgoraOWL/profileSpatialResolution> <http://www.w3.org/2000/01/rdf-schema#comment> "Obsoleto. Use dcat:spatialResolutionInMeters o dcat:spatialResolutionInDegrees."@es .
 <https://w3id.org/AgoraOWL/profileSpatialResolution> <http://www.w3.org/2000/01/rdf-schema#label> "profile spatial resolution"@en .
@@ -1396,6 +1456,7 @@ _:genid54 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 # https://w3id.org/AgoraOWL/profileTemporalResolution
 <https://w3id.org/AgoraOWL/profileTemporalResolution> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
 <https://w3id.org/AgoraOWL/profileTemporalResolution> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#duration> .
+<https://w3id.org/AgoraOWL/profileTemporalResolution> <http://purl.org/dc/terms/isReplacedBy> <http://www.w3.org/ns/dcat#temporalResolution> .
 <https://w3id.org/AgoraOWL/profileTemporalResolution> <http://www.w3.org/2000/01/rdf-schema#comment> "Deprecated. Use dcat:temporalResolution for temporal resolution of datasets/profiles."@en .
 <https://w3id.org/AgoraOWL/profileTemporalResolution> <http://www.w3.org/2000/01/rdf-schema#comment> "Obsoleto. Use dcat:temporalResolution para la resolución temporal de conjuntos de datos/perfiles."@es .
 <https://w3id.org/AgoraOWL/profileTemporalResolution> <http://www.w3.org/2000/01/rdf-schema#label> "profile temporal resolution"@en .
@@ -1441,15 +1502,15 @@ _:genid54 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 # 
 # https://w3id.org/AgoraOWL/reportDate
 <https://w3id.org/AgoraOWL/reportDate> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
-<https://w3id.org/AgoraOWL/reportDate> <http://www.w3.org/2000/01/rdf-schema#domain> _:genid57 .
-_:genid57 <http://www.w3.org/2002/07/owl#unionOf> _:genid59 .
-_:genid59 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid58 .
-_:genid58 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
-_:genid58 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/QualityReport> .
-_:genid58 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid59 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/CertificationReport> .
-_:genid59 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid57 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/AgoraOWL/reportDate> <http://www.w3.org/2000/01/rdf-schema#domain> _:genid70 .
+_:genid70 <http://www.w3.org/2002/07/owl#unionOf> _:genid72 .
+_:genid72 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid71 .
+_:genid71 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:genid71 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/QualityReport> .
+_:genid71 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid72 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/CertificationReport> .
+_:genid72 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid70 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://w3id.org/AgoraOWL/reportDate> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#dateTime> .
 <https://w3id.org/AgoraOWL/reportDate> <http://www.w3.org/2000/01/rdf-schema#comment> "La fecha en que se emitió el informe."@es .
 <https://w3id.org/AgoraOWL/reportDate> <http://www.w3.org/2000/01/rdf-schema#comment> "The date when the report was issued."@en .
@@ -1478,6 +1539,9 @@ _:genid57 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 <https://w3id.org/AgoraOWL/spatialGranularity> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
 <https://w3id.org/AgoraOWL/spatialGranularity> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/idsa/core/Resource> .
 <https://w3id.org/AgoraOWL/spatialGranularity> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://w3id.org/AgoraOWL/spatialGranularity> <http://purl.org/dc/terms/isReplacedBy> <https://w3id.org/AgoraOWL/spatialGranularityConcept> .
+<https://w3id.org/AgoraOWL/spatialGranularity> <http://www.w3.org/2000/01/rdf-schema#comment> "DEPRECATED: use :spatialGranularityConcept, which points to a SKOS concept (e.g. a NUTS level) instead of a free string."@en .
+<https://w3id.org/AgoraOWL/spatialGranularity> <http://www.w3.org/2000/01/rdf-schema#comment> "OBSOLETO: use :spatialGranularityConcept, que apunta a un concepto SKOS (p. ej. un nivel NUTS) en lugar de una cadena libre."@es .
 <https://w3id.org/AgoraOWL/spatialGranularity> <http://www.w3.org/2000/01/rdf-schema#label> "granularidad espacial"@es .
 <https://w3id.org/AgoraOWL/spatialGranularity> <http://www.w3.org/2000/01/rdf-schema#label> "spatial granularity"@en .
 <https://w3id.org/AgoraOWL/spatialGranularity> <http://www.w3.org/2002/07/owl#deprecated> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
@@ -1593,8 +1657,10 @@ _:genid57 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 <http://purl.org/dc/terms/RightsStatement> <http://www.w3.org/2000/01/rdf-schema#label> "Declaración de Derechos"@es .
 <http://purl.org/dc/terms/RightsStatement> <http://www.w3.org/2000/01/rdf-schema#label> "Rights Statement"@en .
 # 
-# http://qudt.org/vocab/unit/Unit
-<http://qudt.org/vocab/unit/Unit> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# http://qudt.org/schema/qudt/Unit
+<http://qudt.org/schema/qudt/Unit> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://qudt.org/schema/qudt/Unit> <http://www.w3.org/2000/01/rdf-schema#comment> "La clase QUDT de unidades de medida. Las IRIs de las unidades están en el vocabulario de unidades (http://qudt.org/vocab/unit/, prefijo unit:), p. ej. unit:DEG_C; la clase está en el esquema QUDT (http://qudt.org/schema/qudt/)."@es .
+<http://qudt.org/schema/qudt/Unit> <http://www.w3.org/2000/01/rdf-schema#comment> "The QUDT class of units of measure. Unit IRIs live in the unit vocabulary (http://qudt.org/vocab/unit/, prefix unit:), e.g. unit:DEG_C; the class lives in the QUDT schema (http://qudt.org/schema/qudt/)."@en .
 # 
 # http://www.e-lico.eu/ontologies/dmo/DMOP/DMOP.owl#Parameter
 <http://www.e-lico.eu/ontologies/dmo/DMOP/DMOP.owl#Parameter> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
@@ -1640,18 +1706,18 @@ _:genid57 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 # http://www.w3.org/ns/dcat#Dataset
 <http://www.w3.org/ns/dcat#Dataset> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <http://www.w3.org/ns/dcat#Dataset> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/dcat#Resource> .
-<http://www.w3.org/ns/dcat#Dataset> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid60 .
-_:genid60 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://www.w3.org/2001/XMLSchema#decimal> .
-_:genid60 <http://www.w3.org/2002/07/owl#onProperty> <http://www.w3.org/ns/dcat#spatialResolutionInDegrees> .
-_:genid60 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://www.w3.org/ns/dcat#Dataset> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid61 .
-_:genid61 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://www.w3.org/2001/XMLSchema#decimal> .
-_:genid61 <http://www.w3.org/2002/07/owl#onProperty> <http://www.w3.org/ns/dcat#spatialResolutionInMeters> .
-_:genid61 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://www.w3.org/ns/dcat#Dataset> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid62 .
-_:genid62 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://www.w3.org/2001/XMLSchema#duration> .
-_:genid62 <http://www.w3.org/2002/07/owl#onProperty> <http://www.w3.org/ns/dcat#temporalResolution> .
-_:genid62 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://www.w3.org/ns/dcat#Dataset> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid73 .
+_:genid73 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://www.w3.org/2001/XMLSchema#decimal> .
+_:genid73 <http://www.w3.org/2002/07/owl#onProperty> <http://www.w3.org/ns/dcat#spatialResolutionInDegrees> .
+_:genid73 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://www.w3.org/ns/dcat#Dataset> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid74 .
+_:genid74 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://www.w3.org/2001/XMLSchema#decimal> .
+_:genid74 <http://www.w3.org/2002/07/owl#onProperty> <http://www.w3.org/ns/dcat#spatialResolutionInMeters> .
+_:genid74 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://www.w3.org/ns/dcat#Dataset> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid75 .
+_:genid75 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://www.w3.org/2001/XMLSchema#duration> .
+_:genid75 <http://www.w3.org/2002/07/owl#onProperty> <http://www.w3.org/ns/dcat#temporalResolution> .
+_:genid75 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 # 
 # http://www.w3.org/ns/dcat#DatasetSeries
 <http://www.w3.org/ns/dcat#DatasetSeries> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
@@ -1663,30 +1729,30 @@ _:genid62 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 # 
 # http://www.w3.org/ns/dcat#Distribution
 <http://www.w3.org/ns/dcat#Distribution> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<http://www.w3.org/ns/dcat#Distribution> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid63 .
-_:genid63 <http://www.w3.org/2002/07/owl#allValuesFrom> <https://w3id.org/BIGOWLData/Data> .
-_:genid63 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/AgoraOWL/declaresDataClass> .
-_:genid63 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://www.w3.org/ns/dcat#Distribution> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid64 .
-_:genid64 <http://www.w3.org/2002/07/owl#allValuesFrom> <https://w3id.org/AgoraOWL/Metric> .
-_:genid64 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/AgoraOWL/hasMetric> .
-_:genid64 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://www.w3.org/ns/dcat#Distribution> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid65 .
-_:genid65 <http://www.w3.org/2002/07/owl#minCardinality> "0"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid65 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/AgoraOWL/hasFieldMapping> .
-_:genid65 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://www.w3.org/ns/dcat#Distribution> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid66 .
-_:genid66 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://www.w3.org/2001/XMLSchema#decimal> .
-_:genid66 <http://www.w3.org/2002/07/owl#onProperty> <http://www.w3.org/ns/dcat#spatialResolutionInDegrees> .
-_:genid66 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://www.w3.org/ns/dcat#Distribution> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid67 .
-_:genid67 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://www.w3.org/2001/XMLSchema#decimal> .
-_:genid67 <http://www.w3.org/2002/07/owl#onProperty> <http://www.w3.org/ns/dcat#spatialResolutionInMeters> .
-_:genid67 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://www.w3.org/ns/dcat#Distribution> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid68 .
-_:genid68 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://www.w3.org/2001/XMLSchema#duration> .
-_:genid68 <http://www.w3.org/2002/07/owl#onProperty> <http://www.w3.org/ns/dcat#temporalResolution> .
-_:genid68 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://www.w3.org/ns/dcat#Distribution> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid76 .
+_:genid76 <http://www.w3.org/2002/07/owl#allValuesFrom> <https://w3id.org/BIGOWLData/Data> .
+_:genid76 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/AgoraOWL/declaresDataClass> .
+_:genid76 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://www.w3.org/ns/dcat#Distribution> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid77 .
+_:genid77 <http://www.w3.org/2002/07/owl#allValuesFrom> <https://w3id.org/AgoraOWL/Metric> .
+_:genid77 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/AgoraOWL/hasMetric> .
+_:genid77 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://www.w3.org/ns/dcat#Distribution> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid78 .
+_:genid78 <http://www.w3.org/2002/07/owl#minCardinality> "0"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid78 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/AgoraOWL/hasFieldMapping> .
+_:genid78 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://www.w3.org/ns/dcat#Distribution> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid79 .
+_:genid79 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://www.w3.org/2001/XMLSchema#decimal> .
+_:genid79 <http://www.w3.org/2002/07/owl#onProperty> <http://www.w3.org/ns/dcat#spatialResolutionInDegrees> .
+_:genid79 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://www.w3.org/ns/dcat#Distribution> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid80 .
+_:genid80 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://www.w3.org/2001/XMLSchema#decimal> .
+_:genid80 <http://www.w3.org/2002/07/owl#onProperty> <http://www.w3.org/ns/dcat#spatialResolutionInMeters> .
+_:genid80 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://www.w3.org/ns/dcat#Distribution> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid81 .
+_:genid81 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://www.w3.org/2001/XMLSchema#duration> .
+_:genid81 <http://www.w3.org/2002/07/owl#onProperty> <http://www.w3.org/ns/dcat#temporalResolution> .
+_:genid81 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 # 
 # http://www.w3.org/ns/dcat#Resource
 <http://www.w3.org/ns/dcat#Resource> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
@@ -1793,13 +1859,17 @@ _:genid68 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 # 
 # https://w3id.org/AgoraOWL/ConstraintOperator
 <https://w3id.org/AgoraOWL/ConstraintOperator> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/AgoraOWL/ConstraintOperator> <http://www.w3.org/2000/01/rdf-schema#comment> "Comparison operator of a DataConstraint threshold (:constraintOperator): Equal, GreaterOrEqual, GreaterThan, LessOrEqual, LessThan."@en .
+<https://w3id.org/AgoraOWL/ConstraintOperator> <http://www.w3.org/2000/01/rdf-schema#comment> "Operador de comparación del umbral de una DataConstraint (:constraintOperator): Equal, GreaterOrEqual, GreaterThan, LessOrEqual, LessThan."@es .
+<https://w3id.org/AgoraOWL/ConstraintOperator> <http://www.w3.org/2000/01/rdf-schema#label> "Constraint Operator"@en .
+<https://w3id.org/AgoraOWL/ConstraintOperator> <http://www.w3.org/2000/01/rdf-schema#label> "Operador de Restricción"@es .
 # 
 # https://w3id.org/AgoraOWL/DataApp
 <https://w3id.org/AgoraOWL/DataApp> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/AgoraOWL/DataApp> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/idsa/core/AppResource> .
 <https://w3id.org/AgoraOWL/DataApp> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/idsa/core/DataApp> .
-<https://w3id.org/AgoraOWL/DataApp> <http://www.w3.org/2002/07/owl#disjointWith> <https://w3id.org/AgoraOWL/DataAsset> .
-<https://w3id.org/AgoraOWL/DataApp> <http://www.w3.org/2000/01/rdf-schema#comment> "Especialización de ids:DataApp para AgoraOWL. Permite la declaración de requisitos de entrada (hasInputProfile), perfiles de salida (hasOutputProfile) y métricas de rendimiento (hasPerformanceMetric)."@es .
-<https://w3id.org/AgoraOWL/DataApp> <http://www.w3.org/2000/01/rdf-schema#comment> "Specialization of ids:DataApp for AgoraOWL. Enables declaration of input requirements (hasInputProfile), output profiles (hasOutputProfile), and performance metrics (hasPerformanceMetric)."@en .
+<https://w3id.org/AgoraOWL/DataApp> <http://www.w3.org/2000/01/rdf-schema#comment> "Especialización de ids:DataApp para AgoraOWL. Permite la declaración de requisitos de entrada (hasInputProfile), perfiles de salida (hasOutputProfile) y métricas de rendimiento (hasPerformanceMetric). Una DataApp publicada en un espacio de datos es también el recurso de catálogo que la ofrece, ids:AppResource (subclase de ids:Resource en el IDS Information Model), y en un catálogo DSP todo recurso ofrecido, apps incluidas, es un dcat:Dataset."@es .
+<https://w3id.org/AgoraOWL/DataApp> <http://www.w3.org/2000/01/rdf-schema#comment> "Specialization of ids:DataApp for AgoraOWL. Enables declaration of input requirements (hasInputProfile), output profiles (hasOutputProfile), and performance metrics (hasPerformanceMetric). A DataApp published in a data space is also the catalogue resource that offers it, ids:AppResource (a sub-class of ids:Resource in the IDS Information Model), and in a DSP catalogue every offered resource, apps included, is a dcat:Dataset."@en .
 <https://w3id.org/AgoraOWL/DataApp> <http://www.w3.org/2000/01/rdf-schema#label> "Aplicación de Datos"@es .
 <https://w3id.org/AgoraOWL/DataApp> <http://www.w3.org/2000/01/rdf-schema#label> "Data App"@en .
 # 
@@ -1813,29 +1883,29 @@ _:genid68 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 # 
 # https://w3id.org/AgoraOWL/DataConstraint
 <https://w3id.org/AgoraOWL/DataConstraint> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<https://w3id.org/AgoraOWL/DataConstraint> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid69 .
-_:genid69 <http://www.w3.org/2002/07/owl#onClass> <https://w3id.org/AgoraOWL/MetricType> .
-_:genid69 <http://www.w3.org/2002/07/owl#maxQualifiedCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid69 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/AgoraOWL/constraintMetricType> .
-_:genid69 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<https://w3id.org/AgoraOWL/DataConstraint> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid70 .
-_:genid70 <http://www.w3.org/2002/07/owl#onClass> <https://w3id.org/AgoraOWL/ConstraintOperator> .
-_:genid70 <http://www.w3.org/2002/07/owl#maxQualifiedCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid70 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/AgoraOWL/constraintOperator> .
-_:genid70 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<https://w3id.org/AgoraOWL/DataConstraint> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid71 .
-_:genid71 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid71 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/AgoraOWL/constraintValue> .
-_:genid71 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<https://w3id.org/AgoraOWL/DataConstraint> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid82 .
+_:genid82 <http://www.w3.org/2002/07/owl#onClass> <https://w3id.org/AgoraOWL/MetricType> .
+_:genid82 <http://www.w3.org/2002/07/owl#maxQualifiedCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid82 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/AgoraOWL/constraintMetricType> .
+_:genid82 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<https://w3id.org/AgoraOWL/DataConstraint> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid83 .
+_:genid83 <http://www.w3.org/2002/07/owl#onClass> <https://w3id.org/AgoraOWL/ConstraintOperator> .
+_:genid83 <http://www.w3.org/2002/07/owl#maxQualifiedCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid83 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/AgoraOWL/constraintOperator> .
+_:genid83 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<https://w3id.org/AgoraOWL/DataConstraint> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid84 .
+_:genid84 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid84 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/AgoraOWL/constraintValue> .
+_:genid84 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <https://w3id.org/AgoraOWL/DataConstraint> <http://www.w3.org/2000/01/rdf-schema#comment> "Define una restricción técnica o de calidad opcional para el matchmaking. Un umbral de calidad puede combinar constraintMetricType, constraintOperator y constraintValue; los requisitos de unidad, tipo de dato y métrica de observación pueden usarse de forma independiente."@es .
 <https://w3id.org/AgoraOWL/DataConstraint> <http://www.w3.org/2000/01/rdf-schema#comment> "Defines an optional technical or quality constraint for matchmaking. A quality threshold may combine constraintMetricType, constraintOperator, and constraintValue; unit, data type, and observation metric requirements may be used independently."@en .
 <https://w3id.org/AgoraOWL/DataConstraint> <http://www.w3.org/2000/01/rdf-schema#label> "Data Constraint"@en .
-<https://w3id.org/AgoraOWL/DataConstraint> <http://www.w3.org/2000/01/rdf-schema#label> "Restricción de Calidad"@es .
+<https://w3id.org/AgoraOWL/DataConstraint> <http://www.w3.org/2000/01/rdf-schema#label> "Restricción de Datos"@es .
 # 
 # https://w3id.org/AgoraOWL/DataProfile
 <https://w3id.org/AgoraOWL/DataProfile> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<https://w3id.org/AgoraOWL/DataProfile> <http://www.w3.org/2000/01/rdf-schema#comment> "Superclase para todos los tipos de perfil en AgoraOWL. Un DataProfile agrupa una o más DataSpecifications para representar un conjunto de variables semánticas. Las subclases especializan su rol: InputProfile (variables requeridas por una DataApp) y OutputProfile (variables producidas por una DataApp). Use DataProfile directamente cuando el perfil no tiene restricción direccional (p. ej., para una descripción a nivel de Distribution)."@es .
-<https://w3id.org/AgoraOWL/DataProfile> <http://www.w3.org/2000/01/rdf-schema#comment> "Superclass for all profile types in AgoraOWL. A DataProfile groups one or more DataSpecifications to represent a set of semantic variables. Subclasses specialize its role: InputProfile (variables required by a DataApp) and OutputProfile (variables produced by a DataApp). Use DataProfile directly when the profile has no directional constraint (e.g., for a Distribution-level description)."@en .
+<https://w3id.org/AgoraOWL/DataProfile> <http://www.w3.org/2000/01/rdf-schema#comment> "Superclase para todos los tipos de perfil en AgoraOWL. Un DataProfile agrupa una o más DataSpecifications para representar un conjunto de variables semánticas. Las subclases especializan su rol: InputProfile (variables requeridas por una DataApp) y OutputProfile (variables producidas por una DataApp). Los activos de datos se describen campo a campo con :hasFieldMapping (la propiedad :hasProfile a nivel de activo está obsoleta desde 1.4.0)."@es .
+<https://w3id.org/AgoraOWL/DataProfile> <http://www.w3.org/2000/01/rdf-schema#comment> "Superclass for all profile types in AgoraOWL. A DataProfile groups one or more DataSpecifications to represent a set of semantic variables. Subclasses specialize its role: InputProfile (variables required by a DataApp) and OutputProfile (variables produced by a DataApp). Data assets are described field by field with :hasFieldMapping instead (the asset-level :hasProfile is deprecated since 1.4.0)."@en .
 <https://w3id.org/AgoraOWL/DataProfile> <http://www.w3.org/2000/01/rdf-schema#label> "Data Profile"@en .
 <https://w3id.org/AgoraOWL/DataProfile> <http://www.w3.org/2000/01/rdf-schema#label> "Perfil de Datos"@es .
 # 
@@ -1849,18 +1919,25 @@ _:genid71 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 # 
 # https://w3id.org/AgoraOWL/DataSpecification
 <https://w3id.org/AgoraOWL/DataSpecification> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<https://w3id.org/AgoraOWL/DataSpecification> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid72 .
-_:genid72 <http://www.w3.org/2002/07/owl#onClass> <https://w3id.org/AgoraOWL/FeatureOfInterest> .
-_:genid72 <http://www.w3.org/2002/07/owl#qualifiedCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid72 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/AgoraOWL/hasFeatureOfInterest> .
-_:genid72 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<https://w3id.org/AgoraOWL/DataSpecification> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid73 .
-_:genid73 <http://www.w3.org/2002/07/owl#onClass> <https://w3id.org/AgoraOWL/ObservableProperty> .
-_:genid73 <http://www.w3.org/2002/07/owl#qualifiedCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid73 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/AgoraOWL/hasObservableProperty> .
-_:genid73 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<https://w3id.org/AgoraOWL/DataSpecification> <http://www.w3.org/2000/01/rdf-schema#comment> "Atomic and reusable semantic unit that describes WHAT is being observed (Feature of Interest) and WHICH property is measured (Observable Property).\n    \nDataSpecifications are schema-agnostic. They do not contain mapping information (mapsField), units, or technical distribution details (resolutions, CRS), which belong to Distribution, FieldMapping, or explicit constraints."@en .
-<https://w3id.org/AgoraOWL/DataSpecification> <http://www.w3.org/2000/01/rdf-schema#comment> "Unidad semántica atómica y reutilizable que describe QUÉ se está observando (Feature of Interest) y QUÉ propiedad se mide (Observable Property).\n    \nLos DataSpecifications son ahora independientes del esquema. Ya no contienen información de mapeo (mapsField) ni detalles técnicos de la distribución (resoluciones, CRS), los cuales se han movido a Distribution o FieldMapping."@es .
+<https://w3id.org/AgoraOWL/DataSpecification> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid85 .
+_:genid85 <http://www.w3.org/2002/07/owl#onClass> <https://w3id.org/AgoraOWL/FeatureOfInterest> .
+_:genid85 <http://www.w3.org/2002/07/owl#qualifiedCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid85 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/AgoraOWL/hasFeatureOfInterest> .
+_:genid85 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<https://w3id.org/AgoraOWL/DataSpecification> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid86 .
+_:genid86 <http://www.w3.org/2002/07/owl#onClass> <https://w3id.org/AgoraOWL/ObservableProperty> .
+_:genid86 <http://www.w3.org/2002/07/owl#qualifiedCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid86 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/AgoraOWL/hasObservableProperty> .
+_:genid86 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<https://w3id.org/AgoraOWL/DataSpecification> <http://www.w3.org/2002/07/owl#hasKey> _:genid88 .
+_:genid88 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid87 .
+_:genid87 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:genid87 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/hasObservableProperty> .
+_:genid87 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid88 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/hasFeatureOfInterest> .
+_:genid88 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+<https://w3id.org/AgoraOWL/DataSpecification> <http://www.w3.org/2000/01/rdf-schema#comment> "Atomic and reusable semantic unit that describes WHAT is being observed (Feature of Interest) and WHICH property is measured (Observable Property).\n    \nDataSpecifications are schema-agnostic. They do not contain mapping information (mapsField), units, or technical distribution details (resolutions, CRS), which belong to Distribution, FieldMapping, or explicit constraints.\n\nIdentity (1.4.0): a DataSpecification is identified by its pair (Feature of Interest, Observable Property), declared with owl:hasKey. \"Apple + Size\" is one specification however many datasets or apps use it, and the unit (mm, cm) stays in each FieldMapping or constraint, so the same specification matches both. Publishers SHOULD reuse an existing specification IRI for the pair (from a shared library) and, when there is none, MAY mint the deterministic IRI urn:agoraowl:spec:<hex SHA-256 of the UTF-8 string \"<FOI IRI>\n<OP IRI>\">, so that independent connectors produce the same IRI for the same pair."@en .
+<https://w3id.org/AgoraOWL/DataSpecification> <http://www.w3.org/2000/01/rdf-schema#comment> "Unidad semántica atómica y reutilizable que describe QUÉ se está observando (Feature of Interest) y QUÉ propiedad se mide (Observable Property).\n    \nLos DataSpecifications son ahora independientes del esquema. Ya no contienen información de mapeo (mapsField) ni detalles técnicos de la distribución (resoluciones, CRS), los cuales se han movido a Distribution o FieldMapping.\n\nIdentidad (1.4.0): una DataSpecification se identifica por su par (Feature of Interest, Observable Property), declarado con owl:hasKey. \"Manzana + Tamaño\" es una única especificación la usen cuantos datasets o apps la usen, y la unidad (mm, cm) queda en cada FieldMapping o restricción, de modo que la misma especificación casa con ambos. Los publicadores DEBERÍAN reutilizar la IRI de especificación existente para el par (de una biblioteca compartida) y, si no la hay, PUEDEN acuñar la IRI determinista urn:agoraowl:spec:<SHA-256 en hexadecimal de la cadena UTF-8 \"<IRI del FOI>\n<IRI de la OP>\">, para que conectores independientes obtengan la misma IRI para el mismo par."@es .
 <https://w3id.org/AgoraOWL/DataSpecification> <http://www.w3.org/2000/01/rdf-schema#label> "Data Specification"@en .
 <https://w3id.org/AgoraOWL/DataSpecification> <http://www.w3.org/2000/01/rdf-schema#label> "Especificación de Datos"@es .
 # 
@@ -1874,37 +1951,37 @@ _:genid73 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 # 
 # https://w3id.org/AgoraOWL/FieldMapping
 <https://w3id.org/AgoraOWL/FieldMapping> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<https://w3id.org/AgoraOWL/FieldMapping> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid74 .
-_:genid74 <http://www.w3.org/2002/07/owl#allValuesFrom> <https://w3id.org/AgoraOWL/Metric> .
-_:genid74 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/AgoraOWL/hasMetric> .
-_:genid74 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<https://w3id.org/AgoraOWL/FieldMapping> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid75 .
-_:genid75 <http://www.w3.org/2002/07/owl#onClass> <https://w3id.org/AgoraOWL/DataSpecification> .
-_:genid75 <http://www.w3.org/2002/07/owl#qualifiedCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid75 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/AgoraOWL/mapsToSpecification> .
-_:genid75 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<https://w3id.org/AgoraOWL/FieldMapping> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid76 .
-_:genid76 <http://www.w3.org/2002/07/owl#onDataRange> <http://www.w3.org/2001/XMLSchema#string> .
-_:genid76 <http://www.w3.org/2002/07/owl#qualifiedCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid76 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/AgoraOWL/mapsField> .
-_:genid76 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<https://w3id.org/AgoraOWL/FieldMapping> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid89 .
+_:genid89 <http://www.w3.org/2002/07/owl#allValuesFrom> <https://w3id.org/AgoraOWL/Metric> .
+_:genid89 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/AgoraOWL/hasMetric> .
+_:genid89 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<https://w3id.org/AgoraOWL/FieldMapping> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid90 .
+_:genid90 <http://www.w3.org/2002/07/owl#onClass> <https://w3id.org/AgoraOWL/DataSpecification> .
+_:genid90 <http://www.w3.org/2002/07/owl#qualifiedCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid90 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/AgoraOWL/mapsToSpecification> .
+_:genid90 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<https://w3id.org/AgoraOWL/FieldMapping> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid91 .
+_:genid91 <http://www.w3.org/2002/07/owl#onDataRange> <http://www.w3.org/2001/XMLSchema#string> .
+_:genid91 <http://www.w3.org/2002/07/owl#qualifiedCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid91 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/AgoraOWL/mapsField> .
+_:genid91 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <https://w3id.org/AgoraOWL/FieldMapping> <http://www.w3.org/2000/01/rdf-schema#comment> "La clase 'puente' que instancia un DataSpecification reutilizable para un campo específico en una distribución. Mapea el concepto semántico a un identificador físico (mapsField) y proporciona métricas de calidad específicas del campo."@es .
 <https://w3id.org/AgoraOWL/FieldMapping> <http://www.w3.org/2000/01/rdf-schema#comment> "The 'bridge' class that instantiates a reusable DataSpecification for a specific field in a distribution. It maps the semantic concept to a physical identifier (mapsField) and carries field-level technical details such as unit, data type, observation metric, and quality metrics."@en .
 <https://w3id.org/AgoraOWL/FieldMapping> <http://www.w3.org/2000/01/rdf-schema#label> "Field Mapping"@en .
-<https://w3id.org/AgoraOWL/FieldMapping> <http://www.w3.org/2000/01/rdf-schema#label> "Vínculo de Perfil"@es .
+<https://w3id.org/AgoraOWL/FieldMapping> <http://www.w3.org/2000/01/rdf-schema#label> "Mapeo de Campo"@es .
 # 
 # https://w3id.org/AgoraOWL/InputProfile
 <https://w3id.org/AgoraOWL/InputProfile> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://w3id.org/AgoraOWL/InputProfile> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/AgoraOWL/DataProfile> .
-<https://w3id.org/AgoraOWL/InputProfile> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid77 .
-_:genid77 <http://www.w3.org/2002/07/owl#allValuesFrom> <https://w3id.org/AgoraOWL/DataConstraint> .
-_:genid77 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/AgoraOWL/hasConstraint> .
-_:genid77 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<https://w3id.org/AgoraOWL/InputProfile> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid78 .
-_:genid78 <http://www.w3.org/2002/07/owl#onClass> <https://w3id.org/AgoraOWL/DataSpecification> .
-_:genid78 <http://www.w3.org/2002/07/owl#minQualifiedCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid78 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/AgoraOWL/hasDataSpecification> .
-_:genid78 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<https://w3id.org/AgoraOWL/InputProfile> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid92 .
+_:genid92 <http://www.w3.org/2002/07/owl#allValuesFrom> <https://w3id.org/AgoraOWL/DataConstraint> .
+_:genid92 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/AgoraOWL/hasConstraint> .
+_:genid92 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<https://w3id.org/AgoraOWL/InputProfile> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid93 .
+_:genid93 <http://www.w3.org/2002/07/owl#onClass> <https://w3id.org/AgoraOWL/DataSpecification> .
+_:genid93 <http://www.w3.org/2002/07/owl#minQualifiedCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid93 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/AgoraOWL/hasDataSpecification> .
+_:genid93 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <https://w3id.org/AgoraOWL/InputProfile> <http://www.w3.org/2002/07/owl#disjointWith> <https://w3id.org/AgoraOWL/OutputProfile> .
 <https://w3id.org/AgoraOWL/InputProfile> <http://www.w3.org/2000/01/rdf-schema#comment> "Subclase de DataProfile. Define un requisito estructurado para un puerto de entrada de DataApp, especificando exactamente qué DataSpecification se necesita y qué umbrales de calidad deben cumplirse mediante DataConstraints."@es .
 <https://w3id.org/AgoraOWL/InputProfile> <http://www.w3.org/2000/01/rdf-schema#comment> "Subclass of DataProfile. Defines a structured requirement for a DataApp input port, specifying exactly which DataSpecification is needed and what quality thresholds must be met via DataConstraints."@en .
@@ -1914,15 +1991,15 @@ _:genid78 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 # https://w3id.org/AgoraOWL/Metric
 <https://w3id.org/AgoraOWL/Metric> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://w3id.org/AgoraOWL/Metric> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/dqv#QualityMeasurement> .
-<https://w3id.org/AgoraOWL/Metric> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid79 .
-_:genid79 <http://www.w3.org/2002/07/owl#onDataRange> <http://www.w3.org/2001/XMLSchema#string> .
-_:genid79 <http://www.w3.org/2002/07/owl#qualifiedCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid79 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/AgoraOWL/metricName> .
-_:genid79 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<https://w3id.org/AgoraOWL/Metric> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid80 .
-_:genid80 <http://www.w3.org/2002/07/owl#cardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid80 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/AgoraOWL/metricValue> .
-_:genid80 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<https://w3id.org/AgoraOWL/Metric> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid94 .
+_:genid94 <http://www.w3.org/2002/07/owl#cardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid94 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/AgoraOWL/metricValue> .
+_:genid94 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<https://w3id.org/AgoraOWL/Metric> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid95 .
+_:genid95 <http://www.w3.org/2002/07/owl#onDataRange> <http://www.w3.org/2001/XMLSchema#string> .
+_:genid95 <http://www.w3.org/2002/07/owl#maxQualifiedCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid95 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/AgoraOWL/metricName> .
+_:genid95 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <https://w3id.org/AgoraOWL/Metric> <http://www.w3.org/2000/01/rdf-schema#comment> "A class representing a single, measurable characteristic (measurement) of an asset or profile. Aligned with dqv:QualityMeasurement. Use :metricType to link to the standardized metric definition (dqv:Metric)."@en .
 <https://w3id.org/AgoraOWL/Metric> <http://www.w3.org/2000/01/rdf-schema#comment> "Una clase que representa una característica única y medible (medición) de un activo o perfil. Alineada con dqv:QualityMeasurement. Use :metricType para vincular a la definición de métrica estandarizada (dqv:Metric)."@es .
 <https://w3id.org/AgoraOWL/Metric> <http://www.w3.org/2000/01/rdf-schema#label> "Metric (Measurement)"@en .
@@ -1954,11 +2031,11 @@ _:genid80 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 # https://w3id.org/AgoraOWL/OutputProfile
 <https://w3id.org/AgoraOWL/OutputProfile> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://w3id.org/AgoraOWL/OutputProfile> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/AgoraOWL/DataProfile> .
-<https://w3id.org/AgoraOWL/OutputProfile> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid81 .
-_:genid81 <http://www.w3.org/2002/07/owl#onClass> <https://w3id.org/AgoraOWL/DataSpecification> .
-_:genid81 <http://www.w3.org/2002/07/owl#minQualifiedCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid81 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/AgoraOWL/hasDataSpecification> .
-_:genid81 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<https://w3id.org/AgoraOWL/OutputProfile> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid96 .
+_:genid96 <http://www.w3.org/2002/07/owl#onClass> <https://w3id.org/AgoraOWL/DataSpecification> .
+_:genid96 <http://www.w3.org/2002/07/owl#minQualifiedCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid96 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/AgoraOWL/hasDataSpecification> .
+_:genid96 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <https://w3id.org/AgoraOWL/OutputProfile> <http://www.w3.org/2000/01/rdf-schema#comment> "Subclase de DataProfile. Define una declaración estructurada para un puerto de salida de DataApp, especificando exactamente qué DataSpecifications produce."@es .
 <https://w3id.org/AgoraOWL/OutputProfile> <http://www.w3.org/2000/01/rdf-schema#comment> "Subclass of DataProfile. Defines a structured declaration for a DataApp output port, specifying exactly which DataSpecifications it produces."@en .
 <https://w3id.org/AgoraOWL/OutputProfile> <http://www.w3.org/2000/01/rdf-schema#label> "Output Profile"@en .
@@ -2018,7 +2095,7 @@ _:genid81 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 <https://w3id.org/AgoraOWL/VerifiableDataSpecification> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/AgoraOWL/DataSpecification> .
 <https://w3id.org/AgoraOWL/VerifiableDataSpecification> <http://www.w3.org/2000/01/rdf-schema#comment> "A DataSpecification that is intended to be cryptographically verified. It should be linked to a Verifiable Credential using :hasCredential. This enables trusted quality assertions in data spaces by separating the profile metadata from its cryptographic proof."@en .
 <https://w3id.org/AgoraOWL/VerifiableDataSpecification> <http://www.w3.org/2000/01/rdf-schema#comment> "Un DataSpecification destinado a ser verificado criptográficamente. Debe vincularse a una Credencial Verificable usando :hasCredential. Esto permite aserciones de calidad confiables en espacios de datos separando los metadatos del perfil de su prueba criptográfica."@es .
-<https://w3id.org/AgoraOWL/VerifiableDataSpecification> <http://www.w3.org/2000/01/rdf-schema#label> "Perfil de Datos Verificable"@es .
+<https://w3id.org/AgoraOWL/VerifiableDataSpecification> <http://www.w3.org/2000/01/rdf-schema#label> "Especificación de Datos Verificable"@es .
 <https://w3id.org/AgoraOWL/VerifiableDataSpecification> <http://www.w3.org/2000/01/rdf-schema#label> "Verifiable Data Specification"@en .
 # 
 # https://w3id.org/AgoraOWL/VisualizationApp
@@ -2146,7 +2223,7 @@ _:genid81 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 # http://datos.gob.es/recurso/sector-publico/org/Organismo/U01100001
 <http://datos.gob.es/recurso/sector-publico/org/Organismo/U01100001> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
 <http://datos.gob.es/recurso/sector-publico/org/Organismo/U01100001> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://xmlns.com/foaf/0.1/Agent> .
-<http://datos.gob.es/recurso/sector-publico/org/Organismo/U01100001> <http://purl.org/dc/terms/type> <http://purl.org/adms/publishertype/AcademicInstitution> .
+<http://datos.gob.es/recurso/sector-publico/org/Organismo/U01100001> <http://purl.org/dc/terms/type> <http://purl.org/adms/publishertype/Academia-ScientificOrganisation> .
 <http://datos.gob.es/recurso/sector-publico/org/Organismo/U01100001> <http://purl.org/dc/terms/identifier> "U01100001" .
 <http://datos.gob.es/recurso/sector-publico/org/Organismo/U01100001> <http://purl.org/dc/terms/title> "Universidad de Málaga - Grupo de Investigación Khaos"@es .
 <http://datos.gob.es/recurso/sector-publico/org/Organismo/U01100001> <http://purl.org/dc/terms/title> "Universidad de Málaga - Khaos Research Group"@en .
@@ -2167,13 +2244,12 @@ _:genid81 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 <http://purl.org/adms/licencetype/Attribution> <http://www.w3.org/2004/02/skos/core#prefLabel> "Atribución"@es .
 <http://purl.org/adms/licencetype/Attribution> <http://www.w3.org/2004/02/skos/core#prefLabel> "Attribution"@en .
 # 
-# http://purl.org/adms/publishertype/AcademicInstitution
-<http://purl.org/adms/publishertype/AcademicInstitution> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
-<http://purl.org/adms/publishertype/AcademicInstitution> <http://www.w3.org/2004/02/skos/core#prefLabel> "Academic Institution"@en .
-<http://purl.org/adms/publishertype/AcademicInstitution> <http://www.w3.org/2004/02/skos/core#prefLabel> "Institución Académica"@es .
-# 
-# http://purl.org/adms/publishertype/PublicBody
-<http://purl.org/adms/publishertype/PublicBody> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+# http://purl.org/adms/publishertype/Academia-ScientificOrganisation
+<http://purl.org/adms/publishertype/Academia-ScientificOrganisation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://purl.org/adms/publishertype/Academia-ScientificOrganisation> <http://www.w3.org/2000/01/rdf-schema#comment> "Valor del vocabulario de tipos de publicador ADMS (http://purl.org/adms/publishertype/1.0) que DCAT-AP usa para universidades y centros de investigación. Hasta 1.3.0 la ontología usaba publishertype:AcademicInstitution, que ese vocabulario no define."@es .
+<http://purl.org/adms/publishertype/Academia-ScientificOrganisation> <http://www.w3.org/2000/01/rdf-schema#comment> "Value of the ADMS publisher-type vocabulary (http://purl.org/adms/publishertype/1.0) used by DCAT-AP for universities and research centres. Up to 1.3.0 the ontology used publishertype:AcademicInstitution, which that vocabulary does not define."@en .
+<http://purl.org/adms/publishertype/Academia-ScientificOrganisation> <http://www.w3.org/2004/02/skos/core#prefLabel> "Academia/Scientific organisation"@en .
+<http://purl.org/adms/publishertype/Academia-ScientificOrganisation> <http://www.w3.org/2004/02/skos/core#prefLabel> "Organización académica o científica"@es .
 # 
 # https://creativecommons.org/licenses/by/4.0/
 <https://creativecommons.org/licenses/by/4.0/> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
@@ -2202,8 +2278,8 @@ _:genid81 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 <https://w3id.org/AgoraOWL/> <http://purl.org/dc/terms/publisher> <https://khaos.uma.es/> .
 <https://w3id.org/AgoraOWL/> <http://www.w3.org/ns/dcat#theme> <http://datos.gob.es/kos/sector-publico/sector/ciencia-tecnologia> .
 <https://w3id.org/AgoraOWL/> <http://www.w3.org/ns/dcat#theme> <http://publications.europa.eu/resource/authority/data-theme/TECH> .
-<https://w3id.org/AgoraOWL/> <http://purl.org/dc/terms/description> "AgoraOWL aims to achieve sectoral semantic interoperability within data spaces by decoupling physical data distributions from their semantic specifications. Version 1.3.0 follows strategic alignment with DCAT-AP-ES, the CRED model, and the IDSA Information Model; it is OWL 2 DL conformant, keeps third-party alignment in a separate opt-in module, and specifies matchmaking precisely enough to be executable. For example, a DataApp requiring 'Soil Moisture' in percentage can automatically discover and consume a Dataset whose distribution (CSV/Parquet) is semantically mapped to that specification through FieldMappings."@en .
-<https://w3id.org/AgoraOWL/> <http://purl.org/dc/terms/description> "El objetivo principal de AgoraOWL es conseguir la interoperabilidad semántica sectorial en los espacios de datos, desacoplando las distribuciones físicas de los activos de sus especificaciones semánticas. La versión 1.3.0 se ha diseñado siguiendo el alineamiento estratégico con DCAT-AP-ES, el modelo CRED y el Information Model de IDSA; es conforme al perfil OWL 2 DL, mantiene el alineamiento con terceros en un módulo opcional y especifica el emparejamiento con precisión suficiente para ser ejecutable. Por ejemplo, una aplicación que requiera 'Humedad del Suelo' en porcentaje puede descubrir y consumir automáticamente un Dataset cuya distribución (CSV/Parquet) esté mapeada semánticamente a dicha especificación mediante FieldMappings."@es .
+<https://w3id.org/AgoraOWL/> <http://purl.org/dc/terms/description> "AgoraOWL aims to achieve sectoral semantic interoperability within data spaces by decoupling physical data distributions from their semantic specifications. Version 1.4.0 follows strategic alignment with DCAT-AP-ES, the CRED model, and the IDSA Information Model; it is OWL 2 DL conformant, keeps third-party alignment in a separate opt-in module, and specifies matchmaking precisely enough to be executable. For example, a DataApp requiring 'Soil Moisture' in percentage can automatically discover and consume a Dataset whose distribution (CSV/Parquet) is semantically mapped to that specification through FieldMappings."@en .
+<https://w3id.org/AgoraOWL/> <http://purl.org/dc/terms/description> "El objetivo principal de AgoraOWL es conseguir la interoperabilidad semántica sectorial en los espacios de datos, desacoplando las distribuciones físicas de los activos de sus especificaciones semánticas. La versión 1.4.0 se ha diseñado siguiendo el alineamiento estratégico con DCAT-AP-ES, el modelo CRED y el Information Model de IDSA; es conforme al perfil OWL 2 DL, mantiene el alineamiento con terceros en un módulo opcional y especifica el emparejamiento con precisión suficiente para ser ejecutable. Por ejemplo, una aplicación que requiera 'Humedad del Suelo' en porcentaje puede descubrir y consumir automáticamente un Dataset cuya distribución (CSV/Parquet) esté mapeada semánticamente a dicha especificación mediante FieldMappings."@es .
 <https://w3id.org/AgoraOWL/> <http://purl.org/dc/terms/title> "AgoraOWL Ontology"@en .
 <https://w3id.org/AgoraOWL/> <http://purl.org/dc/terms/title> "Ontología AgoraOWL"@es .
 # 
@@ -2239,6 +2315,7 @@ _:genid81 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 <https://w3id.org/AgoraOWL/Consistency> <http://www.w3.org/2000/01/rdf-schema#comment> "Grado en que los valores de los datos están libres de contradicciones internas entre registros y campos."@es .
 <https://w3id.org/AgoraOWL/Consistency> <http://www.w3.org/2000/01/rdf-schema#label> "Consistencia"@es .
 <https://w3id.org/AgoraOWL/Consistency> <http://www.w3.org/2000/01/rdf-schema#label> "Consistency"@en .
+<https://w3id.org/AgoraOWL/Consistency> <http://www.w3.org/2004/02/skos/core#inScheme> <https://w3id.org/AgoraOWL/metric-types> .
 <https://w3id.org/AgoraOWL/Consistency> <http://www.w3.org/2004/02/skos/core#prefLabel> "Consistencia"@es .
 <https://w3id.org/AgoraOWL/Consistency> <http://www.w3.org/2004/02/skos/core#prefLabel> "Consistency"@en .
 # 
@@ -2260,6 +2337,7 @@ _:genid81 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 <https://w3id.org/AgoraOWL/Duplication> <http://www.w3.org/2000/01/rdf-schema#comment> "Proportion of records that are duplicates of another record. Lower is better."@en .
 <https://w3id.org/AgoraOWL/Duplication> <http://www.w3.org/2000/01/rdf-schema#label> "Duplication"@en .
 <https://w3id.org/AgoraOWL/Duplication> <http://www.w3.org/2000/01/rdf-schema#label> "Duplicidad"@es .
+<https://w3id.org/AgoraOWL/Duplication> <http://www.w3.org/2004/02/skos/core#inScheme> <https://w3id.org/AgoraOWL/metric-types> .
 <https://w3id.org/AgoraOWL/Duplication> <http://www.w3.org/2004/02/skos/core#prefLabel> "Duplication"@en .
 <https://w3id.org/AgoraOWL/Duplication> <http://www.w3.org/2004/02/skos/core#prefLabel> "Duplicidad"@es .
 # 
@@ -2346,8 +2424,11 @@ _:genid81 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 # https://w3id.org/AgoraOWL/Timeliness
 <https://w3id.org/AgoraOWL/Timeliness> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
 <https://w3id.org/AgoraOWL/Timeliness> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/AgoraOWL/MetricType> .
-<https://w3id.org/AgoraOWL/Timeliness> <http://www.w3.org/2000/01/rdf-schema#label> "Actualidad"@es .
+<https://w3id.org/AgoraOWL/Timeliness> <http://www.w3.org/2000/01/rdf-schema#comment> "Metric representing the degree to which data is up to date for the task at hand."@en .
+<https://w3id.org/AgoraOWL/Timeliness> <http://www.w3.org/2000/01/rdf-schema#comment> "Métrica que representa el grado en que los datos están al día para la tarea en cuestión."@es .
+<https://w3id.org/AgoraOWL/Timeliness> <http://www.w3.org/2000/01/rdf-schema#label> "Puntualidad"@es .
 <https://w3id.org/AgoraOWL/Timeliness> <http://www.w3.org/2000/01/rdf-schema#label> "Timeliness"@en .
+<https://w3id.org/AgoraOWL/Timeliness> <http://www.w3.org/2004/02/skos/core#inScheme> <https://w3id.org/AgoraOWL/metric-types> .
 <https://w3id.org/AgoraOWL/Timeliness> <http://www.w3.org/2004/02/skos/core#prefLabel> "Puntualidad"@es .
 <https://w3id.org/AgoraOWL/Timeliness> <http://www.w3.org/2004/02/skos/core#prefLabel> "Timeliness"@en .
 # 
@@ -2405,22 +2486,103 @@ _:genid81 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 # #################################################################
 # 
 # 
-_:genid82 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AllDisjointClasses> .
-_:genid82 <http://www.w3.org/2002/07/owl#members> _:genid87 .
-_:genid87 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid86 .
-_:genid86 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid85 .
-_:genid85 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid84 .
-_:genid84 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid83 .
-_:genid83 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
-_:genid83 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/Metric> .
-_:genid83 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid84 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/FieldMapping> .
-_:genid84 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid85 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/DataSpecification> .
-_:genid85 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid86 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/DataProfile> .
-_:genid86 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid87 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/DataConstraint> .
-_:genid87 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid97 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AllDisjointClasses> .
+_:genid97 <http://www.w3.org/2002/07/owl#members> _:genid108 .
+_:genid108 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid107 .
+_:genid107 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid106 .
+_:genid106 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid105 .
+_:genid105 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid104 .
+_:genid104 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid103 .
+_:genid103 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid102 .
+_:genid102 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid101 .
+_:genid101 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid100 .
+_:genid100 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid99 .
+_:genid99 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid98 .
+_:genid98 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:genid98 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/ObservationMetric> .
+_:genid98 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid99 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/MetricType> .
+_:genid99 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid100 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/Metric> .
+_:genid100 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid101 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/FieldMapping> .
+_:genid101 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid102 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/DataSpecification> .
+_:genid102 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid103 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/DataProfile> .
+_:genid103 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid104 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/DataConstraint> .
+_:genid104 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid105 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/DataAsset> .
+_:genid105 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid106 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/DataApp> .
+_:genid106 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid107 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/ConstraintOperator> .
+_:genid107 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid108 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/ConstraintEnforcement> .
+_:genid108 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+# 
+_:genid109 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AllDifferent> .
+_:genid109 <http://www.w3.org/2002/07/owl#distinctMembers> _:genid115 .
+_:genid115 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid114 .
+_:genid114 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid113 .
+_:genid113 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid112 .
+_:genid112 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid111 .
+_:genid111 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid110 .
+_:genid110 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:genid110 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/Uniqueness> .
+_:genid110 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid111 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/Timeliness> .
+_:genid111 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid112 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/Duplication> .
+_:genid112 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid113 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/Consistency> .
+_:genid113 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid114 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/Completeness> .
+_:genid114 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid115 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/Accuracy> .
+_:genid115 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+# 
+_:genid116 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AllDifferent> .
+_:genid116 <http://www.w3.org/2002/07/owl#distinctMembers> _:genid120 .
+_:genid120 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid119 .
+_:genid119 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid118 .
+_:genid118 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid117 .
+_:genid117 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:genid117 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/Minimum> .
+_:genid117 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid118 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/Maximum> .
+_:genid118 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid119 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/Instantaneous> .
+_:genid119 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid120 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/DailyAverage> .
+_:genid120 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+# 
+_:genid121 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AllDifferent> .
+_:genid121 <http://www.w3.org/2002/07/owl#distinctMembers> _:genid126 .
+_:genid126 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid125 .
+_:genid125 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid124 .
+_:genid124 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid123 .
+_:genid123 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid122 .
+_:genid122 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:genid122 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/LessThan> .
+_:genid122 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid123 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/LessOrEqual> .
+_:genid123 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid124 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/GreaterThan> .
+_:genid124 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid125 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/GreaterOrEqual> .
+_:genid125 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid126 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/Equal> .
+_:genid126 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+# 
+_:genid127 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AllDifferent> .
+_:genid127 <http://www.w3.org/2002/07/owl#distinctMembers> _:genid129 .
+_:genid129 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid128 .
+_:genid128 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:genid128 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/Preferred> .
+_:genid128 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid129 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/Mandatory> .
+_:genid129 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
 # 
 # Generated by the OWL API (version 5.1.18) https://github.com/owlcs/owlapi/

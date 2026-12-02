@@ -17,7 +17,7 @@
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix theme: <http://publications.europa.eu/resource/authority/data-theme/> .
 @prefix es-sector: <http://datos.gob.es/kos/sector-publico/sector/> .
-@prefix qudt: <http://qudt.org/vocab/unit/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
 @prefix spec: <http://example.org/spec/> .
 @prefix dcatap: <http://data.europa.eu/r5r/> .
@@ -81,6 +81,13 @@ ex:Sentinel2_NDVI_Jaen_2024 a :DataAsset, dcat:Dataset ;
     dcat:distribution ex:Sentinel2Distribution ;
     ids:representation ex:Sentinel2Distribution .
 
+ex:SmartIrrigatorAppDistribution a ids:SoftwareRepresentation, dcat:Distribution ;
+    dct:title "Automated Irrigation App API"@en , "API de la Aplicación de Riego Automático"@es ;
+    dct:format <http://publications.europa.eu/resource/authority/file-type/JSON> ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/json> ;
+    dct:license <http://publications.europa.eu/resource/authority/licence/CC_BY_4_0> ;
+    dcat:accessURL <http://example.org/apps/smart-irrigator/api> .
+
 ex:Sentinel2Distribution a :DataRepresentation, dcat:Distribution ;
     dct:title "Sentinel-2 NDVI TIFF Distribution"@en , "Distribución TIFF de NDVI de Sentinel-2"@es ;
     dct:description "Tiff file containing NDVI values."@en , "Archivo Tiff conteniendo valores de NDVI."@es ;
@@ -101,7 +108,7 @@ ex:Sentinel2Distribution a :DataRepresentation, dcat:Distribution ;
         a :FieldMapping ;
         :mapsToSpecification spec:NDVI_Olives ;
         :mapsField "NDVI_BAND" ;
-        :hasUnit qudt:UNITLESS ;
+        :hasUnit unit:UNITLESS ;
         :hasDataType xsd:float ;
         :hasMetric [
             a :Metric ;
@@ -117,14 +124,17 @@ ex:SmartIrrigatorApp a :DataApp, ids:DataApp ;
     dct:description "App that consumes soil moisture data for irrigation control."@en , "Aplicación que consume datos de humedad del suelo para control de riego."@es ;
     dct:publisher <http://datos.gob.es/recurso/sector-publico/org/Organismo/U01100001> ;
     dcat:theme theme:AGRI , <http://datos.gob.es/kos/sector-publico/sector/medio-rural-pesca> ;
-    
+    # v1.4.0: a DataApp is an ids:AppResource, hence a dcat:Dataset, as a DSP catalogue presents it,
+    # and it has the distribution through which it is reached.
+    dcat:distribution ex:SmartIrrigatorAppDistribution ;
+
     # Matching Requirements via InputProfile
     :hasInputProfile [
         a :InputProfile ;
         :hasDataSpecification spec:SoilMoisture_Olives ;
         :hasConstraint [
             a :DataConstraint ;
-            :requiresUnit qudt:PERCENT ;
+            :requiresUnit unit:PERCENT ;
             :requiresDataType xsd:float ;
             :requiresMetric :DailyAverage ;
             :constraintMetricType :Accuracy ;
@@ -194,14 +204,14 @@ ex:WeatherCSV a :DataRepresentation, dcat:Distribution ;
         a :FieldMapping ;
         :mapsToSpecification spec:Temperature_Olives ;
         :mapsField "temp_c" ;
-        :hasUnit qudt:DEG_C ;
+        :hasUnit unit:DEG_C ;
         :hasDataType xsd:float 
     ] ,
     [
         a :FieldMapping ;
         :mapsToSpecification spec:SoilMoisture_Olives ;
         :mapsField "moisture_p" ;
-        :hasUnit qudt:PERCENT ;
+        :hasUnit unit:PERCENT ;
         :hasDataType xsd:float ;
         :hasObservationMetric :DailyAverage ;
         # v1.3.0: without this the app's Accuracy >= 0.90 constraint was
@@ -226,7 +236,7 @@ theme:AGRI a skos:Concept ; skos:prefLabel "Agriculture"@en .
 <http://datos.gob.es/recurso/sector-publico/org/Organismo/U01100001> a foaf:Agent ;
     foaf:name "Universidad de Málaga - Khaos Research Group"@en , "Universidad de Málaga - Grupo de Investigación Khaos"@es ;
     dct:identifier "U01100001" ;
-    dct:type <http://purl.org/adms/publishertype/AcademicInstitution> .
+    dct:type <http://purl.org/adms/publishertype/Academia-ScientificOrganisation> .
 
 <http://publications.europa.eu/resource/authority/licence/CC_BY_4_0> a dct:LicenseDocument ;
     dct:type <http://purl.org/adms/licencetype/Attribution> .

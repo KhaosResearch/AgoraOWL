@@ -1,0 +1,10 @@
+# MUST FAIL: SHACL (participation-shapes.ttl). A need refined by an OutputProfile (needs use InputProfiles).
+@prefix :    <https://w3id.org/AgoraOWL/> .
+@prefix ex:  <http://example.org/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix agrovoc: <http://aims.fao.org/aos/agrovoc/> .
+
+ex:I a :Need ; :intentKind :DataIntent ; :concerns agrovoc:c_10170 ; :refinedBy ex:Out .
+ex:Out a :OutputProfile .
+agrovoc:c_10170 a skos:Concept .

@@ -402,23 +402,6 @@
       "@id": "agoraowl:uniquenessRatio",
       "@type": "xsd:decimal"
     },
-    "Accuracy": "agoraowl:Accuracy",
-    "Completeness": "agoraowl:Completeness",
-    "Consistency": "agoraowl:Consistency",
-    "DailyAverage": "agoraowl:DailyAverage",
-    "Duplication": "agoraowl:Duplication",
-    "Equal": "agoraowl:Equal",
-    "GreaterOrEqual": "agoraowl:GreaterOrEqual",
-    "GreaterThan": "agoraowl:GreaterThan",
-    "Instantaneous": "agoraowl:Instantaneous",
-    "LessOrEqual": "agoraowl:LessOrEqual",
-    "LessThan": "agoraowl:LessThan",
-    "Mandatory": "agoraowl:Mandatory",
-    "Maximum": "agoraowl:Maximum",
-    "Minimum": "agoraowl:Minimum",
-    "Preferred": "agoraowl:Preferred",
-    "Timeliness": "agoraowl:Timeliness",
-    "Uniqueness": "agoraowl:Uniqueness",
     "metric-types": "agoraowl:metric-types",
     "obsprop": "https://w3id.org/AgoraOWL/vocabularies/observed-properties#"
   }

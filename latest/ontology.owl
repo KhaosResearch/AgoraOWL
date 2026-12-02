@@ -15,42 +15,42 @@
      xmlns:vocab="https://w3id.org/widoco/vocab#"
      xmlns:schema="https://schema.org/">
     <owl:Ontology rdf:about="https://w3id.org/AgoraOWL/">
-        <owl:versionIRI rdf:resource="https://w3id.org/AgoraOWL/1.3.0"/>
+        <owl:versionIRI rdf:resource="https://w3id.org/AgoraOWL/1.4.0"/>
         <r5r:availability rdf:resource="http://publications.europa.eu/resource/authority/planned-availability/AVAILABLE"/>
-        <terms:abstract xml:lang="en">Lightweight ontology for data spaces. Version 1.3.0 makes the core OWL 2 DL conformant, adds the disjointness and functional-property axioms that let a reasoner actually detect a modelling error, moves every axiom over third-party properties into an optional alignment module so merging AgoraOWL with DCAT, DCMI, ODRL or FOAF no longer changes their meaning, and closes the matchmaking specification with an explicit enforcement policy for constraints that cannot be evaluated. The modeling follows alignment with DCAT-AP-ES, the CRED model, and the IDSA Information Model to ensure cross-domain semantic interoperability.</terms:abstract>
-        <terms:abstract xml:lang="es">Ontología ligera para espacios de datos. La versión 1.3.0 lleva el núcleo al perfil OWL 2 DL, añade los axiomas de disyunción y de propiedades funcionales que permiten a un razonador detectar realmente un error de modelado, traslada todo axioma sobre propiedades de terceros a un módulo de alineamiento opcional para que fusionar AgoraOWL con DCAT, DCMI, ODRL o FOAF no altere su significado, y cierra la especificación de emparejamiento con una política explícita para las restricciones que no se pueden evaluar. El modelado se ha diseñado siguiendo el alineamiento con DCAT-AP-ES, el modelo CRED y el Information Model de IDSA para asegurar la interoperabilidad semántica entre dominios.</terms:abstract>
-        <terms:bibliographicCitation>Salvachúa Galimberti, M. J.; Khaos Research. (2026). AgoraOWL: An ontology for annotating data-space assets aligned with IDSA and BIGOWL. Version 1.3.0.</terms:bibliographicCitation>
+        <terms:abstract xml:lang="en">Lightweight ontology for data spaces. Version 1.4.0 aligns the core with how assets are published through Eclipse EDC and the Dataspace Protocol (field mappings on the dataset, data apps as catalogue resources), makes a DataSpecification identifiable by its feature of interest and observable property so it can be reused by IRI, lets the reasoner catch more modelling errors with distinct controlled values and wider disjointness, and adds an optional participation module to describe what organisations offer and need before they join a data space. The modeling follows alignment with DCAT-AP-ES, the CRED model, and the IDSA Information Model to ensure cross-domain semantic interoperability.</terms:abstract>
+        <terms:abstract xml:lang="es">Ontología ligera para espacios de datos. La versión 1.4.0 alinea el núcleo con cómo se publican los activos a través de Eclipse EDC y el Dataspace Protocol (mapeos de campo en el dataset, apps de datos como recursos de catálogo), hace que una DataSpecification se identifique por su característica de interés y su propiedad observable para poder reutilizarla por IRI, permite al razonador detectar más errores de modelado con valores controlados distintos y más disyunciones, y añade un módulo opcional de participación para describir qué ofrecen y qué necesitan las organizaciones antes de unirse a un espacio de datos. El modelado se ha diseñado siguiendo el alineamiento con DCAT-AP-ES, el modelo CRED y el Information Model de IDSA para asegurar la interoperabilidad semántica entre dominios.</terms:abstract>
+        <terms:bibliographicCitation>Salvachúa Galimberti, M. J.; Khaos Research. (2026). AgoraOWL: An ontology for annotating data-space assets aligned with IDSA and BIGOWL. Version 1.4.0.</terms:bibliographicCitation>
         <terms:created rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2025-10-10</terms:created>
         <terms:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-09-07</terms:modified>
         <vann:preferredNamespacePrefix>agoraowl</vann:preferredNamespacePrefix>
         <vann:preferredNamespaceUri>https://w3id.org/AgoraOWL/</vann:preferredNamespaceUri>
         <rdfs:label xml:lang="en">AgoraOWL</rdfs:label>
         <rdfs:label xml:lang="es">AgoraOWL</rdfs:label>
-        <owl:priorVersion rdf:resource="https://w3id.org/AgoraOWL/1.2.1"/>
-        <owl:versionInfo>1.3.0</owl:versionInfo>
+        <owl:priorVersion rdf:resource="https://w3id.org/AgoraOWL/1.3.0"/>
+        <owl:versionInfo>1.4.0</owl:versionInfo>
         <schema:codeRepository rdf:resource="https://github.com/KhaosResearch/AgoraOWL"/>
-        <schema:image rdf:resource="https://raw.githubusercontent.com/KhaosResearch/AgoraOWL/refs/heads/main/images/eda-an-architecture-en.svg"/>
-        <vocab:introduction xml:lang="es">AgoraOWL proporciona un vocabulario compacto pero expresivo para describir la semántica operacional de los espacios de datos. La versión 1.3.0 se centra en que las capas de validación validen de verdad y en que la ontología se pueda fusionar sin efectos colaterales.
+        <schema:image rdf:resource="https://raw.githubusercontent.com/KhaosResearch/AgoraOWL/refs/heads/main/images/agoraowl-architecture-1.4.0.svg"/>
+        <vocab:introduction xml:lang="es">AgoraOWL proporciona un vocabulario compacto pero expresivo para describir la semántica operacional de los espacios de datos. La versión 1.4.0 revisa el núcleo contra cómo se publican de verdad los activos en los espacios de datos y abre la puerta a describir a las organizaciones antes de que entren en un espacio de datos.
 
-### Novedades de la v1.3.0
-- **Conformidad OWL 2 DL**: el núcleo pasa `robot validate-profile --profile DL` sin violaciones. Antes tenía 13, así que las herramientas OWL estrictas lo rechazaban o descartaban axiomas en silencio.
-- **La capa OWL ya discrimina**: se añaden axiomas de disyunción entre las capas estructurales y diez propiedades funcionales. Hasta la 1.2.1 no había ni una disyunción ni una propiedad funcional, de modo que ningún razonador podía detectar error alguno.
-- **Alineamiento opcional (`alignment.ttl`)**: los axiomas `rdfs:domain`/`rdfs:range` sobre propiedades ajenas salen del núcleo. Ocho contradecían a su vocabulario fuente y se han corregido.
-- **Emparejamiento ejecutable**: `:constraintEnforcement` (`:Mandatory`/`:Preferred`), `:requiresFormat`, `:requiresMediaType` y `:UnitIntervalMetric` cierran los huecos que dejaban indefinido el resultado del emparejamiento.
-- **Perfil de conector EDC**: shapes que validan el `dcat:Dataset` que un conector Eclipse EDC publica por DSP, que no es el mismo grafo que el asset del Management API.
+### Novedades de la v1.4.0
+- **Alineado con los conectores EDC**: `:hasFieldMapping` se puede colgar del dataset (un activo de EDC tiene una única estructura física) o de una distribución, y una `:DataApp` es también un `ids:AppResource`, como la publica el catálogo DSP. Antes, la inferencia convertía cada asset publicado en una distribución.
+- **Especificaciones reutilizables de verdad**: una `:DataSpecification` se identifica por su par (característica de interés, propiedad observable) con `owl:hasKey`; &quot;Manzana + Tamaño&quot; es una sola especificación, y la unidad sigue en el mapeo.
+- **La capa OWL discrimina más**: valores controlados distintos (operadores, políticas, tipos de métrica) y más disyunciones; usar una definición de métrica como medición ya es una contradicción.
+- **Módulo de participación (opcional, propuesta de uso)**: `participation.ttl` describe ofertas y necesidades de organizaciones candidatas, su pertenencia a espacios de datos con W3C ORG y la procedencia de su anotación.
+- **Limpieza**: unidades QUDT, valor ADMS correcto, patrón PROV-O, sustitutos legibles por máquina para cada término obsoleto.
 
 ### Arquitectura Desacoplada
 1. **DataSpecification (Semántica)**: Unidad atómica reutilizable (FOI + Observable Property).
 2. **FieldMapping (Puente)**: Vincula semántica con campos físicos, unidades y métricas de calidad.
 3. **Profiles (Requisitos)**: `InputProfile` y `OutputProfile` definen los requisitos/ofertas semánticas de las Apps.</vocab:introduction>
-        <vocab:introduction xml:lang="en">AgoraOWL provides a compact yet expressive vocabulary to describe the operational semantics of data spaces. Version 1.3.0 is about making the validation layers actually validate, and making the ontology safe to merge.
+        <vocab:introduction xml:lang="en">AgoraOWL provides a compact yet expressive vocabulary to describe the operational semantics of data spaces. Version 1.4.0 checks the core against how assets are actually published in data spaces and opens the door to describing organisations before they join a data space.
 
-### What&apos;s new in v1.3.0
-- **OWL 2 DL conformance**: the core passes `robot validate-profile --profile DL` with no violations. It had 13, so strict OWL tooling either rejected it or silently dropped axioms.
-- **The OWL layer can now fail**: disjointness across the structural layers plus ten functional properties. Up to v1.2.1 there was not a single disjointness or functional axiom, so no reasoner could detect any modelling error at all.
-- **Optional alignment module (`alignment.ttl`)**: `rdfs:domain`/`rdfs:range` axioms over third-party properties leave the core. Eight of them contradicted their source vocabulary and were corrected.
-- **Executable matchmaking**: `:constraintEnforcement` (`:Mandatory`/`:Preferred`), `:requiresFormat`, `:requiresMediaType` and `:UnitIntervalMetric` close the gaps that left the outcome of a match undefined.
-- **EDC connector profile**: shapes validating the `dcat:Dataset` an Eclipse EDC connector publishes over DSP, which is not the same graph as the Management API asset.
+### What&apos;s new in v1.4.0
+- **Aligned with EDC connectors**: `:hasFieldMapping` may hang from the dataset (an EDC asset has a single physical layout) or from a distribution, and a `:DataApp` is also an `ids:AppResource`, as the DSP catalogue publishes it. Before, inference turned every published asset into a distribution.
+- **Truly reusable specifications**: a `:DataSpecification` is identified by its (feature of interest, observable property) pair with `owl:hasKey`; &quot;Apple + Size&quot; is one specification, and the unit stays in the mapping.
+- **A more discriminating OWL layer**: distinct controlled values (operators, policies, metric types) and wider disjointness; using a metric definition as a measurement is now a contradiction.
+- **Participation module (optional, proposal of use)**: `participation.ttl` describes the offerings and needs of candidate organisations, their membership in data spaces with W3C ORG and the provenance of their annotation.
+- **Clean-up**: QUDT units, a valid ADMS value, the PROV-O pattern, machine-readable replacements for every deprecated term.
 
 ### Decoupled Architecture
 1. **DataSpecification (Semantics)**: Atomic reusable unit (FOI + Observable Property).
@@ -97,6 +97,13 @@
 
 
     <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/created"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/isReplacedBy -->
+
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/isReplacedBy"/>
     
 
 
@@ -684,8 +691,8 @@
 
 
     <owl:ObjectProperty rdf:about="http://www.w3.org/ns/prov#wasGeneratedBy">
-        <rdfs:comment xml:lang="en">Links a resource to the activity or DataApp that generated it. In AgoraOWL, typically links a DataAsset to the DataApp that produced it. Compatible with DCAT-AP-ES (prov:Activity) and AgoraOWL (agoraowl:DataApp).</rdfs:comment>
-        <rdfs:comment xml:lang="es">Vincula un recurso con la actividad o DataApp que lo generó. En AgoraOWL, típicamente vincula un DataAsset con la DataApp que lo produjo. Compatible con DCAT-AP-ES (prov:Activity) y AgoraOWL (agoraowl:DataApp).</rdfs:comment>
+        <rdfs:comment xml:lang="en">Links a resource to the prov:Activity that generated it (PROV-O, DCAT-AP-ES). When a DataApp produced a DataAsset, the app is the agent of that activity: asset prov:wasGeneratedBy [ a prov:Activity ; prov:wasAssociatedWith app ; prov:used input ]. Do not point it at the DataApp itself: PROV-O gives it the range prov:Activity, so merging with PROV-O would turn the app into an activity.</rdfs:comment>
+        <rdfs:comment xml:lang="es">Vincula un recurso con la prov:Activity que lo generó (PROV-O, DCAT-AP-ES). Si una DataApp produjo un DataAsset, la app es el agente de esa actividad: activo prov:wasGeneratedBy [ a prov:Activity ; prov:wasAssociatedWith app ; prov:used entrada ]. No lo apunte a la DataApp: PROV-O le da el rango prov:Activity, así que al combinar con PROV-O la app pasaría a ser una actividad.</rdfs:comment>
         <rdfs:label xml:lang="es">fue generado por</rdfs:label>
         <rdfs:label xml:lang="en">was generated by</rdfs:label>
     </owl:ObjectProperty>
@@ -739,6 +746,7 @@
 
     <owl:ObjectProperty rdf:about="https://w3id.org/AgoraOWL/conformsToSchema">
         <rdfs:subPropertyOf rdf:resource="http://purl.org/dc/terms/conformsTo"/>
+        <terms:isReplacedBy rdf:resource="http://purl.org/dc/terms/conformsTo"/>
         <rdfs:comment xml:lang="en">DEPRECATED: Use dcat:Distribution with dct:conformsTo instead. Links a profile to a formal technical schema (e.g., JSON Schema, XSD, SQL DDL).</rdfs:comment>
         <rdfs:comment xml:lang="es">OBSOLETO: Use dcat:Distribution con dct:conformsTo en su lugar. Vincula un perfil con un esquema técnico formal (p. ej., JSON Schema, XSD, SQL DDL).</rdfs:comment>
         <rdfs:label xml:lang="en">conforms to schema (deprecated)</rdfs:label>
@@ -826,6 +834,8 @@
     <owl:ObjectProperty rdf:about="https://w3id.org/AgoraOWL/consumesResource">
         <rdfs:domain rdf:resource="https://w3id.org/BIGOWLWorkflows/Component"/>
         <rdfs:range rdf:resource="http://www.w3.org/ns/dcat#Distribution"/>
+        <terms:isReplacedBy rdf:resource="https://w3id.org/AgoraOWL/consumesAppRepresentation"/>
+        <terms:isReplacedBy rdf:resource="https://w3id.org/AgoraOWL/consumesDataRepresentation"/>
         <rdfs:comment xml:lang="en">DEPRECATED: Use consumesDataRepresentation or consumesAppRepresentation instead. Links a BIGOWL Component to an IDSA Representation it consumes as input.</rdfs:comment>
         <rdfs:comment xml:lang="es">OBSOLETO: Use consumesDataRepresentation o consumesAppRepresentation en su lugar. Vincula un Componente BIGOWL con una Representación IDSA que consume como entrada.</rdfs:comment>
         <rdfs:label xml:lang="es">consume representación (obsoleto)</rdfs:label>
@@ -840,8 +850,8 @@
 
     <owl:ObjectProperty rdf:about="https://w3id.org/AgoraOWL/declaresDataClass">
         <rdfs:range rdf:resource="https://w3id.org/BIGOWLData/Data"/>
-        <rdfs:comment xml:lang="en">Links a DataSpecification to a BIGOWL Data class (e.g., bigdat:TabularDataSet, bigdat:Image).</rdfs:comment>
-        <rdfs:comment xml:lang="es">Vincula un DataSpecification con una clase de Datos BIGOWL (p. ej., bigdat:TabularDataSet, bigdat:Image).</rdfs:comment>
+        <rdfs:comment xml:lang="en">Links data to the BIGOWL Data class of its representation (e.g., bigdat:TabularDataSet, bigdat:Image, locn:Geometry): a dataset or distribution as a whole, a FieldMapping, or a DataProfile (for apps, one InputProfile or OutputProfile per port). Since 1.4.0 it SHOULD NOT be stated on a DataSpecification: a specification is identified by (feature of interest, observable property) and shared by every dataset and app that uses the pair, while the data class belongs to each usage, like the unit. Matchmakers still read it on specifications for compatibility.</rdfs:comment>
+        <rdfs:comment xml:lang="es">Vincula los datos con la clase de Datos BIGOWL de su representación (p. ej., bigdat:TabularDataSet, bigdat:Image, locn:Geometry): un dataset o distribución en su conjunto, un FieldMapping o un DataProfile (en las apps, un InputProfile u OutputProfile por puerto). Desde 1.4.0 NO DEBERÍA declararse en una DataSpecification: una especificación se identifica por (característica de interés, propiedad observable) y la comparten todos los datasets y apps que usan el par, mientras que la clase de datos pertenece a cada uso, como la unidad. Los matchmakers la siguen leyendo en especificaciones por compatibilidad.</rdfs:comment>
         <rdfs:label xml:lang="es">declara clase de datos</rdfs:label>
         <rdfs:label xml:lang="en">declares data class</rdfs:label>
     </owl:ObjectProperty>
@@ -961,6 +971,7 @@
         <rdfs:subPropertyOf rdf:resource="https://w3id.org/AgoraOWL/hasConstraint"/>
         <rdfs:domain rdf:resource="https://w3id.org/AgoraOWL/InputProfile"/>
         <rdfs:range rdf:resource="https://w3id.org/AgoraOWL/DataConstraint"/>
+        <terms:isReplacedBy rdf:resource="https://w3id.org/AgoraOWL/hasConstraint"/>
         <rdfs:comment xml:lang="en">LEGACY: Use :hasConstraint instead. Links an input requirement to a specific quality threshold that must be met by the data.</rdfs:comment>
         <rdfs:comment xml:lang="es">LEGADO: Use :hasConstraint en su lugar. Vincula un requisito de entrada con un umbral de calidad específico que deben cumplir los datos.</rdfs:comment>
         <rdfs:label xml:lang="en">has quality constraint (legacy)</rdfs:label>
@@ -1043,9 +1054,10 @@ Referencia: http://publications.europa.eu/resource/authority/data-theme</rdfs:co
 
     <owl:ObjectProperty rdf:about="https://w3id.org/AgoraOWL/hasFeatureOfInterest">
         <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://w3id.org/AgoraOWL/DataSpecification"/>
         <rdfs:range rdf:resource="https://w3id.org/AgoraOWL/FeatureOfInterest"/>
-        <rdfs:comment xml:lang="en">Links a DataAsset, Metric, or DataSpecification to the entity or phenomenon it concerns (e.g., a specific crop or product). Used to define atomic semantic specifications.</rdfs:comment>
-        <rdfs:comment xml:lang="es">Vincula un activo de datos, métrica o Perfil de Datos con la entidad o fenómeno sobre el que versa (p. ej., un cultivo específico). Se usa para definir especificaciones semánticas atómicas.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Links a DataSpecification to the entity or phenomenon it concerns (e.g., a specific crop or product). Assets and apps reach it through :hasFieldMapping / :mapsToSpecification or their profiles; a metric points to what it measures with :measuresProperty.</rdfs:comment>
+        <rdfs:comment xml:lang="es">Vincula una DataSpecification con la entidad o fenómeno sobre el que versa (p. ej., un cultivo concreto). Los activos y las apps llegan a ella a través de :hasFieldMapping / :mapsToSpecification o de sus perfiles; una métrica indica lo que mide con :measuresProperty.</rdfs:comment>
         <rdfs:label xml:lang="en">has feature of interest</rdfs:label>
         <rdfs:label xml:lang="es">tiene característica de interés</rdfs:label>
     </owl:ObjectProperty>
@@ -1056,10 +1068,17 @@ Referencia: http://publications.europa.eu/resource/authority/data-theme</rdfs:co
 
 
     <owl:ObjectProperty rdf:about="https://w3id.org/AgoraOWL/hasFieldMapping">
-        <rdfs:domain rdf:resource="http://www.w3.org/ns/dcat#Distribution"/>
+        <rdfs:domain>
+            <owl:Class>
+                <owl:unionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.w3.org/ns/dcat#Dataset"/>
+                    <rdf:Description rdf:about="http://www.w3.org/ns/dcat#Distribution"/>
+                </owl:unionOf>
+            </owl:Class>
+        </rdfs:domain>
         <rdfs:range rdf:resource="https://w3id.org/AgoraOWL/FieldMapping"/>
-        <rdfs:comment xml:lang="en">Links a distribution to a FieldMapping, which maps an atomic semantic profile to a specific field in the physical file.</rdfs:comment>
-        <rdfs:comment xml:lang="es">Vincula una distribución con un FieldMapping, que mapea un perfil semántico atómico a un campo específico en el archivo físico.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Links a dataset or one of its distributions to a FieldMapping, which maps an atomic DataSpecification to a specific field of the data. Attach them to the dataset when it has a single physical layout (as an Eclipse EDC asset, published as a dcat:Dataset of the DSP catalogue), and to a dcat:Distribution when distributions of the same dataset have different layouts.</rdfs:comment>
+        <rdfs:comment xml:lang="es">Vincula un dataset o una de sus distribuciones con un FieldMapping, que mapea una DataSpecification atómica a un campo concreto de los datos. Cuélguelos del dataset cuando tenga una única estructura física (como un activo de Eclipse EDC, publicado como dcat:Dataset del catálogo DSP), y de una dcat:Distribution cuando distribuciones del mismo dataset tengan estructuras distintas.</rdfs:comment>
         <rdfs:label xml:lang="en">has field mapping</rdfs:label>
         <rdfs:label xml:lang="es">tiene mapeo de campo</rdfs:label>
     </owl:ObjectProperty>
@@ -1088,6 +1107,7 @@ Referencia: http://publications.europa.eu/resource/authority/data-theme</rdfs:co
             <owl:Class>
                 <owl:unionOf rdf:parseType="Collection">
                     <rdf:Description rdf:about="http://www.w3.org/ns/dcat#Distribution"/>
+                    <rdf:Description rdf:about="https://w3id.org/AgoraOWL/DataApp"/>
                     <rdf:Description rdf:about="https://w3id.org/AgoraOWL/DataAsset"/>
                     <rdf:Description rdf:about="https://w3id.org/AgoraOWL/DataSpecification"/>
                     <rdf:Description rdf:about="https://w3id.org/AgoraOWL/FieldMapping"/>
@@ -1095,8 +1115,8 @@ Referencia: http://publications.europa.eu/resource/authority/data-theme</rdfs:co
             </owl:Class>
         </rdfs:domain>
         <rdfs:range rdf:resource="https://w3id.org/AgoraOWL/Metric"/>
-        <rdfs:comment xml:lang="en">Links a FieldMapping, DataSpecification, DataAsset, or Distribution to a quality, performance, or descriptive metric.</rdfs:comment>
-        <rdfs:comment xml:lang="es">Vincula un FieldMapping, DataSpecification, DataAsset o Distribution con una métrica de calidad, rendimiento o descriptiva.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Links a FieldMapping, DataSpecification, DataAsset, DataApp or Distribution to a quality, performance, or descriptive metric. DataApp is included because :hasPerformanceMetric is a sub-property.</rdfs:comment>
+        <rdfs:comment xml:lang="es">Vincula un FieldMapping, DataSpecification, DataAsset, DataApp o Distribution con una métrica de calidad, rendimiento o descriptiva. DataApp se incluye porque :hasPerformanceMetric es subpropiedad.</rdfs:comment>
         <rdfs:label xml:lang="en">has metric</rdfs:label>
         <rdfs:label xml:lang="es">tiene métrica</rdfs:label>
     </owl:ObjectProperty>
@@ -1120,8 +1140,9 @@ Referencia: http://publications.europa.eu/resource/authority/data-theme</rdfs:co
 
     <owl:ObjectProperty rdf:about="https://w3id.org/AgoraOWL/hasMetricUnit">
         <rdfs:domain rdf:resource="https://w3id.org/AgoraOWL/Metric"/>
-        <rdfs:comment xml:lang="en">DEPRECATED: Use :hasMetricStandard instead. The unit of measurement for the metric value referencing a URI (e.g., qudt:KiloGM, unit:PERCENT).</rdfs:comment>
-        <rdfs:comment xml:lang="es">OBSOLETO: Use :hasMetricStandard en su lugar. La unidad de medida para el valor de la métrica referenciando una URI (p. ej., qudt:KiloGM, unit:PERCENT).</rdfs:comment>
+        <terms:isReplacedBy rdf:resource="https://w3id.org/AgoraOWL/hasMetricStandard"/>
+        <rdfs:comment xml:lang="en">DEPRECATED: Use :hasMetricStandard instead. The unit of measurement for the metric value referencing a URI (e.g., unit:KiloGM, unit:PERCENT).</rdfs:comment>
+        <rdfs:comment xml:lang="es">OBSOLETO: Use :hasMetricStandard en su lugar. La unidad de medida para el valor de la métrica referenciando una URI (p. ej., unit:KiloGM, unit:PERCENT).</rdfs:comment>
         <rdfs:label xml:lang="en">has metric unit (deprecated)</rdfs:label>
         <rdfs:label xml:lang="es">tiene unidad de métrica (obsoleto)</rdfs:label>
         <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
@@ -1134,9 +1155,10 @@ Referencia: http://publications.europa.eu/resource/authority/data-theme</rdfs:co
 
     <owl:ObjectProperty rdf:about="https://w3id.org/AgoraOWL/hasObservableProperty">
         <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://w3id.org/AgoraOWL/DataSpecification"/>
         <rdfs:range rdf:resource="https://w3id.org/AgoraOWL/ObservableProperty"/>
-        <rdfs:comment xml:lang="en">Links a DataAsset, Metric, or DataSpecification to the specific characteristic or phenomenon being measured. Used to define atomic semantic specifications.</rdfs:comment>
-        <rdfs:comment xml:lang="es">Vincula un activo de datos, métrica o Perfil de Datos con el fenómeno o característica específica que se mide. Se usa para definir especificaciones semánticas atómicas.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Links a DataSpecification to the characteristic being measured. Assets and apps reach it through :hasFieldMapping / :mapsToSpecification or their profiles; a metric points to what it measures with :measuresProperty.</rdfs:comment>
+        <rdfs:comment xml:lang="es">Vincula una DataSpecification con la característica que se mide. Los activos y las apps llegan a ella a través de :hasFieldMapping / :mapsToSpecification o de sus perfiles; una métrica indica lo que mide con :measuresProperty.</rdfs:comment>
         <rdfs:label xml:lang="en">has observable property</rdfs:label>
         <rdfs:label xml:lang="es">tiene propiedad observable</rdfs:label>
     </owl:ObjectProperty>
@@ -1190,12 +1212,21 @@ Referencia: http://publications.europa.eu/resource/authority/data-theme</rdfs:co
 
 
     <owl:ObjectProperty rdf:about="https://w3id.org/AgoraOWL/hasProfile">
-        <rdfs:domain rdf:resource="http://www.w3.org/ns/dcat#Distribution"/>
+        <rdfs:domain>
+            <owl:Class>
+                <owl:unionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.w3.org/ns/dcat#Dataset"/>
+                    <rdf:Description rdf:about="http://www.w3.org/ns/dcat#Distribution"/>
+                </owl:unionOf>
+            </owl:Class>
+        </rdfs:domain>
         <rdfs:range rdf:resource="https://w3id.org/AgoraOWL/DataProfile"/>
-        <rdfs:comment xml:lang="en">Links a Distribution to a DataProfile grouping multiple DataSpecifications. For field-level semantic linking, prefer using :hasFieldMapping instead.</rdfs:comment>
-        <rdfs:comment xml:lang="es">Vincula una Distribución con un DataProfile que agrupa múltiples DataSpecifications. Para vinculación semántica a nivel de campo, prefiera usar :hasFieldMapping.</rdfs:comment>
-        <rdfs:label xml:lang="en">has profile</rdfs:label>
-        <rdfs:label xml:lang="es">tiene perfil</rdfs:label>
+        <terms:isReplacedBy rdf:resource="https://w3id.org/AgoraOWL/hasFieldMapping"/>
+        <rdfs:comment xml:lang="en">DEPRECATED: use :hasFieldMapping. Links a dataset or distribution to a DataProfile grouping DataSpecifications without saying which field carries each one, so it is strictly less informative than :hasFieldMapping and matchmakers ignore it. Reuse does not need it: DataSpecifications are reused by pointing :mapsToSpecification at the same specification IRI, and a dataset that follows a published, reusable group of specifications (a profile shared by many datasets) states it with dct:conformsTo &lt;profile IRI&gt;, the DCAT way to declare conformance. Data apps keep using :hasInputProfile / :hasOutputProfile.</rdfs:comment>
+        <rdfs:comment xml:lang="es">OBSOLETO: use :hasFieldMapping. Vincula un dataset o distribución con un DataProfile que agrupa DataSpecifications sin indicar qué campo lleva cada una, así que aporta estrictamente menos que :hasFieldMapping y los matchmakers lo ignoran. La reutilización no lo necesita: las DataSpecifications se reutilizan apuntando :mapsToSpecification a la misma IRI de especificación, y un dataset que sigue un grupo de especificaciones publicado y reutilizable (un perfil compartido por muchos datasets) lo declara con dct:conformsTo &lt;IRI del perfil&gt;, la forma DCAT de declarar conformidad. Las apps de datos siguen usando :hasInputProfile / :hasOutputProfile.</rdfs:comment>
+        <rdfs:label xml:lang="en">has profile (deprecated)</rdfs:label>
+        <rdfs:label xml:lang="es">tiene perfil (obsoleto)</rdfs:label>
+        <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
     </owl:ObjectProperty>
     
 
@@ -1247,9 +1278,9 @@ Referencia: http://publications.europa.eu/resource/authority/data-theme</rdfs:co
     <owl:ObjectProperty rdf:about="https://w3id.org/AgoraOWL/hasUnit">
         <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
         <rdfs:domain rdf:resource="https://w3id.org/AgoraOWL/FieldMapping"/>
-        <rdfs:range rdf:resource="http://qudt.org/vocab/unit/Unit"/>
-        <rdfs:comment xml:lang="en">Links a FieldMapping to the QUDT unit of measurement for the physical field (e.g., qudt:DEG_C, qudt:PERCENT).</rdfs:comment>
-        <rdfs:comment xml:lang="es">Vincula un FieldMapping con la unidad de medida QUDT del campo físico (p. ej., qudt:DEG_C, qudt:PERCENT).</rdfs:comment>
+        <rdfs:range rdf:resource="http://qudt.org/schema/qudt/Unit"/>
+        <rdfs:comment xml:lang="en">Links a FieldMapping to the QUDT unit of measurement for the physical field (e.g., unit:DEG_C, unit:PERCENT).</rdfs:comment>
+        <rdfs:comment xml:lang="es">Vincula un FieldMapping con la unidad de medida QUDT del campo físico (p. ej., unit:DEG_C, unit:PERCENT).</rdfs:comment>
         <rdfs:label xml:lang="en">has unit</rdfs:label>
         <rdfs:label xml:lang="es">tiene unidad</rdfs:label>
     </owl:ObjectProperty>
@@ -1301,8 +1332,8 @@ Referencia: http://publications.europa.eu/resource/authority/data-theme</rdfs:co
         <rdfs:range rdf:resource="https://w3id.org/AgoraOWL/DataSpecification"/>
         <rdfs:comment xml:lang="en">Links a FieldMapping to the atomic reusable DataSpecification it instantiates for a specific field.</rdfs:comment>
         <rdfs:comment xml:lang="es">Vincula un FieldMapping con el DataSpecification atómico reutilizable que instancia para un campo específico.</rdfs:comment>
-        <rdfs:label xml:lang="en">binds profile</rdfs:label>
-        <rdfs:label xml:lang="es">vincula perfil</rdfs:label>
+        <rdfs:label xml:lang="es">mapea a especificación</rdfs:label>
+        <rdfs:label xml:lang="en">maps to specification</rdfs:label>
     </owl:ObjectProperty>
     
 
@@ -1385,6 +1416,7 @@ Referencia: http://publications.europa.eu/resource/authority/data-theme</rdfs:co
     <owl:ObjectProperty rdf:about="https://w3id.org/AgoraOWL/producesProfile">
         <rdfs:domain rdf:resource="https://w3id.org/AgoraOWL/DataApp"/>
         <rdfs:range rdf:resource="https://w3id.org/AgoraOWL/DataSpecification"/>
+        <terms:isReplacedBy rdf:resource="https://w3id.org/AgoraOWL/hasOutputProfile"/>
         <rdfs:comment xml:lang="en">DEPRECATED: Use :hasOutputProfile and :hasDataSpecification instead. Links a DataApp to a DataSpecification it produces as output.</rdfs:comment>
         <rdfs:comment xml:lang="es">OBSOLETO: Use :hasOutputProfile y :hasDataSpecification en su lugar. Vincula una DataApp con un DataSpecification que produce como salida.</rdfs:comment>
         <rdfs:label xml:lang="es">produce perfil (obsoleto)</rdfs:label>
@@ -1400,6 +1432,8 @@ Referencia: http://publications.europa.eu/resource/authority/data-theme</rdfs:co
     <owl:ObjectProperty rdf:about="https://w3id.org/AgoraOWL/producesResource">
         <rdfs:domain rdf:resource="https://w3id.org/BIGOWLWorkflows/Component"/>
         <rdfs:range rdf:resource="http://www.w3.org/ns/dcat#Distribution"/>
+        <terms:isReplacedBy rdf:resource="https://w3id.org/AgoraOWL/producesAppRepresentation"/>
+        <terms:isReplacedBy rdf:resource="https://w3id.org/AgoraOWL/producesDataRepresentation"/>
         <rdfs:comment xml:lang="en">DEPRECATED: Use producesDataRepresentation or producesAppRepresentation instead. Links a BIGOWL Component to an IDSA Representation it produces as output.</rdfs:comment>
         <rdfs:comment xml:lang="es">OBSOLETO: Use producesDataRepresentation o producesAppRepresentation en su lugar. Vincula un Componente BIGOWL con una Representación IDSA que produce como salida.</rdfs:comment>
         <rdfs:label xml:lang="es">produce representación (obsoleto)</rdfs:label>
@@ -1415,6 +1449,7 @@ Referencia: http://publications.europa.eu/resource/authority/data-theme</rdfs:co
     <owl:ObjectProperty rdf:about="https://w3id.org/AgoraOWL/realizesWorkflow">
         <rdfs:domain rdf:resource="https://w3id.org/AgoraOWL/DataApp"/>
         <rdfs:range rdf:resource="http://www.opmw.org/ontology/WorkflowTemplate"/>
+        <terms:isReplacedBy rdf:resource="https://w3id.org/AgoraOWL/implementsComponent"/>
         <rdfs:comment xml:lang="en">DEPRECATED: A DataApp implements a Component, not a Workflow.
 
 Use :implementsComponent instead to link a DataApp to the BIGOWL Component it implements.
@@ -1444,9 +1479,9 @@ Un Workflow es un pipeline compuesto por múltiples Components conectados via Ta
                 </owl:unionOf>
             </owl:Class>
         </rdfs:domain>
-        <rdfs:range rdf:resource="http://www.w3.org/ns/org#Organization"/>
-        <rdfs:comment xml:lang="es">La organización que emitió el informe de calidad o certificación.</rdfs:comment>
-        <rdfs:comment xml:lang="en">The organization that issued the quality or certification report.</rdfs:comment>
+        <rdfs:range rdf:resource="http://xmlns.com/foaf/0.1/Agent"/>
+        <rdfs:comment xml:lang="es">El agente que emitió el informe de calidad o certificación: una organización, una persona o una herramienta automática de calidad.</rdfs:comment>
+        <rdfs:comment xml:lang="en">The agent that issued the quality or certification report: an organisation, a person or an automated quality tool.</rdfs:comment>
         <rdfs:label xml:lang="es">entidad reportadora</rdfs:label>
         <rdfs:label xml:lang="en">reporting entity</rdfs:label>
     </owl:ObjectProperty>
@@ -1521,6 +1556,7 @@ Un Workflow es un pipeline compuesto por múltiples Components conectados via Ta
             </owl:Class>
         </rdfs:domain>
         <rdfs:range rdf:resource="https://w3id.org/AgoraOWL/DataSpecification"/>
+        <terms:isReplacedBy rdf:resource="https://w3id.org/AgoraOWL/hasInputProfile"/>
         <rdfs:comment xml:lang="en">DEPRECATED: Use :hasInputProfile and :hasDataSpecification instead. Links a DataApp or InputProfile to a DataSpecification it requires as input.</rdfs:comment>
         <rdfs:comment xml:lang="es">OBSOLETO: Use :hasInputProfile y :hasDataSpecification en su lugar. Vincula una DataApp o InputProfile con un DataSpecification que requiere como entrada.</rdfs:comment>
         <rdfs:label xml:lang="es">requiere perfil (obsoleto)</rdfs:label>
@@ -1535,7 +1571,7 @@ Un Workflow es un pipeline compuesto por múltiples Components conectados via Ta
 
     <owl:ObjectProperty rdf:about="https://w3id.org/AgoraOWL/requiresUnit">
         <rdfs:domain rdf:resource="https://w3id.org/AgoraOWL/DataConstraint"/>
-        <rdfs:range rdf:resource="http://qudt.org/vocab/unit/Unit"/>
+        <rdfs:range rdf:resource="http://qudt.org/schema/qudt/Unit"/>
         <rdfs:comment xml:lang="es">Especifica la unidad de medida (QUDT) requerida por una DataConstraint para el emparejamiento.</rdfs:comment>
         <rdfs:comment xml:lang="en">Specifies the unit of measurement (QUDT) required by a DataConstraint for matchmaking.</rdfs:comment>
         <rdfs:label xml:lang="es">requiere unidad</rdfs:label>
@@ -1562,7 +1598,7 @@ Examples: NUTS level 1 (country), NUTS level 2 (region), NUTS level 3 (province)
 
 Vocabularios RECOMENDADOS (DCAT-AP 3.0.1):
 - EU NUTS: http://publications.europa.eu/resource/authority/nuts
-- INSPIRE Codelsits: http://inspire.ec.europa.eu/codelist/
+- INSPIRE Codelists: http://inspire.ec.europa.eu/codelist/
 - ISO 3166 (Countries): http://publications.europa.eu/resource/authority/country
 
 Ejemplos: NUTS nivel 1 (país), NUTS nivel 2 (región), NUTS nivel 3 (provincia).</rdfs:comment>
@@ -1629,6 +1665,7 @@ Ejemplos: NUTS nivel 1 (país), NUTS nivel 2 (región), NUTS nivel 3 (provincia)
             </owl:Class>
         </rdfs:domain>
         <rdfs:range rdf:resource="http://www.w3.org/2004/02/skos/core#ConceptScheme"/>
+        <terms:isReplacedBy rdf:resource="https://w3id.org/AgoraOWL/hasMetricStandard"/>
         <rdfs:comment xml:lang="en">DEPRECATED: Use :hasMetricStandard instead. Links a profile or a metric to a concept scheme (controlled vocabulary) that defines the allowed values for the data (e.g., a SIEX or AGROVOC thesaurus). Useful for categorical columns.</rdfs:comment>
         <rdfs:comment xml:lang="es">OBSOLETO: Use :hasMetricStandard en su lugar. Vincula un perfil o una métrica con un esquema de conceptos (vocabulario controlado) que define los valores permitidos para los datos (p. ej., un tesauro SIEX o AGROVOC). Útil para columnas categóricas.</rdfs:comment>
         <rdfs:label xml:lang="es">usa vocabulario (obsoleto)</rdfs:label>
@@ -1916,6 +1953,7 @@ Ejemplos: NUTS nivel 1 (país), NUTS nivel 2 (región), NUTS nivel 3 (provincia)
     <owl:DatatypeProperty rdf:about="https://w3id.org/AgoraOWL/accessType">
         <rdfs:domain rdf:resource="https://w3id.org/idsa/core/Resource"/>
         <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <terms:isReplacedBy rdf:resource="https://w3id.org/AgoraOWL/accessTypeConcept"/>
         <rdfs:comment xml:lang="en">DEPRECATED: Use :accessTypeConcept instead. Indicates the primary access mode for the resource (e.g., download, compute, ...).</rdfs:comment>
         <rdfs:comment xml:lang="es">OBSOLETO: Use :accessTypeConcept en su lugar. Indica el modo de acceso principal para el recurso (p. ej., descarga, cómputo, ...).</rdfs:comment>
         <rdfs:label xml:lang="en">access type (deprecated)</rdfs:label>
@@ -1944,8 +1982,14 @@ Ejemplos: NUTS nivel 1 (país), NUTS nivel 2 (región), NUTS nivel 3 (provincia)
 
 
     <owl:DatatypeProperty rdf:about="https://w3id.org/AgoraOWL/anonymizationTechnique">
-        <rdfs:domain rdf:resource="https://w3id.org/AgoraOWL/DataSpecification"/>
-        <rdfs:domain rdf:resource="https://w3id.org/idsa/core/Resource"/>
+        <rdfs:domain>
+            <owl:Class>
+                <owl:unionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://w3id.org/AgoraOWL/DataSpecification"/>
+                    <rdf:Description rdf:about="https://w3id.org/idsa/core/Resource"/>
+                </owl:unionOf>
+            </owl:Class>
+        </rdfs:domain>
         <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
         <rdfs:comment xml:lang="es">La técnica utilizada para anonimizar datos personales (p. ej., &apos;k-anonymity&apos;, &apos;privacidad diferencial&apos;).</rdfs:comment>
         <rdfs:comment xml:lang="en">The technique used to anonymize personal data (e.g., &apos;k-anonymity&apos;, &apos;differential privacy&apos;).</rdfs:comment>
@@ -1961,6 +2005,7 @@ Ejemplos: NUTS nivel 1 (país), NUTS nivel 2 (región), NUTS nivel 3 (provincia)
     <owl:DatatypeProperty rdf:about="https://w3id.org/AgoraOWL/appliesToFeature">
         <rdfs:domain rdf:resource="https://w3id.org/AgoraOWL/Metric"/>
         <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <terms:isReplacedBy rdf:resource="https://w3id.org/AgoraOWL/appliesToFeatureConcept"/>
         <rdfs:comment xml:lang="en">DEPRECATED: Use :appliesToFeatureConcept for formal schema pointers. Indicates the specific feature, column, or attribute to which a metric refers (e.g., &apos;column_name&apos;, &apos;user.address.city&apos;, &apos;$.user.address.city&apos;).</rdfs:comment>
         <rdfs:comment xml:lang="es">OBSOLETO: Use :appliesToFeatureConcept para punteros formales a esquema. Indica la característica, columna o atributo específico al que se refiere una métrica (p. ej., &apos;column_name&apos;, &apos;user.address.city&apos;, &apos;$.user.address.city&apos;).</rdfs:comment>
         <rdfs:label xml:lang="en">applies to feature (deprecated)</rdfs:label>
@@ -2103,10 +2148,17 @@ Ejemplos: NUTS nivel 1 (país), NUTS nivel 2 (región), NUTS nivel 3 (provincia)
 
 
     <owl:DatatypeProperty rdf:about="https://w3id.org/AgoraOWL/isStreaming">
-        <rdfs:domain rdf:resource="http://www.w3.org/ns/dcat#Distribution"/>
+        <rdfs:domain>
+            <owl:Class>
+                <owl:unionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.w3.org/ns/dcat#Dataset"/>
+                    <rdf:Description rdf:about="http://www.w3.org/ns/dcat#Distribution"/>
+                </owl:unionOf>
+            </owl:Class>
+        </rdfs:domain>
         <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
-        <rdfs:comment xml:lang="es">Indica si los datos de esta distribución se proporcionan en tiempo real como un flujo continuo (streaming) en lugar de un conjunto de datos estático.</rdfs:comment>
-        <rdfs:comment xml:lang="en">Indicates whether the data in this distribution is provided in real-time as a continuous stream instead of a static dataset.</rdfs:comment>
+        <rdfs:comment xml:lang="es">Indica si los datos de este dataset o distribución se proporcionan en tiempo real como un flujo continuo (streaming) en lugar de un conjunto de datos estático.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Indicates whether the data of this dataset or distribution is provided in real time as a continuous stream instead of a static dataset.</rdfs:comment>
         <rdfs:label xml:lang="es">es flujo continuo (streaming)</rdfs:label>
         <rdfs:label xml:lang="en">is streaming</rdfs:label>
     </owl:DatatypeProperty>
@@ -2155,8 +2207,8 @@ Ejemplos: NUTS nivel 1 (país), NUTS nivel 2 (región), NUTS nivel 3 (provincia)
     <owl:DatatypeProperty rdf:about="https://w3id.org/AgoraOWL/metricName">
         <rdfs:domain rdf:resource="https://w3id.org/AgoraOWL/Metric"/>
         <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-        <rdfs:comment xml:lang="en">A human-readable name or identifier for the metric (e.g., &apos;recordCount&apos;, &apos;missing_ratio&apos;).</rdfs:comment>
-        <rdfs:comment xml:lang="es">Un nombre o identificador legible para la métrica (p. ej., &apos;recordCount&apos;, &apos;missing_ratio&apos;).</rdfs:comment>
+        <rdfs:comment xml:lang="en">A human-readable name or identifier for the metric (e.g., &apos;recordCount&apos;, &apos;missing_ratio&apos;). Optional since 1.4.0 (at most one): the metric is identified by :metricType.</rdfs:comment>
+        <rdfs:comment xml:lang="es">Un nombre o identificador legible para la métrica (p. ej., &apos;recordCount&apos;, &apos;missing_ratio&apos;). Opcional desde 1.4.0 (como máximo uno): la métrica se identifica con :metricType.</rdfs:comment>
         <rdfs:label xml:lang="en">metric name</rdfs:label>
         <rdfs:label xml:lang="es">nombre de métrica</rdfs:label>
     </owl:DatatypeProperty>
@@ -2169,6 +2221,7 @@ Ejemplos: NUTS nivel 1 (país), NUTS nivel 2 (región), NUTS nivel 3 (provincia)
     <owl:DatatypeProperty rdf:about="https://w3id.org/AgoraOWL/metricUnit">
         <rdfs:domain rdf:resource="https://w3id.org/AgoraOWL/Metric"/>
         <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <terms:isReplacedBy rdf:resource="https://w3id.org/AgoraOWL/hasMetricStandard"/>
         <rdfs:comment xml:lang="en">DEPRECATED: Use :hasMetricStandard instead. The unit of measurement for the metric value (e.g., &apos;%&apos;, &apos;kg/ha&apos;, &apos;ppm&apos;).</rdfs:comment>
         <rdfs:comment xml:lang="es">OBSOLETO: Use :hasMetricStandard en su lugar. La unidad de medida para el valor de la métrica (p. ej., &apos;%&apos;, &apos;kg/ha&apos;, &apos;ppm&apos;).</rdfs:comment>
         <rdfs:label xml:lang="en">metric unit (deprecated)</rdfs:label>
@@ -2234,6 +2287,9 @@ Ejemplos: NUTS nivel 1 (país), NUTS nivel 2 (región), NUTS nivel 3 (provincia)
 
     <owl:DatatypeProperty rdf:about="https://w3id.org/AgoraOWL/profileCRS">
         <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <terms:isReplacedBy rdf:resource="https://w3id.org/AgoraOWL/hasCRS"/>
+        <rdfs:comment xml:lang="en">DEPRECATED: use :hasCRS, which points to a SKOS concept of the coordinate reference system instead of a free string.</rdfs:comment>
+        <rdfs:comment xml:lang="es">OBSOLETO: use :hasCRS, que apunta a un concepto SKOS del sistema de referencia de coordenadas en lugar de una cadena libre.</rdfs:comment>
         <rdfs:label xml:lang="es">CRS de perfil</rdfs:label>
         <rdfs:label xml:lang="en">profile CRS</rdfs:label>
         <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
@@ -2246,6 +2302,8 @@ Ejemplos: NUTS nivel 1 (país), NUTS nivel 2 (región), NUTS nivel 3 (provincia)
 
     <owl:DatatypeProperty rdf:about="https://w3id.org/AgoraOWL/profileSpatialResolution">
         <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <terms:isReplacedBy rdf:resource="http://www.w3.org/ns/dcat#spatialResolutionInDegrees"/>
+        <terms:isReplacedBy rdf:resource="http://www.w3.org/ns/dcat#spatialResolutionInMeters"/>
         <rdfs:comment xml:lang="en">Deprecated. Use dcat:spatialResolutionInMeters or dcat:spatialResolutionInDegrees.</rdfs:comment>
         <rdfs:comment xml:lang="es">Obsoleto. Use dcat:spatialResolutionInMeters o dcat:spatialResolutionInDegrees.</rdfs:comment>
         <rdfs:label xml:lang="en">profile spatial resolution</rdfs:label>
@@ -2260,6 +2318,7 @@ Ejemplos: NUTS nivel 1 (país), NUTS nivel 2 (región), NUTS nivel 3 (provincia)
 
     <owl:DatatypeProperty rdf:about="https://w3id.org/AgoraOWL/profileTemporalResolution">
         <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#duration"/>
+        <terms:isReplacedBy rdf:resource="http://www.w3.org/ns/dcat#temporalResolution"/>
         <rdfs:comment xml:lang="en">Deprecated. Use dcat:temporalResolution for temporal resolution of datasets/profiles.</rdfs:comment>
         <rdfs:comment xml:lang="es">Obsoleto. Use dcat:temporalResolution para la resolución temporal de conjuntos de datos/perfiles.</rdfs:comment>
         <rdfs:label xml:lang="en">profile temporal resolution</rdfs:label>
@@ -2381,6 +2440,9 @@ Ejemplos: NUTS nivel 1 (país), NUTS nivel 2 (región), NUTS nivel 3 (provincia)
     <owl:DatatypeProperty rdf:about="https://w3id.org/AgoraOWL/spatialGranularity">
         <rdfs:domain rdf:resource="https://w3id.org/idsa/core/Resource"/>
         <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <terms:isReplacedBy rdf:resource="https://w3id.org/AgoraOWL/spatialGranularityConcept"/>
+        <rdfs:comment xml:lang="en">DEPRECATED: use :spatialGranularityConcept, which points to a SKOS concept (e.g. a NUTS level) instead of a free string.</rdfs:comment>
+        <rdfs:comment xml:lang="es">OBSOLETO: use :spatialGranularityConcept, que apunta a un concepto SKOS (p. ej. un nivel NUTS) en lugar de una cadena libre.</rdfs:comment>
         <rdfs:label xml:lang="es">granularidad espacial</rdfs:label>
         <rdfs:label xml:lang="en">spatial granularity</rdfs:label>
         <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
@@ -2595,10 +2657,13 @@ Ejemplos: NUTS nivel 1 (país), NUTS nivel 2 (región), NUTS nivel 3 (provincia)
     
 
 
-    <!-- http://qudt.org/vocab/unit/Unit -->
+    <!-- http://qudt.org/schema/qudt/Unit -->
 
 
-    <owl:Class rdf:about="http://qudt.org/vocab/unit/Unit"/>
+    <owl:Class rdf:about="http://qudt.org/schema/qudt/Unit">
+        <rdfs:comment xml:lang="es">La clase QUDT de unidades de medida. Las IRIs de las unidades están en el vocabulario de unidades (http://qudt.org/vocab/unit/, prefijo unit:), p. ej. unit:DEG_C; la clase está en el esquema QUDT (http://qudt.org/schema/qudt/).</rdfs:comment>
+        <rdfs:comment xml:lang="en">The QUDT class of units of measure. Unit IRIs live in the unit vocabulary (http://qudt.org/vocab/unit/, prefix unit:), e.g. unit:DEG_C; the class lives in the QUDT schema (http://qudt.org/schema/qudt/).</rdfs:comment>
+    </owl:Class>
     
 
 
@@ -2966,7 +3031,12 @@ Without this the outcome is implementation-defined: AgoraOWL 1.2.1 left it open 
     <!-- https://w3id.org/AgoraOWL/ConstraintOperator -->
 
 
-    <owl:Class rdf:about="https://w3id.org/AgoraOWL/ConstraintOperator"/>
+    <owl:Class rdf:about="https://w3id.org/AgoraOWL/ConstraintOperator">
+        <rdfs:comment xml:lang="en">Comparison operator of a DataConstraint threshold (:constraintOperator): Equal, GreaterOrEqual, GreaterThan, LessOrEqual, LessThan.</rdfs:comment>
+        <rdfs:comment xml:lang="es">Operador de comparación del umbral de una DataConstraint (:constraintOperator): Equal, GreaterOrEqual, GreaterThan, LessOrEqual, LessThan.</rdfs:comment>
+        <rdfs:label xml:lang="en">Constraint Operator</rdfs:label>
+        <rdfs:label xml:lang="es">Operador de Restricción</rdfs:label>
+    </owl:Class>
     
 
 
@@ -2974,10 +3044,10 @@ Without this the outcome is implementation-defined: AgoraOWL 1.2.1 left it open 
 
 
     <owl:Class rdf:about="https://w3id.org/AgoraOWL/DataApp">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/idsa/core/AppResource"/>
         <rdfs:subClassOf rdf:resource="https://w3id.org/idsa/core/DataApp"/>
-        <owl:disjointWith rdf:resource="https://w3id.org/AgoraOWL/DataAsset"/>
-        <rdfs:comment xml:lang="es">Especialización de ids:DataApp para AgoraOWL. Permite la declaración de requisitos de entrada (hasInputProfile), perfiles de salida (hasOutputProfile) y métricas de rendimiento (hasPerformanceMetric).</rdfs:comment>
-        <rdfs:comment xml:lang="en">Specialization of ids:DataApp for AgoraOWL. Enables declaration of input requirements (hasInputProfile), output profiles (hasOutputProfile), and performance metrics (hasPerformanceMetric).</rdfs:comment>
+        <rdfs:comment xml:lang="es">Especialización de ids:DataApp para AgoraOWL. Permite la declaración de requisitos de entrada (hasInputProfile), perfiles de salida (hasOutputProfile) y métricas de rendimiento (hasPerformanceMetric). Una DataApp publicada en un espacio de datos es también el recurso de catálogo que la ofrece, ids:AppResource (subclase de ids:Resource en el IDS Information Model), y en un catálogo DSP todo recurso ofrecido, apps incluidas, es un dcat:Dataset.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Specialization of ids:DataApp for AgoraOWL. Enables declaration of input requirements (hasInputProfile), output profiles (hasOutputProfile), and performance metrics (hasPerformanceMetric). A DataApp published in a data space is also the catalogue resource that offers it, ids:AppResource (a sub-class of ids:Resource in the IDS Information Model), and in a DSP catalogue every offered resource, apps included, is a dcat:Dataset.</rdfs:comment>
         <rdfs:label xml:lang="es">Aplicación de Datos</rdfs:label>
         <rdfs:label xml:lang="en">Data App</rdfs:label>
     </owl:Class>
@@ -3024,7 +3094,7 @@ Without this the outcome is implementation-defined: AgoraOWL 1.2.1 left it open 
         <rdfs:comment xml:lang="es">Define una restricción técnica o de calidad opcional para el matchmaking. Un umbral de calidad puede combinar constraintMetricType, constraintOperator y constraintValue; los requisitos de unidad, tipo de dato y métrica de observación pueden usarse de forma independiente.</rdfs:comment>
         <rdfs:comment xml:lang="en">Defines an optional technical or quality constraint for matchmaking. A quality threshold may combine constraintMetricType, constraintOperator, and constraintValue; unit, data type, and observation metric requirements may be used independently.</rdfs:comment>
         <rdfs:label xml:lang="en">Data Constraint</rdfs:label>
-        <rdfs:label xml:lang="es">Restricción de Calidad</rdfs:label>
+        <rdfs:label xml:lang="es">Restricción de Datos</rdfs:label>
     </owl:Class>
     
 
@@ -3033,8 +3103,8 @@ Without this the outcome is implementation-defined: AgoraOWL 1.2.1 left it open 
 
 
     <owl:Class rdf:about="https://w3id.org/AgoraOWL/DataProfile">
-        <rdfs:comment xml:lang="es">Superclase para todos los tipos de perfil en AgoraOWL. Un DataProfile agrupa una o más DataSpecifications para representar un conjunto de variables semánticas. Las subclases especializan su rol: InputProfile (variables requeridas por una DataApp) y OutputProfile (variables producidas por una DataApp). Use DataProfile directamente cuando el perfil no tiene restricción direccional (p. ej., para una descripción a nivel de Distribution).</rdfs:comment>
-        <rdfs:comment xml:lang="en">Superclass for all profile types in AgoraOWL. A DataProfile groups one or more DataSpecifications to represent a set of semantic variables. Subclasses specialize its role: InputProfile (variables required by a DataApp) and OutputProfile (variables produced by a DataApp). Use DataProfile directly when the profile has no directional constraint (e.g., for a Distribution-level description).</rdfs:comment>
+        <rdfs:comment xml:lang="es">Superclase para todos los tipos de perfil en AgoraOWL. Un DataProfile agrupa una o más DataSpecifications para representar un conjunto de variables semánticas. Las subclases especializan su rol: InputProfile (variables requeridas por una DataApp) y OutputProfile (variables producidas por una DataApp). Los activos de datos se describen campo a campo con :hasFieldMapping (la propiedad :hasProfile a nivel de activo está obsoleta desde 1.4.0).</rdfs:comment>
+        <rdfs:comment xml:lang="en">Superclass for all profile types in AgoraOWL. A DataProfile groups one or more DataSpecifications to represent a set of semantic variables. Subclasses specialize its role: InputProfile (variables required by a DataApp) and OutputProfile (variables produced by a DataApp). Data assets are described field by field with :hasFieldMapping instead (the asset-level :hasProfile is deprecated since 1.4.0).</rdfs:comment>
         <rdfs:label xml:lang="en">Data Profile</rdfs:label>
         <rdfs:label xml:lang="es">Perfil de Datos</rdfs:label>
     </owl:Class>
@@ -3080,12 +3150,22 @@ Without this the outcome is implementation-defined: AgoraOWL 1.2.1 left it open 
                 <owl:onClass rdf:resource="https://w3id.org/AgoraOWL/ObservableProperty"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <owl:hasKey rdf:parseType="Collection">
+            <rdf:Description rdf:about="https://w3id.org/AgoraOWL/hasFeatureOfInterest"/>
+            <rdf:Description rdf:about="https://w3id.org/AgoraOWL/hasObservableProperty"/>
+        </owl:hasKey>
         <rdfs:comment xml:lang="en">Atomic and reusable semantic unit that describes WHAT is being observed (Feature of Interest) and WHICH property is measured (Observable Property).
     
-DataSpecifications are schema-agnostic. They do not contain mapping information (mapsField), units, or technical distribution details (resolutions, CRS), which belong to Distribution, FieldMapping, or explicit constraints.</rdfs:comment>
+DataSpecifications are schema-agnostic. They do not contain mapping information (mapsField), units, or technical distribution details (resolutions, CRS), which belong to Distribution, FieldMapping, or explicit constraints.
+
+Identity (1.4.0): a DataSpecification is identified by its pair (Feature of Interest, Observable Property), declared with owl:hasKey. &quot;Apple + Size&quot; is one specification however many datasets or apps use it, and the unit (mm, cm) stays in each FieldMapping or constraint, so the same specification matches both. Publishers SHOULD reuse an existing specification IRI for the pair (from a shared library) and, when there is none, MAY mint the deterministic IRI urn:agoraowl:spec:&lt;hex SHA-256 of the UTF-8 string &quot;&lt;FOI IRI&gt;
+&lt;OP IRI&gt;&quot;&gt;, so that independent connectors produce the same IRI for the same pair.</rdfs:comment>
         <rdfs:comment xml:lang="es">Unidad semántica atómica y reutilizable que describe QUÉ se está observando (Feature of Interest) y QUÉ propiedad se mide (Observable Property).
     
-Los DataSpecifications son ahora independientes del esquema. Ya no contienen información de mapeo (mapsField) ni detalles técnicos de la distribución (resoluciones, CRS), los cuales se han movido a Distribution o FieldMapping.</rdfs:comment>
+Los DataSpecifications son ahora independientes del esquema. Ya no contienen información de mapeo (mapsField) ni detalles técnicos de la distribución (resoluciones, CRS), los cuales se han movido a Distribution o FieldMapping.
+
+Identidad (1.4.0): una DataSpecification se identifica por su par (Feature of Interest, Observable Property), declarado con owl:hasKey. &quot;Manzana + Tamaño&quot; es una única especificación la usen cuantos datasets o apps la usen, y la unidad (mm, cm) queda en cada FieldMapping o restricción, de modo que la misma especificación casa con ambos. Los publicadores DEBERÍAN reutilizar la IRI de especificación existente para el par (de una biblioteca compartida) y, si no la hay, PUEDEN acuñar la IRI determinista urn:agoraowl:spec:&lt;SHA-256 en hexadecimal de la cadena UTF-8 &quot;&lt;IRI del FOI&gt;
+&lt;IRI de la OP&gt;&quot;&gt;, para que conectores independientes obtengan la misma IRI para el mismo par.</rdfs:comment>
         <rdfs:label xml:lang="en">Data Specification</rdfs:label>
         <rdfs:label xml:lang="es">Especificación de Datos</rdfs:label>
     </owl:Class>
@@ -3132,7 +3212,7 @@ Los DataSpecifications son ahora independientes del esquema. Ya no contienen inf
         <rdfs:comment xml:lang="es">La clase &apos;puente&apos; que instancia un DataSpecification reutilizable para un campo específico en una distribución. Mapea el concepto semántico a un identificador físico (mapsField) y proporciona métricas de calidad específicas del campo.</rdfs:comment>
         <rdfs:comment xml:lang="en">The &apos;bridge&apos; class that instantiates a reusable DataSpecification for a specific field in a distribution. It maps the semantic concept to a physical identifier (mapsField) and carries field-level technical details such as unit, data type, observation metric, and quality metrics.</rdfs:comment>
         <rdfs:label xml:lang="en">Field Mapping</rdfs:label>
-        <rdfs:label xml:lang="es">Vínculo de Perfil</rdfs:label>
+        <rdfs:label xml:lang="es">Mapeo de Campo</rdfs:label>
     </owl:Class>
     
 
@@ -3171,15 +3251,15 @@ Los DataSpecifications son ahora independientes del esquema. Ya no contienen inf
         <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/dqv#QualityMeasurement"/>
         <rdfs:subClassOf>
             <owl:Restriction>
-                <owl:onProperty rdf:resource="https://w3id.org/AgoraOWL/metricName"/>
-                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
-                <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+                <owl:onProperty rdf:resource="https://w3id.org/AgoraOWL/metricValue"/>
+                <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
             </owl:Restriction>
         </rdfs:subClassOf>
         <rdfs:subClassOf>
             <owl:Restriction>
-                <owl:onProperty rdf:resource="https://w3id.org/AgoraOWL/metricValue"/>
-                <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
+                <owl:onProperty rdf:resource="https://w3id.org/AgoraOWL/metricName"/>
+                <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxQualifiedCardinality>
+                <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
             </owl:Restriction>
         </rdfs:subClassOf>
         <rdfs:comment xml:lang="en">A class representing a single, measurable characteristic (measurement) of an asset or profile. Aligned with dqv:QualityMeasurement. Use :metricType to link to the standardized metric definition (dqv:Metric).</rdfs:comment>
@@ -3334,7 +3414,7 @@ Los DataSpecifications son ahora independientes del esquema. Ya no contienen inf
         <rdfs:subClassOf rdf:resource="https://w3id.org/AgoraOWL/DataSpecification"/>
         <rdfs:comment xml:lang="en">A DataSpecification that is intended to be cryptographically verified. It should be linked to a Verifiable Credential using :hasCredential. This enables trusted quality assertions in data spaces by separating the profile metadata from its cryptographic proof.</rdfs:comment>
         <rdfs:comment xml:lang="es">Un DataSpecification destinado a ser verificado criptográficamente. Debe vincularse a una Credencial Verificable usando :hasCredential. Esto permite aserciones de calidad confiables en espacios de datos separando los metadatos del perfil de su prueba criptográfica.</rdfs:comment>
-        <rdfs:label xml:lang="es">Perfil de Datos Verificable</rdfs:label>
+        <rdfs:label xml:lang="es">Especificación de Datos Verificable</rdfs:label>
         <rdfs:label xml:lang="en">Verifiable Data Specification</rdfs:label>
     </owl:Class>
     
@@ -3598,7 +3678,7 @@ Los DataSpecifications son ahora independientes del esquema. Ya no contienen inf
 
     <owl:NamedIndividual rdf:about="http://datos.gob.es/recurso/sector-publico/org/Organismo/U01100001">
         <rdf:type rdf:resource="http://xmlns.com/foaf/0.1/Agent"/>
-        <terms:type rdf:resource="http://purl.org/adms/publishertype/AcademicInstitution"/>
+        <terms:type rdf:resource="http://purl.org/adms/publishertype/Academia-ScientificOrganisation"/>
         <terms:identifier>U01100001</terms:identifier>
         <terms:title xml:lang="es">Universidad de Málaga - Grupo de Investigación Khaos</terms:title>
         <terms:title xml:lang="en">Universidad de Málaga - Khaos Research Group</terms:title>
@@ -3639,20 +3719,15 @@ Los DataSpecifications son ahora independientes del esquema. Ya no contienen inf
     
 
 
-    <!-- http://purl.org/adms/publishertype/AcademicInstitution -->
+    <!-- http://purl.org/adms/publishertype/Academia-ScientificOrganisation -->
 
 
-    <owl:NamedIndividual rdf:about="http://purl.org/adms/publishertype/AcademicInstitution">
-        <skos:prefLabel xml:lang="en">Academic Institution</skos:prefLabel>
-        <skos:prefLabel xml:lang="es">Institución Académica</skos:prefLabel>
+    <owl:NamedIndividual rdf:about="http://purl.org/adms/publishertype/Academia-ScientificOrganisation">
+        <rdfs:comment xml:lang="es">Valor del vocabulario de tipos de publicador ADMS (http://purl.org/adms/publishertype/1.0) que DCAT-AP usa para universidades y centros de investigación. Hasta 1.3.0 la ontología usaba publishertype:AcademicInstitution, que ese vocabulario no define.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Value of the ADMS publisher-type vocabulary (http://purl.org/adms/publishertype/1.0) used by DCAT-AP for universities and research centres. Up to 1.3.0 the ontology used publishertype:AcademicInstitution, which that vocabulary does not define.</rdfs:comment>
+        <skos:prefLabel xml:lang="en">Academia/Scientific organisation</skos:prefLabel>
+        <skos:prefLabel xml:lang="es">Organización académica o científica</skos:prefLabel>
     </owl:NamedIndividual>
-    
-
-
-    <!-- http://purl.org/adms/publishertype/PublicBody -->
-
-
-    <owl:NamedIndividual rdf:about="http://purl.org/adms/publishertype/PublicBody"/>
     
 
 
@@ -3699,8 +3774,8 @@ Los DataSpecifications son ahora independientes del esquema. Ya no contienen inf
         <terms:publisher rdf:resource="https://khaos.uma.es/"/>
         <dcat:theme rdf:resource="http://datos.gob.es/kos/sector-publico/sector/ciencia-tecnologia"/>
         <dcat:theme rdf:resource="http://publications.europa.eu/resource/authority/data-theme/TECH"/>
-        <terms:description xml:lang="en">AgoraOWL aims to achieve sectoral semantic interoperability within data spaces by decoupling physical data distributions from their semantic specifications. Version 1.3.0 follows strategic alignment with DCAT-AP-ES, the CRED model, and the IDSA Information Model; it is OWL 2 DL conformant, keeps third-party alignment in a separate opt-in module, and specifies matchmaking precisely enough to be executable. For example, a DataApp requiring &apos;Soil Moisture&apos; in percentage can automatically discover and consume a Dataset whose distribution (CSV/Parquet) is semantically mapped to that specification through FieldMappings.</terms:description>
-        <terms:description xml:lang="es">El objetivo principal de AgoraOWL es conseguir la interoperabilidad semántica sectorial en los espacios de datos, desacoplando las distribuciones físicas de los activos de sus especificaciones semánticas. La versión 1.3.0 se ha diseñado siguiendo el alineamiento estratégico con DCAT-AP-ES, el modelo CRED y el Information Model de IDSA; es conforme al perfil OWL 2 DL, mantiene el alineamiento con terceros en un módulo opcional y especifica el emparejamiento con precisión suficiente para ser ejecutable. Por ejemplo, una aplicación que requiera &apos;Humedad del Suelo&apos; en porcentaje puede descubrir y consumir automáticamente un Dataset cuya distribución (CSV/Parquet) esté mapeada semánticamente a dicha especificación mediante FieldMappings.</terms:description>
+        <terms:description xml:lang="en">AgoraOWL aims to achieve sectoral semantic interoperability within data spaces by decoupling physical data distributions from their semantic specifications. Version 1.4.0 follows strategic alignment with DCAT-AP-ES, the CRED model, and the IDSA Information Model; it is OWL 2 DL conformant, keeps third-party alignment in a separate opt-in module, and specifies matchmaking precisely enough to be executable. For example, a DataApp requiring &apos;Soil Moisture&apos; in percentage can automatically discover and consume a Dataset whose distribution (CSV/Parquet) is semantically mapped to that specification through FieldMappings.</terms:description>
+        <terms:description xml:lang="es">El objetivo principal de AgoraOWL es conseguir la interoperabilidad semántica sectorial en los espacios de datos, desacoplando las distribuciones físicas de los activos de sus especificaciones semánticas. La versión 1.4.0 se ha diseñado siguiendo el alineamiento estratégico con DCAT-AP-ES, el modelo CRED y el Information Model de IDSA; es conforme al perfil OWL 2 DL, mantiene el alineamiento con terceros en un módulo opcional y especifica el emparejamiento con precisión suficiente para ser ejecutable. Por ejemplo, una aplicación que requiera &apos;Humedad del Suelo&apos; en porcentaje puede descubrir y consumir automáticamente un Dataset cuya distribución (CSV/Parquet) esté mapeada semánticamente a dicha especificación mediante FieldMappings.</terms:description>
         <terms:title xml:lang="en">AgoraOWL Ontology</terms:title>
         <terms:title xml:lang="es">Ontología AgoraOWL</terms:title>
     </owl:NamedIndividual>
@@ -3751,6 +3826,7 @@ Los DataSpecifications son ahora independientes del esquema. Ya no contienen inf
         <rdfs:comment xml:lang="es">Grado en que los valores de los datos están libres de contradicciones internas entre registros y campos.</rdfs:comment>
         <rdfs:label xml:lang="es">Consistencia</rdfs:label>
         <rdfs:label xml:lang="en">Consistency</rdfs:label>
+        <skos:inScheme rdf:resource="https://w3id.org/AgoraOWL/metric-types"/>
         <skos:prefLabel xml:lang="es">Consistencia</skos:prefLabel>
         <skos:prefLabel xml:lang="en">Consistency</skos:prefLabel>
     </owl:NamedIndividual>
@@ -3782,6 +3858,7 @@ Los DataSpecifications son ahora independientes del esquema. Ya no contienen inf
         <rdfs:comment xml:lang="en">Proportion of records that are duplicates of another record. Lower is better.</rdfs:comment>
         <rdfs:label xml:lang="en">Duplication</rdfs:label>
         <rdfs:label xml:lang="es">Duplicidad</rdfs:label>
+        <skos:inScheme rdf:resource="https://w3id.org/AgoraOWL/metric-types"/>
         <skos:prefLabel xml:lang="en">Duplication</skos:prefLabel>
         <skos:prefLabel xml:lang="es">Duplicidad</skos:prefLabel>
     </owl:NamedIndividual>
@@ -3923,8 +4000,11 @@ Los DataSpecifications son ahora independientes del esquema. Ya no contienen inf
 
     <owl:NamedIndividual rdf:about="https://w3id.org/AgoraOWL/Timeliness">
         <rdf:type rdf:resource="https://w3id.org/AgoraOWL/MetricType"/>
-        <rdfs:label xml:lang="es">Actualidad</rdfs:label>
+        <rdfs:comment xml:lang="en">Metric representing the degree to which data is up to date for the task at hand.</rdfs:comment>
+        <rdfs:comment xml:lang="es">Métrica que representa el grado en que los datos están al día para la tarea en cuestión.</rdfs:comment>
+        <rdfs:label xml:lang="es">Puntualidad</rdfs:label>
         <rdfs:label xml:lang="en">Timeliness</rdfs:label>
+        <skos:inScheme rdf:resource="https://w3id.org/AgoraOWL/metric-types"/>
         <skos:prefLabel xml:lang="es">Puntualidad</skos:prefLabel>
         <skos:prefLabel xml:lang="en">Timeliness</skos:prefLabel>
     </owl:NamedIndividual>
@@ -4012,12 +4092,55 @@ Los DataSpecifications son ahora independientes del esquema. Ya no contienen inf
     <rdf:Description>
         <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
         <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="https://w3id.org/AgoraOWL/ConstraintEnforcement"/>
+            <rdf:Description rdf:about="https://w3id.org/AgoraOWL/ConstraintOperator"/>
+            <rdf:Description rdf:about="https://w3id.org/AgoraOWL/DataApp"/>
+            <rdf:Description rdf:about="https://w3id.org/AgoraOWL/DataAsset"/>
             <rdf:Description rdf:about="https://w3id.org/AgoraOWL/DataConstraint"/>
             <rdf:Description rdf:about="https://w3id.org/AgoraOWL/DataProfile"/>
             <rdf:Description rdf:about="https://w3id.org/AgoraOWL/DataSpecification"/>
             <rdf:Description rdf:about="https://w3id.org/AgoraOWL/FieldMapping"/>
             <rdf:Description rdf:about="https://w3id.org/AgoraOWL/Metric"/>
+            <rdf:Description rdf:about="https://w3id.org/AgoraOWL/MetricType"/>
+            <rdf:Description rdf:about="https://w3id.org/AgoraOWL/ObservationMetric"/>
         </owl:members>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+        <owl:distinctMembers rdf:parseType="Collection">
+            <rdf:Description rdf:about="https://w3id.org/AgoraOWL/Accuracy"/>
+            <rdf:Description rdf:about="https://w3id.org/AgoraOWL/Completeness"/>
+            <rdf:Description rdf:about="https://w3id.org/AgoraOWL/Consistency"/>
+            <rdf:Description rdf:about="https://w3id.org/AgoraOWL/Duplication"/>
+            <rdf:Description rdf:about="https://w3id.org/AgoraOWL/Timeliness"/>
+            <rdf:Description rdf:about="https://w3id.org/AgoraOWL/Uniqueness"/>
+        </owl:distinctMembers>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+        <owl:distinctMembers rdf:parseType="Collection">
+            <rdf:Description rdf:about="https://w3id.org/AgoraOWL/DailyAverage"/>
+            <rdf:Description rdf:about="https://w3id.org/AgoraOWL/Instantaneous"/>
+            <rdf:Description rdf:about="https://w3id.org/AgoraOWL/Maximum"/>
+            <rdf:Description rdf:about="https://w3id.org/AgoraOWL/Minimum"/>
+        </owl:distinctMembers>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+        <owl:distinctMembers rdf:parseType="Collection">
+            <rdf:Description rdf:about="https://w3id.org/AgoraOWL/Equal"/>
+            <rdf:Description rdf:about="https://w3id.org/AgoraOWL/GreaterOrEqual"/>
+            <rdf:Description rdf:about="https://w3id.org/AgoraOWL/GreaterThan"/>
+            <rdf:Description rdf:about="https://w3id.org/AgoraOWL/LessOrEqual"/>
+            <rdf:Description rdf:about="https://w3id.org/AgoraOWL/LessThan"/>
+        </owl:distinctMembers>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+        <owl:distinctMembers rdf:parseType="Collection">
+            <rdf:Description rdf:about="https://w3id.org/AgoraOWL/Mandatory"/>
+            <rdf:Description rdf:about="https://w3id.org/AgoraOWL/Preferred"/>
+        </owl:distinctMembers>
     </rdf:Description>
 </rdf:RDF>
 
