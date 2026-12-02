@@ -1,12 +1,13 @@
 flowchart LR
     subgraph Supply Side
+        Asset["DataAsset<br/>(dcat:Dataset)"]
         Dist["dcat:Distribution"]
-        Prof["DataProfile<br/>(File Grouping)"]
         Map["FieldMapping<br/>(Column mapping)"]
         Unit["qudt:Unit"]
         Metric["Metric"]
-        Dist -->|"hasProfile"| Prof
-        Dist -->|"hasFieldMapping"| Map
+        Asset -->|"hasFieldMapping<br/>(single layout)"| Map
+        Asset -->|"dcat:distribution"| Dist
+        Dist -->|"hasFieldMapping<br/>(per-distribution layout)"| Map
         Map -->|"hasUnit"| Unit
         Map -->|"hasMetric"| Metric
     end
@@ -19,13 +20,13 @@ flowchart LR
         App -->|"hasInputProfile"| InProf
         App -->|"hasOutputProfile"| OutProf
         InProf -->|"hasConstraint"| Cons
+        Cons -->|"requiresUnit"| Unit
     end
 
     subgraph Matchmaking Core
-        Spec["DataSpecification"]
+        Spec["DataSpecification<br/>(key: FOI + OP)"]
         FOI["FeatureOfInterest"]
         OP["ObservableProperty"]
-        Prof -->|"hasDataSpecification"| Spec
         Map -->|"mapsToSpecification"| Spec
         InProf -->|"hasDataSpecification"| Spec
         OutProf -->|"hasDataSpecification"| Spec
@@ -34,4 +35,4 @@ flowchart LR
     end
 
     classDef agoraowl fill:#d4edda,stroke:#28a745,color:#155724,stroke-width:2px;
-    class Dist,Prof,Map,App,InProf,OutProf,Spec,FOI,OP,Unit,Metric,Cons agoraowl;
+    class Asset,Dist,Map,App,InProf,OutProf,Spec,FOI,OP,Unit,Metric,Cons agoraowl;

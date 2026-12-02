@@ -1,6 +1,6 @@
-# Ejemplos de Interoperabilidad Semántica y Polimorfismo (v1.3.0)
+# Ejemplos de Interoperabilidad Semántica y Polimorfismo (v1.4.0)
 
-Este documento ilustra cómo la arquitectura de 4 capas de AgoraOWL v1.3.0 permite que un único activo de datos sirva a múltiples aplicaciones de distintos dominios.
+Este documento ilustra cómo la arquitectura de 4 capas de AgoraOWL v1.4.0 permite que un único activo de datos sirva a múltiples aplicaciones de distintos dominios.
 
 ---
 
@@ -46,7 +46,7 @@ ex:SpecNO2Concentration a agoraowl:DataSpecification ;
 @prefix dcat: <http://www.w3.org/ns/dcat#> .
 @prefix theme: <http://publications.europa.eu/resource/authority/data-theme/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix qudt: <http://qudt.org/vocab/unit/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
 @prefix dct: <http://purl.org/dc/terms/> .
 
 ex:AssetUrbanAgri a agoraowl:DataAsset, dcat:Dataset ;
@@ -65,19 +65,19 @@ ex:DistribucionCSV a agoraowl:DataRepresentation, dcat:Distribution ;
         a agoraowl:FieldMapping ;
         agoraowl:mapsToSpecification ex:SpecAirTemp ;
         agoraowl:mapsField "air_temp" ;
-        agoraowl:hasUnit qudt:DEG_C
+        agoraowl:hasUnit unit:DEG_C
     ] ,
     [
         a agoraowl:FieldMapping ;
         agoraowl:mapsToSpecification ex:SpecTrafficFlow ;
         agoraowl:mapsField "traffic_intensity" ;
-        agoraowl:hasUnit qudt:VEHICLE-PER-HR
+        agoraowl:hasUnit unit:VEHICLE-PER-HR
     ] ,
     [
         a agoraowl:FieldMapping ;
         agoraowl:mapsToSpecification ex:SpecNO2Concentration ;
         agoraowl:mapsField "pollution_no2" ;
-        agoraowl:hasUnit qudt:MicroGM-PER-M3
+        agoraowl:hasUnit unit:MicroGM-PER-M3
     ] .
 ```
 
@@ -92,15 +92,16 @@ A esta app solo le interesa la temperatura para calcular la evapotranspiración.
 ```turtle
 @prefix ex: <https://example.org/> .
 @prefix agoraowl: <https://w3id.org/AgoraOWL/> .
-@prefix qudt: <http://qudt.org/vocab/unit/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
 
+# Fragmento: en un catálogo DCAT/DSP la app es además un dcat:Dataset con su dcat:distribution.
 ex:AppSmartIrrigation a agoraowl:DataApp ;
     agoraowl:hasInputProfile [
         a agoraowl:InputProfile ;
         agoraowl:hasDataSpecification ex:SpecAirTemp ;
         agoraowl:hasConstraint [
             a agoraowl:DataConstraint ;
-            agoraowl:requiresUnit qudt:DEG_C
+            agoraowl:requiresUnit unit:DEG_C
         ]
     ] .
 ```
@@ -114,7 +115,7 @@ A esta app le interesa el flujo de vehículos.
 ```turtle
 @prefix ex: <https://example.org/> .
 @prefix agoraowl: <https://w3id.org/AgoraOWL/> .
-@prefix qudt: <http://qudt.org/vocab/unit/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
 
 ex:AppTrafficControl a agoraowl:DataApp ;
     agoraowl:hasInputProfile [
@@ -122,7 +123,7 @@ ex:AppTrafficControl a agoraowl:DataApp ;
         agoraowl:hasDataSpecification ex:SpecTrafficFlow ;
         agoraowl:hasConstraint [
             a agoraowl:DataConstraint ;
-            agoraowl:requiresUnit qudt:VEHICLE-PER-HR
+            agoraowl:requiresUnit unit:VEHICLE-PER-HR
         ]
     ] .
 ```
@@ -131,10 +132,10 @@ ex:AppTrafficControl a agoraowl:DataApp ;
 
 ---
 
-## 3. Beneficios de la Arquitectura v1.3.0
+## 3. Beneficios de la Arquitectura v1.4.0
 
 1.  **Sin Redundancia:** No hace falta crear perfiles específicos para cada combinación de columnas. El `FieldMapping` es granular (por columna).
-2.  **Matchmaking Desacoplado:** Las aplicaciones no necesitan conocer el nombre de la columna (`air_temp` vs `temperature`). Solo buscan por la URI de la `DataSpecification`.
+2.  **Matchmaking Desacoplado:** Las aplicaciones no necesitan conocer el nombre de la columna (`air_temp` vs `temperature`). Solo buscan la `DataSpecification`: la misma IRI o, equivalentemente, el mismo par (característica de interés, propiedad observable), que la identifica desde la v1.4.0 (`owl:hasKey`).
 3.  **Seguridad en el Tipo de Dato:** Gracias a `hasUnit` y `requiresDataType` en el mapeo/constraints, la App sabe exactamente cómo parsear el valor antes de procesarlo.
 4.  **Simetría**: Las Apps que producen datos declaran sus salidas con `:OutputProfile`, permitiendo el encadenamiento automático de Apps.
 

@@ -46,7 +46,7 @@
                               owl:priorVersion <https://w3id.org/AgoraOWL/1.3.0> ;
                               owl:versionInfo "1.4.0" ;
                               schema:codeRepository <https://github.com/KhaosResearch/AgoraOWL> ;
-                              schema:image <https://raw.githubusercontent.com/KhaosResearch/AgoraOWL/refs/heads/main/images/eda-an-architecture-en.svg> ;
+                              schema:image <https://raw.githubusercontent.com/KhaosResearch/AgoraOWL/refs/heads/main/images/agoraowl-architecture-1.4.0.svg> ;
                               widoco:introduction """AgoraOWL proporciona un vocabulario compacto pero expresivo para describir la semántica operacional de los espacios de datos. La versión 1.4.0 revisa el núcleo contra cómo se publican de verdad los activos en los espacios de datos y abre la puerta a describir a las organizaciones antes de que entren en un espacio de datos.
 
 ### Novedades de la v1.4.0

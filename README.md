@@ -19,7 +19,7 @@
 
 - **DCAT-AP-ES 1.0.0 & DCAT 3.0 Alignment**: Standardized metadata and local SHACL shapes for validating the supported profile.
 - **Symmetric App Profiling**: Formalized Input and Output ports for DataApps, enabling automated pipeline chaining.
-- **Decoupled Architecture**: Semantic `DataSpecification` is linked to physical `Distribution` through `FieldMappings`, preventing schema leakage.
+- **Decoupled Architecture**: A reusable `DataSpecification` (feature of interest + observable property) is linked to the physical layout of a dataset or distribution through `FieldMappings`, preventing schema leakage.
 - **Technical Matchmaking**: Support for unit-aware, quality-aware, and data-type-aware constraints for formal interoperability, with an explicit enforcement policy for constraints that cannot be evaluated.
 - **OWL 2 DL Conformant**: The core ontology asserts no logical axiom over third-party vocabulary properties; that alignment lives in an optional, opt-in module (`alignment.ttl`).
 - **Eclipse EDC Connector Profile**: A published JSON-LD context and dedicated SHACL shapes validate the `dcat:Dataset` graph an EDC connector actually publishes over the Dataspace Protocol.
@@ -32,37 +32,41 @@ Annotate a Data Asset and a Data App using the decoupled model:
 
 ```turtle
 @prefix : <https://w3id.org/AgoraOWL/> .
+@prefix agrovoc: <http://aims.fao.org/aos/agrovoc/> .
 @prefix dcat: <http://www.w3.org/ns/dcat#> .
-@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix ex: <https://example.org/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix qudt: <http://qudt.org/vocab/unit/> .
 
-# 1. Semantic Layer: Define WHAT the data is
-:TemperatureSpec a :DataSpecification ;
-    rdfs:label "Air Temperature Specification"@en .
+# 1. Semantic Layer: WHAT is observed (feature of interest + observable property).
+#    One specification per pair, reused by every dataset and app; the unit is not part of it.
+#    Recommended IRI: urn:agoraowl:spec:<hex SHA-256 of "<FOI IRI>\n<OP IRI>">
+ex:AirTemperature a :DataSpecification ;
+    :hasFeatureOfInterest agrovoc:c_331557 ;   # air
+    :hasObservableProperty agrovoc:c_7657 .    # temperature
 
-# 2. Binding Layer: Map it to a physical field
-:MyDataset a :DataAsset, dcat:Dataset ;
-    dcat:distribution [
-        a dcat:Distribution ;
-        :hasFieldMapping [
-            a :FieldMapping ;
-            :mapsToSpecification :TemperatureSpec ;
-            :mapsField "temp_celsius" ;
-            :hasUnit qudt:DEG_C ;
-            :hasDataType xsd:float
-        ]
+# 2. Binding Layer: map it to a physical field of the dataset (or of one of its distributions)
+ex:MyDataset a :DataAsset, dcat:Dataset ;
+    dct:title "Weather station readings"@en ;
+    :hasFieldMapping [
+        a :FieldMapping ;
+        :mapsToSpecification ex:AirTemperature ;
+        :mapsField "temp_celsius" ;
+        :hasUnit unit:DEG_C ;
+        :hasDataType xsd:float
     ] .
 
-# 3. Requirement Layer: Define what an App needs
-:MyAnalysisApp a :DataApp ;
+# 3. Requirement Layer: what an app needs on one of its input ports
+ex:MyAnalysisApp a :DataApp ;
+    dct:title "Frost risk analysis"@en ;
     :hasInputProfile [
         a :InputProfile ;
-        :hasDataSpecification :TemperatureSpec ;
+        :hasDataSpecification ex:AirTemperature ;
         :hasConstraint [
             a :DataConstraint ;
+            :requiresUnit unit:DEG_C ;
             :constraintMetricType :Accuracy ;
-            :requiresUnit qudt:DEG_C ;
             :constraintOperator :GreaterOrEqual ;
             :constraintValue "0.95"^^xsd:decimal
         ]
@@ -75,7 +79,7 @@ Annotate a Data Asset and a Data App using the decoupled model:
 
 AgoraOWL reinforces the **[Marco de Interoperabilidad Técnico (MIT)](https://cred.digital.gob.es/content/dam/cred/img/docs/MarcoInteroperabilidadTecnico.pdf)** by:
 
-- **Sectoral Semantic Interoperability**: By decoupling _technical mapping_ from _domain semantics_, AgoraOWL allow assets to reuse the same semantic library even if their physical schemas differ.
+- **Sectoral Semantic Interoperability**: By decoupling _technical mapping_ from _domain semantics_, AgoraOWL allows assets to reuse the same semantic library even if their physical schemas differ.
 - **SIEX & FEGA Support**: Includes native SKOS alignments for Spanish agricultural catalogs, ensuring immediate operationality in the national context.
 
 ---
