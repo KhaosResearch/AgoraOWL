@@ -3,11 +3,11 @@
 [![Deploy Ontology to GitHub Pages](https://github.com/KhaosResearch/AgoraOWL/actions/workflows/deploy-docs.yml/badge.svg)](https://github.com/KhaosResearch/AgoraOWL/actions/workflows/deploy-docs.yml)
 [![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-1f6feb)](https://khaosresearch.github.io/AgoraOWL/)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-green.svg)](LICENSE)
-[![Ontology Version](https://img.shields.io/badge/stable-1.3.0-blue.svg)](src/1.3.0/)
+[![Ontology Version](https://img.shields.io/badge/stable-1.4.0-blue.svg)](src/1.4.0/)
 [![PURL](https://img.shields.io/badge/purl-w3id.org-blue)](https://w3id.org/AgoraOWL/)
-[![SHACL Validation](https://img.shields.io/badge/SHACL-Conformant-success)](src/1.3.0/shapes/edaan-shapes.ttl)
+[![SHACL Validation](https://img.shields.io/badge/SHACL-Conformant-success)](src/1.4.0/shapes/edaan-shapes.ttl)
 [![DCAT-AP-ES Alignment](https://img.shields.io/badge/DCAT--AP--ES-Alignment-brightgreen.svg)](https://github.com/datosgobes/DCAT-AP-ES)
-[![OWL 2 DL](https://img.shields.io/badge/OWL_2-DL_conformant-blueviolet.svg)](src/1.3.0/AgoraOWL.ttl)
+[![OWL 2 DL](https://img.shields.io/badge/OWL_2-DL_conformant-blueviolet.svg)](src/1.4.0/AgoraOWL.ttl)
 
 > **Sectoral Semantic Interoperability for Data Spaces**: Decoupling domain logic from technical schemas to enable automated matchmaking.
 
@@ -87,7 +87,9 @@ AgoraOWL reinforces the **[Marco de Interoperabilidad Técnico (MIT)](https://cr
 - **[Semantic Profiling Guide](docs/semantic-profiling-guide.md)**: Detailed matchmaking rules, including constraint enforcement.
 - **[Interoperability Examples (ES)](docs/INTEROPERABILITY_EXAMPLES_ES.md)**: Real-world Spanish scenarios.
 - **[Interactive Documentation (WIDOCO)](https://khaosresearch.github.io/AgoraOWL/latest/index-en.html)**.
-- **[Version-specific README (v1.3.0)](src/1.3.0/README.md)**: What changed, why, and how it was verified.
+- **[Version-specific README (v1.4.0)](src/1.4.0/README.md)**: What changed, why, and how it was verified.
+- **[Core review for 1.4.0](docs/core-review-1.4.0.md)**: Every finding of the review against real connector data, and the decision taken.
+- **[Participation module](docs/participation-module.md)**: Optional module (proposal of use) for organisations that want to join a data space.
 
 ---
 

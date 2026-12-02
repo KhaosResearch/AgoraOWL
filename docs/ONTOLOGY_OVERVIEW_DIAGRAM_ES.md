@@ -42,7 +42,6 @@ graph TD
     subgraph Capa3 ["Capa 3: Técnica (DCAT-AP 3.0)"]
         Dist["dcat:Distribution"]
         Res["Resolución / CRS"]
-        Dist -- ":hasProfile" --> Prof
         Dist -- ":hasFieldMapping" --> Mapping
         Dist -- "Technical Metadata" --> Res
     end
@@ -113,7 +112,6 @@ flowchart LR
 
     Asset["📦 DataAsset<br/>(Supply)"]
     Dist["dcat:Distribution"]
-    Prof["📄 DataProfile<br/>(Supply)"]
     Mapping["🔗 FieldMapping"]
     Spec["🎯 DataSpecification"]
 
@@ -122,8 +120,7 @@ flowchart LR
     Cons["⚠️ DataConstraint"]
 
     Asset -- "dcat:distribution" --> Dist
-    Dist -- "hasProfile" --> Prof
-    Prof -- "hasDataSpecification" --> Spec
+    Asset -- "hasFieldMapping (asset EDC)" --> Mapping
     Dist -- "hasFieldMapping" --> Mapping
     Mapping -- "mapsToSpecification" --> Spec
 
@@ -131,7 +128,7 @@ flowchart LR
     InProf -- "hasDataSpecification" --> Spec
     InProf -- "hasConstraint" --> Cons
 
-    class Asset,Dist,Prof,Mapping supply
+    class Asset,Dist,Mapping supply
     class App,InProf,Cons demand
     class Spec bridge
 ```

@@ -1,0 +1,284 @@
+@prefix : <https://w3id.org/AgoraOWL/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+#################################################################
+### Participation module shapes (AgoraOWL 1.4.0, proposal of use)
+###
+### Validate the graph WITHOUT a reasoner, like every other AgoraOWL shape: they target :Offering and
+### :Need directly instead of their superclass, and they check :refinedBy, which the OWL
+### allValuesFrom restrictions cannot reject under the open-world assumption.
+###
+### Severities:
+###   sh:Violation - the graph contradicts the model (no kind, wrong profile direction, refining a
+###                  non-data intent, an intent that is both an Offering and a Need).
+###   sh:Warning   - valid to declare, but it cannot be matched or looks incoherent (an intent with no
+###                  topic, a profile with no intents, a role sought with no intent that backs it, an
+###                  annotation activity with no agent).
+###   sh:Info      - a recommendation (NACE for the sector, EU NALs for format and periodicity, ADMS
+###                  publisher type for the kind of organisation, foaf:Organization / foaf:Person,
+###                  a creation date on the profile).
+#################################################################
+
+:ParticipationProfileShape a sh:NodeShape ;
+    sh:targetClass :ParticipationProfile ;
+    rdfs:label "Participation profile"@en , "Perfil de participación"@es ;
+    sh:property [
+        sh:path :describesParticipant ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:node :ParticipantShape ;
+        sh:message "A participation profile MUST describe exactly one participant."@en ;
+    ] ;
+    sh:property [
+        sh:path :declaresIntent ;
+        sh:minCount 1 ;
+        sh:severity sh:Warning ;
+        sh:message "A participation profile SHOULD declare at least one offering or need; without them it cannot be matched."@en ;
+    ] ;
+    sh:property [
+        sh:path :declaresIntent ;
+        sh:or ( [ sh:class :Offering ] [ sh:class :Need ] ) ;
+        sh:message "Every declared intent MUST be typed as :Offering or :Need."@en ;
+    ] ;
+    sh:property [
+        sh:path :seeksRole ;
+        sh:in ( :DataProviderRole :DataRecipientRole :ServiceProviderRole :IntermediaryRole :DataSpaceOperatorRole ) ;
+        sh:message "Roles MUST come from :ParticipationRoleScheme."@en ;
+    ] ;
+    sh:property [
+        sh:path :activitySector ;
+        sh:nodeKind sh:IRI ;
+        sh:message "The activity sector MUST be a concept IRI."@en ;
+    ] ;
+    sh:property [
+        sh:path :activitySector ;
+        sh:pattern "^http://data\\.europa\\.eu/ux2/nace2\\.1/" ;
+        sh:severity sh:Info ;
+        sh:message "RECOMMENDED: express the activity sector with NACE Rev. 2.1 (http://data.europa.eu/ux2/nace2.1/...)."@en ;
+    ] ;
+    sh:property [
+        sh:path dct:created ;
+        sh:maxCount 1 ;
+        sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:dateTime ] ) ;
+        sh:message "dct:created MUST be a single xsd:date or xsd:dateTime."@en ;
+    ] ;
+    sh:property [
+        sh:path dct:created ;
+        sh:minCount 1 ;
+        sh:severity sh:Info ;
+        sh:message "RECOMMENDED: date the profile with dct:created (and dct:modified when it changes); declared intentions get stale."@en ;
+    ] ;
+    sh:property [
+        sh:path dct:modified ;
+        sh:maxCount 1 ;
+        sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:dateTime ] ) ;
+        sh:message "dct:modified MUST be a single xsd:date or xsd:dateTime."@en ;
+    ] .
+
+
+# A role sought should be backed by at least one intent. Warning, not Violation: an organisation may want
+# a role before knowing what it will offer, but the matcher has nothing to work with. In SHACL the
+# severity belongs to the shape, not to the SPARQL constraint, hence a shape of its own.
+:ParticipationRoleCoherenceShape a sh:NodeShape ;
+    sh:targetClass :ParticipationProfile ;
+    rdfs:label "Roles backed by intents"@en , "Roles respaldados por intenciones"@es ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        sh:prefixes :ParticipationPrefixes ;
+        sh:message "The profile seeks the role {?role} but declares no intent that backs it (data provider: a data Offering; data recipient: a data Need; service provider: a service or software Offering)."@en ;
+        sh:select """
+            SELECT $this ?role WHERE {
+                {
+                    $this agoraowl:seeksRole agoraowl:DataProviderRole .
+                    BIND ( agoraowl:DataProviderRole AS ?role )
+                    FILTER NOT EXISTS { $this agoraowl:declaresIntent ?i .
+                                        ?i a agoraowl:Offering ; agoraowl:intentKind agoraowl:DataIntent . }
+                } UNION {
+                    $this agoraowl:seeksRole agoraowl:DataRecipientRole .
+                    BIND ( agoraowl:DataRecipientRole AS ?role )
+                    FILTER NOT EXISTS { $this agoraowl:declaresIntent ?i .
+                                        ?i a agoraowl:Need ; agoraowl:intentKind agoraowl:DataIntent . }
+                } UNION {
+                    $this agoraowl:seeksRole agoraowl:ServiceProviderRole .
+                    BIND ( agoraowl:ServiceProviderRole AS ?role )
+                    FILTER NOT EXISTS { $this agoraowl:declaresIntent ?i .
+                                        ?i a agoraowl:Offering ; agoraowl:intentKind ?k .
+                                        FILTER ( ?k IN (agoraowl:ServiceIntent, agoraowl:SoftwareIntent) ) }
+                }
+            }
+        """ ;
+    ] .
+
+:ParticipantShape a sh:NodeShape ;
+    rdfs:label "Participant"@en , "Participante"@es ;
+    sh:or ( [ sh:class foaf:Agent ] [ sh:class foaf:Organization ] [ sh:class foaf:Person ] ) ;
+    sh:property [
+        sh:path foaf:name ;
+        sh:minCount 1 ;
+        sh:message "A participant MUST have a foaf:name."@en ;
+    ] .
+
+# Recommendations on the agent a profile describes (Info: they help matching and reporting).
+:ParticipantKindShape a sh:NodeShape ;
+    sh:targetObjectsOf :describesParticipant ;
+    rdfs:label "Kind of participant"@en , "Tipo de participante"@es ;
+    sh:severity sh:Info ;
+    sh:or ( [ sh:class foaf:Organization ] [ sh:class foaf:Person ] ) ;
+    sh:message "RECOMMENDED: type the participant as foaf:Organization (company, cooperative, university, public body...) or foaf:Person (e.g. a self-employed farmer)."@en ;
+    sh:property [
+        sh:path dct:type ;
+        sh:pattern "^http://purl\\.org/adms/publishertype/" ;
+        sh:severity sh:Info ;
+        sh:message "RECOMMENDED: give the kind of organisation with the ADMS publisher-type vocabulary (e.g. publishertype:Company, publishertype:Academia-ScientificOrganisation), as DCAT-AP does."@en ;
+    ] .
+
+# Membership of an agent in a data space (W3C ORG): what changes when a candidate joins.
+:MembershipShape a sh:NodeShape ;
+    sh:targetClass org:Membership ;
+    rdfs:label "Membership in a data space"@en , "Membresía en un espacio de datos"@es ;
+    sh:property [
+        sh:path org:member ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:node :ParticipantShape ;
+        sh:message "A membership MUST have exactly one member: the organisation or person, the same IRI as in its profile."@en ;
+    ] ;
+    sh:property [
+        sh:path org:organization ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class :DataSpace ;
+        sh:message "A membership MUST point to exactly one :DataSpace node (not a name or a literal)."@en ;
+    ] ;
+    sh:property [
+        sh:path org:role ;
+        sh:in ( :DataProviderRole :DataRecipientRole :ServiceProviderRole :IntermediaryRole :DataSpaceOperatorRole ) ;
+        sh:message "Membership roles MUST come from :ParticipationRoleScheme."@en ;
+    ] ;
+    sh:property [
+        sh:path :participantId ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "A membership has at most one participant identifier, as an xsd:string."@en ;
+    ] ;
+    sh:property [
+        sh:path :participantId ;
+        sh:minCount 1 ;
+        sh:severity sh:Warning ;
+        sh:message "A membership SHOULD carry the identifier the member has in the data space (DID or EDC participantId) in :participantId."@en ;
+    ] .
+
+# Common constraints of every intent, applied to both concrete classes.
+:ParticipationIntentShape a sh:NodeShape ;
+    sh:targetClass :Offering , :Need ;
+    rdfs:label "Participation intent"@en , "Intención de participación"@es ;
+    sh:property [
+        sh:path :intentKind ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( :DataIntent :ServiceIntent :SoftwareIntent :CollaborationIntent ) ;
+        sh:message "An intent MUST have exactly one kind from :IntentKindScheme (data, service, software, collaboration)."@en ;
+    ] ;
+    sh:property [
+        sh:path :concerns ;
+        sh:nodeKind sh:IRI ;
+        sh:message "Topics MUST be concept IRIs (e.g. AGROVOC, EuroVoc), not literals."@en ;
+    ] ;
+    sh:property [
+        sh:path :concerns ;
+        sh:minCount 1 ;
+        sh:severity sh:Warning ;
+        sh:message "An intent SHOULD concern at least one topic; without it the intent cannot be matched."@en ;
+    ] ;
+    sh:property [
+        sh:path [ sh:inversePath :declaresIntent ] ;
+        sh:maxCount 1 ;
+        sh:message "An intent MUST belong to a single participation profile."@en ;
+    ] ;
+    sh:property [
+        sh:path dct:format ;
+        sh:nodeKind sh:IRI ;
+        sh:message "dct:format MUST be an IRI."@en ;
+    ] ;
+    sh:property [
+        sh:path dct:format ;
+        sh:pattern "^http://publications\\.europa\\.eu/resource/authority/file-type/" ;
+        sh:severity sh:Info ;
+        sh:message "RECOMMENDED: use the EU file-type NAL for dct:format."@en ;
+    ] ;
+    sh:property [
+        sh:path dct:accrualPeriodicity ;
+        sh:nodeKind sh:IRI ;
+        sh:pattern "^http://publications\\.europa\\.eu/resource/authority/frequency/" ;
+        sh:severity sh:Info ;
+        sh:message "RECOMMENDED: use the EU frequency NAL for dct:accrualPeriodicity."@en ;
+    ] ;
+    sh:property [
+        sh:path prov:wasGeneratedBy ;
+        sh:class prov:Activity ;
+        sh:message "The provenance of an intent is a prov:Activity (the annotation that produced it)."@en ;
+    ] ;
+    sh:property [
+        sh:path prov:wasGeneratedBy ;
+        sh:node :AnnotationActivityShape ;
+        sh:severity sh:Warning ;
+        sh:message "The annotation activity of an intent SHOULD name the agents that took part: a prov:SoftwareAgent for a language model, a prov:Person for whoever wrote or reviewed it."@en ;
+    ] ;
+    # Only data intents can be refined by AgoraOWL profiles.
+    sh:or (
+        [ sh:path :refinedBy ; sh:maxCount 0 ]
+        [ sh:path :intentKind ; sh:hasValue :DataIntent ]
+    ) ;
+    sh:message "Only data intents (:DataIntent) can be refined by AgoraOWL profiles."@en .
+
+:OfferingShape a sh:NodeShape ;
+    sh:targetClass :Offering ;
+    rdfs:label "Offering"@en , "Oferta"@es ;
+    sh:not [ sh:class :Need ] ;
+    sh:message "An intent cannot be both an :Offering and a :Need."@en ;
+    sh:property [
+        sh:path :refinedBy ;
+        sh:class :OutputProfile ;
+        sh:message "An offering is refined by OutputProfiles (what it provides), never by InputProfiles."@en ;
+    ] ;
+    sh:property [
+        sh:path :realizedBy ;
+        sh:or ( [ sh:class :DataAsset ] [ sh:class :DataApp ] ) ;
+        sh:message "An offering is realised by a :DataAsset or a :DataApp."@en ;
+    ] .
+
+:NeedShape a sh:NodeShape ;
+    sh:targetClass :Need ;
+    rdfs:label "Need"@en , "Necesidad"@es ;
+    sh:property [
+        sh:path :refinedBy ;
+        sh:class :InputProfile ;
+        sh:message "A need is refined by InputProfiles (what it requires), never by OutputProfiles."@en ;
+    ] ;
+    sh:property [
+        sh:path :realizedBy ;
+        sh:maxCount 0 ;
+        sh:message "Only offerings are realised by published resources; a need cannot use :realizedBy."@en ;
+    ] .
+
+# Provenance of the annotation: who (or what) proposed or reviewed an intent. No target of its own:
+# the core also uses prov:wasGeneratedBy (DataAsset -> DataApp), so it is reached only from intents.
+:AnnotationActivityShape a sh:NodeShape ;
+    rdfs:label "Annotation activity"@en , "Actividad de anotación"@es ;
+    sh:property [
+        sh:path prov:wasAssociatedWith ;
+        sh:minCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:severity sh:Warning ;
+    ] .
+
+:ParticipationPrefixes a owl:Ontology ;
+    sh:declare [ sh:prefix "agoraowl" ; sh:namespace "https://w3id.org/AgoraOWL/"^^xsd:anyURI ] .

@@ -57,11 +57,8 @@ ex:AssetUrbanAgri a agoraowl:DataAsset, dcat:Dataset ;
 ex:DistribucionCSV a agoraowl:DataRepresentation, dcat:Distribution ;
     dct:format <http://publications.europa.eu/resource/authority/file-type/CSV> ;
 
-    # Perfil Genérico: Qué variables proporciona este archivo en su conjunto
-    agoraowl:hasProfile [
-        a agoraowl:DataProfile ;
-        agoraowl:hasDataSpecification ex:SpecAirTemp, ex:SpecTrafficFlow, ex:SpecNO2Concentration
-    ] ;
+    # Las variables que proporciona el archivo se deducen de sus mapeos (:hasProfile está obsoleto
+    # desde 1.4.0).
 
     # POLIMORFISMO SEMÁNTICO: Múltiples mapeos en el mismo archivo para cada columna
     agoraowl:hasFieldMapping [

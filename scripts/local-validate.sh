@@ -29,6 +29,13 @@ if [ -f "$ROOT_DIR/src/$LATEST_DL/alignment.ttl" ]; then
         --input "/app/src/$LATEST_DL/alignment.ttl" \
         validate-profile --profile DL --output /tmp/dl-merged.txt
 fi
+if [ -f "$ROOT_DIR/src/$LATEST_DL/participation.ttl" ]; then
+  docker_run java -jar /opt/robot/robot.jar merge \
+        --input "/app/src/$LATEST_DL/AgoraOWL.ttl" \
+        --input "/app/src/$LATEST_DL/alignment.ttl" \
+        --input "/app/src/$LATEST_DL/participation.ttl" \
+        validate-profile --profile DL --output /tmp/dl-participation.txt
+fi
 
 echo -e "\n--- 🚀 Running conformance suite (positives AND negatives) ---"
 docker_run env AGORAOWL_ROBOT_JAR=/opt/robot/robot.jar python3 /app/scripts/conformance_suite.py
