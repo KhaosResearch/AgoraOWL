@@ -69,6 +69,16 @@ jobs:
             --input "src/${{ steps.version.outputs.version }}/alignment.ttl" \
             validate-profile --profile DL --output /tmp/dl-merged.txt
 
+      - name: OWL 2 DL profile (core + participation module)
+        run: |
+          if [ -f "src/${{ steps.version.outputs.version }}/participation.ttl" ]; then
+            java -jar robot.jar merge \
+              --input "src/${{ steps.version.outputs.version }}/AgoraOWL.ttl" \
+              --input "src/${{ steps.version.outputs.version }}/alignment.ttl" \
+              --input "src/${{ steps.version.outputs.version }}/participation.ttl" \
+              validate-profile --profile DL --output /tmp/dl-participation.txt
+          fi
+
       # 3. SHACL
       - name: SHACL validation
         run: python3 scripts/validate_shacl.py

@@ -163,7 +163,8 @@ jobs:
           # particular is what Eclipse EDC 0.18+ fetches when a dataspace
           # registers AgoraOWL via edc.dataspace.profiles.*.jsonld.context.urls,
           # so it MUST be reachable at https://w3id.org/AgoraOWL/context.jsonld.
-          for artefact in alignment.ttl context.jsonld; do
+          # v1.4.0: the optional participation module and its own JSON-LD context.
+          for artefact in alignment.ttl context.jsonld participation.ttl participation.context.jsonld; do
             if [ -f "src/$DEST_VERSION/$artefact" ]; then
               echo "Copying $artefact..."
               cp -f "src/$DEST_VERSION/$artefact" "deploy/$DEST_VERSION/$artefact"

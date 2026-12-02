@@ -68,12 +68,9 @@ graph TB
     AP -->|"described as"| DA_IDSA
     DA_IDSA -->|"specialized by"| Apps
 
-    DA -- "hasFeatureOfInterest" --> FOI
-
     DA -- "dcat:distribution" --> Repr
-    Repr -- "hasProfile" --> Prof
-    Prof -- "hasDataSpecification" --> Spec
-    Repr -- "hasFieldMapping" --> Mapping
+    DA -- "hasFieldMapping (EDC: asset root)" --> Mapping
+    Repr -- "hasFieldMapping (per-distribution layout)" --> Mapping
     Mapping -- "mapsToSpecification" --> Spec
     Mapping -- "mapsField" --> Field["Physical Field"]
     Mapping -- "hasUnit / hasDataType" --> U["Unit / Type"]
@@ -94,7 +91,8 @@ graph TB
     Metric -- "hasMetricStandard" --> QUDT["QUDT / SKOS"]
     Metric -- "measuresProperty" --> OP
 
-    DA -.->|"prov:wasGeneratedBy"| Apps
+    DA -.->|"prov:wasGeneratedBy"| Run["prov:Activity"]
+    Run -.->|"prov:wasAssociatedWith"| Apps
     DA -.->|"assetWasDerivedFrom"| DA
 
     Apps -- "implementsComponent" --> Comp
@@ -152,15 +150,22 @@ This layer provides the "Discovery" and "Governance" metadata, while AgoraOWL's 
 
 ### Alignment with the IDSA Information Model
 
-In the IDSA model, **`ids:Resource`** is the generic notion of an asset in the data space. It is refined into:
+In the IDSA model, **`ids:Resource`** is the generic notion of something offered in the data space
+(and, in the IDS Information Model, every `ids:Resource` is a `dcat:Dataset`). It is refined into:
 
 - **`ids:DataResource`**, used to describe data assets (datasets, files, etc.).
-- **`ids:DataApp`**, used to describe data-processing applications or services.
+- **`ids:AppResource`**, the catalogue resource that offers a data app.
 
-In AgoraOWL, these classes are specialised to capture more domain-specific concepts:
+The app itself, as software, is **`ids:DataApp`**, which is not a resource in IDS. In AgoraOWL:
 
-- **`DataAsset`** is aligned with and specialises `ids:DataResource` (supply side).
-- **Smart data app types** specialise `ids:DataApp` (demand side).
+- **`DataAsset`** specialises `ids:DataResource` (supply side).
+- **`DataApp`** specialises both `ids:DataApp` and, since 1.4.0, `ids:AppResource` (demand side): a
+  DataApp published in a data space is also the catalogue entry that offers it. This is exactly how
+  a DSP catalogue presents apps (every offered resource is a `dcat:Dataset`), so the
+  properties whose domain is `ids:Resource` apply to apps as well.
+- Field mappings may hang from the dataset (the asset itself, as in EDC, where an asset
+  has one physical layout) or from a distribution (when distributions of the same dataset differ).
+  `:hasProfile` on datasets or distributions is deprecated in favour of `:hasFieldMapping`.
 
 ### Matchmaking Layer: Atomic Specifications and Field Mappings (v1.2.1)
 
@@ -328,7 +333,7 @@ violations: annotation/data-property punning on `dct:modified`, and `rdfs:Resour
 
 SHACL remains the normative validation layer; OWL reasoning is a schema-coherence
 check, not a data-validation mechanism. See `src/1.3.0/README.md` for the full
-list of corrected axioms and `src/1.3.0/examples/negative/` for the fixtures that
+list of corrected axioms and `src/1.4.0/examples/negative/` for the fixtures that
 now make the reasoner and the SHACL shapes fail on purpose.
 
 ---
@@ -353,7 +358,7 @@ representation therefore says nothing about what partners actually see.
   onto the DSP catalogue graph, reproducing EDC's loss of `@language`/`@type` on
   scalar asset properties (nested node objects survive intact).
 
-See `src/1.3.0/examples/edc/` for a reference payload and its projection, and
+See `src/1.4.0/examples/edc/` for a reference payload and its projection, and
 `src/1.3.0/README.md` for how this was verified against Eclipse EDC Connector
 v0.18.0.
 

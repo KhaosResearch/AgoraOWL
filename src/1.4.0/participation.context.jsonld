@@ -1,0 +1,144 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "agoraowl": "https://w3id.org/AgoraOWL/",
+    "dct": "http://purl.org/dc/terms/",
+    "foaf": "http://xmlns.com/foaf/0.1/",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "agrovoc": "http://aims.fao.org/aos/agrovoc/",
+    "eurovoc": "http://eurovoc.europa.eu/",
+    "nace": "http://data.europa.eu/ux2/nace2.1/",
+    "theme": "http://publications.europa.eu/resource/authority/data-theme/",
+    "filetype": "http://publications.europa.eu/resource/authority/file-type/",
+    "frequency": "http://publications.europa.eu/resource/authority/frequency/",
+    "prov": "http://www.w3.org/ns/prov#",
+    "org": "http://www.w3.org/ns/org#",
+    "publishertype": "http://purl.org/adms/publishertype/",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "ParticipationProfile": "agoraowl:ParticipationProfile",
+    "ParticipationIntent": "agoraowl:ParticipationIntent",
+    "Offering": "agoraowl:Offering",
+    "Need": "agoraowl:Need",
+    "describesParticipant": {
+      "@id": "agoraowl:describesParticipant",
+      "@type": "@id"
+    },
+    "declaresIntent": {
+      "@id": "agoraowl:declaresIntent",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "activitySector": {
+      "@id": "agoraowl:activitySector",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "seeksRole": {
+      "@id": "agoraowl:seeksRole",
+      "@type": "@vocab",
+      "@container": "@set"
+    },
+    "intentKind": {
+      "@id": "agoraowl:intentKind",
+      "@type": "@vocab"
+    },
+    "concerns": {
+      "@id": "agoraowl:concerns",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "refinedBy": {
+      "@id": "agoraowl:refinedBy",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "realizedBy": {
+      "@id": "agoraowl:realizedBy",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "DataSpace": "agoraowl:DataSpace",
+    "Membership": "org:Membership",
+    "member": {
+      "@id": "org:member",
+      "@type": "@id"
+    },
+    "organization": {
+      "@id": "org:organization",
+      "@type": "@id"
+    },
+    "role": {
+      "@id": "org:role",
+      "@type": "@vocab"
+    },
+    "memberDuring": {
+      "@id": "org:memberDuring",
+      "@type": "@id"
+    },
+    "participantId": "agoraowl:participantId",
+    "Organization": "foaf:Organization",
+    "Person": "foaf:Person",
+    "Activity": "prov:Activity",
+    "SoftwareAgent": "prov:SoftwareAgent",
+    "wasGeneratedBy": {
+      "@id": "prov:wasGeneratedBy",
+      "@type": "@id"
+    },
+    "wasAssociatedWith": {
+      "@id": "prov:wasAssociatedWith",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "DataIntent": "agoraowl:DataIntent",
+    "ServiceIntent": "agoraowl:ServiceIntent",
+    "SoftwareIntent": "agoraowl:SoftwareIntent",
+    "CollaborationIntent": "agoraowl:CollaborationIntent",
+    "DataProviderRole": "agoraowl:DataProviderRole",
+    "DataRecipientRole": "agoraowl:DataRecipientRole",
+    "ServiceProviderRole": "agoraowl:ServiceProviderRole",
+    "IntermediaryRole": "agoraowl:IntermediaryRole",
+    "DataSpaceOperatorRole": "agoraowl:DataSpaceOperatorRole",
+    "OutputProfile": "agoraowl:OutputProfile",
+    "InputProfile": "agoraowl:InputProfile",
+    "DataSpecification": "agoraowl:DataSpecification",
+    "hasDataSpecification": {
+      "@id": "agoraowl:hasDataSpecification",
+      "@type": "@id"
+    },
+    "hasFeatureOfInterest": {
+      "@id": "agoraowl:hasFeatureOfInterest",
+      "@type": "@id"
+    },
+    "hasObservableProperty": {
+      "@id": "agoraowl:hasObservableProperty",
+      "@type": "@id"
+    },
+    "name": "foaf:name",
+    "description": "dct:description",
+    "format": {
+      "@id": "dct:format",
+      "@type": "@id"
+    },
+    "accrualPeriodicity": {
+      "@id": "dct:accrualPeriodicity",
+      "@type": "@id"
+    },
+    "spatial": {
+      "@id": "dct:spatial",
+      "@type": "@id"
+    },
+    "type": {
+      "@id": "dct:type",
+      "@type": "@id"
+    },
+    "identifier": "dct:identifier",
+    "created": {
+      "@id": "dct:created",
+      "@type": "xsd:date"
+    },
+    "modified": {
+      "@id": "dct:modified",
+      "@type": "xsd:date"
+    }
+  }
+}

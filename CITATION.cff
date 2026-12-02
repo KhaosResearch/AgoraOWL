@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: "If you use this ontology, please cite it as below."
 title: "AgoraOWL: An ontology for annotating data-space assets aligned with IDSA and BIGOWL"
-abstract: "AgoraOWL is a lightweight, modular ontology for describing data-space assets (datasets, data apps, policies, processes) aligned with the IDSA Information Model and connected to BIGOWL. Version 1.3.0 achieves OWL 2 DL conformance, adds discriminating disjointness and functional-property axioms, splits third-party vocabulary alignment into an optional module, specifies matchmaking constraint enforcement executably, and adds an Eclipse EDC connector profile."
-version: 1.3.0
-date-released: 2026-09-07
+abstract: "AgoraOWL is a lightweight, modular ontology for describing data-space assets (datasets, data apps, policies, processes) aligned with the IDSA Information Model and connected to BIGOWL. Version 1.4.0 aligns the core with how assets are published through Eclipse EDC and the Dataspace Protocol, makes data specifications reusable by identifying them by feature of interest and observable property, strengthens the discriminating OWL axioms, and adds an optional participation module to describe what organisations offer and need before joining a data space."
+version: 1.4.0
+date-released: 2026-12-02
 authors:
   - family-names: "Salvachúa Galimberti"
     given-names: "Martín Jerónimo"

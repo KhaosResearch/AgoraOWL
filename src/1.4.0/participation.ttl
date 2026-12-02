@@ -1,0 +1,339 @@
+# AgoraOWL 1.4.0 - Participation module (OPTIONAL, NOT imported by the core) - proposal of use
+#
+# Purpose
+# -------
+# The core describes resources that already exist in a data space: DataAssets, DataApps and the
+# Input/OutputProfiles that let them be matched. Before an organisation joins a data space there is
+# nothing to describe yet, only an INTENTION: "we can offer olive production data", "we are looking
+# for a harvest-forecasting service". This module describes those declared intentions so that
+# organisations can be matched with each other (pre-onboarding matchmaking), and so that, once they
+# join, each offering can be traced to the DataAsset or DataApp that realises it.
+#
+# Design decisions
+# ----------------
+# 1. Two levels of detail.
+#    - Generic (always): an intent states WHAT KIND of thing it is (data, service, software,
+#      collaboration) and WHAT IT IS ABOUT (one or more SKOS concepts, external-first: AGROVOC,
+#      EuroVoc). "Olive data in Excel" is a valid, complete declaration.
+#    - Detailed (optional): :refinedBy links an intent to a core DataProfile. An :Offering may only
+#      be refined by an :OutputProfile and a :Need only by an :InputProfile, so detailed intents are
+#      matched with exactly the same semantics as DataApps in the core (DataSpecification = FOI +
+#      ObservableProperty, plus constraints). The generic level cannot reuse DataSpecification
+#      directly: the core requires exactly one FeatureOfInterest AND one ObservableProperty, and a
+#      generic declaration ("olive data") usually has no observable property.
+# 2. Own properties instead of :topic / :hasDomainSector. Both core properties declare the domain
+#    (DataApp OR ids:Resource); using them on an intent would make a reasoner classify the intent as
+#    an IDS resource. :concerns (sub-property of dct:subject) and :activitySector have no such side
+#    effect.
+# 3. Standard properties for the optional generic hints, as the core does: dct:format (EU file-type
+#    NAL), dct:accrualPeriodicity (EU frequency NAL), dct:spatial and dct:description.
+# 4. Two small SKOS schemes are minted here because no authoritative IRIs exist for them:
+#    intent kinds, and participation roles (labels follow the DSSC Blueprint roles; no external
+#    mapping is asserted that has not been verified).
+# 5. The OWL layer can fail: :ParticipationIntent is the disjoint union of :Offering and :Need, the
+#    new classes are disjoint from the core structural layers, :describesParticipant and :intentKind
+#    are functional and :declaresIntent is inverse-functional (an intent belongs to one profile).
+#    Negative fixtures in examples/negative/ prove it.
+# 6. Who takes part: the participant is a foaf:Agent, in practice a foaf:Organization (company,
+#    cooperative, university, public body...) or a foaf:Person (e.g. a self-employed farmer). No
+#    "Company" class is minted: the kind of organisation is dct:type with the ADMS publisher-type
+#    vocabulary, as DCAT-AP does. A profile and an intent are never the agent itself (disjoint).
+# 7. From candidate to participant: W3C ORG, not a new property. Joining a data space is an
+#    org:Membership: org:member the agent (the same IRI before and after onboarding), org:organization
+#    the :DataSpace, org:role the role it plays, org:memberDuring when, and :participantId the
+#    identifier it has there (DID or EDC participantId). An agent in two data spaces has two
+#    memberships, so it is never re-typed. A candidate has a profile and no membership yet.
+# 8. Provenance reuses PROV-O and DCMI, no new terms: an intent may be prov:wasGeneratedBy a
+#    prov:Activity (the annotation) prov:wasAssociatedWith the agents that took part: a
+#    prov:SoftwareAgent when a language model proposed it, a prov:Person when someone wrote or
+#    reviewed it. dct:created / dct:modified date the profile.
+#
+# Usage: merge with the core (and, if wanted, alignment.ttl). Verified: core + participation and
+# core + alignment + participation are OWL 2 DL conformant.
+
+@prefix agoraowl: <https://w3id.org/AgoraOWL/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix ids: <https://w3id.org/idsa/core/> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/AgoraOWL/participation> rdf:type owl:Ontology ;
+    rdfs:label "AgoraOWL Participation module"@en , "Módulo de participación de AgoraOWL"@es ;
+    dct:description "Declared intentions of organisations that want to take part in a data space: what they offer and what they need, at a generic level (kind + topic) with an optional refinement into AgoraOWL Input/Output profiles. Optional module, not imported by the core."@en ,
+        "Intenciones declaradas por organizaciones que quieren participar en un espacio de datos: qué ofrecen y qué necesitan, a nivel genérico (tipo + tema) y con refinamiento opcional en perfiles de entrada y salida de AgoraOWL. Módulo opcional, no importado por el núcleo."@es ;
+    dct:isPartOf <https://w3id.org/AgoraOWL/> ;
+    vann:preferredNamespacePrefix "agoraowl" ;
+    vann:preferredNamespaceUri "https://w3id.org/AgoraOWL/" ;
+    owl:versionIRI <https://w3id.org/AgoraOWL/participation/1.4.0> ;
+    owl:versionInfo "1.4.0" ;
+    rdfs:comment "Proposal of use, first published with AgoraOWL 1.4.0. Merge it with the core (optionally with alignment.ttl); it is OWL 2 DL with both. Terms may still change in a minor release based on feedback from pre-onboarding matchmaking pilots; the core does not depend on it."@en ,
+        "Propuesta de uso, publicada por primera vez con AgoraOWL 1.4.0. Se combina con el núcleo (y, si se desea, con alignment.ttl); es OWL 2 DL en ambos casos. Sus términos pueden cambiar todavía en una versión menor según la experiencia de los pilotos de emparejamiento previo a la incorporación; el núcleo no depende de él."@es .
+
+#################################################################
+#    Declarations of referenced terms (so OWL tooling never guesses entity types)
+#################################################################
+
+agoraowl:DataProfile rdf:type owl:Class .
+agoraowl:InputProfile rdf:type owl:Class .
+agoraowl:OutputProfile rdf:type owl:Class .
+agoraowl:DataSpecification rdf:type owl:Class .
+agoraowl:FieldMapping rdf:type owl:Class .
+agoraowl:DataAsset rdf:type owl:Class .
+agoraowl:DataApp rdf:type owl:Class .
+foaf:Agent rdf:type owl:Class .
+foaf:Organization rdf:type owl:Class .
+foaf:Person rdf:type owl:Class .
+org:Membership rdf:type owl:Class .
+org:OrganizationalCollaboration rdf:type owl:Class .
+org:Role rdf:type owl:Class .
+org:member rdf:type owl:ObjectProperty .
+org:organization rdf:type owl:ObjectProperty .
+org:role rdf:type owl:ObjectProperty .
+org:memberDuring rdf:type owl:ObjectProperty .
+dct:identifier rdf:type owl:DatatypeProperty .
+prov:Activity rdf:type owl:Class .
+prov:SoftwareAgent rdf:type owl:Class .
+prov:Person rdf:type owl:Class .
+prov:wasGeneratedBy rdf:type owl:ObjectProperty .
+prov:wasAssociatedWith rdf:type owl:ObjectProperty .
+dct:type rdf:type owl:ObjectProperty .
+dct:created rdf:type owl:AnnotationProperty .
+dct:modified rdf:type owl:AnnotationProperty .
+skos:Concept rdf:type owl:Class .
+skos:ConceptScheme rdf:type owl:Class .
+dct:subject rdf:type owl:ObjectProperty .
+# SKOS structure is annotation-level, exactly as in the core (which declares skos:inScheme as an
+# annotation property); declaring any of these as object properties would be illegal punning in DL.
+skos:inScheme rdf:type owl:AnnotationProperty .
+skos:hasTopConcept rdf:type owl:AnnotationProperty .
+skos:topConceptOf rdf:type owl:AnnotationProperty .
+skos:scopeNote rdf:type owl:AnnotationProperty .
+
+#################################################################
+#    Classes
+#################################################################
+
+agoraowl:ParticipationProfile rdf:type owl:Class ;
+    rdfs:subClassOf
+        [ rdf:type owl:Restriction ; owl:onProperty agoraowl:describesParticipant ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass foaf:Agent ] ,
+        [ rdf:type owl:Restriction ; owl:onProperty agoraowl:declaresIntent ;
+          owl:allValuesFrom agoraowl:ParticipationIntent ] ;
+    rdfs:label "Participation Profile"@en , "Perfil de participación"@es ;
+    rdfs:comment "What an organisation (or other agent) declares about how it wants to take part in a data space: its activity sector, the roles it seeks and its offerings and needs. One profile describes exactly one agent."@en ,
+        "Lo que una organización (u otro agente) declara sobre cómo quiere participar en un espacio de datos: su sector de actividad, los roles que busca y sus ofertas y necesidades. Un perfil describe exactamente a un agente."@es .
+
+agoraowl:ParticipationIntent rdf:type owl:Class ;
+    owl:disjointUnionOf ( agoraowl:Offering agoraowl:Need ) ;
+    rdfs:subClassOf
+        [ rdf:type owl:Restriction ; owl:onProperty agoraowl:intentKind ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass skos:Concept ] ,
+        [ rdf:type owl:Restriction ; owl:onProperty agoraowl:concerns ;
+          owl:allValuesFrom skos:Concept ] ;
+    rdfs:label "Participation Intent"@en , "Intención de participación"@es ;
+    rdfs:comment "A declared offering or need of a participant. Exactly one kind (data, service, software or collaboration) and, ideally, one or more topics. Every intent is either an Offering or a Need, never both."@en ,
+        "Una oferta o necesidad declarada por un participante. Tiene exactamente un tipo (datos, servicio, software o colaboración) e, idealmente, uno o varios temas. Toda intención es una oferta o una necesidad, nunca ambas."@es .
+
+agoraowl:Offering rdf:type owl:Class ;
+    rdfs:subClassOf agoraowl:ParticipationIntent ,
+        [ rdf:type owl:Restriction ; owl:onProperty agoraowl:refinedBy ;
+          owl:allValuesFrom agoraowl:OutputProfile ] ;
+    rdfs:label "Offering"@en , "Oferta"@es ;
+    rdfs:comment "Something a participant can provide to others: data, a service, software or collaboration. When detailed, it is refined by OutputProfiles, the same construct that describes what a DataApp produces."@en ,
+        "Algo que un participante puede proporcionar a otros: datos, un servicio, software o colaboración. Si se detalla, se refina con OutputProfiles, la misma construcción que describe lo que produce una DataApp."@es .
+
+agoraowl:Need rdf:type owl:Class ;
+    rdfs:subClassOf agoraowl:ParticipationIntent ,
+        [ rdf:type owl:Restriction ; owl:onProperty agoraowl:refinedBy ;
+          owl:allValuesFrom agoraowl:InputProfile ] ;
+    rdfs:label "Need"@en , "Necesidad"@es ;
+    rdfs:comment "Something a participant is looking for: data, a service, software or collaboration. When detailed, it is refined by InputProfiles, the same construct that describes what a DataApp requires."@en ,
+        "Algo que un participante busca: datos, un servicio, software o colaboración. Si se detalla, se refina con InputProfiles, la misma construcción que describe lo que necesita una DataApp."@es .
+
+agoraowl:DataSpace rdf:type owl:Class ;
+    rdfs:subClassOf org:OrganizationalCollaboration ;
+    rdfs:label "Data Space"@en , "Espacio de datos"@es ;
+    rdfs:comment "A data space seen as a collaboration of the organisations that take part in it, so that taking part is an org:Membership (agent, data space, role, period, participant identifier). Candidate to move to the core when the core describes data spaces."@en ,
+        "Un espacio de datos visto como una colaboración entre las organizaciones que participan en él, de modo que participar es una org:Membership (agente, espacio de datos, rol, periodo, identificador de participante). Candidata a pasar al núcleo cuando el núcleo describa espacios de datos."@es .
+
+#################################################################
+#    Object properties
+#################################################################
+
+agoraowl:describesParticipant rdf:type owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain agoraowl:ParticipationProfile ;
+    rdfs:range foaf:Agent ;
+    rdfs:label "describes participant"@en , "describe al participante"@es ;
+    rdfs:comment "The agent (usually a foaf:Organization) whose intentions the profile declares."@en ,
+        "El agente (normalmente una foaf:Organization) cuyas intenciones declara el perfil."@es .
+
+agoraowl:declaresIntent rdf:type owl:ObjectProperty , owl:InverseFunctionalProperty ;
+    rdfs:domain agoraowl:ParticipationProfile ;
+    rdfs:range agoraowl:ParticipationIntent ;
+    rdfs:label "declares intent"@en , "declara la intención"@es ;
+    rdfs:comment "Links a profile to one of its offerings or needs. Inverse-functional: an intent belongs to a single profile."@en ,
+        "Vincula un perfil con una de sus ofertas o necesidades. Inversa funcional: una intención pertenece a un único perfil."@es .
+
+agoraowl:activitySector rdf:type owl:ObjectProperty ;
+    rdfs:domain agoraowl:ParticipationProfile ;
+    rdfs:range skos:Concept ;
+    rdfs:label "activity sector"@en , "sector de actividad"@es ;
+    rdfs:comment "Economic activity of the participant. RECOMMENDED: NACE Rev. 2.1 (http://data.europa.eu/ux2/nace2.1/...), whose Spanish adaptation is CNAE. Not :hasDomainSector, whose domain would classify the profile as a resource."@en ,
+        "Actividad económica del participante. RECOMENDADO: NACE Rev. 2.1 (http://data.europa.eu/ux2/nace2.1/...), cuya adaptación española es la CNAE. No se usa :hasDomainSector porque su dominio clasificaría el perfil como recurso."@es .
+
+agoraowl:seeksRole rdf:type owl:ObjectProperty ;
+    rdfs:domain agoraowl:ParticipationProfile ;
+    rdfs:range skos:Concept ;
+    rdfs:label "seeks role"@en , "busca el rol"@es ;
+    rdfs:comment "A role the participant wants to play in a data space. Values: agoraowl:ParticipationRoleScheme."@en ,
+        "Un rol que el participante quiere desempeñar en un espacio de datos. Valores: agoraowl:ParticipationRoleScheme."@es .
+
+agoraowl:intentKind rdf:type owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain agoraowl:ParticipationIntent ;
+    rdfs:range skos:Concept ;
+    rdfs:label "intent kind"@en , "tipo de intención"@es ;
+    rdfs:comment "What kind of thing is offered or needed. Values: agoraowl:IntentKindScheme. Functional: an intent has exactly one kind; declare two intents for 'data and a service'."@en ,
+        "Qué tipo de cosa se ofrece o se necesita. Valores: agoraowl:IntentKindScheme. Funcional: una intención tiene un único tipo; para 'datos y un servicio' se declaran dos intenciones."@es .
+
+agoraowl:concerns rdf:type owl:ObjectProperty ;
+    rdfs:subPropertyOf dct:subject ;
+    rdfs:domain agoraowl:ParticipationIntent ;
+    rdfs:range skos:Concept ;
+    rdfs:label "concerns"@en , "trata sobre"@es ;
+    rdfs:comment "A topic the offering or need is about, at whatever level of detail the participant gave (e.g. AGROVOC 'olive', EuroVoc 'olive growing'). External-first: AGROVOC, EuroVoc, EU Data Theme. Sub-property of dct:subject."@en ,
+        "Un tema del que trata la oferta o necesidad, con el nivel de detalle que dio el participante (p. ej. AGROVOC 'aceituna', EuroVoc 'oleicultura'). Vocabularios externos primero: AGROVOC, EuroVoc, EU Data Theme. Subpropiedad de dct:subject."@es .
+
+agoraowl:refinedBy rdf:type owl:ObjectProperty ;
+    rdfs:domain agoraowl:ParticipationIntent ;
+    rdfs:range agoraowl:DataProfile ;
+    rdfs:label "refined by"@en , "refinado por"@es ;
+    rdfs:comment "Optional detailed description of a data intent as a core DataProfile: OutputProfile for an Offering, InputProfile for a Need (enforced by restrictions on both classes)."@en ,
+        "Descripción detallada opcional de una intención de datos mediante un DataProfile del núcleo: OutputProfile para una oferta, InputProfile para una necesidad (lo imponen las restricciones de ambas clases)."@es .
+
+agoraowl:realizedBy rdf:type owl:ObjectProperty ;
+    rdfs:domain agoraowl:Offering ;
+    rdfs:range [ rdf:type owl:Class ; owl:unionOf ( agoraowl:DataAsset agoraowl:DataApp ) ] ;
+    rdfs:label "realized by"@en , "materializada en"@es ;
+    rdfs:comment "Once the participant has joined a data space, the DataAsset or DataApp that publishes this offering. Keeps the trace from the declared intention to the published resource."@en ,
+        "Cuando el participante ya se ha unido a un espacio de datos, el DataAsset o la DataApp que publica esta oferta. Mantiene la traza desde la intención declarada hasta el recurso publicado."@es .
+
+agoraowl:participantId rdf:type owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:subPropertyOf dct:identifier ;
+    rdfs:domain org:Membership ;
+    rdfs:range xsd:string ;
+    rdfs:label "participant identifier"@en , "identificador de participante"@es ;
+    rdfs:comment "The identifier the member has in that data space: its DID (e.g. did:web:...) or the EDC participantId. It belongs to the membership, not to the agent, because the same organisation has a different one in each data space."@en ,
+        "El identificador que tiene el miembro en ese espacio de datos: su DID (p. ej. did:web:...) o el participantId de EDC. Pertenece a la membresía y no al agente, porque la misma organización tiene uno distinto en cada espacio."@es .
+
+#################################################################
+#    Disjointness: the participation layer never overlaps the core structural layers
+#################################################################
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( agoraowl:ParticipationProfile
+                agoraowl:ParticipationIntent
+                agoraowl:DataProfile
+                agoraowl:DataSpecification
+                agoraowl:FieldMapping
+                agoraowl:DataAsset
+                agoraowl:DataApp )
+] .
+
+# A profile or an intent is a statement ABOUT an agent, never the agent, its membership or the data space.
+# Typical mistake caught: an organisation used as its own profile (":P :describesParticipant :P").
+agoraowl:ParticipationProfile owl:disjointWith foaf:Agent , org:Membership , agoraowl:DataSpace .
+agoraowl:ParticipationIntent owl:disjointWith foaf:Agent , org:Membership , agoraowl:DataSpace .
+
+#################################################################
+#    Distinctness: without it the functional :intentKind could never fail, because a reasoner would
+#    merge two kinds of the same intent instead of reporting a contradiction (no unique-name assumption).
+#################################################################
+
+[ rdf:type owl:AllDifferent ;
+  owl:distinctMembers ( agoraowl:DataIntent agoraowl:ServiceIntent agoraowl:SoftwareIntent agoraowl:CollaborationIntent )
+] .
+
+[ rdf:type owl:AllDifferent ;
+  owl:distinctMembers ( agoraowl:DataProviderRole agoraowl:DataRecipientRole agoraowl:ServiceProviderRole
+                        agoraowl:IntermediaryRole agoraowl:DataSpaceOperatorRole )
+] .
+
+#################################################################
+#    Concept schemes minted by this module
+#################################################################
+
+agoraowl:IntentKindScheme rdf:type skos:ConceptScheme ;
+    skos:prefLabel "Intent kinds"@en , "Tipos de intención"@es ;
+    skos:definition "Kinds of things a participant can offer or need."@en , "Tipos de cosas que un participante puede ofrecer o necesitar."@es ;
+    skos:hasTopConcept agoraowl:DataIntent , agoraowl:ServiceIntent , agoraowl:SoftwareIntent , agoraowl:CollaborationIntent .
+
+agoraowl:DataIntent rdf:type skos:Concept ;
+    skos:inScheme agoraowl:IntentKindScheme ; skos:topConceptOf agoraowl:IntentKindScheme ;
+    skos:prefLabel "Data"@en , "Datos"@es ;
+    skos:definition "Datasets or data streams. The only kind that can be refined by AgoraOWL profiles."@en ,
+        "Conjuntos o flujos de datos. Es el único tipo que se puede refinar con perfiles de AgoraOWL."@es .
+
+agoraowl:ServiceIntent rdf:type skos:Concept ;
+    skos:inScheme agoraowl:IntentKindScheme ; skos:topConceptOf agoraowl:IntentKindScheme ;
+    skos:prefLabel "Service"@en , "Servicio"@es ;
+    skos:definition "Work that the provider carries out and whose result it delivers (analysis, logistics, consultancy, deployment, harvesting...)."@en ,
+        "Trabajo que realiza el proveedor y cuyo resultado entrega (análisis, logística, consultoría, despliegue, recolección...)."@es ;
+    skos:scopeNote "Service or software? Ask who runs it. If the provider does the work and hands over a result, it is a service. If the other party uses the tool themselves, by installing it or calling it (SaaS and APIs included), it is software."@en ,
+        "¿Servicio o software? Pregunta quién lo ejecuta. Si el proveedor hace el trabajo y entrega un resultado, es un servicio. Si la otra parte usa la herramienta por sí misma, instalándola o llamándola (incluidos SaaS y API), es software."@es .
+
+agoraowl:SoftwareIntent rdf:type skos:Concept ;
+    skos:inScheme agoraowl:IntentKindScheme ; skos:topConceptOf agoraowl:IntentKindScheme ;
+    skos:prefLabel "Software"@en , "Software"@es ;
+    skos:definition "A tool the other party uses themselves: applications, models, APIs or SaaS. Once in a data space, typically a DataApp."@en ,
+        "Una herramienta que la otra parte usa por sí misma: aplicaciones, modelos, API o SaaS. Dentro de un espacio de datos, normalmente una DataApp."@es ;
+    skos:scopeNote "See the scope note of agoraowl:ServiceIntent for the boundary between service and software."@en ,
+        "La frontera entre servicio y software se explica en la nota de alcance de agoraowl:ServiceIntent."@es .
+
+agoraowl:CollaborationIntent rdf:type skos:Concept ;
+    skos:inScheme agoraowl:IntentKindScheme ; skos:topConceptOf agoraowl:IntentKindScheme ;
+    skos:prefLabel "Collaboration"@en , "Colaboración"@es ;
+    skos:definition "Joint projects, consortia for funding calls, internships or research cooperation."@en ,
+        "Proyectos conjuntos, consorcios para convocatorias, prácticas o cooperación en investigación."@es ;
+    skos:scopeNote "Collaboration is symmetric: offering it and needing it both mean being open to it, so a matcher should treat a collaboration Offering and a collaboration Need on the same topic alike."@en ,
+        "La colaboración es simétrica: ofrecerla y necesitarla significan lo mismo, estar abierto a ella, así que un emparejador debe tratar igual una oferta y una necesidad de colaboración sobre el mismo tema."@es .
+
+agoraowl:ParticipationRoleScheme rdf:type skos:ConceptScheme ;
+    skos:prefLabel "Participation roles"@en , "Roles de participación"@es ;
+    skos:definition "Roles an organisation can seek in a data space (:seeksRole) or play in it (org:role of its org:Membership). Labels follow the roles of the DSSC Blueprint; no mapping to external IRIs is asserted."@en ,
+        "Roles que una organización puede buscar en un espacio de datos (:seeksRole) o desempeñar en él (org:role de su org:Membership). Las etiquetas siguen los roles del DSSC Blueprint; no se afirma correspondencia con IRIs externas."@es ;
+    skos:hasTopConcept agoraowl:DataProviderRole , agoraowl:DataRecipientRole , agoraowl:ServiceProviderRole ,
+        agoraowl:IntermediaryRole , agoraowl:DataSpaceOperatorRole .
+
+agoraowl:DataProviderRole rdf:type skos:Concept , org:Role ;
+    skos:inScheme agoraowl:ParticipationRoleScheme ; skos:topConceptOf agoraowl:ParticipationRoleScheme ;
+    skos:prefLabel "Data provider"@en , "Proveedor de datos"@es ;
+    skos:definition "Makes data available to other participants."@en , "Pone datos a disposición de otros participantes."@es .
+
+agoraowl:DataRecipientRole rdf:type skos:Concept , org:Role ;
+    skos:inScheme agoraowl:ParticipationRoleScheme ; skos:topConceptOf agoraowl:ParticipationRoleScheme ;
+    skos:prefLabel "Data recipient"@en , "Consumidor de datos"@es ;
+    skos:definition "Obtains and uses data from other participants."@en , "Obtiene y usa datos de otros participantes."@es .
+
+agoraowl:ServiceProviderRole rdf:type skos:Concept , org:Role ;
+    skos:inScheme agoraowl:ParticipationRoleScheme ; skos:topConceptOf agoraowl:ParticipationRoleScheme ;
+    skos:prefLabel "Service provider"@en , "Proveedor de servicios"@es ;
+    skos:definition "Offers services or applications that create value from data."@en , "Ofrece servicios o aplicaciones que generan valor a partir de los datos."@es .
+
+agoraowl:IntermediaryRole rdf:type skos:Concept , org:Role ;
+    skos:inScheme agoraowl:ParticipationRoleScheme ; skos:topConceptOf agoraowl:ParticipationRoleScheme ;
+    skos:prefLabel "Intermediary"@en , "Intermediario"@es ;
+    skos:definition "Facilitates data sharing between other participants without being the main provider or user."@en ,
+        "Facilita la compartición de datos entre otros participantes sin ser el proveedor ni el usuario principal."@es .
+
+agoraowl:DataSpaceOperatorRole rdf:type skos:Concept , org:Role ;
+    skos:inScheme agoraowl:ParticipationRoleScheme ; skos:topConceptOf agoraowl:ParticipationRoleScheme ;
+    skos:prefLabel "Data space operator"@en , "Operador de espacio de datos"@es ;
+    skos:definition "Governs or operates a data space."@en , "Gobierna u opera un espacio de datos."@es .

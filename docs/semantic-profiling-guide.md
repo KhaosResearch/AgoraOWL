@@ -71,11 +71,9 @@ Aquí es donde vinculamos la semántica con la realidad física del archivo.
     dcat:temporalResolution "PT1H"^^xsd:duration ;
     :hasCRS <http://www.opengis.net/def/crs/EPSG/0/4326> ;
 
-    # Perfil Genérico (Capa Semántica, opcional pero recomendado)
-    :hasProfile [
-        a :DataProfile ;
-        :hasDataSpecification <spec/air-temperature> , <spec/soil-moisture>
-    ] ;
+    # Desde 1.4.0 no se declara un perfil genérico (:hasProfile, obsoleto): la lista de variables del
+    # fichero se deduce de sus mapeos. Si el asset tiene una única estructura física, como los assets
+    # EDC, los mapeos pueden colgar directamente del dataset.
 
     # Vinculación Específica por Campo (Capa 2): Aquí definimos unidades y mapeos
     :hasFieldMapping [

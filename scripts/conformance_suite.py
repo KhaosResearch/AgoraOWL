@@ -5,7 +5,9 @@ AgoraOWL conformance suite.
 Asserts both directions:
 
   * every positive example still conforms, and
-  * every negative fixture is actually REJECTED by the layer that owns it.
+  * every negative fixture is actually REJECTED by the layer that owns it, and
+  * every warning fixture (warn-*.ttl) raises at least one sh:Warning and no sh:Violation, so
+    SHOULD-level rules are tested too instead of being silently ignored.
 
 The second half is the point. Until v1.3.0 the repository only contained
 passing fixtures, so a validator that accepted everything would have looked
@@ -30,7 +32,9 @@ import tempfile
 from pathlib import Path
 
 from pyshacl import validate
-from rdflib import Graph, Namespace
+import owlrl
+from rdflib import Graph, Namespace, RDF, OWL, URIRef
+from rdflib.collection import Collection
 
 SH = Namespace("http://www.w3.org/ns/shacl#")
 ROOT = Path(__file__).resolve().parent.parent
@@ -49,8 +53,8 @@ def load_shapes(paths: list[Path]) -> Graph:
     return graph
 
 
-def run_shacl(data_files: list[Path], shapes: Graph, ontology: Path | None, inference: str,
-              advanced: bool = True) -> tuple[bool, int]:
+def shacl_results(data_files: list[Path], shapes: Graph, ontology: Path | None, inference: str,
+                  advanced: bool = True) -> Graph:
     graph = Graph()
     for data_file in data_files:
         graph.parse(data_file, format="turtle")
@@ -59,11 +63,54 @@ def run_shacl(data_files: list[Path], shapes: Graph, ontology: Path | None, infe
     conforms, results, _ = validate(graph, shacl_graph=shapes, inference=inference, advanced=advanced)
     if not hasattr(results, "subjects"):
         raise RuntimeError(f"SHACL engine failure on {[f.name for f in data_files]}")
-    violations = list(results.subjects(SH.resultSeverity, SH.Violation))
+    del conforms
+    return results
+
+
+def n_results(results: Graph, severity) -> int:
+    # Top-level results only: nested sh:detail results (e.g. under sh:node) carry their own default
+    # severity and would otherwise be counted as Violations of a Warning-level rule.
+    top = set(results.objects(None, SH.result))
+    return sum(1 for r in results.subjects(SH.resultSeverity, severity) if r in top)
+
+
+def run_shacl(data_files: list[Path], shapes: Graph, ontology: Path | None, inference: str,
+              advanced: bool = True) -> tuple[bool, int]:
     # Judge on Violations only: sh:Warning / sh:Info results also set conforms=False
     # in pyshacl, and several v1.3.0 shapes deliberately report at Warning level.
-    del conforms
-    return not violations, len(violations)
+    violations = n_results(shacl_results(data_files, shapes, ontology, inference, advanced), SH.Violation)
+    return not violations, violations
+
+
+# Pairs that must never meet on one node although no vocabulary we load states it: a DSP dataset is
+# not its own distribution. Before 1.4.0 the domain of :hasFieldMapping (dcat:Distribution) turned
+# every EDC asset into one, because EDC attaches field mappings to the asset root.
+EXTRA_DISJOINT = [(URIRef("http://www.w3.org/ns/dcat#Dataset"), URIRef("http://www.w3.org/ns/dcat#Distribution"))]
+
+
+def disjoint_pairs(ontology: Graph) -> set[tuple[URIRef, URIRef]]:
+    pairs = set(EXTRA_DISJOINT)
+    for a, b in ontology.subject_objects(OWL.disjointWith):
+        pairs.add((a, b))
+    for node in ontology.subjects(RDF.type, OWL.AllDisjointClasses):
+        members = list(Collection(ontology, ontology.value(node, OWL.members)))
+        pairs.update((a, b) for i, a in enumerate(members) for b in members[i + 1:])
+    return pairs
+
+
+def inferred_clashes(data_file: Path, ontology: Graph, pairs) -> list[str]:
+    """Nodes that RDFS inference with the core puts in two disjoint classes. Cheap, reasoner-free
+    guard against domain/range axioms that silently re-type published data."""
+    graph = Graph()
+    graph.parse(data_file, format="turtle")
+    subjects = set(graph.subjects())
+    graph += ontology
+    owlrl.DeductiveClosure(owlrl.RDFS_Semantics).expand(graph)
+    clashes = []
+    for node in subjects:
+        types = set(graph.objects(node, RDF.type))
+        clashes += [f"{node} is {a.n3()} and {b.n3()}" for a, b in pairs if a in types and b in types]
+    return clashes
 
 
 def find_robot() -> list[str] | None:
@@ -77,13 +124,19 @@ def find_robot() -> list[str] | None:
 
 def run_robot_reason(robot: list[str], fixture: Path, ontology: Path) -> bool:
     """Return True when the reasoner REJECTS the fixture (inconsistent/unsatisfiable)."""
+    # Optional modules a fixture may owl:import, resolved to the files of the same version folder.
+    modules = {"https://w3id.org/AgoraOWL/participation": ontology.parent / "participation.ttl"}
     with tempfile.TemporaryDirectory() as tmp:
         catalog = Path(tmp) / "catalog.xml"
+        extra = "".join(
+            f'  <uri name="{iri}" uri="file:{path.resolve()}"/>\n' for iri, path in modules.items() if path.exists()
+        )
         catalog.write_text(
             '<?xml version="1.0" encoding="UTF-8"?>\n'
             '<catalog xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog" prefer="public">\n'
             f'  <uri name="https://w3id.org/AgoraOWL/" uri="file:{ontology.resolve()}"/>\n'
-            "</catalog>\n",
+            + extra
+            + "</catalog>\n",
             encoding="utf-8",
         )
         result = subprocess.run(
@@ -112,7 +165,7 @@ def main() -> int:
         dcat_ap_es / "shacl_dataset_shape.ttl", dcat_ap_es / "shacl_distribution_shape.ttl",
         dcat_ap_es / "shacl_dataservice_shape.ttl", dcat_ap_es / "shacl_mdr-vocabularies.shape.ttl",
         base / "shapes" / "edaan-shapes.ttl", base / "shapes" / "cred-alignment-shapes.ttl",
-        base / "shapes" / "dcat-ap-alignment.ttl",
+        base / "shapes" / "dcat-ap-alignment.ttl", base / "shapes" / "participation-shapes.ttl",
     ])
     connector = load_shapes([base / "shapes" / "edc-connector-shapes.ttl"])
 
@@ -140,12 +193,23 @@ def main() -> int:
             failures.append(f"positive {projection.name}")
 
     print("\n-- positive: AgoraOWL own shapes (SHACL-SPARQL enabled) MUST conform")
-    own = load_shapes([base / "shapes" / "edaan-shapes.ttl"])
+    own = load_shapes([base / "shapes" / "edaan-shapes.ttl", base / "shapes" / "participation-shapes.ttl"])
     for example in sorted((base / "examples").glob("*.ttl")):
         ok, count = run_shacl([example], own, ontology, "rdfs")
         print(f"   {'PASS' if ok else 'FAIL'}  {example.name}" + ("" if ok else f"  ({count} violations)"))
         if not ok:
             failures.append(f"positive(own) {example.name}")
+
+    print("\n-- inference: RDFS + core MUST NOT put a node in two disjoint classes")
+    core = Graph().parse(ontology, format="turtle")
+    pairs = disjoint_pairs(core)
+    for example in sorted((base / "examples").glob("*.ttl")) + [base / "examples" / "edc" / "dsp-catalog-dataset.ttl"]:
+        if not example.exists():
+            continue
+        clashes = inferred_clashes(example, core, pairs)
+        print(f"   {'PASS' if not clashes else 'FAIL'}  {example.name}" + ("" if not clashes else f"  ({clashes[0]})"))
+        if clashes:
+            failures.append(f"inference {example.name}: {len(clashes)} clash(es)")
 
     print("\n-- negative: SHACL fixtures MUST be rejected")
     combined = Graph()
@@ -158,6 +222,15 @@ def main() -> int:
               f"  ({count} violations)" + ("" if rejected else "  <-- NOT DETECTED"))
         if not rejected:
             failures.append(f"negative {fixture.name} was not detected")
+
+    print("\n-- warning: warn-* fixtures MUST raise a Warning and no Violation")
+    for fixture in sorted((base / "examples" / "negative").glob("warn-*.ttl")):
+        results = shacl_results([fixture], combined, None, "rdfs")
+        warnings, violations = n_results(results, SH.Warning), n_results(results, SH.Violation)
+        ok = warnings > 0 and violations == 0
+        print(f"   {'PASS' if ok else 'FAIL'}  {fixture.name}  ({warnings} warnings, {violations} violations)")
+        if not ok:
+            failures.append(f"warning {fixture.name}: expected warnings and no violations")
 
     print("\n-- negative: OWL fixtures MUST make the reasoner fail")
     robot = find_robot()

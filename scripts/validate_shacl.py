@@ -132,6 +132,7 @@ def main() -> None:
         version_dir / "shapes" / "idsa-shapes.ttl",
         version_dir / "shapes" / "cred-alignment-shapes.ttl",
         version_dir / "shapes" / "dcat-ap-alignment.ttl",
+        version_dir / "shapes" / "participation-shapes.ttl",
     ]
 
     missing_shapes = [shape for shape in shape_files if not shape.exists()]
@@ -165,6 +166,7 @@ def main() -> None:
         (examples_dir / "eo-instances.ttl", "turtle"),
         (examples_dir / "cred-asset-example.ttl", "turtle"),
         (examples_dir / "energy-example.ttl", "turtle"),
+        (examples_dir / "participation-example.ttl", "turtle"),
     ]
 
     if include_official_examples and official_examples_dir.exists():
