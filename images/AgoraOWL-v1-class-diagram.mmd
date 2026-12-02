@@ -1,16 +1,19 @@
 classDiagram
+    direction LR
     %% Core Classes
     class DataAsset
     class DataApp
     class Distribution
-    
+
     %% Semantic Linkage
     class DataProfile
     class FieldMapping
-    class DataSpecification
+    class DataSpecification {
+        hasKey(FeatureOfInterest, ObservableProperty)
+    }
     class FeatureOfInterest
     class ObservableProperty
-    
+
     class InputProfile
     class OutputProfile
 
@@ -18,28 +21,28 @@ classDiagram
     class DataConstraint
     class Metric
     class Unit
-    
+    class DataClass
+
     %% Relationships
-    DataAsset --> Distribution : dcat:distribution
-    Distribution --> DataProfile : hasProfile
+    DataAsset --> Distribution : distribution (DCAT)
+    DataAsset --> FieldMapping : hasFieldMapping
     Distribution --> FieldMapping : hasFieldMapping
-    
-    DataProfile --> DataSpecification : hasDataSpecification
-    FieldMapping --> DataSpecification : mapsToSpecification
-    FieldMapping --> Metric : hasMetric
+
     FieldMapping --> Unit : hasUnit
-    
+    FieldMapping --> Metric : hasMetric
+    FieldMapping --> DataSpecification : mapsToSpecification
+
     DataSpecification --> FeatureOfInterest : hasFeatureOfInterest
     DataSpecification --> ObservableProperty : hasObservableProperty
-    
+
     DataApp --> InputProfile : hasInputProfile
     DataApp --> OutputProfile : hasOutputProfile
-    
-    InputProfile --> DataSpecification : hasDataSpecification
-    OutputProfile --> DataSpecification : hasDataSpecification
-    
+
+    DataProfile --> DataSpecification : hasDataSpecification
+    DataProfile --> DataClass : declaresDataClass
+
     InputProfile --> DataConstraint : hasConstraint
-    
+
     %% Profile Inheritance
     DataProfile <|-- InputProfile
     DataProfile <|-- OutputProfile

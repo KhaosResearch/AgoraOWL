@@ -125,7 +125,7 @@ classDiagram
     service; if the other party uses the tool themselves (installed, SaaS or API) it is software.
     Collaboration is symmetric: offering and needing it both mean being open to it.
 14. **Separate JSON-LD context.** `context.jsonld` is used by EDC connectors to compact DSP messages;
-   new terms are kept in `participation.context.jsonld` so this module cannot affect them.
+    new terms are kept in `participation.context.jsonld` so this module cannot affect them.
 
 ## 4. Matching semantics this model supports
 
@@ -168,7 +168,7 @@ then a person reviewing) and publishes the profile with `participation.context.j
 
 ```json
 {
-  "@context": "https://w3id.org/AgoraOWL/participation.context.jsonld",
+  "@context": "https://w3id.org/AgoraOWL/1.4.0/participation.context.jsonld",
   "@graph": [
     { "@id": "https://example.org/participation/SierraSur", "@type": "Organization",
       "name": { "@language": "es", "@value": "Cooperativa Olivarera Sierra Sur (ficticia)" },

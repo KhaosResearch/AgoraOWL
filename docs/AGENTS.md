@@ -19,18 +19,19 @@ Adhere to these rules in every edit:
 - **Structure over Content**: Prefer external authoritative concepts for mature domains (e.g., Agriculture, Units).
 - **External-First (v0.6.0+)**: Use external normative IRIs (AGROVOC, EU Data Themes, DQV, PROV) by default; add local bridge vocabularies only when they improve discoverability, acronyms, or mappings.
 - **Matchmaking Integrity**: Always maintain the triangular link: `DataAsset` ↔ `[FieldMapping → DataSpecification]` ↔ `[InputProfile → DataSpecification]`.
-- **Validation First**: Every change to `.ttl` files MUST be validated using `scripts/local-validate.bat` (Windows).
+- **Validation First**: Every change to `.ttl` files MUST be validated with `bash scripts/local-validate.sh` (`scripts/local-validate.bat` on Windows runs a subset) and `python scripts/conformance_suite.py`.
 
 ## 3. Standard Procedures
 
-### Procedure A: Generating a New Version (e.g., 1.0.0 → 1.1.0)
+### Procedure A: Generating a New Version (e.g., 1.4.0 → 1.5.0)
 
 1.  **Folder Hierarchy**:
-    - Duplicate the latest version folder: `cp -r src/1.0.0/ src/1.1.0/`
+    - Duplicate the latest version folder: `cp -r src/1.4.0/ src/1.5.0/`
 2.  **Ontology Metadata**:
-    - Update `owl:versionIRI` to `.../1.0.0`
-    - Update `owl:versionInfo` to `1.0.0`
-    - Update `owl:priorVersion` to `.../0.9.0`
+    - Update `owl:versionIRI` to `.../1.5.0`
+    - Update `owl:versionInfo` to `1.5.0`
+    - Update `owl:priorVersion` to `.../1.4.0`
+    - Do the same in optional modules that have their own version IRI (`participation.ttl`)
 3.  **Global Updates**:
     - Update `CITATION.cff` and root `README.md`.
     - Update `src/index.html` (Available Versions grid and Latest badge).
@@ -60,7 +61,7 @@ check if the `docs/` files are updated with the new property or metric.
 | **Metric Definition**  | `dqv:Metric`                      |
 | **Field Mapping**      | `agoraowl:FieldMapping`           |
 | **Data Specification** | `agoraowl:DataSpecification`      |
-| **Data App**           | `ids:DataApp` / `bigwf:Component` |
+| **Data App**           | `ids:DataApp` + `ids:AppResource` (since 1.4.0); BIGOWL component via `:implementsComponent` |
 | **Data Asset**         | `ids:Resource` / `dcat:Dataset`   |
 | **Lineage**            | `prov:generatedAtTime`            |
 | **Format**             | `dct:format` (MIME or URI)        |

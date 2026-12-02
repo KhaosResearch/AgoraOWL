@@ -97,6 +97,17 @@
 #    SHAPES: Distribution & Field Mapping (v1.2.1)
 #################################################################
 
+:FieldMappingPresenceShape a sh:NodeShape ;
+    sh:targetObjectsOf ids:representation ;
+    rdfs:label "Field mappings on the distribution or its dataset (v1.4.0)"@en ;
+    sh:or (
+        [ sh:path :hasFieldMapping ; sh:minCount 1 ]
+        [ sh:path ( [ sh:alternativePath ( [ sh:inversePath ids:representation ] [ sh:inversePath dcat:distribution ] ) ] :hasFieldMapping ) ;
+          sh:minCount 1 ]
+    ) ;
+    sh:message "At least one :hasFieldMapping is REQUIRED, on the distribution or on its dataset, to link the fields to atomic specifications."@en ;
+    sh:severity sh:Violation .
+
 :TechnicalDataRepresentationShape a sh:NodeShape ;
     sh:targetObjectsOf ids:representation ;
     rdfs:label "Distribution Shape (v1.2.1)"@en ;
@@ -110,18 +121,17 @@
     
     sh:property [
         sh:path :hasFieldMapping ;
-        sh:minCount 1 ;
         sh:class :FieldMapping ;
-        sh:message "v1.2.1 REQUIRES at least one :hasFieldMapping to link atomic specifications."@en ;
-        sh:severity sh:Violation
+        sh:message "Every :hasFieldMapping value MUST be a :FieldMapping."@en ;
     ] ;
 
-    # Technical metadata moved to Distribution
+    # Since 1.4.0 the field mappings may hang from the dataset (one layout) instead of the
+    # distribution: either is enough. See :FieldMappingPresenceShape.
     sh:property [
         sh:path :declaresDataClass ;
         sh:maxCount 1 ;
         sh:class bigdat:Data ;
-        sh:message "Technical data class SHOULD be declared at Distribution level."@en ;
+        sh:message "A distribution declares at most one data class, a bigdat:Data class."@en ;
     ] ;
     
     sh:property [

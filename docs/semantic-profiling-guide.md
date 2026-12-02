@@ -1,6 +1,6 @@
-# Guía de Perfilado Semántico: Dataset Real y Matchmaking (v1.3.0)
+# Guía de Perfilado Semántico: Dataset Real y Matchmaking (v1.4.0)
 
-AgoraOWL organiza el perfilado simétrico en una **separación en 4 capas**, consolidada desde la v1.2.0 y sin cambios estructurales en v1.3.0:
+AgoraOWL organiza el perfilado simétrico en una **separación en 4 capas**, consolidada desde la v1.2.0. La v1.4.0 no cambia las capas: permite colgar los mapeos del dataset además de la distribución, deja obsoleto `:hasProfile` e identifica cada especificación por su par (característica de interés, propiedad observable):
 
 1.  **Capa 1: Semántica (¿Qué es?):** `DataSpecification`. Define el fenómeno físico (ej. Humedad) y el sujeto (ej. Suelo). Es pura y reutilizable.
 2.  **Capa 2: Puente (¿Cómo viene?):** `FieldMapping`. Une la especificación semántica con una columna física, definiendo la **Unidad**, el **Tipo de Dato** y la **Métrica de Observación**.
@@ -25,11 +25,11 @@ Este CSV ofrece datos sobre 2 variables semánticas:
 
 ---
 
-## 2. Modelando con AgoraOWL v1.3.0 (Turtle)
+## 2. Modelando con AgoraOWL v1.4.0 (Turtle)
 
 ### 2.1 Especificaciones Semánticas (Librería Reutilizable)
 
-Estas definiciones se crean una vez y se reutilizan en todo el espacio de datos.
+Estas definiciones se crean una vez y se reutilizan en todo el espacio de datos. Desde la v1.4.0 una especificación se identifica por su par (característica de interés, propiedad observable) (`owl:hasKey`): dos IRIs con el mismo par son la misma especificación. Si no existe ya una IRI para el par, se recomienda la determinista `urn:agoraowl:spec:<SHA-256 en hexadecimal de "<IRI del FOI>\n<IRI de la OP>">`, que cualquier publicador calcula igual. La unidad no forma parte de la especificación.
 
 ```turtle
 @prefix : <https://w3id.org/AgoraOWL/> .
@@ -57,7 +57,7 @@ Aquí es donde vinculamos la semántica con la realidad física del archivo.
 @prefix : <https://w3id.org/AgoraOWL/> .
 @prefix dcat: <http://www.w3.org/ns/dcat#> .
 @prefix dct: <http://purl.org/dc/terms/> .
-@prefix qudt: <http://qudt.org/vocab/unit/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <dataset/sensor-data-2026> a :DataAsset, dcat:Dataset ;
@@ -72,15 +72,15 @@ Aquí es donde vinculamos la semántica con la realidad física del archivo.
     :hasCRS <http://www.opengis.net/def/crs/EPSG/0/4326> ;
 
     # Desde 1.4.0 no se declara un perfil genérico (:hasProfile, obsoleto): la lista de variables del
-    # fichero se deduce de sus mapeos. Si el asset tiene una única estructura física, como los assets
-    # EDC, los mapeos pueden colgar directamente del dataset.
+    # fichero se deduce de sus mapeos. Si el dataset tiene una única estructura física (como un activo
+    # de Eclipse EDC), los mapeos pueden colgar directamente del dataset.
 
     # Vinculación Específica por Campo (Capa 2): Aquí definimos unidades y mapeos
     :hasFieldMapping [
         a :FieldMapping ;
         :mapsToSpecification <spec/air-temperature> ;
         :mapsField "temp_c" ;
-        :hasUnit qudt:DEG_C ;           # La unidad va en el mapeo, no en la spec
+        :hasUnit unit:DEG_C ;           # La unidad va en el mapeo, no en la spec
         :hasDataType xsd:float ;
         :hasObservationMetric :Instantaneous
     ] ,
@@ -88,7 +88,7 @@ Aquí es donde vinculamos la semántica con la realidad física del archivo.
         a :FieldMapping ;
         :mapsToSpecification <spec/soil-moisture> ;
         :mapsField "humedad_suelo_p" ;
-        :hasUnit qudt:PERCENT ;
+        :hasUnit unit:PERCENT ;
         :hasDataType xsd:float ;
         :hasObservationMetric :DailyAverage
     ] .
@@ -104,13 +104,14 @@ Las aplicaciones no solo piden "Humedad", sino que pueden exigir requisitos téc
 
 ```turtle
 @prefix : <https://w3id.org/AgoraOWL/> .
-@prefix ids: <https://w3id.org/idsa/core/> .
 @prefix dct: <http://purl.org/dc/terms/> .
-@prefix qudt: <http://qudt.org/vocab/unit/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<app/smart-irrigator> a :DataApp, ids:DataApp ;
+<app/smart-irrigator> a :DataApp ;
     dct:title "Irrigador Inteligente v1.0"@es ;
+    # Fragmento: una app publicada en un catálogo DCAT/DSP es un dcat:Dataset y necesita además su
+    # dcat:distribution (ver examples/eo-instances.ttl).
 
     # Requisitos de entrada
     :hasInputProfile [
@@ -120,7 +121,7 @@ Las aplicaciones no solo piden "Humedad", sino que pueden exigir requisitos téc
         # Constraint: Mi algoritmo SOLO entiende float y medias diarias
         :hasConstraint [
             a :DataConstraint ;
-            :requiresUnit qudt:PERCENT ;
+            :requiresUnit unit:PERCENT ;
             :requiresDataType xsd:float ;
             :requiresMetric :DailyAverage ;
             # v1.3.0: si además exijo un umbral de calidad, declaro qué hacer
@@ -143,7 +144,7 @@ Las aplicaciones no solo piden "Humedad", sino que pueden exigir requisitos téc
 
 1.  **Flexibilidad:** Si otro Dataset tiene la humedad en una escala de 0 a 1 (unit:UNITLESS), el `FieldMapping` de ese dataset lo declarará así. La App, al ver que no coincide con su `requiresUnit: PERCENT`, sabrá que necesita una conversión previa.
 2.  **Precisión:** Una App de climatología podría pedir "Temperatura" pero con la constraint `requiresMetric: DailyMax` para detectar olas de calor, descartando datasets que solo den la media.
-3.  **Simplicidad en la Búsqueda:** El motor de búsqueda solo tiene que comparar URIs de `DataSpecification`. Si coinciden, luego verifica las `DataConstraint`.
+3.  **Simplicidad en la Búsqueda:** El motor de búsqueda solo tiene que comparar especificaciones: la misma IRI o, equivalentemente, el mismo par (característica de interés, propiedad observable) (`owl:hasKey`). Si coinciden, luego verifica las `DataConstraint`.
 
 ---
 
@@ -198,7 +199,6 @@ Las métricas de calidad (precisión, completitud) se asocian ahora al `FieldMap
     :mapsField "temp_c" ;
     :hasMetric [
         a :Metric ;
-        :metricName "Accuracy" ;
         :metricType :Accuracy ;
         :metricValue "0.98"^^xsd:decimal ;
         prov:generatedAtTime "2026-05-11T10:00:00Z"^^xsd:dateTime
@@ -208,9 +208,9 @@ Las métricas de calidad (precisión, completitud) se asocian ahora al `FieldMap
 
 ---
 
-## Resumen: Regla de Oro v1.3.0
+## Resumen: Regla de Oro v1.4.0
 
-- **DataSpecification:** Es el "Fenómeno Puro" (ej. Precipitación). No cambia nunca.
+- **DataSpecification:** Es el "Fenómeno Puro" (ej. Precipitación), identificado por su par (característica de interés, propiedad observable). No lleva unidad ni clase de datos y no cambia nunca.
 - **FieldMapping:** Es el "Cómo se entrega" (ej. en la columna 'rain_mm' como float en Milímetros).
 - **DataConstraint:** Es el "Cómo se necesita" (ej. Necesito mm con error < 5% y tipo float).
 - **Profiles:** Son los puertos de la App (Entrada/Salida).

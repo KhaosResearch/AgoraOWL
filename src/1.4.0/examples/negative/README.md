@@ -1,4 +1,4 @@
-# Negative conformance fixtures (v1.3.0)
+# Negative conformance fixtures (since v1.3.0)
 
 Up to v1.2.1 every fixture in this repository was expected to PASS. A suite that
 only contains passing cases cannot distinguish a working validator from a
@@ -7,7 +7,8 @@ fail on *any* input because the ontology declared no disjointness, no functional
 properties and no `differentFrom` axioms.
 
 Each file below is a known-bad graph together with the layer that must reject it
-and the expected message. `scripts/conformance_suite.py` asserts that the
+and the expected message. Files named `warn-*` are graphs that must conform but
+produce a SHACL Warning: they check advice that must not block publication. `scripts/conformance_suite.py` asserts that the
 positive examples still conform AND that every fixture here is rejected.
 
 | Fixture | Layer | Must be rejected because |

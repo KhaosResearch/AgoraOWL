@@ -28,13 +28,16 @@ typed as a DSP catalogue presents them: they stay consistent (HermiT) and get no
 | --- | --- |
 | `AgoraOWL.ttl` | The core ontology. OWL 2 DL conformant. |
 | `alignment.ttl` | Optional third-party `domain`/`range` axioms, faithful to their source vocabularies. Not imported by the core. |
-| `context.jsonld` | The JSON-LD context, published at `https://w3id.org/AgoraOWL/context.jsonld`. |
+| `context.jsonld` | The JSON-LD context, published at `https://w3id.org/AgoraOWL/1.4.0/context.jsonld` (versioned, recommended) and `https://w3id.org/AgoraOWL/context.jsonld` (latest). |
 | `participation.ttl` | **New, proposal of use.** Optional module: offerings and needs of organisations that want to join a data space. |
 | `participation.context.jsonld` | **New.** JSON-LD context for the participation module only, so `context.jsonld` (used by EDC) is unaffected. |
-| `shapes/edaan-shapes.ttl` | Authoring shapes. New: specification reuse warning, data type and unit cardinality. |
+| `shapes/edaan-shapes.ttl` | Authoring shapes. New: specification reuse warning, warning for a data class stated on a specification, data type and unit cardinality, field mappings accepted on the dataset. |
 | `shapes/edc-connector-shapes.ttl` | The wire profile: validates the `dcat:Dataset` an EDC connector publishes over DSP. |
 | `shapes/participation-shapes.ttl` | **New.** Shapes for the participation module. |
-| `shapes/idsa-shapes.ttl`, `shapes/compliance/` | IDS profile shapes and the official DCAT-AP-ES shapes. |
+| `shapes/idsa-shapes.ttl` | IDS profile shapes. |
+| `shapes/dcat-ap-alignment.ttl`, `shapes/cred-alignment-shapes.ttl` | DCAT-AP and quality (CRED) alignment shapes. |
+| `shapes/compliance/` | The official DCAT-AP and DCAT-AP-ES shapes, unmodified. |
+| `vocabularies/` | Bridge vocabularies: `observed-properties.ttl` (observable properties with labels, acronyms and alignments) and `siex.ttl`. Not imported by the core. |
 | `examples/` | Authoring examples, the EDC payload and its DSP projection, and `participation-example.ttl`. |
 | `examples/negative/` | Fixtures that MUST be rejected (`owl-*`, `shacl-*`) or MUST warn (`warn-*`). |
 
@@ -157,7 +160,7 @@ Two EDC behaviours are load-bearing and are documented inline in
   intact. Do not expect DCAT-AP-ES multilingual conformance from the DSP
   catalogue output.
 
-Verified against Eclipse EDC Connector v0.18.0.
+Verified against Eclipse EDC Connector v0.18.0 (1.3.0); the context was checked again on EDC 1.0.0-RC4 for 1.4.0.
 
 ### Registering AgoraOWL as a dataspace profile
 
@@ -166,7 +169,7 @@ edc.dataspace.profiles.agora.name=agora
 edc.dataspace.profiles.agora.protocol.version=2025-1
 edc.dataspace.profiles.agora.protocol.binding=http
 edc.dataspace.profiles.agora.protocol.namespace=https://w3id.org/dspace/2025/1/
-edc.dataspace.profiles.agora.jsonld.context.urls=https://w3id.org/dspace/2025/1/context.jsonld,https://w3id.org/AgoraOWL/context.jsonld
+edc.dataspace.profiles.agora.jsonld.context.urls=https://w3id.org/dspace/2025/1/context.jsonld,https://w3id.org/AgoraOWL/1.4.0/context.jsonld
 ```
 
 The context compacts correctly together with the DSP 2025-1 context in EDC's own JSON-LD processor
@@ -176,7 +179,7 @@ shortly after the release. Checked on 2026-12-02 on a running EDC 1.0.0-RC4 conn
 its DSP 2025-1 catalogue carry exactly the same RDF with the remote context as with plain `agoraowl:`
 prefixes. Note that enabling the context changes the JSON keys partners see (`hasFieldMapping`
 instead of `agoraowl:hasFieldMapping`), so clients that read keys literally instead of expanding the
-JSON-LD must be ready for it.
+JSON-LD must be ready for it. Prefer the versioned URL, as above: the latest one changes with every release.
 
 ## Validation
 
@@ -184,7 +187,7 @@ JSON-LD must be ready for it.
 python3 scripts/check_rdf.py             # syntax
 python3 scripts/validate_shacl.py        # SHACL, all profiles
 python3 scripts/conformance_suite.py     # positives AND negatives
-bash    scripts/local-validate.sh        # everything, in Docker
+bash    scripts/local-validate.sh        # syntax, SHACL and OWL in Docker
 ```
 
 `conformance_suite.py` is the one that matters: it asserts that the positive
