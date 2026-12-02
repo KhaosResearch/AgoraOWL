@@ -5,6 +5,30 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.0](https://github.com/KhaosResearch/AgoraOWL/compare/v1.3.0...v1.4.0) (2026-12-02)
+
+
+### Added
+
+* AgoraOWL 1.4.0 with a core aligned with EDC/DSP publishing and an optional participation module ([e844207](https://github.com/KhaosResearch/AgoraOWL/commit/e8442076e8b2ebf4927729325cec896354daf6b7))
+
+
+### Fixed
+
+* **context:** add the 17 agoraowl: terms missing from the JSON-LD context ([03cfa74](https://github.com/KhaosResearch/AgoraOWL/commit/03cfa74ac2232633e9415189c6aa6fe6c935c127))
+* **context:** remove the invalid empty-string term definition ([55fd54b](https://github.com/KhaosResearch/AgoraOWL/commit/55fd54b695cd2346418fd677bf9da0e0e2ae454e))
+* **shapes:** accept field mappings on the dataset ([dd0b483](https://github.com/KhaosResearch/AgoraOWL/commit/dd0b483d92a0c1e41ca02ad7b7eb0477c5a08398))
+* **w3id:** add missing Turtle fallback for term IRIs; trim description comment ([a174f14](https://github.com/KhaosResearch/AgoraOWL/commit/a174f1459424f2ba16e4716f0888f23533bc43ce))
+* **w3id:** cut README down to Scope and Maintainers only ([5671e8b](https://github.com/KhaosResearch/AgoraOWL/commit/5671e8b50ce372b338f583056a81dd08f47ca3b8))
+* **w3id:** drop the .htaccess Contact block, now redundant with README ([4a958af](https://github.com/KhaosResearch/AgoraOWL/commit/4a958afe01036fac8003e778689527adb7d8a306))
+* **w3id:** trim README/.htaccess to the previously-approved format ([a22de0d](https://github.com/KhaosResearch/AgoraOWL/commit/a22de0da538cab67c8a2cf8eba2ce0a16397df30))
+
+
+### Changed
+
+* **deploy-docs:** allow republishing an existing version on demand ([85b349f](https://github.com/KhaosResearch/AgoraOWL/commit/85b349f2a4e536c6f16615a024ad726a81894924))
+* make the documentation consistent with 1.4.0 ([eb34f9d](https://github.com/KhaosResearch/AgoraOWL/commit/eb34f9d4316be0cd03385f35615272949074767e))
+
 ## [1.3.0](https://github.com/KhaosResearch/AgoraOWL/compare/v1.2.1...v1.3.0) (2026-09-07)
 
 
