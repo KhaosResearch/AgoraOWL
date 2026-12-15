@@ -26,24 +26,18 @@
       "creator" : [ {
         "identifier" : "creator",
         "language" : "undefined",
-        "value" : "https://khaos.uma.es/",
+        "value" : "https://github.com/MartinM10",
         "type" : "iri"
       }, {
         "identifier" : "creator",
         "language" : "undefined",
-        "value" : "https://github.com/MartinM10",
+        "value" : "https://khaos.uma.es/",
         "type" : "iri"
       } ],
       "created" : [ {
         "identifier" : "created",
         "language" : "undefined",
         "value" : "2025-10-10",
-        "type" : "label"
-      } ],
-      "versionInfo" : [ {
-        "identifier" : "versionInfo",
-        "language" : "undefined",
-        "value" : "1.6.0",
         "type" : "label"
       } ],
       "availability" : [ {
@@ -54,13 +48,19 @@
       } ],
       "abstract" : [ {
         "identifier" : "abstract",
-        "language" : "es",
-        "value" : "Ontología ligera para espacios de datos. La versión 1.6.0 añade al módulo opcional de participación una credencial verificable para los atributos de un participante (roles, tipo y sectores), después de que la 1.5.0 alineara sus roles con el IDSA Reference Architecture Model, el DSSC Blueprint y Simpl-Open. Su núcleo, sin cambios desde 1.4.0, sigue cómo se publican los activos a través de Eclipse EDC y el Dataspace Protocol (mapeos de campo en el dataset, apps de datos como recursos de catálogo), hace que una DataSpecification se identifique por su característica de interés y su propiedad observable para poder reutilizarla por IRI, permite al razonador detectar más errores de modelado con valores controlados distintos y más disyunciones, y añade un módulo opcional de participación para describir qué ofrecen y qué necesitan las organizaciones antes de unirse a un espacio de datos. El modelado se ha diseñado siguiendo el alineamiento con DCAT-AP-ES, el modelo CRED y el Information Model de IDSA para asegurar la interoperabilidad semántica entre dominios.",
+        "language" : "en",
+        "value" : "Lightweight ontology for data spaces. Version 1.6.0 adds to the optional participation module a verifiable credential for the attributes of a data space participant (roles, kind and sectors), after 1.5.0 aligned its roles with the IDSA Reference Architecture Model, the DSSC Blueprint and Simpl-Open. Its core, unchanged since 1.4.0, follows how assets are published through Eclipse EDC and the Dataspace Protocol (field mappings on the dataset, data apps as catalogue resources), makes a DataSpecification identifiable by its feature of interest and observable property so it can be reused by IRI, lets the reasoner catch more modelling errors with distinct controlled values and wider disjointness, and adds an optional participation module to describe what organisations offer and need before they join a data space. The modeling follows alignment with DCAT-AP-ES, the CRED model, and the IDSA Information Model to ensure cross-domain semantic interoperability.",
         "type" : "label"
       }, {
         "identifier" : "abstract",
-        "language" : "en",
-        "value" : "Lightweight ontology for data spaces. Version 1.6.0 adds to the optional participation module a verifiable credential for the attributes of a data space participant (roles, kind and sectors), after 1.5.0 aligned its roles with the IDSA Reference Architecture Model, the DSSC Blueprint and Simpl-Open. Its core, unchanged since 1.4.0, follows how assets are published through Eclipse EDC and the Dataspace Protocol (field mappings on the dataset, data apps as catalogue resources), makes a DataSpecification identifiable by its feature of interest and observable property so it can be reused by IRI, lets the reasoner catch more modelling errors with distinct controlled values and wider disjointness, and adds an optional participation module to describe what organisations offer and need before they join a data space. The modeling follows alignment with DCAT-AP-ES, the CRED model, and the IDSA Information Model to ensure cross-domain semantic interoperability.",
+        "language" : "es",
+        "value" : "Ontología ligera para espacios de datos. La versión 1.6.0 añade al módulo opcional de participación una credencial verificable para los atributos de un participante (roles, tipo y sectores), después de que la 1.5.0 alineara sus roles con el IDSA Reference Architecture Model, el DSSC Blueprint y Simpl-Open. Su núcleo, sin cambios desde 1.4.0, sigue cómo se publican los activos a través de Eclipse EDC y el Dataspace Protocol (mapeos de campo en el dataset, apps de datos como recursos de catálogo), hace que una DataSpecification se identifique por su característica de interés y su propiedad observable para poder reutilizarla por IRI, permite al razonador detectar más errores de modelado con valores controlados distintos y más disyunciones, y añade un módulo opcional de participación para describir qué ofrecen y qué necesitan las organizaciones antes de unirse a un espacio de datos. El modelado se ha diseñado siguiendo el alineamiento con DCAT-AP-ES, el modelo CRED y el Information Model de IDSA para asegurar la interoperabilidad semántica entre dominios.",
+        "type" : "label"
+      } ],
+      "versionInfo" : [ {
+        "identifier" : "versionInfo",
+        "language" : "undefined",
+        "value" : "1.6.0",
         "type" : "label"
       } ],
       "preferredNamespacePrefix" : [ {
@@ -81,16 +81,16 @@
         "value" : "2026-12-15",
         "type" : "label"
       } ],
-      "preferredNamespaceUri" : [ {
-        "identifier" : "preferredNamespaceUri",
-        "language" : "undefined",
-        "value" : "https://w3id.org/AgoraOWL/",
-        "type" : "label"
-      } ],
       "bibliographicCitation" : [ {
         "identifier" : "bibliographicCitation",
         "language" : "undefined",
         "value" : "Salvachúa Galimberti, M. J.; Khaos Research. (2026). AgoraOWL: An ontology for annotating data-space assets aligned with IDSA and BIGOWL. Version 1.6.0.",
+        "type" : "label"
+      } ],
+      "preferredNamespaceUri" : [ {
+        "identifier" : "preferredNamespaceUri",
+        "language" : "undefined",
+        "value" : "https://w3id.org/AgoraOWL/",
         "type" : "label"
       } ],
       "codeRepository" : [ {
@@ -321,7 +321,7 @@
     "id" : "157",
     "type" : "rdfs:Literal"
   }, {
-    "id" : "162",
+    "id" : "160",
     "type" : "owl:Class"
   }, {
     "id" : "163",
@@ -372,13 +372,13 @@
     "id" : "216",
     "type" : "rdfs:Datatype"
   }, {
-    "id" : "219",
+    "id" : "220",
     "type" : "rdfs:Datatype"
   }, {
     "id" : "228",
     "type" : "owl:Class"
   }, {
-    "id" : "231",
+    "id" : "230",
     "type" : "owl:Class"
   }, {
     "id" : "35",
@@ -465,7 +465,7 @@
     "id" : "284",
     "type" : "owl:unionOf"
   }, {
-    "id" : "61",
+    "id" : "62",
     "type" : "owl:unionOf"
   }, {
     "id" : "197",
@@ -558,7 +558,7 @@
     "id" : "29",
     "type" : "owl:Class"
   }, {
-    "id" : "62",
+    "id" : "63",
     "type" : "owl:Class"
   }, {
     "id" : "384",
@@ -633,7 +633,7 @@
     "id" : "450",
     "type" : "rdfs:Datatype"
   }, {
-    "id" : "452",
+    "id" : "453",
     "type" : "rdfs:Datatype"
   }, {
     "id" : "18",
@@ -786,13 +786,13 @@
         } ],
         "prefLabel" : [ {
           "identifier" : "prefLabel",
-          "language" : "es",
-          "value" : "Exactitud",
+          "language" : "en",
+          "value" : "Accuracy",
           "type" : "label"
         }, {
           "identifier" : "prefLabel",
-          "language" : "en",
-          "value" : "Accuracy",
+          "language" : "es",
+          "value" : "Exactitud",
           "type" : "label"
         } ]
       },
@@ -817,13 +817,13 @@
         } ],
         "prefLabel" : [ {
           "identifier" : "prefLabel",
-          "language" : "en",
-          "value" : "Completeness",
+          "language" : "es",
+          "value" : "Completitud",
           "type" : "label"
         }, {
           "identifier" : "prefLabel",
-          "language" : "es",
-          "value" : "Completitud",
+          "language" : "en",
+          "value" : "Completeness",
           "type" : "label"
         } ]
       },
@@ -835,37 +835,6 @@
         "IRI-based" : "Completeness",
         "en" : "Completeness",
         "es" : "Completitud"
-      }
-    }, {
-      "iri" : "https://w3id.org/AgoraOWL/Uniqueness",
-      "baseIri" : "https://w3id.org/AgoraOWL",
-      "annotations" : {
-        "inScheme" : [ {
-          "identifier" : "inScheme",
-          "language" : "undefined",
-          "value" : "https://w3id.org/AgoraOWL/metric-types",
-          "type" : "iri"
-        } ],
-        "prefLabel" : [ {
-          "identifier" : "prefLabel",
-          "language" : "es",
-          "value" : "Unicidad",
-          "type" : "label"
-        }, {
-          "identifier" : "prefLabel",
-          "language" : "en",
-          "value" : "Uniqueness",
-          "type" : "label"
-        } ]
-      },
-      "comment" : {
-        "en" : "Metric representing the degree to which data values are unique.",
-        "es" : "Métrica que representa el grado en que los valores de los datos son únicos."
-      },
-      "labels" : {
-        "IRI-based" : "Uniqueness",
-        "en" : "Uniqueness",
-        "es" : "Unicidad"
       }
     }, {
       "iri" : "https://w3id.org/AgoraOWL/Consistency",
@@ -897,6 +866,37 @@
         "IRI-based" : "Consistency",
         "en" : "Consistency",
         "es" : "Consistencia"
+      }
+    }, {
+      "iri" : "https://w3id.org/AgoraOWL/Uniqueness",
+      "baseIri" : "https://w3id.org/AgoraOWL",
+      "annotations" : {
+        "inScheme" : [ {
+          "identifier" : "inScheme",
+          "language" : "undefined",
+          "value" : "https://w3id.org/AgoraOWL/metric-types",
+          "type" : "iri"
+        } ],
+        "prefLabel" : [ {
+          "identifier" : "prefLabel",
+          "language" : "es",
+          "value" : "Unicidad",
+          "type" : "label"
+        }, {
+          "identifier" : "prefLabel",
+          "language" : "en",
+          "value" : "Uniqueness",
+          "type" : "label"
+        } ]
+      },
+      "comment" : {
+        "en" : "Metric representing the degree to which data values are unique.",
+        "es" : "Métrica que representa el grado en que los valores de los datos son únicos."
+      },
+      "labels" : {
+        "IRI-based" : "Uniqueness",
+        "en" : "Uniqueness",
+        "es" : "Unicidad"
       }
     } ],
     "comment" : {
@@ -1408,7 +1408,7 @@
       "es" : "Una descripción de la extensión de una duración temporal usando términos de calendario/reloj (OWL-Time)."
     },
     "attributes" : [ "external" ],
-    "id" : "162"
+    "id" : "160"
   }, {
     "iri" : "https://w3id.org/idsa/core/RepresentationInstance",
     "baseIri" : "https://w3id.org/idsa/core",
@@ -1486,13 +1486,13 @@
         } ],
         "prefLabel" : [ {
           "identifier" : "prefLabel",
-          "language" : "es",
-          "value" : "Exactitud",
+          "language" : "en",
+          "value" : "Accuracy",
           "type" : "label"
         }, {
           "identifier" : "prefLabel",
-          "language" : "en",
-          "value" : "Accuracy",
+          "language" : "es",
+          "value" : "Exactitud",
           "type" : "label"
         } ]
       },
@@ -1548,13 +1548,13 @@
         } ],
         "prefLabel" : [ {
           "identifier" : "prefLabel",
-          "language" : "en",
-          "value" : "Completeness",
+          "language" : "es",
+          "value" : "Completitud",
           "type" : "label"
         }, {
           "identifier" : "prefLabel",
-          "language" : "es",
-          "value" : "Completitud",
+          "language" : "en",
+          "value" : "Completeness",
           "type" : "label"
         } ]
       },
@@ -1566,37 +1566,6 @@
         "IRI-based" : "Completeness",
         "en" : "Completeness",
         "es" : "Completitud"
-      }
-    }, {
-      "iri" : "https://w3id.org/AgoraOWL/Consistency",
-      "baseIri" : "https://w3id.org/AgoraOWL",
-      "annotations" : {
-        "inScheme" : [ {
-          "identifier" : "inScheme",
-          "language" : "undefined",
-          "value" : "https://w3id.org/AgoraOWL/metric-types",
-          "type" : "iri"
-        } ],
-        "prefLabel" : [ {
-          "identifier" : "prefLabel",
-          "language" : "es",
-          "value" : "Consistencia",
-          "type" : "label"
-        }, {
-          "identifier" : "prefLabel",
-          "language" : "en",
-          "value" : "Consistency",
-          "type" : "label"
-        } ]
-      },
-      "comment" : {
-        "en" : "Degree to which the data values are free of internal contradictions across records and fields.",
-        "es" : "Grado en que los valores de los datos están libres de contradicciones internas entre registros y campos."
-      },
-      "labels" : {
-        "IRI-based" : "Consistency",
-        "en" : "Consistency",
-        "es" : "Consistencia"
       }
     }, {
       "iri" : "https://w3id.org/AgoraOWL/Uniqueness",
@@ -1628,6 +1597,37 @@
         "IRI-based" : "Uniqueness",
         "en" : "Uniqueness",
         "es" : "Unicidad"
+      }
+    }, {
+      "iri" : "https://w3id.org/AgoraOWL/Consistency",
+      "baseIri" : "https://w3id.org/AgoraOWL",
+      "annotations" : {
+        "inScheme" : [ {
+          "identifier" : "inScheme",
+          "language" : "undefined",
+          "value" : "https://w3id.org/AgoraOWL/metric-types",
+          "type" : "iri"
+        } ],
+        "prefLabel" : [ {
+          "identifier" : "prefLabel",
+          "language" : "es",
+          "value" : "Consistencia",
+          "type" : "label"
+        }, {
+          "identifier" : "prefLabel",
+          "language" : "en",
+          "value" : "Consistency",
+          "type" : "label"
+        } ]
+      },
+      "comment" : {
+        "en" : "Degree to which the data values are free of internal contradictions across records and fields.",
+        "es" : "Grado en que los valores de los datos están libres de contradicciones internas entre registros y campos."
+      },
+      "labels" : {
+        "IRI-based" : "Consistency",
+        "en" : "Consistency",
+        "es" : "Consistencia"
       }
     } ],
     "subClasses" : [ "170", "19" ],
@@ -1785,7 +1785,7 @@
   }, {
     "iri" : "http://www.w3.org/2001/XMLSchema#decimal",
     "baseIri" : "http://www.w3.org/2001/XMLSchema",
-    "id" : "219",
+    "id" : "220",
     "label" : {
       "IRI-based" : "decimal"
     }
@@ -1812,7 +1812,7 @@
       "es" : "Una región espacial o lugar con nombre. Usado para la cobertura dct:spatial de datasets (DCAT-AP 3.0)."
     },
     "attributes" : [ "external" ],
-    "id" : "231"
+    "id" : "230"
   }, {
     "iri" : "http://www.opmw.org/ontology/WorkflowTemplate",
     "baseIri" : "http://www.opmw.org/ontology",
@@ -2072,7 +2072,7 @@
     "instances" : 0,
     "union" : [ "11", "12" ],
     "attributes" : [ "union", "anonymous" ],
-    "id" : "61"
+    "id" : "62"
   }, {
     "iri" : "http://xmlns.com/foaf/0.1/Document",
     "baseIri" : "http://xmlns.com/foaf/0.1",
@@ -2255,13 +2255,13 @@
       "annotations" : {
         "prefLabel" : [ {
           "identifier" : "prefLabel",
-          "language" : "es",
-          "value" : "Instantáneo",
+          "language" : "en",
+          "value" : "Instantaneous",
           "type" : "label"
         }, {
           "identifier" : "prefLabel",
-          "language" : "en",
-          "value" : "Instantaneous",
+          "language" : "es",
+          "value" : "Instantáneo",
           "type" : "label"
         } ]
       },
@@ -2297,13 +2297,13 @@
       "annotations" : {
         "prefLabel" : [ {
           "identifier" : "prefLabel",
-          "language" : "es",
-          "value" : "Media Diaria",
+          "language" : "en",
+          "value" : "Daily Average",
           "type" : "label"
         }, {
           "identifier" : "prefLabel",
-          "language" : "en",
-          "value" : "Daily Average",
+          "language" : "es",
+          "value" : "Media Diaria",
           "type" : "label"
         } ]
       },
@@ -2387,13 +2387,13 @@
       "annotations" : {
         "prefLabel" : [ {
           "identifier" : "prefLabel",
-          "language" : "en",
-          "value" : "Equal",
+          "language" : "es",
+          "value" : "Igual",
           "type" : "label"
         }, {
           "identifier" : "prefLabel",
-          "language" : "es",
-          "value" : "Igual",
+          "language" : "en",
+          "value" : "Equal",
           "type" : "label"
         } ]
       },
@@ -2429,13 +2429,13 @@
       "annotations" : {
         "prefLabel" : [ {
           "identifier" : "prefLabel",
-          "language" : "en",
-          "value" : "Greater or Equal",
+          "language" : "es",
+          "value" : "Mayor o Igual",
           "type" : "label"
         }, {
           "identifier" : "prefLabel",
-          "language" : "es",
-          "value" : "Mayor o Igual",
+          "language" : "en",
+          "value" : "Greater or Equal",
           "type" : "label"
         } ]
       },
@@ -2622,7 +2622,7 @@
       "es" : "Un agente (persona, organización, o software) asociado con un recurso como editor, creador o contacto (FOAF / DCAT-AP 3.0)."
     },
     "attributes" : [ "external" ],
-    "id" : "62"
+    "id" : "63"
   }, {
     "iri" : "http://www.w3.org/ns/odrl/2/Constraint",
     "baseIri" : "http://www.w3.org/ns/odrl/2",
@@ -2886,11 +2886,11 @@
     "attributes" : [ "external" ],
     "id" : "81"
   }, {
-    "iri" : "http://www.w3.org/2001/XMLSchema#duration",
+    "iri" : "http://www.w3.org/2001/XMLSchema#decimal",
     "baseIri" : "http://www.w3.org/2001/XMLSchema",
     "id" : "447",
     "label" : {
-      "IRI-based" : "duration"
+      "IRI-based" : "decimal"
     }
   }, {
     "iri" : "https://w3id.org/AgoraOWL/QualityMetric",
@@ -2917,7 +2917,7 @@
   }, {
     "iri" : "http://www.w3.org/2001/XMLSchema#duration",
     "baseIri" : "http://www.w3.org/2001/XMLSchema",
-    "id" : "452",
+    "id" : "453",
     "label" : {
       "IRI-based" : "duration"
     }
@@ -2937,11 +2937,11 @@
     "id" : "18",
     "superClasses" : [ "2" ]
   }, {
-    "iri" : "http://www.w3.org/2001/XMLSchema#decimal",
+    "iri" : "http://www.w3.org/2001/XMLSchema#duration",
     "baseIri" : "http://www.w3.org/2001/XMLSchema",
     "id" : "457",
     "label" : {
-      "IRI-based" : "decimal"
+      "IRI-based" : "duration"
     }
   }, {
     "iri" : "http://www.w3.org/ns/sosa/FeatureOfInterest",
@@ -3031,7 +3031,7 @@
     "id" : "60",
     "type" : "owl:objectProperty"
   }, {
-    "id" : "63",
+    "id" : "61",
     "type" : "owl:objectProperty"
   }, {
     "id" : "64",
@@ -3139,7 +3139,7 @@
     "id" : "159",
     "type" : "owl:objectProperty"
   }, {
-    "id" : "160",
+    "id" : "161",
     "type" : "owl:objectProperty"
   }, {
     "id" : "165",
@@ -3175,14 +3175,14 @@
     "id" : "190",
     "type" : "owl:disjointWith"
   }, {
-    "id" : "191",
-    "type" : "owl:objectProperty"
-  }, {
     "id" : "149",
     "type" : "owl:objectProperty"
   }, {
-    "id" : "192",
+    "id" : "191",
     "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "192",
+    "type" : "owl:objectProperty"
   }, {
     "id" : "194",
     "type" : "owl:disjointWith"
@@ -3247,7 +3247,7 @@
     "id" : "218",
     "type" : "owl:disjointWith"
   }, {
-    "id" : "220",
+    "id" : "219",
     "type" : "owl:allValuesFrom"
   }, {
     "id" : "221",
@@ -3271,7 +3271,7 @@
     "id" : "229",
     "type" : "owl:objectProperty"
   }, {
-    "id" : "230",
+    "id" : "231",
     "type" : "owl:objectProperty"
   }, {
     "id" : "232",
@@ -3350,13 +3350,13 @@
     "type" : "owl:disjointWith"
   }, {
     "id" : "259",
-    "type" : "owl:allValuesFrom"
+    "type" : "owl:disjointWith"
   }, {
     "id" : "260",
     "type" : "owl:datatypeProperty"
   }, {
     "id" : "262",
-    "type" : "owl:disjointWith"
+    "type" : "owl:allValuesFrom"
   }, {
     "id" : "263",
     "type" : "owl:datatypeProperty"
@@ -3595,10 +3595,10 @@
     "id" : "377",
     "type" : "owl:objectProperty"
   }, {
-    "id" : "161",
+    "id" : "355",
     "type" : "owl:objectProperty"
   }, {
-    "id" : "355",
+    "id" : "162",
     "type" : "owl:objectProperty"
   }, {
     "id" : "313",
@@ -3814,7 +3814,7 @@
     "id" : "451",
     "type" : "owl:allValuesFrom"
   }, {
-    "id" : "453",
+    "id" : "452",
     "type" : "owl:allValuesFrom"
   }, {
     "id" : "454",
@@ -3995,7 +3995,7 @@
       "IRI-based" : "dataAppDistributionService"
     },
     "domain" : "47",
-    "attributes" : [ "datatype", "external" ],
+    "attributes" : [ "external", "datatype" ],
     "id" : "46"
   }, {
     "iri" : "http://purl.org/dc/terms/accrualPeriodicity",
@@ -4030,22 +4030,6 @@
     "attributes" : [ "object", "external" ],
     "id" : "58"
   }, {
-    "iri" : "https://w3id.org/AgoraOWL/reportingEntity",
-    "baseIri" : "https://w3id.org/AgoraOWL",
-    "range" : "62",
-    "label" : {
-      "IRI-based" : "reportingEntity",
-      "en" : "reporting entity",
-      "es" : "entidad reportadora"
-    },
-    "domain" : "61",
-    "comment" : {
-      "en" : "The agent that issued the quality or certification report: an organisation, a person or an automated quality tool.",
-      "es" : "El agente que emitió el informe de calidad o certificación: una organización, una persona o una herramienta automática de calidad."
-    },
-    "attributes" : [ "object" ],
-    "id" : "60"
-  }, {
     "iri" : "http://purl.org/dc/terms/language",
     "baseIri" : "http://purl.org/dc/terms",
     "range" : "47",
@@ -4060,7 +4044,23 @@
       "es" : "El idioma del recurso (DCAT-AP 3.0). Usar EU Authority Tables: http://publications.europa.eu/resource/authority/language"
     },
     "attributes" : [ "object", "external" ],
-    "id" : "63"
+    "id" : "60"
+  }, {
+    "iri" : "https://w3id.org/AgoraOWL/reportingEntity",
+    "baseIri" : "https://w3id.org/AgoraOWL",
+    "range" : "63",
+    "label" : {
+      "IRI-based" : "reportingEntity",
+      "en" : "reporting entity",
+      "es" : "entidad reportadora"
+    },
+    "domain" : "62",
+    "comment" : {
+      "en" : "The agent that issued the quality or certification report: an organisation, a person or an automated quality tool.",
+      "es" : "El agente que emitió el informe de calidad o certificación: una organización, una persona o una herramienta automática de calidad."
+    },
+    "attributes" : [ "object" ],
+    "id" : "61"
   }, {
     "iri" : "https://w3id.org/AgoraOWL/constraintEnforcement",
     "baseIri" : "https://w3id.org/AgoraOWL",
@@ -4085,7 +4085,7 @@
       "IRI-based" : "appEndpointProtocol"
     },
     "domain" : "47",
-    "attributes" : [ "datatype", "external" ],
+    "attributes" : [ "external", "datatype" ],
     "id" : "67"
   }, {
     "iri" : "http://www.w3.org/ns/dcat#byteSize",
@@ -4101,7 +4101,7 @@
       "en" : "The size of a Distribution in bytes (DCAT-AP 3.0).",
       "es" : "El tamaño de una Distribución en bytes (DCAT-AP 3.0)."
     },
-    "attributes" : [ "datatype", "external" ],
+    "attributes" : [ "external", "datatype" ],
     "id" : "69"
   }, {
     "iri" : "https://w3id.org/AgoraOWL/producesAppRepresentation",
@@ -4202,7 +4202,7 @@
       "IRI-based" : "alternative"
     },
     "domain" : "47",
-    "attributes" : [ "datatype", "external" ],
+    "attributes" : [ "external", "datatype" ],
     "id" : "93"
   }, {
     "iri" : "http://purl.org/dc/terms/title",
@@ -4218,7 +4218,7 @@
       "en" : "A name given to the resource (DCAT-AP 3.0).",
       "es" : "Un nombre dado al recurso (DCAT-AP 3.0)."
     },
-    "attributes" : [ "datatype", "external" ],
+    "attributes" : [ "external", "datatype" ],
     "id" : "95"
   }, {
     "iri" : "https://w3id.org/AgoraOWL/mapsField",
@@ -4516,14 +4516,14 @@
       "en" : "has performance metric",
       "es" : "tiene métrica de rendimiento"
     },
-    "superproperty" : [ "161" ],
+    "superproperty" : [ "162" ],
     "domain" : "34",
     "comment" : {
       "en" : "Links a DataApp to a specific performance metric (e.g., accuracy, execution time).",
       "es" : "Vincula una DataApp con una métrica de rendimiento específica (p. ej., precisión, tiempo de ejecución)."
     },
     "attributes" : [ "object" ],
-    "id" : "160"
+    "id" : "161"
   }, {
     "iri" : "https://w3id.org/AgoraOWL/containsPersonalData",
     "baseIri" : "https://w3id.org/AgoraOWL",
@@ -4548,7 +4548,7 @@
       "IRI-based" : "checkSum"
     },
     "domain" : "47",
-    "attributes" : [ "datatype", "external" ],
+    "attributes" : [ "external", "datatype" ],
     "id" : "173"
   }, {
     "iri" : "https://w3id.org/AgoraOWL/auditLogAvailable",
@@ -4566,6 +4566,22 @@
     },
     "attributes" : [ "datatype" ],
     "id" : "175"
+  }, {
+    "iri" : "https://w3id.org/AgoraOWL/hasFeatureOfInterest",
+    "baseIri" : "https://w3id.org/AgoraOWL",
+    "range" : "83",
+    "label" : {
+      "IRI-based" : "hasFeatureOfInterest",
+      "en" : "has feature of interest",
+      "es" : "tiene característica de interés"
+    },
+    "domain" : "3",
+    "comment" : {
+      "en" : "Links a DataSpecification to the entity or phenomenon it concerns (e.g., a specific crop or product). Assets and apps reach it through :hasFieldMapping / :mapsToSpecification or their profiles; a metric points to what it measures with :measuresProperty.",
+      "es" : "Vincula una DataSpecification con la entidad o fenómeno sobre el que versa (p. ej., un cultivo concreto). Los activos y las apps llegan a ella a través de :hasFieldMapping / :mapsToSpecification o de sus perfiles; una métrica indica lo que mide con :measuresProperty."
+    },
+    "attributes" : [ "object", "functional", "key" ],
+    "id" : "179"
   }, {
     "iri" : "https://w3id.org/AgoraOWL/producesProfile",
     "baseIri" : "https://w3id.org/AgoraOWL",
@@ -4589,22 +4605,6 @@
       "es" : "OBSOLETO: Use :hasOutputProfile y :hasDataSpecification en su lugar. Vincula una DataApp con un DataSpecification que produce como salida."
     },
     "attributes" : [ "deprecated", "object" ],
-    "id" : "179"
-  }, {
-    "iri" : "https://w3id.org/AgoraOWL/hasFeatureOfInterest",
-    "baseIri" : "https://w3id.org/AgoraOWL",
-    "range" : "83",
-    "label" : {
-      "IRI-based" : "hasFeatureOfInterest",
-      "en" : "has feature of interest",
-      "es" : "tiene característica de interés"
-    },
-    "domain" : "3",
-    "comment" : {
-      "en" : "Links a DataSpecification to the entity or phenomenon it concerns (e.g., a specific crop or product). Assets and apps reach it through :hasFieldMapping / :mapsToSpecification or their profiles; a metric points to what it measures with :measuresProperty.",
-      "es" : "Vincula una DataSpecification con la entidad o fenómeno sobre el que versa (p. ej., un cultivo concreto). Los activos y las apps llegan a ella a través de :hasFieldMapping / :mapsToSpecification o de sus perfiles; una métrica indica lo que mide con :measuresProperty."
-    },
-    "attributes" : [ "object", "functional", "key" ],
     "id" : "180"
   }, {
     "range" : "22",
@@ -4619,7 +4619,7 @@
       "IRI-based" : "endpointURI"
     },
     "domain" : "47",
-    "attributes" : [ "datatype", "external" ],
+    "attributes" : [ "external", "datatype" ],
     "id" : "182"
   }, {
     "iri" : "https://w3id.org/AgoraOWL/accessType",
@@ -4672,6 +4672,27 @@
     "attributes" : [ "object", "anonymous" ],
     "id" : "190"
   }, {
+    "iri" : "http://purl.org/dc/terms/subject",
+    "baseIri" : "http://purl.org/dc/terms",
+    "range" : "47",
+    "label" : {
+      "IRI-based" : "subject"
+    },
+    "domain" : "47",
+    "subproperty" : [ "147" ],
+    "attributes" : [ "object", "external" ],
+    "id" : "149"
+  }, {
+    "iri" : "https://w3id.org/idsa/core/appStorageConfiguration",
+    "baseIri" : "https://w3id.org/idsa/core",
+    "range" : "132",
+    "label" : {
+      "IRI-based" : "appStorageConfiguration"
+    },
+    "domain" : "47",
+    "attributes" : [ "external", "datatype" ],
+    "id" : "191"
+  }, {
     "iri" : "https://w3id.org/AgoraOWL/hasMetricUnit",
     "baseIri" : "https://w3id.org/AgoraOWL",
     "range" : "134",
@@ -4694,27 +4715,6 @@
       "es" : "OBSOLETO: Use :hasMetricStandard en su lugar. La unidad de medida para el valor de la métrica referenciando una URI (p. ej., unit:KiloGM, unit:PERCENT)."
     },
     "attributes" : [ "deprecated", "object" ],
-    "id" : "191"
-  }, {
-    "iri" : "http://purl.org/dc/terms/subject",
-    "baseIri" : "http://purl.org/dc/terms",
-    "range" : "47",
-    "label" : {
-      "IRI-based" : "subject"
-    },
-    "domain" : "47",
-    "subproperty" : [ "147" ],
-    "attributes" : [ "object", "external" ],
-    "id" : "149"
-  }, {
-    "iri" : "https://w3id.org/idsa/core/appStorageConfiguration",
-    "baseIri" : "https://w3id.org/idsa/core",
-    "range" : "132",
-    "label" : {
-      "IRI-based" : "appStorageConfiguration"
-    },
-    "domain" : "47",
-    "attributes" : [ "datatype", "external" ],
     "id" : "192"
   }, {
     "range" : "114",
@@ -4899,6 +4899,22 @@
     "attributes" : [ "object", "anonymous" ],
     "id" : "218"
   }, {
+    "iri" : "http://www.w3.org/ns/dcat#spatialResolutionInDegrees",
+    "baseIri" : "http://www.w3.org/ns/dcat",
+    "range" : "220",
+    "label" : {
+      "IRI-based" : "spatialResolutionInDegrees",
+      "en" : "spatial resolution (degrees)",
+      "es" : "resolución espacial (grados)"
+    },
+    "domain" : "39",
+    "comment" : {
+      "en" : "The minimum distance to distinguish two objects, measured in degrees (DCAT 3).",
+      "es" : "La distancia mínima para distinguir dos objetos, medida en grados (DCAT 3)."
+    },
+    "attributes" : [ "external", "datatype", "allValues" ],
+    "id" : "219"
+  }, {
     "iri" : "http://www.w3.org/ns/dcat#spatialResolutionInMeters",
     "baseIri" : "http://www.w3.org/ns/dcat",
     "range" : "216",
@@ -4912,24 +4928,7 @@
       "en" : "The minimum distance to distinguish two objects, measured in meters (DCAT 3).",
       "es" : "La distancia mínima para distinguir dos objetos, medida en metros (DCAT 3)."
     },
-    "attributes" : [ "datatype", "allValues", "external" ],
-    "id" : "220"
-  }, {
-    "iri" : "https://w3id.org/AgoraOWL/hasMetric",
-    "baseIri" : "https://w3id.org/AgoraOWL",
-    "range" : "22",
-    "label" : {
-      "IRI-based" : "hasMetric",
-      "en" : "has metric",
-      "es" : "tiene métrica"
-    },
-    "domain" : "39",
-    "subproperty" : [ "160" ],
-    "comment" : {
-      "en" : "Links a FieldMapping, DataSpecification, DataAsset, DataApp or Distribution to a quality, performance, or descriptive metric. DataApp is included because :hasPerformanceMetric is a sub-property.",
-      "es" : "Vincula un FieldMapping, DataSpecification, DataAsset, DataApp o Distribution con una métrica de calidad, rendimiento o descriptiva. DataApp se incluye porque :hasPerformanceMetric es subpropiedad."
-    },
-    "attributes" : [ "object", "allValues" ],
+    "attributes" : [ "external", "datatype", "allValues" ],
     "id" : "221"
   }, {
     "range" : "26",
@@ -5009,7 +5008,7 @@
       "es" : "Vincula una métrica o perfil con el estándar o sistema de referencia utilizado para su valor. Puede ser una unidad de medida (QUDT) o un esquema de conceptos/vocabulario (SKOS). Unifica las propiedades anteriores hasMetricUnit y usesVocabulary."
     },
     "attributes" : [ "object" ],
-    "id" : "230"
+    "id" : "231"
   }, {
     "iri" : "https://w3id.org/AgoraOWL/accessTypeConcept",
     "baseIri" : "https://w3id.org/AgoraOWL",
@@ -5202,21 +5201,9 @@
     "attributes" : [ "object", "anonymous" ],
     "id" : "258"
   }, {
-    "iri" : "https://w3id.org/AgoraOWL/hasConstraint",
-    "baseIri" : "https://w3id.org/AgoraOWL",
-    "range" : "31",
-    "label" : {
-      "IRI-based" : "hasConstraint",
-      "en" : "has constraint",
-      "es" : "tiene restricción"
-    },
+    "range" : "17",
     "domain" : "18",
-    "subproperty" : [ "125" ],
-    "comment" : {
-      "en" : "Links an input requirement to a specific quality or technical constraint that must be met by the data.",
-      "es" : "Vincula un requisito de entrada con una restricción técnica o de calidad específica que deben cumplir los datos."
-    },
-    "attributes" : [ "object", "allValues" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "259"
   }, {
     "iri" : "https://w3id.org/AgoraOWL/qualityScore",
@@ -5235,9 +5222,21 @@
     "attributes" : [ "datatype" ],
     "id" : "260"
   }, {
-    "range" : "17",
+    "iri" : "https://w3id.org/AgoraOWL/hasConstraint",
+    "baseIri" : "https://w3id.org/AgoraOWL",
+    "range" : "31",
+    "label" : {
+      "IRI-based" : "hasConstraint",
+      "en" : "has constraint",
+      "es" : "tiene restricción"
+    },
     "domain" : "18",
-    "attributes" : [ "object", "anonymous" ],
+    "subproperty" : [ "125" ],
+    "comment" : {
+      "en" : "Links an input requirement to a specific quality or technical constraint that must be met by the data.",
+      "es" : "Vincula un requisito de entrada con una restricción técnica o de calidad específica que deben cumplir los datos."
+    },
+    "attributes" : [ "object", "allValues" ],
     "id" : "262"
   }, {
     "iri" : "https://w3id.org/AgoraOWL/sampleValue",
@@ -5347,7 +5346,7 @@
       "IRI-based" : "expirationDate"
     },
     "domain" : "47",
-    "attributes" : [ "datatype", "external" ],
+    "attributes" : [ "external", "datatype" ],
     "id" : "270"
   }, {
     "iri" : "https://w3id.org/AgoraOWL/hasMetric",
@@ -5359,7 +5358,7 @@
       "es" : "tiene métrica"
     },
     "domain" : "26",
-    "subproperty" : [ "160" ],
+    "subproperty" : [ "161" ],
     "comment" : {
       "en" : "Links a FieldMapping, DataSpecification, DataAsset, DataApp or Distribution to a quality, performance, or descriptive metric. DataApp is included because :hasPerformanceMetric is a sub-property.",
       "es" : "Vincula un FieldMapping, DataSpecification, DataAsset, DataApp o Distribution con una métrica de calidad, rendimiento o descriptiva. DataApp se incluye porque :hasPerformanceMetric es subpropiedad."
@@ -5550,7 +5549,7 @@
       "en" : "An account of the resource (DCAT-AP 3.0).",
       "es" : "Una descripción del recurso (DCAT-AP 3.0)."
     },
-    "attributes" : [ "datatype", "external" ],
+    "attributes" : [ "external", "datatype" ],
     "id" : "292"
   }, {
     "iri" : "http://www.w3.org/ns/odrl/2/assigner",
@@ -5630,7 +5629,7 @@
       "IRI-based" : "thumbnailUrl"
     },
     "domain" : "47",
-    "attributes" : [ "datatype", "external" ],
+    "attributes" : [ "external", "datatype" ],
     "id" : "303"
   }, {
     "iri" : "http://www.w3.org/ns/dcat#keyword",
@@ -5646,7 +5645,7 @@
       "en" : "A keyword or tag describing the Dataset (DCAT-AP 3.0).",
       "es" : "Una palabra clave o etiqueta que describe el Dataset (DCAT-AP 3.0)."
     },
-    "attributes" : [ "datatype", "external" ],
+    "attributes" : [ "external", "datatype" ],
     "id" : "304"
   }, {
     "iri" : "http://www.w3.org/ns/adms#status",
@@ -5734,7 +5733,7 @@
       "IRI-based" : "appEnvironmentVariables"
     },
     "domain" : "47",
-    "attributes" : [ "datatype", "external" ],
+    "attributes" : [ "external", "datatype" ],
     "id" : "321"
   }, {
     "iri" : "http://purl.org/dc/terms/creator",
@@ -5776,7 +5775,7 @@
       "en" : "A description of changes between this version and the previous version (ADMS).",
       "es" : "Una descripción de los cambios entre esta versión y la versión anterior (ADMS)."
     },
-    "attributes" : [ "datatype", "external" ],
+    "attributes" : [ "external", "datatype" ],
     "id" : "330"
   }, {
     "iri" : "https://w3id.org/AgoraOWL/hasFieldMapping",
@@ -5853,7 +5852,7 @@
       "IRI-based" : "generatedAtTime"
     },
     "domain" : "47",
-    "attributes" : [ "datatype", "external" ],
+    "attributes" : [ "external", "datatype" ],
     "id" : "337"
   }, {
     "iri" : "http://purl.org/dc/terms/source",
@@ -5879,7 +5878,7 @@
       "en" : "The name of an Agent (person or organization) (FOAF / DCAT-AP 3.0).",
       "es" : "El nombre de un Agente (persona u organización) (FOAF / DCAT-AP 3.0)."
     },
-    "attributes" : [ "datatype", "external" ],
+    "attributes" : [ "external", "datatype" ],
     "id" : "339"
   }, {
     "iri" : "https://w3id.org/idsa/core/requiredDataApp",
@@ -5909,7 +5908,7 @@
       "IRI-based" : "fileName"
     },
     "domain" : "47",
-    "attributes" : [ "datatype", "external" ],
+    "attributes" : [ "external", "datatype" ],
     "id" : "343"
   }, {
     "iri" : "https://w3id.org/idsa/core/dataAppInformation",
@@ -5999,7 +5998,7 @@
       "en" : "The date of formal issuance/publication of the resource (DCAT-AP 3.0).",
       "es" : "La fecha de publicación formal del recurso (DCAT-AP 3.0)."
     },
-    "attributes" : [ "datatype", "external" ],
+    "attributes" : [ "external", "datatype" ],
     "id" : "353"
   }, {
     "iri" : "http://www.w3.org/ns/prov#wasDerivedFrom",
@@ -6049,6 +6048,16 @@
     "attributes" : [ "object" ],
     "id" : "358"
   }, {
+    "iri" : "https://w3id.org/idsa/core/defaultRepresentation",
+    "baseIri" : "https://w3id.org/idsa/core",
+    "range" : "47",
+    "label" : {
+      "IRI-based" : "defaultRepresentation"
+    },
+    "domain" : "47",
+    "attributes" : [ "object", "external" ],
+    "id" : "359"
+  }, {
     "iri" : "https://w3id.org/AgoraOWL/hasSpatialCoverage",
     "baseIri" : "https://w3id.org/AgoraOWL",
     "range" : "228",
@@ -6063,16 +6072,6 @@
       "es" : "Define la cobertura espacial del activo de datos requerido por las CUs de Observación de la Tierra."
     },
     "attributes" : [ "object" ],
-    "id" : "359"
-  }, {
-    "iri" : "https://w3id.org/idsa/core/defaultRepresentation",
-    "baseIri" : "https://w3id.org/idsa/core",
-    "range" : "47",
-    "label" : {
-      "IRI-based" : "defaultRepresentation"
-    },
-    "domain" : "47",
-    "attributes" : [ "object", "external" ],
     "id" : "360"
   }, {
     "iri" : "https://w3id.org/AgoraOWL/requiresFormat",
@@ -6141,7 +6140,7 @@
       "IRI-based" : "appEndpointPort"
     },
     "domain" : "47",
-    "attributes" : [ "datatype", "external" ],
+    "attributes" : [ "external", "datatype" ],
     "id" : "366"
   }, {
     "iri" : "http://purl.org/dc/terms/identifier",
@@ -6157,7 +6156,7 @@
       "en" : "An unambiguous reference to the resource within a given context (DCAT-AP 3.0).",
       "es" : "Una referencia inequívoca al recurso dentro de un contexto dado (DCAT-AP 3.0)."
     },
-    "attributes" : [ "datatype", "external" ],
+    "attributes" : [ "external", "datatype" ],
     "id" : "369"
   }, {
     "iri" : "http://www.w3.org/ns/odrl/2/hasPolicy",
@@ -6183,7 +6182,7 @@
       "IRI-based" : "appDocumentation"
     },
     "domain" : "47",
-    "attributes" : [ "datatype", "external" ],
+    "attributes" : [ "external", "datatype" ],
     "id" : "371"
   }, {
     "iri" : "http://www.w3.org/ns/dcat#contactPoint",
@@ -6204,12 +6203,12 @@
       "isReplacedBy" : [ {
         "identifier" : "isReplacedBy",
         "language" : "undefined",
-        "value" : "https://w3id.org/AgoraOWL/consumesDataRepresentation",
+        "value" : "https://w3id.org/AgoraOWL/consumesAppRepresentation",
         "type" : "iri"
       }, {
         "identifier" : "isReplacedBy",
         "language" : "undefined",
-        "value" : "https://w3id.org/AgoraOWL/consumesAppRepresentation",
+        "value" : "https://w3id.org/AgoraOWL/consumesDataRepresentation",
         "type" : "iri"
       } ]
     },
@@ -6298,23 +6297,6 @@
     "attributes" : [ "object", "external" ],
     "id" : "377"
   }, {
-    "iri" : "https://w3id.org/AgoraOWL/hasMetric",
-    "baseIri" : "https://w3id.org/AgoraOWL",
-    "range" : "22",
-    "label" : {
-      "IRI-based" : "hasMetric",
-      "en" : "has metric",
-      "es" : "tiene métrica"
-    },
-    "domain" : "326",
-    "subproperty" : [ "160" ],
-    "comment" : {
-      "en" : "Links a FieldMapping, DataSpecification, DataAsset, DataApp or Distribution to a quality, performance, or descriptive metric. DataApp is included because :hasPerformanceMetric is a sub-property.",
-      "es" : "Vincula un FieldMapping, DataSpecification, DataAsset, DataApp o Distribution con una métrica de calidad, rendimiento o descriptiva. DataApp se incluye porque :hasPerformanceMetric es subpropiedad."
-    },
-    "attributes" : [ "object" ],
-    "id" : "161"
-  }, {
     "iri" : "https://w3id.org/AgoraOWL/assetWasDerivedFrom",
     "baseIri" : "https://w3id.org/AgoraOWL",
     "range" : "114",
@@ -6331,6 +6313,23 @@
     },
     "attributes" : [ "object" ],
     "id" : "355"
+  }, {
+    "iri" : "https://w3id.org/AgoraOWL/hasMetric",
+    "baseIri" : "https://w3id.org/AgoraOWL",
+    "range" : "22",
+    "label" : {
+      "IRI-based" : "hasMetric",
+      "en" : "has metric",
+      "es" : "tiene métrica"
+    },
+    "domain" : "326",
+    "subproperty" : [ "161" ],
+    "comment" : {
+      "en" : "Links a FieldMapping, DataSpecification, DataAsset, DataApp or Distribution to a quality, performance, or descriptive metric. DataApp is included because :hasPerformanceMetric is a sub-property.",
+      "es" : "Vincula un FieldMapping, DataSpecification, DataAsset, DataApp o Distribution con una métrica de calidad, rendimiento o descriptiva. DataApp se incluye porque :hasPerformanceMetric es subpropiedad."
+    },
+    "attributes" : [ "object" ],
+    "id" : "162"
   }, {
     "iri" : "http://www.w3.org/ns/dcat#dataset",
     "baseIri" : "http://www.w3.org/ns/dcat",
@@ -6627,7 +6626,7 @@
       "en" : "The right operand value of an ODRL Constraint. This lightweight alignment models the common literal case used in CRED examples.",
       "es" : "El valor del operando derecho de una Restriccion ODRL. Esta alineacion ligera modela el caso literal habitual usado en los ejemplos CRED."
     },
-    "attributes" : [ "datatype", "external" ],
+    "attributes" : [ "external", "datatype" ],
     "id" : "409"
   }, {
     "range" : "154",
@@ -6647,7 +6646,7 @@
       "IRI-based" : "accessURL"
     },
     "domain" : "47",
-    "attributes" : [ "datatype", "external" ],
+    "attributes" : [ "external", "datatype" ],
     "id" : "412"
   }, {
     "range" : "34",
@@ -6970,20 +6969,20 @@
     "attributes" : [ "object", "external" ],
     "id" : "445"
   }, {
-    "iri" : "http://www.w3.org/ns/dcat#temporalResolution",
+    "iri" : "http://www.w3.org/ns/dcat#spatialResolutionInMeters",
     "baseIri" : "http://www.w3.org/ns/dcat",
     "range" : "447",
     "label" : {
-      "IRI-based" : "temporalResolution",
-      "en" : "temporal resolution",
-      "es" : "resolución temporal"
+      "IRI-based" : "spatialResolutionInMeters",
+      "en" : "spatial resolution (meters)",
+      "es" : "resolución espacial (metros)"
     },
     "domain" : "15",
     "comment" : {
-      "en" : "The minimum time period to distinguish between two events (DCAT 3).",
-      "es" : "El periodo de tiempo mínimo para distinguir entre dos eventos (DCAT 3)."
+      "en" : "The minimum distance to distinguish two objects, measured in meters (DCAT 3).",
+      "es" : "La distancia mínima para distinguir dos objetos, medida en metros (DCAT 3)."
     },
-    "attributes" : [ "datatype", "allValues", "external" ],
+    "attributes" : [ "external", "datatype", "allValues" ],
     "id" : "446"
   }, {
     "iri" : "http://www.w3.org/ns/dcat#accessURL",
@@ -7002,37 +7001,21 @@
     "attributes" : [ "object", "external" ],
     "id" : "448"
   }, {
-    "iri" : "http://www.w3.org/ns/dcat#spatialResolutionInMeters",
+    "iri" : "http://www.w3.org/ns/dcat#spatialResolutionInDegrees",
     "baseIri" : "http://www.w3.org/ns/dcat",
     "range" : "450",
     "label" : {
-      "IRI-based" : "spatialResolutionInMeters",
-      "en" : "spatial resolution (meters)",
-      "es" : "resolución espacial (metros)"
+      "IRI-based" : "spatialResolutionInDegrees",
+      "en" : "spatial resolution (degrees)",
+      "es" : "resolución espacial (grados)"
     },
     "domain" : "15",
     "comment" : {
-      "en" : "The minimum distance to distinguish two objects, measured in meters (DCAT 3).",
-      "es" : "La distancia mínima para distinguir dos objetos, medida en metros (DCAT 3)."
+      "en" : "The minimum distance to distinguish two objects, measured in degrees (DCAT 3).",
+      "es" : "La distancia mínima para distinguir dos objetos, medida en grados (DCAT 3)."
     },
-    "attributes" : [ "datatype", "allValues", "external" ],
+    "attributes" : [ "external", "datatype", "allValues" ],
     "id" : "449"
-  }, {
-    "iri" : "http://www.w3.org/ns/dcat#temporalResolution",
-    "baseIri" : "http://www.w3.org/ns/dcat",
-    "range" : "452",
-    "label" : {
-      "IRI-based" : "temporalResolution",
-      "en" : "temporal resolution",
-      "es" : "resolución temporal"
-    },
-    "domain" : "39",
-    "comment" : {
-      "en" : "The minimum time period to distinguish between two events (DCAT 3).",
-      "es" : "El periodo de tiempo mínimo para distinguir entre dos eventos (DCAT 3)."
-    },
-    "attributes" : [ "datatype", "allValues", "external" ],
-    "id" : "451"
   }, {
     "iri" : "https://w3id.org/AgoraOWL/declaresDataClass",
     "baseIri" : "https://w3id.org/AgoraOWL",
@@ -7048,7 +7031,23 @@
       "es" : "Vincula los datos con la clase de Datos BIGOWL de su representación (p. ej., bigdat:TabularDataSet, bigdat:Image, locn:Geometry): un dataset o distribución en su conjunto, un FieldMapping o un DataProfile (en las apps, un InputProfile u OutputProfile por puerto). Desde 1.4.0 NO DEBERÍA declararse en una DataSpecification: una especificación se identifica por (característica de interés, propiedad observable) y la comparten todos los datasets y apps que usan el par, mientras que la clase de datos pertenece a cada uso, como la unidad. Los matchmakers la siguen leyendo en especificaciones por compatibilidad."
     },
     "attributes" : [ "object", "allValues" ],
-    "id" : "453"
+    "id" : "451"
+  }, {
+    "iri" : "http://www.w3.org/ns/dcat#temporalResolution",
+    "baseIri" : "http://www.w3.org/ns/dcat",
+    "range" : "453",
+    "label" : {
+      "IRI-based" : "temporalResolution",
+      "en" : "temporal resolution",
+      "es" : "resolución temporal"
+    },
+    "domain" : "39",
+    "comment" : {
+      "en" : "The minimum time period to distinguish between two events (DCAT 3).",
+      "es" : "El periodo de tiempo mínimo para distinguir entre dos eventos (DCAT 3)."
+    },
+    "attributes" : [ "external", "datatype", "allValues" ],
+    "id" : "452"
   }, {
     "iri" : "https://w3id.org/AgoraOWL/requiresMetric",
     "baseIri" : "https://w3id.org/AgoraOWL",
@@ -7066,36 +7065,37 @@
     "attributes" : [ "object" ],
     "id" : "454"
   }, {
-    "iri" : "http://www.w3.org/ns/dcat#spatialResolutionInDegrees",
-    "baseIri" : "http://www.w3.org/ns/dcat",
-    "range" : "219",
+    "iri" : "https://w3id.org/AgoraOWL/hasMetric",
+    "baseIri" : "https://w3id.org/AgoraOWL",
+    "range" : "22",
     "label" : {
-      "IRI-based" : "spatialResolutionInDegrees",
-      "en" : "spatial resolution (degrees)",
-      "es" : "resolución espacial (grados)"
+      "IRI-based" : "hasMetric",
+      "en" : "has metric",
+      "es" : "tiene métrica"
     },
     "domain" : "39",
+    "subproperty" : [ "161" ],
     "comment" : {
-      "en" : "The minimum distance to distinguish two objects, measured in degrees (DCAT 3).",
-      "es" : "La distancia mínima para distinguir dos objetos, medida en grados (DCAT 3)."
+      "en" : "Links a FieldMapping, DataSpecification, DataAsset, DataApp or Distribution to a quality, performance, or descriptive metric. DataApp is included because :hasPerformanceMetric is a sub-property.",
+      "es" : "Vincula un FieldMapping, DataSpecification, DataAsset, DataApp o Distribution con una métrica de calidad, rendimiento o descriptiva. DataApp se incluye porque :hasPerformanceMetric es subpropiedad."
     },
-    "attributes" : [ "datatype", "allValues", "external" ],
+    "attributes" : [ "object", "allValues" ],
     "id" : "455"
   }, {
-    "iri" : "http://www.w3.org/ns/dcat#spatialResolutionInDegrees",
+    "iri" : "http://www.w3.org/ns/dcat#temporalResolution",
     "baseIri" : "http://www.w3.org/ns/dcat",
     "range" : "457",
     "label" : {
-      "IRI-based" : "spatialResolutionInDegrees",
-      "en" : "spatial resolution (degrees)",
-      "es" : "resolución espacial (grados)"
+      "IRI-based" : "temporalResolution",
+      "en" : "temporal resolution",
+      "es" : "resolución temporal"
     },
     "domain" : "15",
     "comment" : {
-      "en" : "The minimum distance to distinguish two objects, measured in degrees (DCAT 3).",
-      "es" : "La distancia mínima para distinguir dos objetos, medida en grados (DCAT 3)."
+      "en" : "The minimum time period to distinguish between two events (DCAT 3).",
+      "es" : "El periodo de tiempo mínimo para distinguir entre dos eventos (DCAT 3)."
     },
-    "attributes" : [ "datatype", "allValues", "external" ],
+    "attributes" : [ "external", "datatype", "allValues" ],
     "id" : "456"
   }, {
     "iri" : "https://w3id.org/AgoraOWL/securityClassification",
@@ -7154,7 +7154,7 @@
       "IRI-based" : "value"
     },
     "domain" : "47",
-    "attributes" : [ "datatype", "external" ],
+    "attributes" : [ "external", "datatype" ],
     "id" : "460"
   }, {
     "iri" : "https://w3id.org/AgoraOWL/consumesDataRepresentation",

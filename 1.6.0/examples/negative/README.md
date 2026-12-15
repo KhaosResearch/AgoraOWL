@@ -36,5 +36,7 @@ positive examples still conform AND that every fixture here is rejected.
 | `shacl-profile-two-participants.ttl` | SHACL | a profile describing two participants, one of them without `foaf:name` |
 | `owl-profile-describes-itself.ttl` | OWL (HermiT) | an organisation used as its own profile; profiles are disjoint with `foaf:Agent` |
 | `shacl-membership-without-data-space.ttl` | SHACL | an `org:Membership` whose `org:organization` is the data space's name as a literal |
+| `owl-credential-is-agent.ttl` | OWL (HermiT) | one node typed both `:ParticipantAttributesCredential` and `foaf:Organization`; the credential is a statement about the participant, disjoint with `foaf:Agent` (1.6.0) |
+| `shacl-plays-role-out-of-scheme.ttl` | SHACL | `:playsRole` with a NACE sector instead of a concept of `:ParticipationRoleScheme` (1.6.0) |
 | `warn-role-without-intent.ttl` | SHACL, Warning | seeks the data provider role but only declares a need (must warn, not fail) |
 | `warn-annotation-without-agent.ttl` | SHACL, Warning | an annotation activity that names no model or person (must warn, not fail) |

@@ -1,5 +1,7 @@
 # Guía de Perfilado Semántico: Dataset Real y Matchmaking (v1.4.0)
 
+> **Vigencia (v1.6.0):** el núcleo no ha cambiado desde la v1.4.0, así que este documento sigue vigente. Las v1.5.0 y v1.6.0 solo amplían el módulo opcional de participación (roles alineados con IDSA, DSSC y Simpl-Open, y la credencial de atributos de participante): véase [participation-module.md](participation-module.md).
+
 AgoraOWL organiza el perfilado simétrico en una **separación en 4 capas**, consolidada desde la v1.2.0. La v1.4.0 no cambia las capas: permite colgar los mapeos del dataset además de la distribución, deja obsoleto `:hasProfile` e identifica cada especificación por su par (característica de interés, propiedad observable):
 
 1.  **Capa 1: Semántica (¿Qué es?):** `DataSpecification`. Define el fenómeno físico (ej. Humedad) y el sujeto (ej. Suelo). Es pura y reutilizable.

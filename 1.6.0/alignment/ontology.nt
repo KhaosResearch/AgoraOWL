@@ -3,6 +3,7 @@
 <https://w3id.org/AgoraOWL/alignment/> <http://purl.org/dc/terms/abstract> "Módulo opcional de AgoraOWL que reformula los axiomas rdfs:domain y rdfs:range de propiedades de terceros que usa AgoraOWL (DCAT, DCT, ODRL, IDS Information Model, DQV y otros), fieles a sus vocabularios de origen, para que un razonador solo los aplique cuando se carga este módulo. El núcleo no lo importa."@es .
 <https://w3id.org/AgoraOWL/alignment/> <http://purl.org/dc/terms/abstract> "Optional AgoraOWL module that restates the rdfs:domain and rdfs:range axioms of third-party properties used by AgoraOWL (DCAT, DCT, ODRL, IDS Information Model, DQV and others), faithful to their source vocabularies, so that a reasoner applies them only when this module is loaded. The core does not import it."@en .
 <https://w3id.org/AgoraOWL/alignment/> <http://purl.org/dc/terms/bibliographicCitation> "Salvachúa Galimberti, M. J.; Khaos Research. (2026). AgoraOWL third-party alignment module. Version 1.6.0." .
+<https://w3id.org/AgoraOWL/alignment/> <http://purl.org/dc/terms/created> "2026-09-07"^^<http://www.w3.org/2001/XMLSchema#date> .
 <https://w3id.org/AgoraOWL/alignment/> <http://purl.org/dc/terms/isPartOf> <https://w3id.org/AgoraOWL/> .
 <https://w3id.org/AgoraOWL/alignment/> <http://purl.org/dc/terms/modified> "2026-12-15"^^<http://www.w3.org/2001/XMLSchema#date> .
 <https://w3id.org/AgoraOWL/alignment/> <http://www.w3.org/2000/01/rdf-schema#comment> "Módulo opcional que reformula los axiomas rdfs:domain/rdfs:range de propiedades de terceros usadas por AgoraOWL. La ontología núcleo NO lo importa."@es .
@@ -30,6 +31,9 @@
 # 
 # http://purl.org/dc/terms/bibliographicCitation
 <http://purl.org/dc/terms/bibliographicCitation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/created
+<http://purl.org/dc/terms/created> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
 # 
 # http://purl.org/dc/terms/isPartOf
 <http://purl.org/dc/terms/isPartOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .

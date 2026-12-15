@@ -10,4 +10,5 @@
 	 dc:creator <https://khaos.uma.es/>;
 	 prov:wasAttributedTo <https://github.com/dgarijo/Widoco/>,<http://www.essepuntato.it/lode/>;
 	 prov:wasRevisionOf <https://w3id.org/AgoraOWL/alignment/1.5.0>;
+	 prov:wasGeneratedAt "2026-09-07";
 .
