@@ -1,4 +1,4 @@
-# AgoraOWL 1.4.0 - Participation module (OPTIONAL, NOT imported by the core) - proposal of use
+# AgoraOWL 1.5.0 - Participation module (OPTIONAL, NOT imported by the core) - proposal of use
 #
 # Purpose
 # -------
@@ -72,8 +72,8 @@
     dct:isPartOf <https://w3id.org/AgoraOWL/> ;
     vann:preferredNamespacePrefix "agoraowl" ;
     vann:preferredNamespaceUri "https://w3id.org/AgoraOWL/" ;
-    owl:versionIRI <https://w3id.org/AgoraOWL/participation/1.4.0> ;
-    owl:versionInfo "1.4.0" ;
+    owl:versionIRI <https://w3id.org/AgoraOWL/participation/1.5.0> ;
+    owl:versionInfo "1.5.0" ;
     rdfs:comment "Proposal of use, first published with AgoraOWL 1.4.0. Merge it with the core (optionally with alignment.ttl); it is OWL 2 DL with both. Terms may still change in a minor release based on feedback from pre-onboarding matchmaking pilots; the core does not depend on it."@en ,
         "Propuesta de uso, publicada por primera vez con AgoraOWL 1.4.0. Se combina con el núcleo (y, si se desea, con alignment.ttl); es OWL 2 DL en ambos casos. Sus términos pueden cambiar todavía en una versión menor según la experiencia de los pilotos de emparejamiento previo a la incorporación; el núcleo no depende de él."@es .
 
@@ -116,6 +116,11 @@ skos:inScheme rdf:type owl:AnnotationProperty .
 skos:hasTopConcept rdf:type owl:AnnotationProperty .
 skos:topConceptOf rdf:type owl:AnnotationProperty .
 skos:scopeNote rdf:type owl:AnnotationProperty .
+skos:altLabel rdf:type owl:AnnotationProperty .
+skos:editorialNote rdf:type owl:AnnotationProperty .
+skos:broader rdf:type owl:AnnotationProperty .
+skos:narrower rdf:type owl:AnnotationProperty .
+dct:isReplacedBy rdf:type owl:AnnotationProperty .
 
 #################################################################
 #    Classes
@@ -307,33 +312,73 @@ agoraowl:CollaborationIntent rdf:type skos:Concept ;
 
 agoraowl:ParticipationRoleScheme rdf:type skos:ConceptScheme ;
     skos:prefLabel "Participation roles"@en , "Roles de participación"@es ;
-    skos:definition "Roles an organisation can seek in a data space (:seeksRole) or play in it (org:role of its org:Membership). Labels follow the roles of the DSSC Blueprint; no mapping to external IRIs is asserted."@en ,
-        "Roles que una organización puede buscar en un espacio de datos (:seeksRole) o desempeñar en él (org:role de su org:Membership). Las etiquetas siguen los roles del DSSC Blueprint; no se afirma correspondencia con IRIs externas."@es ;
-    skos:hasTopConcept agoraowl:DataProviderRole , agoraowl:DataRecipientRole , agoraowl:ServiceProviderRole ,
-        agoraowl:IntermediaryRole , agoraowl:DataSpaceOperatorRole .
+    skos:definition "Roles an organisation can seek in a data space (:seeksRole) or play in it (org:role of its org:Membership). Since 1.5.0 the concepts follow the roles used by the IDSA Reference Architecture Model 4, the DSSC Blueprint and Simpl-Open, with the term most of them share as the preferred label. None of them publishes IRIs for its roles, so each correspondence is an editorial note, not a mapping."@en ,
+        "Roles que una organización puede buscar en un espacio de datos (:seeksRole) o desempeñar en él (org:role de su org:Membership). Desde 1.5.0 los conceptos siguen los roles del IDSA Reference Architecture Model 4, el DSSC Blueprint y Simpl-Open, con el término que comparten la mayoría como etiqueta preferente. Ninguno publica IRIs para sus roles, así que cada correspondencia es una nota editorial, no una correspondencia formal."@es ;
+    skos:hasTopConcept agoraowl:DataProviderRole , agoraowl:DataConsumerRole , agoraowl:DataRightsHolderRole ,
+        agoraowl:ServiceProviderRole , agoraowl:IntermediaryRole , agoraowl:DataSpaceOperatorRole .
 
 agoraowl:DataProviderRole rdf:type skos:Concept , org:Role ;
     skos:inScheme agoraowl:ParticipationRoleScheme ; skos:topConceptOf agoraowl:ParticipationRoleScheme ;
     skos:prefLabel "Data provider"@en , "Proveedor de datos"@es ;
-    skos:definition "Makes data available to other participants."@en , "Pone datos a disposición de otros participantes."@es .
+    skos:definition "Makes data available to other participants."@en , "Pone datos a disposición de otros participantes."@es ;
+    skos:editorialNote "IDSA RAM 4: Data Provider. DSSC Blueprint: data provider. Simpl-Open: Data Provider."@en .
 
-agoraowl:DataRecipientRole rdf:type skos:Concept , org:Role ;
+agoraowl:DataConsumerRole rdf:type skos:Concept , org:Role ;
     skos:inScheme agoraowl:ParticipationRoleScheme ; skos:topConceptOf agoraowl:ParticipationRoleScheme ;
-    skos:prefLabel "Data recipient"@en , "Consumidor de datos"@es ;
-    skos:definition "Obtains and uses data from other participants."@en , "Obtiene y usa datos de otros participantes."@es .
+    skos:prefLabel "Data consumer"@en , "Consumidor de datos"@es ;
+    skos:altLabel "Data recipient"@en , "Destinatario de datos"@es ;
+    skos:definition "Obtains and uses data from other participants."@en , "Obtiene y usa datos de otros participantes."@es ;
+    skos:editorialNote "IDSA RAM 4: Data Consumer. Simpl-Open: Consumer. DSSC Blueprint and the Data Act (Regulation (EU) 2023/2854): data recipient. Added in 1.5.0; replaces :DataRecipientRole."@en .
+
+agoraowl:DataRightsHolderRole rdf:type skos:Concept , org:Role ;
+    skos:inScheme agoraowl:ParticipationRoleScheme ; skos:topConceptOf agoraowl:ParticipationRoleScheme ;
+    skos:prefLabel "Data rights holder"@en , "Titular de derechos sobre los datos"@es ;
+    skos:altLabel "Data owner"@en , "Propietario de los datos"@es ;
+    skos:definition "Has rights or obligations to use, grant access to or share certain data, and may authorise a data provider to make it available."@en ,
+        "Tiene derechos u obligaciones para usar, dar acceso o compartir ciertos datos, y puede autorizar a un proveedor de datos a ponerlos a disposición."@es ;
+    skos:editorialNote "DSSC Blueprint: data rights holder. IDSA RAM 4: Data Owner. Added in 1.5.0."@en .
 
 agoraowl:ServiceProviderRole rdf:type skos:Concept , org:Role ;
     skos:inScheme agoraowl:ParticipationRoleScheme ; skos:topConceptOf agoraowl:ParticipationRoleScheme ;
     skos:prefLabel "Service provider"@en , "Proveedor de servicios"@es ;
-    skos:definition "Offers services or applications that create value from data."@en , "Ofrece servicios o aplicaciones que generan valor a partir de los datos."@es .
+    skos:definition "Offers services or applications that create value from data."@en , "Ofrece servicios o aplicaciones que generan valor a partir de los datos."@es ;
+    skos:narrower agoraowl:ApplicationProviderRole , agoraowl:InfrastructureProviderRole ;
+    skos:editorialNote "IDSA RAM 4 and DSSC Blueprint: service provider. Simpl-Open splits it into Application Provider and Infrastructure Provider (the narrower concepts)."@en .
+
+agoraowl:ApplicationProviderRole rdf:type skos:Concept , org:Role ;
+    skos:inScheme agoraowl:ParticipationRoleScheme ;
+    skos:broader agoraowl:ServiceProviderRole ;
+    skos:prefLabel "Application provider"@en , "Proveedor de aplicaciones"@es ;
+    skos:definition "Offers applications that other participants run on data, such as data apps."@en ,
+        "Ofrece aplicaciones que otros participantes ejecutan sobre datos, como las apps de datos."@es ;
+    skos:editorialNote "Simpl-Open: Application Provider. Added in 1.5.0."@en .
+
+agoraowl:InfrastructureProviderRole rdf:type skos:Concept , org:Role ;
+    skos:inScheme agoraowl:ParticipationRoleScheme ;
+    skos:broader agoraowl:ServiceProviderRole ;
+    skos:prefLabel "Infrastructure provider"@en , "Proveedor de infraestructura"@es ;
+    skos:definition "Provides the compute or storage on which other participants process data."@en ,
+        "Proporciona la computación o el almacenamiento con los que otros participantes procesan datos."@es ;
+    skos:editorialNote "Simpl-Open: Infrastructure Provider. Added in 1.5.0."@en .
 
 agoraowl:IntermediaryRole rdf:type skos:Concept , org:Role ;
     skos:inScheme agoraowl:ParticipationRoleScheme ; skos:topConceptOf agoraowl:ParticipationRoleScheme ;
     skos:prefLabel "Intermediary"@en , "Intermediario"@es ;
     skos:definition "Facilitates data sharing between other participants without being the main provider or user."@en ,
-        "Facilita la compartición de datos entre otros participantes sin ser el proveedor ni el usuario principal."@es .
+        "Facilita la compartición de datos entre otros participantes sin ser el proveedor ni el usuario principal."@es ;
+    skos:editorialNote "DSSC Blueprint: intermediary. IDSA RAM 4 groups the broker, the clearing house and similar roles in its intermediary category."@en .
 
 agoraowl:DataSpaceOperatorRole rdf:type skos:Concept , org:Role ;
     skos:inScheme agoraowl:ParticipationRoleScheme ; skos:topConceptOf agoraowl:ParticipationRoleScheme ;
     skos:prefLabel "Data space operator"@en , "Operador de espacio de datos"@es ;
-    skos:definition "Governs or operates a data space."@en , "Gobierna u opera un espacio de datos."@es .
+    skos:altLabel "Governance authority"@en , "Autoridad de gobernanza"@es ;
+    skos:definition "Governs or operates a data space."@en , "Gobierna u opera un espacio de datos."@es ;
+    skos:editorialNote "DSSC Blueprint and Simpl-Open: governance authority. IDSA RAM 4: governance body."@en .
+
+agoraowl:DataRecipientRole rdf:type skos:Concept , org:Role ;
+    skos:inScheme agoraowl:ParticipationRoleScheme ;
+    owl:deprecated true ;
+    dct:isReplacedBy agoraowl:DataConsumerRole ;
+    skos:prefLabel "Data recipient (deprecated)"@en , "Destinatario de datos (obsoleto)"@es ;
+    skos:definition "Deprecated in 1.5.0: use :DataConsumerRole, whose alternative label is \"data recipient\". The shapes still accept it, with a warning."@en ,
+        "Obsoleto en 1.5.0: use :DataConsumerRole, cuya etiqueta alternativa es \"destinatario de datos\". Las formas lo siguen aceptando, con un aviso."@es .

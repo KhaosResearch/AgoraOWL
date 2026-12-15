@@ -1,26 +1,43 @@
-# AgoraOWL v1.4.0
+# AgoraOWL v1.5.0
 
-**Theme: check the core against how data spaces actually publish with it, and describe organisations
-before they join a data space.**
+**Theme: participation roles aligned with the IDSA Reference Architecture Model, the DSSC Blueprint
+and Simpl-Open.**
 
-1.3.0 made the ontology OWL 2 DL and gave the OWL layer discriminating axioms (see
-[`../1.3.0/README.md`](../1.3.0/README.md)). 1.4.0 reviews the core against how real annotated assets
-are published through Eclipse EDC and the Dataspace Protocol, and fixes every place where the two
-disagreed, adapting the ontology rather than the data. The full review, finding by finding, is in
-[`docs/core-review-1.4.0.md`](../../docs/core-review-1.4.0.md).
+The core ontology, `alignment.ttl`, the vocabularies and the core shapes are unchanged since 1.4.0;
+what they are and why they look as they do is in [`../1.4.0/README.md`](../1.4.0/README.md), and the
+sections below keep describing them. 1.5.0 only changes the participation module, so that the roles an
+organisation seeks or plays use the terms of the frameworks data spaces are built on.
 
-| Change | Why it was needed |
+| Framework | Roles it names |
 | --- | --- |
-| **Field mappings on the dataset** | `:hasFieldMapping` had domain `dcat:Distribution`, but an EDC asset has a single layout and is published as a `dcat:Dataset` carrying its properties, so field mappings hang from the dataset. With inference every such dataset became a distribution. Domain is now `dcat:Dataset ⊔ dcat:Distribution` (also `:isStreaming`). |
-| **Data apps are catalogue resources** | In a DSP catalogue every offered resource, apps included, is a `dcat:Dataset`; the IDS model calls the catalogue entry of an app an `ids:AppResource`. `:DataApp ⊑ ids:AppResource`. |
-| **Reusable specifications** | Assets re-minted the same (feature of interest, observable property) pair under many IRIs. `:DataSpecification owl:hasKey (:hasFeatureOfInterest :hasObservableProperty)`, a deterministic IRI scheme, and a SHACL warning for duplicates. |
-| **More discriminating OWL** | `owl:AllDifferent` over operators, enforcement policies, observation metrics and metric types; `MetricType`, `ObservationMetric`, `ConstraintOperator`, `ConstraintEnforcement`, `DataAsset`, `DataApp` join the structural disjointness. |
-| **Domain and range fixes** | `anonymizationTechnique` (intersection of domains), `hasMetric` (missing `DataApp`), `hasFeatureOfInterest` / `hasObservableProperty` (domain `DataSpecification`), `reportingEntity` (`foaf:Agent`), QUDT `Unit` class, two narrowings dropped from `alignment.ttl`. |
-| **Participation module (proposal of use)** | New optional module for what organisations offer and need before onboarding. See §4. |
-| **Clean-up** | Valid ADMS publisher type, PROV-O pattern, `:hasProfile` deprecated in favour of `:hasFieldMapping` (and `dct:conformsTo` for shared profiles), `dct:isReplacedBy` on every deprecated term, label fixes, individual short names removed from `context.jsonld` (compaction output is unchanged). |
+| IDSA RAM 4 | Data Owner, Data Provider, Data Consumer, Data User, Service Provider, intermediaries (broker, clearing house), governance body |
+| Simpl-Open | Governance Authority, Data Provider, Application Provider, Infrastructure Provider, Consumer |
+| DSSC Blueprint, Data Act | data provider, data recipient, data rights holder, intermediary, governance authority |
 
-Every change was checked against a corpus of 71 real annotated assets from data spaces in operation,
-typed as a DSP catalogue presents them: they stay consistent (HermiT) and get no new SHACL violation.
+None of them publishes IRIs for its roles, so `:ParticipationRoleScheme` keeps its own concepts and
+records the correspondence of each one in a `skos:editorialNote`:
+
+| Concept | Preferred label | Alternative label | Since |
+| --- | --- | --- | --- |
+| `:DataProviderRole` | Data provider | | 1.4.0 |
+| `:DataConsumerRole` | Data consumer | data recipient (DSSC, Data Act) | **1.5.0** |
+| `:DataRightsHolderRole` | Data rights holder | data owner (IDSA) | **1.5.0** |
+| `:ServiceProviderRole` | Service provider | | 1.4.0 |
+| ↳ `:ApplicationProviderRole` | Application provider (Simpl) | | **1.5.0** |
+| ↳ `:InfrastructureProviderRole` | Infrastructure provider (Simpl) | | **1.5.0** |
+| `:IntermediaryRole` | Intermediary | | 1.4.0 |
+| `:DataSpaceOperatorRole` | Data space operator | governance authority (DSSC, Simpl) | 1.4.0 |
+| `:DataRecipientRole` | *deprecated*, `dct:isReplacedBy :DataConsumerRole` | | 1.4.0 |
+
+"Consumer" is the term shared by IDSA, Simpl-Open and the Eclipse EDC documentation, so it becomes the
+preferred label; "data recipient", the DSSC and Data Act term, stays as an alternative label of the
+same concept. `:DataRecipientRole` is deprecated, not removed: the participation shapes still accept
+it with a warning, so profiles written for 1.4.0 keep validating. The application and infrastructure
+providers are narrower than the service provider (`skos:broader`), so a match on the service provider
+also covers them.
+
+Compatibility: every 1.4.0 IRI still exists with the same meaning. The JSON-LD context of the module
+adds the short names of the new roles.
 
 ## What is in this folder
 

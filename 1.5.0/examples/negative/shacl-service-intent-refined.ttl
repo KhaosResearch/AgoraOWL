@@ -1,0 +1,10 @@
+# MUST FAIL: SHACL (participation-shapes.ttl). Only data intents can be refined by AgoraOWL profiles; this is a service.
+@prefix :    <https://w3id.org/AgoraOWL/> .
+@prefix ex:  <http://example.org/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix agrovoc: <http://aims.fao.org/aos/agrovoc/> .
+
+ex:I a :Offering ; :intentKind :ServiceIntent ; :concerns agrovoc:c_5863 ; :refinedBy ex:Out .
+ex:Out a :OutputProfile .
+agrovoc:c_5863 a skos:Concept .

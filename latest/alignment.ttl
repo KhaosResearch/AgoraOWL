@@ -1,4 +1,4 @@
-# AgoraOWL 1.4.0 - Third-party vocabulary alignment module (OPTIONAL, NOT imported)
+# AgoraOWL 1.5.0 - Third-party vocabulary alignment module (OPTIONAL, NOT imported)
 #
 # Up to v1.2.1 these rdfs:domain / rdfs:range axioms over FOREIGN properties lived
 # inside AgoraOWL.ttl. Any consumer merging AgoraOWL with the real DCAT / DCMI /
@@ -213,8 +213,8 @@ schema:thumbnailUrl a owl:DatatypeProperty ;
     dct:isPartOf agoraowl: ;
     rdfs:comment "Optional module restating rdfs:domain/rdfs:range axioms of third-party properties used by AgoraOWL. NOT imported by the core ontology."@en,
         "Módulo opcional que reformula los axiomas rdfs:domain/rdfs:range de propiedades de terceros usadas por AgoraOWL. La ontología núcleo NO lo importa."@es ;
-    owl:versionIRI <https://w3id.org/AgoraOWL/alignment/1.4.0> ;
-    owl:versionInfo "1.4.0" .
+    owl:versionIRI <https://w3id.org/AgoraOWL/alignment/1.5.0> ;
+    owl:versionInfo "1.5.0" .
 
 ids:accessURL a owl:DatatypeProperty ;
     rdfs:domain ids:Endpoint ;

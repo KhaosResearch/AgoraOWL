@@ -1,4 +1,4 @@
-# Participation module (AgoraOWL 1.4.0, proposal of use) - authoring example.
+# Participation module (AgoraOWL 1.5.0, proposal of use) - authoring example.
 #
 # Four fictitious organisations that are not yet in a data space declare what they offer and what they
 # need. The first three use only the generic level (kind + topics): enough to suggest that the olive
@@ -88,7 +88,7 @@ ex:AlbaProfile a :ParticipationProfile ;
     :describesParticipant ex:Alba ;
     dct:created "2026-12-01"^^xsd:date ;
     :activitySector nace:G ;                          # Comercio al por mayor y al por menor
-    :seeksRole :DataRecipientRole ;
+    :seeksRole :DataConsumerRole ;
     :declaresIntent ex:HarvestForecastNeed .
 
 ex:HarvestForecastNeed a :Need ;
@@ -151,7 +151,7 @@ ex:LuciaProfile a :ParticipationProfile ;
     :describesParticipant ex:Lucia ;
     dct:created "2026-12-01"^^xsd:date ;
     :activitySector nace:0148 ;                       # 01.48 Otras explotaciones de ganado
-    :seeksRole :DataRecipientRole ;
+    :seeksRole :DataConsumerRole ;
     :declaresIntent ex:FloweringNeed .
 
 ex:FloweringNeed a :Need ;

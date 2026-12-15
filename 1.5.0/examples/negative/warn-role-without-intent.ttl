@@ -1,0 +1,13 @@
+# MUST WARN (sh:Warning, no Violation): SHACL (participation-shapes.ttl). The profile seeks the data
+# provider role but only declares a need, so nothing backs the role and the matcher cannot use it.
+@prefix :    <https://w3id.org/AgoraOWL/> .
+@prefix ex:  <http://example.org/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix agrovoc: <http://aims.fao.org/aos/agrovoc/> .
+
+ex:P a :ParticipationProfile ; :describesParticipant ex:Org ;
+    :seeksRole :DataProviderRole ; :declaresIntent ex:I .
+ex:Org a foaf:Organization ; foaf:name "Org" .
+ex:I a :Need ; :intentKind :DataIntent ; :concerns agrovoc:c_10170 .
+agrovoc:c_10170 a skos:Concept .

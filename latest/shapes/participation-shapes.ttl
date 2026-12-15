@@ -10,7 +10,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 #################################################################
-### Participation module shapes (AgoraOWL 1.4.0, proposal of use)
+### Participation module shapes (AgoraOWL 1.5.0, proposal of use)
 ###
 ### Validate the graph WITHOUT a reasoner, like every other AgoraOWL shape: they target :Offering and
 ### :Need directly instead of their superclass, and they check :refinedBy, which the OWL
@@ -50,7 +50,8 @@
     ] ;
     sh:property [
         sh:path :seeksRole ;
-        sh:in ( :DataProviderRole :DataRecipientRole :ServiceProviderRole :IntermediaryRole :DataSpaceOperatorRole ) ;
+        sh:in ( :DataProviderRole :DataConsumerRole :DataRightsHolderRole :ServiceProviderRole :ApplicationProviderRole
+                :InfrastructureProviderRole :IntermediaryRole :DataSpaceOperatorRole :DataRecipientRole ) ;
         sh:message "Roles MUST come from :ParticipationRoleScheme."@en ;
     ] ;
     sh:property [
@@ -93,7 +94,7 @@
     sh:severity sh:Warning ;
     sh:sparql [
         sh:prefixes :ParticipationPrefixes ;
-        sh:message "The profile seeks the role {?role} but declares no intent that backs it (data provider: a data Offering; data recipient: a data Need; service provider: a service or software Offering)."@en ;
+        sh:message "The profile seeks the role {?role} but declares no intent that backs it (data provider: a data Offering; data consumer: a data Need; service, application or infrastructure provider: a service or software Offering)."@en ;
         sh:select """
             SELECT $this ?role WHERE {
                 {
@@ -102,13 +103,13 @@
                     FILTER NOT EXISTS { $this agoraowl:declaresIntent ?i .
                                         ?i a agoraowl:Offering ; agoraowl:intentKind agoraowl:DataIntent . }
                 } UNION {
-                    $this agoraowl:seeksRole agoraowl:DataRecipientRole .
-                    BIND ( agoraowl:DataRecipientRole AS ?role )
+                    $this agoraowl:seeksRole ?role .
+                    FILTER ( ?role IN (agoraowl:DataConsumerRole, agoraowl:DataRecipientRole) )
                     FILTER NOT EXISTS { $this agoraowl:declaresIntent ?i .
                                         ?i a agoraowl:Need ; agoraowl:intentKind agoraowl:DataIntent . }
                 } UNION {
-                    $this agoraowl:seeksRole agoraowl:ServiceProviderRole .
-                    BIND ( agoraowl:ServiceProviderRole AS ?role )
+                    $this agoraowl:seeksRole ?role .
+                    FILTER ( ?role IN (agoraowl:ServiceProviderRole, agoraowl:ApplicationProviderRole, agoraowl:InfrastructureProviderRole) )
                     FILTER NOT EXISTS { $this agoraowl:declaresIntent ?i .
                                         ?i a agoraowl:Offering ; agoraowl:intentKind ?k .
                                         FILTER ( ?k IN (agoraowl:ServiceIntent, agoraowl:SoftwareIntent) ) }
@@ -116,6 +117,15 @@
             }
         """ ;
     ] .
+
+# 1.5.0: :DataRecipientRole is deprecated in favour of :DataConsumerRole. Still accepted, with a warning,
+# so profiles written for 1.4.0 keep validating.
+:DeprecatedRoleShape a sh:NodeShape ;
+    sh:targetObjectsOf :seeksRole , org:role ;
+    rdfs:label "Deprecated role"@en , "Rol obsoleto"@es ;
+    sh:severity sh:Warning ;
+    sh:not [ sh:in ( :DataRecipientRole ) ] ;
+    sh:message ":DataRecipientRole is deprecated since 1.5.0: use :DataConsumerRole."@en .
 
 :ParticipantShape a sh:NodeShape ;
     rdfs:label "Participant"@en , "Participante"@es ;
@@ -160,7 +170,8 @@
     ] ;
     sh:property [
         sh:path org:role ;
-        sh:in ( :DataProviderRole :DataRecipientRole :ServiceProviderRole :IntermediaryRole :DataSpaceOperatorRole ) ;
+        sh:in ( :DataProviderRole :DataConsumerRole :DataRightsHolderRole :ServiceProviderRole :ApplicationProviderRole
+                :InfrastructureProviderRole :IntermediaryRole :DataSpaceOperatorRole :DataRecipientRole ) ;
         sh:message "Membership roles MUST come from :ParticipationRoleScheme."@en ;
     ] ;
     sh:property [
