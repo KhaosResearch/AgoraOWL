@@ -117,6 +117,27 @@ jobs:
             $VOCAB_IMPORTS
         working-directory: ./src/${{ steps.get_version.outputs.VERSION_NO_V }}
 
+      # v1.6.0: the optional modules get their own pages, published under
+      # <version>/<module>/ (index-en.html, index-es.html); the core pages link to them.
+      # No -oops: the external pitfall scanner is only run on the core.
+      - name: Generate module documentation with Widoco
+        shell: bash
+        run: |
+          set -euo pipefail
+          for m in participation alignment; do
+            if [ -f "$m.ttl" ]; then
+              echo "--- Running Widoco for the $m module ---"
+              java -jar ../../widoco.jar \
+                -ontFile "$m.ttl" \
+                -outFolder "/home/runner/work/AgoraOWL/AgoraOWL/build/module-docs/$m" \
+                -lang en-es \
+                -rewriteAll \
+                -uniteSections \
+                -includeAnnotationProperties
+            fi
+          done
+        working-directory: ./src/${{ steps.get_version.outputs.VERSION_NO_V }}
+
       - name: Post-process Widoco HTML
         shell: bash
         run: |
@@ -149,6 +170,14 @@ jobs:
 
           echo "Copying Widoco documentation files..."
           cp -r build/docs/doc/* deploy/$DEST_VERSION/
+
+          echo "Copying module documentation..."
+          for m in participation alignment; do
+            if [ -d "build/module-docs/$m/doc" ]; then
+              mkdir -p "deploy/$DEST_VERSION/$m"
+              cp -r "build/module-docs/$m/doc/." "deploy/$DEST_VERSION/$m/"
+            fi
+          done
 
           echo "Copying RDF serialization files (ontology.*)..."
           find build/docs -maxdepth 1 -type f -exec cp -t deploy/$DEST_VERSION/ {} +
