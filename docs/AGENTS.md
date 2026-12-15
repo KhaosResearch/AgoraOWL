@@ -31,7 +31,8 @@ Adhere to these rules in every edit:
     - Update `owl:versionIRI` to `.../1.5.0`
     - Update `owl:versionInfo` to `1.5.0`
     - Update `owl:priorVersion` to `.../1.4.0`
-    - Do the same in optional modules that have their own version IRI (`participation.ttl`)
+    - Do the same in optional modules that have their own version IRI (`participation.ttl`, `alignment.ttl`)
+    - Update the documentation metadata read by Widoco in the three files (`dct:issued`, `dct:modified`; see the checklist in `CONTRIBUTING.md`)
 3.  **Global Updates**:
     - Update `CITATION.cff` and root `README.md`.
     - Update `src/index.html` (Available Versions grid and Latest badge).

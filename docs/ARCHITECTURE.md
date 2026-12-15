@@ -379,6 +379,20 @@ adds an optional participation module for organisations that are not yet in a da
 [`docs/core-review-1.4.0.md`](core-review-1.4.0.md), [`src/1.4.0/README.md`](../src/1.4.0/README.md)
 and [`docs/participation-module.md`](participation-module.md).
 
+## 🧭 What changed in 1.5.0 and 1.6.0
+
+Both releases change only the optional participation module; the core, `alignment.ttl`, the
+vocabularies and the core shapes are unchanged since 1.4.0.
+
+* **1.5.0** aligns the participation roles with IDSA RAM 4, the DSSC Blueprint and Simpl-Open (data
+  provider, data consumer, data rights holder, service, application and infrastructure providers,
+  intermediary, data space operator); `:DataRecipientRole` is deprecated in favour of
+  `:DataConsumerRole`. See [`src/1.5.0/README.md`](../src/1.5.0/README.md).
+* **1.6.0** adds `:ParticipantAttributesCredential`, a verifiable credential in which a data space
+  authority attests a participant's roles (`:playsRole`), kind (`dct:type`, ADMS) and sectors
+  (`:activitySector`, NACE Rev. 2.1 with every broader code), with its JSON Schema and JSON-LD context.
+  See [`src/1.6.0/README.md`](../src/1.6.0/README.md).
+
 ---
 
 ## 📁 Repository Structure & Branching Model
@@ -411,9 +425,12 @@ and changelog generation.
    DL profile, SHACL, and the conformance suite (`scripts/conformance_suite.py`)
    on every PR that touches `src/` or `scripts/`.
 
-3. **Merge into `main`** (a real merge commit, not squash — release-please
-   needs each individual conventional commit, not one collapsed PR commit):
-   `main` always represents the most recently merged state. The push triggers
+3. **Merge into `main`**: squash is fine when the PR title is itself a
+   conventional commit (it becomes the single commit release-please reads);
+   use a merge commit only when the PR's individual commits should each
+   appear in the changelog. Commits typed `docs`, `chore`, `ci`, `build`,
+   `test`, `refactor` or `style` are hidden and never cut a release
+   (`.github/release-please-config.json`). `main` always represents the most recently merged state. The push triggers
    `.github/workflows/release-please.yml`, which opens or updates a
    `chore(main): release X.Y.Z` Pull Request carrying the computed version bump
    and the generated `CHANGELOG.md` entry — it does **not** publish anything by
@@ -421,8 +438,8 @@ and changelog generation.
 
    - **Structure of `main`**:
      - `/src/`
-       - `1.4.0/` (Latest stable ontology, modules and vocabularies)
-       - `1.3.0/`, `1.2.1/`, ... (Previously released versions, kept immutable)
+       - `1.6.0/` (Latest stable ontology, modules and vocabularies)
+       - `1.5.0/`, `1.4.0/`, ... (Previously released versions, kept immutable)
      - `/.github/workflows/` (The CI/CD workflows)
 
 4. **Merging the release-please PR** is what actually cuts the release: it
@@ -435,11 +452,16 @@ and changelog generation.
    `.github/workflows/deploy-docs.yml` (`on: release: types: [created]`), which
    builds the Widoco documentation, the vocabulary docs
    (`scripts/generate_vocab_docs.py`), and publishes everything to `gh-pages` —
-   the branch served at <https://khaosresearch.github.io/AgoraOWL/>.
+   the branch served at <https://khaosresearch.github.io/AgoraOWL/>. To fix the
+   documentation of a released version without a new release, run the workflow
+   by hand (`workflow_dispatch`) with `version=X.Y.Z`: it republishes that
+   folder in place.
 
    - **Structure**:
      - `/latest/` (A mirror of the most recent version)
-     - `/1.4.0/`, `/1.3.0/`, `/1.2.1/`, ... (One folder per released version)
+     - `/1.6.0/`, `/1.5.0/`, `/1.4.0/`, ... (One folder per released version: the core pages
+       `index-en.html` / `index-es.html`, the module pages under `participation/` and `alignment/`,
+       the vocabulary pages under `vocabularies/`, and the published artefacts)
      - `.nojekyll` (Disables Jekyll on GitHub Pages)
 
 ---
@@ -449,7 +471,7 @@ and changelog generation.
 This repository includes a Docker-based local validation environment to check the ontology and its vocabularies _before_ creating a new release.
 
 The validation pipeline (`scripts/local-validate.sh`, the same steps as `.github/workflows/validate.yml`)
-runs against the **latest version folder** under `src/` (e.g. `src/1.4.0/`):
+runs against the **latest version folder** under `src/` (e.g. `src/1.6.0/`):
 
 1. **RDF syntax** (`scripts/check_rdf.py`): every `*.ttl` file of the version folder, its
    vocabularies, examples and shapes must parse.
@@ -462,6 +484,9 @@ runs against the **latest version folder** under `src/` (e.g. `src/1.4.0/`):
    every `warn-*` fixture must raise a `sh:Warning` and no violation, and RDFS inference with the core
    must not put any node of an example or of the EDC projection in two disjoint classes.
 5. **OWL consistency** (ROBOT + ELK): `examples/test-consistency.ttl` and `examples/eo-instances.ttl`.
+
+The CI workflow also checks that the DSP projection of the EDC example is up to date
+(`scripts/check_projection_sync.py`) and that the vocabulary pages build (`scripts/generate_vocab_docs.py`).
 
 If any step fails, the script stops with a non-zero exit code.
 
@@ -494,7 +519,7 @@ Both scripts:
    docker build -t agoraowl-validator -f Dockerfile .
    ```
 
-2. Detect the latest version under `src/` (e.g. `src/1.4.0/`).
+2. Detect the latest version under `src/` (e.g. `src/1.6.0/`).
 
 3. Run the steps listed above. The Windows script (`local-validate.bat`) runs a subset (syntax, SHACL,
    consistency); use the shell script or the CI workflow for the full set.

@@ -2,6 +2,8 @@
 
 Este documento presenta los diagramas que reflejan la arquitectura **simétrica de 4 capas** adoptada en la versión 1.2.1, actualizados a la v1.4.0.
 
+> **Vigencia (v1.6.0):** el núcleo no ha cambiado desde la v1.4.0, así que este documento sigue vigente. Las v1.5.0 y v1.6.0 solo amplían el módulo opcional de participación (roles alineados con IDSA, DSSC y Simpl-Open, y la credencial de atributos de participante): véase [participation-module.md](participation-module.md).
+
 > **Vigencia (v1.4.0):** las 4 capas se mantienen. La v1.4.0 permite colgar los mapeos del
 > dataset (estructura física única) además de la distribución, deja obsoleto `:hasProfile`,
 > identifica cada especificación por su par (característica de interés, propiedad observable)

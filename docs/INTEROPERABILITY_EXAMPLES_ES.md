@@ -1,5 +1,7 @@
 # Ejemplos de Interoperabilidad Semántica y Polimorfismo (v1.4.0)
 
+> **Vigencia (v1.6.0):** el núcleo no ha cambiado desde la v1.4.0, así que este documento sigue vigente. Las v1.5.0 y v1.6.0 solo amplían el módulo opcional de participación (roles alineados con IDSA, DSSC y Simpl-Open, y la credencial de atributos de participante): véase [participation-module.md](participation-module.md).
+
 Este documento ilustra cómo la arquitectura de 4 capas de AgoraOWL v1.4.0 permite que un único activo de datos sirva a múltiples aplicaciones de distintos dominios.
 
 ---

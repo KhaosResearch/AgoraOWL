@@ -21,7 +21,7 @@ For minor fixes or feature additions that don't constitute a new version:
     git checkout -b feature/new-metrics
     ```
 
-2.  **Make Changes:** Modify the necessary `.ttl` files _within the latest version's folder_ (e.g., `src/1.4.0/`).
+2.  **Make Changes:** Modify the necessary `.ttl` files _within the latest version's folder_ (e.g., `src/1.6.0/`).
 3.  **Run Validation:** Execute `bash scripts/local-validate.sh` and `python scripts/conformance_suite.py` (positive examples must conform, negative fixtures must be rejected).
 4.  **Commit & Push:** Commit your changes following [Conventional Commits](https://www.conventionalcommits.org/).
 5.  **Open a Pull Request:** Submit a PR against the `main` branch.
