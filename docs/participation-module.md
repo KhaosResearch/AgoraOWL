@@ -1,11 +1,13 @@
-# Participation module (proposal of use, AgoraOWL 1.4.0)
+# Participation module (proposal of use, since AgoraOWL 1.4.0)
 
-`src/1.4.0/participation.ttl` · shapes `src/1.4.0/shapes/participation-shapes.ttl` ·
-example `src/1.4.0/examples/participation-example.ttl` · context `src/1.4.0/participation.context.jsonld`
+`src/1.6.0/participation.ttl` · shapes `src/1.6.0/shapes/participation-shapes.ttl` ·
+example `src/1.6.0/examples/participation-example.ttl` · context `src/1.6.0/participation.context.jsonld` ·
+[documentation page](https://khaosresearch.github.io/AgoraOWL/1.6.0/participation/index-en.html)
 
 Ontology IRI `https://w3id.org/AgoraOWL/participation`, version IRI
-`https://w3id.org/AgoraOWL/participation/1.4.0`. Optional: the core does not import it and does not
-depend on it.
+`https://w3id.org/AgoraOWL/participation/1.6.0`. Optional: the core does not import it and does not
+depend on it. First published with 1.4.0; 1.5.0 aligned the participation roles with IDSA, the DSSC
+Blueprint and Simpl-Open, and 1.6.0 added the participant attributes credential (§3, decision 15).
 
 > **Resumen.** Antes de que una organización entre en un espacio de datos no hay activos que
 > describir, solo intenciones: «tenemos diez años de producción de aceituna en Excel», «buscamos
@@ -52,6 +54,10 @@ classDiagram
     DataSpace --|> OrganizationalCollaboration
     ParticipationIntent --> "*" Activity : prov wasGeneratedBy
     Activity --> "*" Agent_or_SoftwareAgent : prov wasAssociatedWith
+    Agent --> "*" Concept : playsRole (attested, 1.6.0)
+    Agent --> "*" Concept : activitySector (NACE, 1.6.0)
+    VerifiableCredential <|-- ParticipantAttributesCredential
+    ParticipantAttributesCredential --> "1" Agent : credentialSubject
 ```
 
 | Term | Kind | Meaning |
@@ -94,8 +100,9 @@ classDiagram
 4. **`foaf:Agent`, not `ids:Participant`.** An organisation exploring a data space is not yet a
    participant in the IDS sense (no connector, no identity). FOAF is already used by the core.
 5. **Minted SKOS schemes only where nothing authoritative exists.** Intent kinds and participation
-   roles are minted as concepts; role labels follow the DSSC Blueprint but no external mapping is
-   asserted, because no stable IRIs were found to verify one against.
+   roles are minted as concepts; since 1.5.0 the role terms and definitions follow IDSA RAM 4, the DSSC
+   Blueprint and Simpl-Open, but no external mapping is asserted, because none of them publishes stable
+   IRIs to verify one against.
 6. **SKOS structure stays annotation-level,** as in the core (`skos:inScheme` is an annotation property
    there). Declaring it as an object property here would be illegal punning in OWL 2 DL; ROBOT caught it
    during development.
@@ -120,14 +127,24 @@ classDiagram
     text, so the matcher must know whether a person has reviewed them. That is said with an activity
     and its associated agents; no new term is needed.
 12. **Roles must be backed by intents (SHOULD).** Seeking the data provider role with no data
-    offering, the data recipient role with no data need, or the service provider role with no service
-    or software offering raises a `sh:Warning`, not a violation: wanting a role before knowing what
+    offering, the data consumer role with no data need, or a service, application or infrastructure
+    provider role with no service or software offering raises a `sh:Warning`, not a violation: wanting a role before knowing what
     to offer is legitimate, but it gives the matcher nothing to work with.
 13. **Service or software: who runs it.** If the provider does the work and delivers a result it is a
     service; if the other party uses the tool themselves (installed, SaaS or API) it is software.
     Collaboration is symmetric: offering and needing it both mean being open to it.
 14. **Separate JSON-LD context.** `context.jsonld` is used by EDC connectors to compact DSP messages;
     new terms are kept in `participation.context.jsonld` so this module cannot affect them.
+15. **Attested attributes (1.6.0).** Once an organisation is in, the data space authority can attest
+    what it is there in a `:ParticipantAttributesCredential` (a `cred:VerifiableCredential` whose subject
+    is the participant's DID): the roles it plays (`:playsRole`, the attested counterpart of
+    `:seeksRole`), its kind (`dct:type`, ADMS publisher type) and its sectors (`:activitySector`, NACE
+    Rev. 2.1). Data offers can then require those attributes in their policies. Those policies compare
+    values as text, so the credential carries full IRIs and every broader NACE code (35.12 → 35.1, 35,
+    D), and a policy on a section, division or class matches. The credential has its own JSON Schema
+    and JSON-LD context (`participant-attributes-credential.schema.json`,
+    `participant-attributes-credential.context.jsonld`) and is disjoint with `foaf:Agent`: it is a
+    statement about the participant, not the participant.
 
 ## 4. Matching semantics this model supports
 
@@ -150,10 +167,11 @@ Not normative yet; this is how the pre-onboarding matchmaker uses the module.
   (`robot validate-profile`) and consistent (HermiT). The DL check is part of `validate.yml` and
   `local-validate.sh`.
 * `participation-example.ttl` conforms to every authoring shape and to the module shapes.
-* Negative fixtures: 5 OWL (`owl-offering-and-need`, `owl-intent-is-asset`, `owl-intent-two-kinds`,
-  `owl-need-refined-by-output`, `owl-profile-describes-itself`) and 6 SHACL
+* Negative fixtures: 6 OWL (`owl-offering-and-need`, `owl-intent-is-asset`, `owl-intent-two-kinds`,
+  `owl-need-refined-by-output`, `owl-profile-describes-itself`, `owl-credential-is-agent`) and 7 SHACL
   (`shacl-intent-without-kind`, `shacl-need-refined-by-output`, `shacl-service-intent-refined`,
-  `shacl-topic-as-literal`, `shacl-profile-two-participants`, `shacl-membership-without-data-space`).
+  `shacl-topic-as-literal`, `shacl-profile-two-participants`, `shacl-membership-without-data-space`,
+  `shacl-plays-role-out-of-scheme`).
 * Warning fixtures, which must raise a `sh:Warning` and no violation: `warn-role-without-intent`,
   `warn-annotation-without-agent`. The conformance suite gained this third category so that
   SHOULD-level rules are tested instead of being ignored. A valid control that imports the module is accepted by HermiT,
@@ -170,7 +188,7 @@ then a person reviewing) and publishes the profile with `participation.context.j
 
 ```json
 {
-  "@context": "https://w3id.org/AgoraOWL/1.4.0/participation.context.jsonld",
+  "@context": "https://w3id.org/AgoraOWL/1.6.0/participation.context.jsonld",
   "@graph": [
     { "@id": "https://example.org/participation/SierraSur", "@type": "Organization",
       "name": { "@language": "es", "@value": "Cooperativa Olivarera Sierra Sur (ficticia)" },

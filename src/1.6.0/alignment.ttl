@@ -222,6 +222,7 @@ dct:abstract a owl:AnnotationProperty .
 widoco:introduction a owl:AnnotationProperty .
 dct:bibliographicCitation a owl:AnnotationProperty .
 dct:modified a owl:AnnotationProperty .
+dct:created a owl:AnnotationProperty .
 schema:name a owl:AnnotationProperty .
 schema:creator a owl:AnnotationProperty .
 schema:publisher a owl:AnnotationProperty .
@@ -236,6 +237,7 @@ schema:publisher a owl:AnnotationProperty .
     schema:creator <https://github.com/MartinM10> , <https://khaos.uma.es/> ;
     schema:publisher <https://khaos.uma.es/> ;
     dct:bibliographicCitation "Salvachúa Galimberti, M. J.; Khaos Research. (2026). AgoraOWL third-party alignment module. Version 1.6.0." ;
+    dct:created "2026-09-07"^^xsd:date ;
     owl:priorVersion <https://w3id.org/AgoraOWL/alignment/1.5.0> .
 
 <https://w3id.org/AgoraOWL/alignment/> rdf:type owl:NamedIndividual ;

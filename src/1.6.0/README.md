@@ -2,7 +2,8 @@
 
 **Theme: a verifiable credential for the attributes of a data space participant.**
 
-The core ontology, `alignment.ttl`, the vocabularies and the core shapes are unchanged since 1.4.0
+The core ontology, `alignment.ttl`, the vocabularies and the core shapes are unchanged since 1.4.0, apart from
+the documentation metadata read by Widoco
 ([`../1.4.0/README.md`](../1.4.0/README.md)); the participation roles are those of 1.5.0
 ([`../1.5.0/README.md`](../1.5.0/README.md)). 1.6.0 adds to the participation module what a data space
 authority needs to attest, in a verifiable credential, what a participant is in that data space, so that
@@ -50,18 +51,22 @@ that conformed stops conforming.
 | --- | --- |
 | `AgoraOWL.ttl` | The core ontology. OWL 2 DL conformant. |
 | `alignment.ttl` | Optional third-party `domain`/`range` axioms, faithful to their source vocabularies. Not imported by the core. |
-| `context.jsonld` | The JSON-LD context, published at `https://w3id.org/AgoraOWL/1.4.0/context.jsonld` (versioned, recommended) and `https://w3id.org/AgoraOWL/context.jsonld` (latest). |
-| `participation.ttl` | **New, proposal of use.** Optional module: offerings and needs of organisations that want to join a data space. |
-| `participation.context.jsonld` | **New.** JSON-LD context for the participation module only, so `context.jsonld` (used by EDC) is unaffected. |
-| `shapes/edaan-shapes.ttl` | Authoring shapes. New: specification reuse warning, warning for a data class stated on a specification, data type and unit cardinality, field mappings accepted on the dataset. |
+| `context.jsonld` | The JSON-LD context, published at `https://w3id.org/AgoraOWL/1.6.0/context.jsonld` (versioned, recommended) and `https://w3id.org/AgoraOWL/context.jsonld` (latest). Identical to the 1.4.0 one, so deployments that use `…/1.4.0/context.jsonld` need no change. |
+| `participation.ttl` | Optional module (proposal of use, since 1.4.0): offerings and needs of organisations that want to join a data space, memberships, roles (1.5.0) and the participant attributes credential (**new in 1.6.0**). |
+| `participation.context.jsonld` | JSON-LD context for the participation module only, so `context.jsonld` (used by EDC) is unaffected. Now maps `playsRole`. |
+| `participant-attributes-credential.schema.json` | **New.** JSON Schema of the participant attributes credential, for its `credentialSchema`. |
+| `participant-attributes-credential.context.jsonld` | **New.** JSON-LD context of the credential: maps its three claims to AgoraOWL and DCT properties, with IRI values. |
+| `shapes/edaan-shapes.ttl` | Authoring shapes (unchanged since 1.4.0). |
 | `shapes/edc-connector-shapes.ttl` | The wire profile: validates the `dcat:Dataset` an EDC connector publishes over DSP. |
-| `shapes/participation-shapes.ttl` | **New.** Shapes for the participation module. |
+| `shapes/participation-shapes.ttl` | Shapes for the participation module. New in 1.6.0: `:AttestedAttributesShape` for the attested roles, type and sectors. |
 | `shapes/idsa-shapes.ttl` | IDS profile shapes. |
 | `shapes/dcat-ap-alignment.ttl`, `shapes/cred-alignment-shapes.ttl` | DCAT-AP and quality (CRED) alignment shapes. |
 | `shapes/compliance/` | The official DCAT-AP and DCAT-AP-ES shapes, unmodified. |
 | `vocabularies/` | Bridge vocabularies: `observed-properties.ttl` (observable properties with labels, acronyms and alignments) and `siex.ttl`. Not imported by the core. |
-| `examples/` | Authoring examples, the EDC payload and its DSP projection, and `participation-example.ttl`. |
+| `examples/` | Authoring examples, the EDC payload and its DSP projection, `participation-example.ttl` and, new in 1.6.0, a participant attributes credential (`participant-attributes-credential.json`, and its graph in `participant-attributes-credential-example.ttl`). |
 | `examples/negative/` | Fixtures that MUST be rejected (`owl-*`, `shacl-*`) or MUST warn (`warn-*`). |
+
+Sections 1 to 5 describe what 1.4.0 introduced in the core and the participation module; it still applies.
 
 ## 1. Aligned with how EDC and DSP publish assets
 
@@ -148,8 +153,8 @@ ex:OliveProductionData a :Offering ;
   core structural layers and with `foaf:Agent`, `org:Membership` and `:DataSpace`
   (a profile is never the organisation itself), functional `:intentKind`,
   `:describesParticipant` and `:participantId`, inverse-functional
-  `:declaresIntent`, `owl:AllDifferent` over the minted concepts. Five OWL and six
-  SHACL negative fixtures prove it, and two warning fixtures test the SHOULD-level
+  `:declaresIntent`, `owl:AllDifferent` over the minted concepts. Six OWL and seven
+  SHACL negative fixtures prove it (one of each added in 1.6.0), and two warning fixtures test the SHOULD-level
   rules (a role sought with no intent that backs it, an annotation with no agent).
 * **Verified:** core + participation and core + alignment + participation are
   OWL 2 DL conformant and consistent (HermiT).
@@ -165,8 +170,8 @@ In the DSP catalogue the connector types the node `dcat:Dataset` and lifts every
 
 ```bash
 # turn a Management API payload into the graph partners actually see
-python3 scripts/edc_catalog_projection.py src/1.4.0/examples/edc/asset-payload.jsonld \
-        --local-context src/1.4.0/context.jsonld -o /tmp/catalog.ttl
+python3 scripts/edc_catalog_projection.py src/1.6.0/examples/edc/asset-payload.jsonld \
+        --local-context src/1.6.0/context.jsonld -o /tmp/catalog.ttl
 ```
 
 Two EDC behaviours are load-bearing and are documented inline in
@@ -191,7 +196,7 @@ edc.dataspace.profiles.agora.name=agora
 edc.dataspace.profiles.agora.protocol.version=2025-1
 edc.dataspace.profiles.agora.protocol.binding=http
 edc.dataspace.profiles.agora.protocol.namespace=https://w3id.org/dspace/2025/1/
-edc.dataspace.profiles.agora.jsonld.context.urls=https://w3id.org/dspace/2025/1/context.jsonld,https://w3id.org/AgoraOWL/1.4.0/context.jsonld
+edc.dataspace.profiles.agora.jsonld.context.urls=https://w3id.org/dspace/2025/1/context.jsonld,https://w3id.org/AgoraOWL/1.6.0/context.jsonld
 ```
 
 The context compacts correctly together with the DSP 2025-1 context in EDC's own JSON-LD processor
