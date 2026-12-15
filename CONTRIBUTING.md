@@ -124,7 +124,9 @@ Use this checklist before every release:
 - [ ] `shapes/*.ttl`: Updated for new classes/properties
 - [ ] `examples/*.ttl`: Valid against new ontology
 - [ ] `src/X.Y.Z/README.md`: Updated
-- [ ] `src/X.Y.Z/index.html`: Updated
+- [ ] `src/X.Y.Z/index.html`: Updated (badge, and the "View previous version" link points to the previous release)
+- [ ] `src/X.Y.Z/README.md`: "Documentation pages" links point to X.Y.Z (core, participation and alignment modules, vocabularies)
+- [ ] `AgoraOWL.ttl` widoco:introduction: no "Version X.Y.Z" in history sentences (deploy-docs rewrites every "Version X.Y.Z" to the published version)
 - [ ] `CHANGELOG.md`: New version section added
 - [ ] `CITATION.cff`: Version and date updated
 - [ ] `README.md` (root): Latest version notes
