@@ -16,6 +16,9 @@ docker_run() {
 echo -e "\n--- 🚀 Running syntax validation (scripts/check_rdf.py) ---"
 docker_run python3 /app/scripts/check_rdf.py
 
+echo -e "\n--- 🚀 Running release consistency check (scripts/check_release_consistency.py) ---"
+docker_run python3 /app/scripts/check_release_consistency.py
+
 echo -e "\n--- 🚀 Running SHACL validation (scripts/validate_shacl.py) ---"
 docker_run python3 /app/scripts/validate_shacl.py
 

@@ -6,6 +6,10 @@ on:
       - "src/**"
       - "scripts/**"
       - ".github/workflows/validate.yml"
+      - ".github/.release-please-manifest.json"
+      - "README.md"
+      - "CITATION.cff"
+      - "SECURITY.md"
   push:
     branches: [main]
   workflow_dispatch:
@@ -101,6 +105,12 @@ jobs:
         run: |
           python3 scripts/generate_vocab_docs.py --out /tmp/vocab-docs
           test -f /tmp/vocab-docs/index.html
+
+      # 7. Every place that names the current version (landing pages, versions page,
+      #    CITATION.cff, SECURITY.md, root README, Widoco metadata, negative-fixture
+      #    table) agrees with the latest src/ folder, and no TODO(release) is left.
+      - name: Release consistency
+        run: python3 scripts/check_release_consistency.py
 
       - name: Upload validation reports
         if: always()
