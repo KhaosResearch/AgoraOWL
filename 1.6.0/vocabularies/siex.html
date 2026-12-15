@@ -21,7 +21,18 @@ table{border-collapse:collapse;width:100%;overflow-x:auto;display:block}
 th,td{text-align:left;vertical-align:top;padding:.3rem .6rem;border-top:1px solid var(--line);font-size:.92rem}
 th{color:var(--muted);font-weight:600;white-space:nowrap;width:14rem}
 .hint{color:var(--muted);font-size:.9rem}
-</style></head><body><main><h1>SIEX Ontology Alignment</h1><p class='sub'>Ontología de Alineación SIEX</p><div class='meta'><dl><dt>Namespace</dt><dd><code>https://w3id.org/AgoraOWL/vocabularies/siex#</code></dd><dt>Version</dt><dd>1.6.0</dd><dt>Turtle</dt><dd><a href='./siex.ttl'>siex.ttl</a></dd><dt>Concepts</dt><dd>82240</dd><dt>Schemes</dt><dd>siex_AnimalBreed_Scheme, siex_AnimalFamily_Scheme, siex_AnimalSpecies_Scheme, siex_CropDestination_Scheme, siex_CropProduct_Scheme, siex_CropType_Scheme, siex_CropVariety_Scheme, siex_MeasurementUnit_Scheme</dd></dl></div><p>Ontology for representing SIEX (Sistema de Información de Explotaciones Agrarias) codes as SKOS concepts.</p><p>Ontología para representar códigos SIEX (Sistema de Información de Explotaciones Agrarias) como conceptos SKOS.</p><p class='hint'>This vocabulary is too large to render in one page. Append <code>#&lt;identifier&gt;</code> to the URL, or search below.</p><input id='q' type='search' placeholder='e.g. siex_MeasurementUnit_9' autocomplete='off'><div id='result'></div></main><script>
+.hits{padding-left:1.2rem}.hits li{margin:.15rem 0}
+#filter,#q{width:100%;max-width:32rem;padding:.4rem .6rem;font:inherit}
+</style></head><body><main><h1>SIEX Ontology Alignment</h1><p class='sub'>Ontología de Alineación SIEX</p><div class='meta'><dl><dt>Namespace</dt><dd><code>https://w3id.org/AgoraOWL/vocabularies/siex#</code></dd><dt>Version</dt><dd>1.6.0</dd><dt>Turtle</dt><dd><a href='./siex.ttl'>siex.ttl</a></dd><dt>Concepts</dt><dd>82240</dd><dt>Schemes</dt><dd>siex_AnimalBreed_Scheme, siex_AnimalFamily_Scheme, siex_AnimalSpecies_Scheme, siex_CropDestination_Scheme, siex_CropProduct_Scheme, siex_CropType_Scheme, siex_CropVariety_Scheme, siex_MeasurementUnit_Scheme</dd></dl></div><p>Ontology for representing SIEX (Sistema de Información de Explotaciones Agrarias) codes as SKOS concepts.</p><p>Ontología para representar códigos SIEX (Sistema de Información de Explotaciones Agrarias) como conceptos SKOS.</p><p class='hint'>This vocabulary is too large to render in one page. Search by label or code (case and accents do not matter), or by identifier; or append <code>#&lt;identifier&gt;</code> to the URL.</p><input id='q' type='search' aria-label='Search concepts by label, code or identifier' placeholder='e.g. antzara, 100010 or siex_AnimalBreed_100010' autocomplete='off'><div id='result'></div></main><script>
+// Search keys: lowercase, without accents or other diacritics (á, ñ, ç...), a few letters that do
+// not decompose (ß, æ, ø, œ, ł, đ) spelled out, and anything that is not a letter or digit (hyphens,
+// commas, dots, repeated spaces) as one space. Codes are also compared without separators.
+const FOLD = {'ß':'ss','æ':'ae','ø':'o','œ':'oe','ł':'l','đ':'d','þ':'th'};
+const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+  .replace(/[ßæøœłđþ]/g, c => FOLD[c]).replace(/[^a-z0-9]+/g, ' ').trim();
+const compact = s => norm(s).replace(/ /g, '');
+const esc = s => String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
 const SHARD_DIGITS = 2;
 const BASE = "https://w3id.org/AgoraOWL/vocabularies/siex#";
 async function sha1hex(text){
@@ -68,10 +79,55 @@ async function lookup(fragment){
     out.innerHTML = `<p class="hint">Lookup failed: ${err}. The Turtle file is always available above.</p>`;
   }
 }
+// Text search over labels and codes (see NORM_JS). The label index is only downloaded the first
+// time someone searches by text: {"schemes": [...], "rows": [[id, label, notation, scheme index]]}.
+let LABELS = null;
+async function labels(){
+  if(!LABELS){
+    const data = await (await fetch(`./${"siex"}.labels.json`)).json();
+    LABELS = data.rows.map(r => ({id: r[0], label: r[1], notation: r[2], scheme: data.schemes[r[3]] || '',
+                                  key: norm(r[1]), code: norm(r[2]), codeCompact: compact(r[2])}));
+  }
+  return LABELS;
+}
+async function search(text){
+  const out = document.getElementById('result');
+  const q = norm(text), qc = compact(text), words = q.split(' ').filter(Boolean);
+  if(q.length < 2){ out.innerHTML = '<p class="hint">Type at least two characters.</p>'; return; }
+  out.innerHTML = '<p class="hint">Searching…</p>';
+  try {
+    const all = await labels();
+    const exact = [], starts = [], contains = [];
+    for(const r of all){
+      if(r.key === q || r.code === q || (qc && r.codeCompact === qc)) exact.push(r);
+      else if(r.key.startsWith(q) || r.code.startsWith(q) || (qc && r.codeCompact.startsWith(qc))) starts.push(r);
+      else if(words.every(w => r.key.includes(w))) contains.push(r);
+    }
+    const hits = exact.concat(starts, contains);
+    if(!hits.length){ out.innerHTML = `<p class="hint">No concept whose label or code matches <code>${esc(text)}</code>.</p>`; return; }
+    const shown = hits.slice(0, 100);
+    out.innerHTML = `<p class="hint">${hits.length} result${hits.length === 1 ? '' : 's'}${hits.length > shown.length ? ', first ' + shown.length + ' shown' : ''}. Choose one to see the concept.</p><ul class="hits">`
+      + shown.map(r => `<li><a href="#${esc(r.id)}">${esc(r.label || r.id)}</a> <code>${esc(r.notation)}</code> <span class="hint">${esc(r.scheme)}</span></li>`).join('')
+      + '</ul>';
+  } catch (err) {
+    out.innerHTML = `<p class="hint">Search failed: ${esc(err)}. The Turtle file is always available above.</p>`;
+  }
+}
+const isIdentifier = v => v.startsWith("siex" + '_') && !/\s/.test(v);
 function fromHash(){ lookup(decodeURIComponent(location.hash.replace(/^#/,'')).trim()); }
 addEventListener('hashchange', fromHash);
 addEventListener('DOMContentLoaded', () => {
   fromHash();
-  document.getElementById('q').addEventListener('change', e => { location.hash = e.target.value.trim(); });
+  const q = document.getElementById('q');
+  let timer = null;
+  q.addEventListener('input', () => {
+    clearTimeout(timer);
+    const v = q.value.trim();
+    if(v.length >= 3 && !isIdentifier(v)) timer = setTimeout(() => search(v), 250);
+  });
+  q.addEventListener('change', () => {
+    const v = q.value.trim();
+    if(isIdentifier(v)) location.hash = v; else search(v);
+  });
 });
 </script></body></html>
