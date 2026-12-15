@@ -35,6 +35,15 @@ data offers can require it in their policies.
 Compatibility: every 1.5.0 IRI keeps its meaning. `:activitySector` accepts more subjects than before; nothing
 that conformed stops conforming.
 
+## Documentation pages
+
+| Page | Content |
+| --- | --- |
+| [Core](https://khaosresearch.github.io/AgoraOWL/1.6.0/index-en.html) ([es](https://khaosresearch.github.io/AgoraOWL/1.6.0/index-es.html)) | Classes and properties of `AgoraOWL.ttl` |
+| [Participation module](https://khaosresearch.github.io/AgoraOWL/1.6.0/participation/index-en.html) ([es](https://khaosresearch.github.io/AgoraOWL/1.6.0/participation/index-es.html)) | `participation.ttl`: profiles, intents, memberships, roles, the participant attributes credential |
+| [Alignment module](https://khaosresearch.github.io/AgoraOWL/1.6.0/alignment/index-en.html) ([es](https://khaosresearch.github.io/AgoraOWL/1.6.0/alignment/index-es.html)) | `alignment.ttl`: third-party domain and range axioms |
+| [Vocabularies](https://khaosresearch.github.io/AgoraOWL/1.6.0/vocabularies/) | SKOS vocabularies, one anchor per concept |
+
 ## What is in this folder
 
 | File | Role |

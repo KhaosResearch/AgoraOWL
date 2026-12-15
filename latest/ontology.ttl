@@ -22,7 +22,9 @@
                               owl:versionInfo "1.6.0" ;
                               <https://schema.org/codeRepository> <https://github.com/KhaosResearch/AgoraOWL> ;
                               <https://schema.org/image> <https://raw.githubusercontent.com/KhaosResearch/AgoraOWL/refs/heads/main/images/agoraowl-architecture-1.4.0.svg> ;
-                              <https://w3id.org/widoco/vocab#introduction> """AgoraOWL proporciona un vocabulario compacto pero expresivo para describir la semántica operacional de los espacios de datos. La versión 1.4.0 revisa el núcleo contra cómo se publican de verdad los activos en los espacios de datos y abre la puerta a describir a las organizaciones antes de que entren en un espacio de datos.
+                              <https://w3id.org/widoco/vocab#introduction> """AgoraOWL proporciona un vocabulario compacto pero expresivo para describir la semántica operacional de los espacios de datos. Su núcleo describe los activos tal como se publican de verdad en los espacios de datos (conectores EDC, Dataspace Protocol). El módulo opcional de participación describe a las organizaciones antes y después de entrar en un espacio de datos, incluida la credencial en la que la autoridad del espacio atestigua sus atributos.
+
+Documentación de los módulos opcionales: [participación](participation/index-es.html) y [alineamiento](alignment/index-es.html). Los vocabularios tienen sus propias páginas en [vocabularies](vocabularies/).
 
 ### Novedades de la v1.6.0
 - **Credencial de atributos de participante**: `:ParticipantAttributesCredential`, la nueva propiedad `:playsRole` (rol que se desempeña, frente a `:seeksRole`), `:activitySector` también sobre agentes, y un JSON Schema y un contexto JSON-LD para la credencial. El núcleo no cambia.
@@ -41,7 +43,9 @@
 1. **DataSpecification (Semántica)**: Unidad atómica reutilizable (FOI + Observable Property).
 2. **FieldMapping (Puente)**: Vincula semántica con campos físicos, unidades y métricas de calidad.
 3. **Profiles (Requisitos)**: `InputProfile` y `OutputProfile` definen los requisitos/ofertas semánticas de las Apps."""@es ,
-                                                                           """AgoraOWL provides a compact yet expressive vocabulary to describe the operational semantics of data spaces. Version 1.6.0 checks the core against how assets are actually published in data spaces and opens the door to describing organisations before they join a data space.
+                                                                           """AgoraOWL provides a compact yet expressive vocabulary to describe the operational semantics of data spaces. Its core describes assets as they are actually published in data spaces (EDC connectors, the Dataspace Protocol). The optional participation module describes organisations before and after they join a data space, including the credential in which the data space authority attests their attributes.
+
+Documentation of the optional modules: [participation](participation/index-en.html) and [alignment](alignment/index-en.html). The vocabularies have their own pages under [vocabularies](vocabularies/).
 
 ### What's new in v1.6.0
 - **Participant attributes credential**: `:ParticipantAttributesCredential`, the new `:playsRole` (the role played, as opposed to `:seeksRole`), `:activitySector` also on agents, and a JSON Schema and JSON-LD context for the credential. The core is unchanged.

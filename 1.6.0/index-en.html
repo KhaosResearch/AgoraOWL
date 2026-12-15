@@ -17,7 +17,7 @@
 
 
 <!-- SCHEMA.ORG METADATA -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","url":"https://w3id.org/AgoraOWL/","image":"http://vowl.visualdataweb.org/webvowl/#iri=https://w3id.org/AgoraOWL/","name":"Ontología AgoraOWL", "headline":"Lightweight ontology for data spaces. Version 1.6.0 adds to the optional participation module a verifiable credential for the attributes of a data space participant (roles, kind and sectors), after 1.5.0 aligned its roles with the IDSA Reference Architecture Model, the DSSC Blueprint and Simpl-Open. Its core, unchanged since 1.4.0, follows how assets are published through Eclipse EDC and the Dataspace Protocol (field mappings on the dataset, data apps as catalogue resources), makes a DataSpecification identifiable by its feature of interest and observable property so it can be reused by IRI, lets the reasoner catch more modelling errors with distinct controlled values and wider disjointness, and adds an optional participation module to describe what organisations offer and need before they join a data space. The modeling follows alignment with DCAT-AP-ES, the CRED model, and the IDSA Information Model to ensure cross-domain semantic interoperability.", "dateReleased":"2025-10-10", "dateModified":"2026-09-07", "version":"1.6.0", "license":"https://www.apache.org/licenses/LICENSE-2.0", "codeRepository":"https://github.com/KhaosResearch/AgoraOWL", "author":[{"@type":"Person","name":"https://www.linkedin.com/in/martin-jeronimo-salvachua/"},{"@type":"Person","name":"https://github.com/MartinM10"},{"@type":"Person","name":"https://khaos.uma.es/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","url":"https://w3id.org/AgoraOWL/","image":"http://vowl.visualdataweb.org/webvowl/#iri=https://w3id.org/AgoraOWL/","name":"Ontología AgoraOWL", "headline":"Lightweight ontology for data spaces. Version 1.6.0 adds to the optional participation module a verifiable credential for the attributes of a data space participant (roles, kind and sectors), after 1.5.0 aligned its roles with the IDSA Reference Architecture Model, the DSSC Blueprint and Simpl-Open. Its core, unchanged since 1.4.0, follows how assets are published through Eclipse EDC and the Dataspace Protocol (field mappings on the dataset, data apps as catalogue resources), makes a DataSpecification identifiable by its feature of interest and observable property so it can be reused by IRI, lets the reasoner catch more modelling errors with distinct controlled values and wider disjointness, and adds an optional participation module to describe what organisations offer and need before they join a data space. The modeling follows alignment with DCAT-AP-ES, the CRED model, and the IDSA Information Model to ensure cross-domain semantic interoperability.", "dateReleased":"2025-10-10", "dateModified":"2026-09-07", "version":"1.6.0", "license":"https://www.apache.org/licenses/LICENSE-2.0", "codeRepository":"https://github.com/KhaosResearch/AgoraOWL", "author":[{"@type":"Person","name":"https://github.com/MartinM10"},{"@type":"Person","name":"https://www.linkedin.com/in/martin-jeronimo-salvachua/"},{"@type":"Person","name":"https://khaos.uma.es/"}]}</script>
 
 <script src="resources/jquery.js"></script> 
 <script src="resources/marked.min.js"></script> 
@@ -78,7 +78,7 @@ $(function(){
 <dt>Revision:</dt>
 <dd>1.6.0</dd>
 <dt>Authors:</dt>
-<dd>https://www.linkedin.com/in/martin-jeronimo-salvachua/</dd><dd>https://github.com/MartinM10</dd><dd>https://khaos.uma.es/</dd>
+<dd>https://github.com/MartinM10</dd><dd>https://www.linkedin.com/in/martin-jeronimo-salvachua/</dd><dd>https://khaos.uma.es/</dd>
 
 <dt>Publisher:</dt>
 <dd>https://khaos.uma.es/</dd>
@@ -103,7 +103,9 @@ Lightweight ontology for data spaces. Version 1.6.0 adds to the optional partici
 
 <!--INTRODUCTION SECTION-->
     <div id="introduction"><h2 id="intro" class="list">Introduction <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
-<span class="markdown">AgoraOWL provides a compact yet expressive vocabulary to describe the operational semantics of data spaces. Version 1.6.0 checks the core against how assets are actually published in data spaces and opens the door to describing organisations before they join a data space.
+<span class="markdown">AgoraOWL provides a compact yet expressive vocabulary to describe the operational semantics of data spaces. Its core describes assets as they are actually published in data spaces (EDC connectors, the Dataspace Protocol). The optional participation module describes organisations before and after they join a data space, including the credential in which the data space authority attests their attributes.
+
+Documentation of the optional modules: [participation](participation/index-en.html) and [alignment](alignment/index-en.html). The vocabularies have their own pages under [vocabularies](vocabularies/).
 
 ### What's new in v1.6.0
 - **Participant attributes credential**: `:ParticipantAttributesCredential`, the new `:playsRole` (the role played, as opposed to `:seeksRole`), `:activitySector` also on agents, and a JSON Schema and JSON-LD context for the credential. The core is unchanged.
@@ -980,7 +982,7 @@ This ontology has the following classes and properties.</span>
 <!--DESCRIPTION SECTION-->
     <div id="description"><h2 id="desc" class="list">AgoraOWL: Description <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
 
-<span class="markdown">AgoraOWL aims to achieve sectoral semantic interoperability within data spaces by decoupling physical data distributions from their semantic specifications. Version 1.6.0 follows strategic alignment with DCAT-AP-ES, the CRED model, and the IDSA Information Model; it is OWL 2 DL conformant, keeps third-party alignment in a separate opt-in module, and specifies matchmaking precisely enough to be executable. For example, a DataApp requiring 'Soil Moisture' in percentage can automatically discover and consume a Dataset whose distribution (CSV/Parquet) is semantically mapped to that specification through FieldMappings.</span><img src="https://raw.githubusercontent.com/KhaosResearch/AgoraOWL/refs/heads/main/images/agoraowl-architecture-1.4.0.svg"></div>
+<span class="markdown">El objetivo principal de AgoraOWL es conseguir la interoperabilidad semántica sectorial en los espacios de datos, desacoplando las distribuciones físicas de los activos de sus especificaciones semánticas. La versión 1.4.0 se ha diseñado siguiendo el alineamiento estratégico con DCAT-AP-ES, el modelo CRED y el Information Model de IDSA; es conforme al perfil OWL 2 DL, mantiene el alineamiento con terceros en un módulo opcional y especifica el emparejamiento con precisión suficiente para ser ejecutable. Por ejemplo, una aplicación que requiera 'Humedad del Suelo' en porcentaje puede descubrir y consumir automáticamente un Dataset cuya distribución (CSV/Parquet) esté mapeada semánticamente a dicha especificación mediante FieldMappings.</span><img src="https://raw.githubusercontent.com/KhaosResearch/AgoraOWL/refs/heads/main/images/agoraowl-architecture-1.4.0.svg"></div>
    
 
 <!--CROSSREF SECTION-->

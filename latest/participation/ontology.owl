@@ -1,0 +1,1006 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="https://w3id.org/AgoraOWL/participation#"
+     xml:base="https://w3id.org/AgoraOWL/participation"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+     xmlns:vann="http://purl.org/vocab/vann/"
+     xmlns:terms="http://purl.org/dc/terms/">
+    <owl:Ontology rdf:about="https://w3id.org/AgoraOWL/participation">
+        <owl:versionIRI rdf:resource="https://w3id.org/AgoraOWL/participation/1.6.0"/>
+        <terms:description xml:lang="en">Declared intentions of organisations that want to take part in a data space: what they offer and what they need, at a generic level (kind + topic) with an optional refinement into AgoraOWL Input/Output profiles. Optional module, not imported by the core.</terms:description>
+        <terms:description xml:lang="es">Intenciones declaradas por organizaciones que quieren participar en un espacio de datos: qué ofrecen y qué necesitan, a nivel genérico (tipo + tema) y con refinamiento opcional en perfiles de entrada y salida de AgoraOWL. Módulo opcional, no importado por el núcleo.</terms:description>
+        <terms:isPartOf rdf:resource="https://w3id.org/AgoraOWL/"/>
+        <vann:preferredNamespacePrefix>agoraowl</vann:preferredNamespacePrefix>
+        <vann:preferredNamespaceUri>https://w3id.org/AgoraOWL/</vann:preferredNamespaceUri>
+        <rdfs:comment xml:lang="en">Proposal of use, first published with AgoraOWL 1.4.0. Merge it with the core (optionally with alignment.ttl); it is OWL 2 DL with both. Terms may still change in a minor release based on feedback from pre-onboarding matchmaking pilots; the core does not depend on it.</rdfs:comment>
+        <rdfs:comment xml:lang="es">Propuesta de uso, publicada por primera vez con AgoraOWL 1.4.0. Se combina con el núcleo (y, si se desea, con alignment.ttl); es OWL 2 DL en ambos casos. Sus términos pueden cambiar todavía en una versión menor según la experiencia de los pilotos de emparejamiento previo a la incorporación; el núcleo no depende de él.</rdfs:comment>
+        <rdfs:label xml:lang="en">AgoraOWL Participation module</rdfs:label>
+        <rdfs:label xml:lang="es">Módulo de participación de AgoraOWL</rdfs:label>
+        <owl:versionInfo>1.6.0</owl:versionInfo>
+    </owl:Ontology>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Annotation properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+    
+
+
+    <!-- http://purl.org/dc/terms/created -->
+
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/created"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/description -->
+
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/description"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/isPartOf -->
+
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/isPartOf"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/isReplacedBy -->
+
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/isReplacedBy"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/modified -->
+
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/modified"/>
+    
+
+
+    <!-- http://purl.org/vocab/vann/preferredNamespacePrefix -->
+
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/vocab/vann/preferredNamespacePrefix"/>
+    
+
+
+    <!-- http://purl.org/vocab/vann/preferredNamespaceUri -->
+
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/vocab/vann/preferredNamespaceUri"/>
+    
+
+
+    <!-- http://www.w3.org/2004/02/skos/core#altLabel -->
+
+
+    <owl:AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#altLabel"/>
+    
+
+
+    <!-- http://www.w3.org/2004/02/skos/core#broader -->
+
+
+    <owl:AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#broader"/>
+    
+
+
+    <!-- http://www.w3.org/2004/02/skos/core#definition -->
+
+
+    <owl:AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#definition"/>
+    
+
+
+    <!-- http://www.w3.org/2004/02/skos/core#editorialNote -->
+
+
+    <owl:AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#editorialNote"/>
+    
+
+
+    <!-- http://www.w3.org/2004/02/skos/core#hasTopConcept -->
+
+
+    <owl:AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#hasTopConcept"/>
+    
+
+
+    <!-- http://www.w3.org/2004/02/skos/core#inScheme -->
+
+
+    <owl:AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#inScheme"/>
+    
+
+
+    <!-- http://www.w3.org/2004/02/skos/core#narrower -->
+
+
+    <owl:AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#narrower"/>
+    
+
+
+    <!-- http://www.w3.org/2004/02/skos/core#prefLabel -->
+
+
+    <owl:AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#prefLabel"/>
+    
+
+
+    <!-- http://www.w3.org/2004/02/skos/core#scopeNote -->
+
+
+    <owl:AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#scopeNote"/>
+    
+
+
+    <!-- http://www.w3.org/2004/02/skos/core#topConceptOf -->
+
+
+    <owl:AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#topConceptOf"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+    
+
+
+    <!-- http://purl.org/dc/terms/subject -->
+
+
+    <owl:ObjectProperty rdf:about="http://purl.org/dc/terms/subject"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/type -->
+
+
+    <owl:ObjectProperty rdf:about="http://purl.org/dc/terms/type"/>
+    
+
+
+    <!-- http://www.w3.org/ns/org#member -->
+
+
+    <owl:ObjectProperty rdf:about="http://www.w3.org/ns/org#member"/>
+    
+
+
+    <!-- http://www.w3.org/ns/org#memberDuring -->
+
+
+    <owl:ObjectProperty rdf:about="http://www.w3.org/ns/org#memberDuring"/>
+    
+
+
+    <!-- http://www.w3.org/ns/org#organization -->
+
+
+    <owl:ObjectProperty rdf:about="http://www.w3.org/ns/org#organization"/>
+    
+
+
+    <!-- http://www.w3.org/ns/org#role -->
+
+
+    <owl:ObjectProperty rdf:about="http://www.w3.org/ns/org#role"/>
+    
+
+
+    <!-- http://www.w3.org/ns/prov#wasAssociatedWith -->
+
+
+    <owl:ObjectProperty rdf:about="http://www.w3.org/ns/prov#wasAssociatedWith"/>
+    
+
+
+    <!-- http://www.w3.org/ns/prov#wasGeneratedBy -->
+
+
+    <owl:ObjectProperty rdf:about="http://www.w3.org/ns/prov#wasGeneratedBy"/>
+    
+
+
+    <!-- https://w3id.org/AgoraOWL/activitySector -->
+
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/AgoraOWL/activitySector">
+        <rdfs:domain>
+            <owl:Class>
+                <owl:unionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://xmlns.com/foaf/0.1/Agent"/>
+                    <rdf:Description rdf:about="https://w3id.org/AgoraOWL/ParticipationProfile"/>
+                </owl:unionOf>
+            </owl:Class>
+        </rdfs:domain>
+        <rdfs:range rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <rdfs:comment xml:lang="es">Actividad económica del participante, en su perfil de participación o, desde 1.6.0, en el propio agente (como en una credencial de atributos de participante). RECOMENDADO: NACE Rev. 2.1 (http://data.europa.eu/ux2/nace2.1/...), cuya adaptación española es la CNAE. Cuando los valores se comparan como texto exacto (políticas basadas en credenciales), se indican también todos los códigos superiores (01.26 -&gt; 01.2, 01, A). No se usa :hasDomainSector porque su dominio clasificaría el perfil como recurso.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Economic activity of the participant, stated on its participation profile or, since 1.6.0, on the agent itself (as in a participant attributes credential). RECOMMENDED: NACE Rev. 2.1 (http://data.europa.eu/ux2/nace2.1/...), whose Spanish adaptation is CNAE. When values are compared as exact text (credential-based policies), state every broader code too (01.26 -&gt; 01.2, 01, A). Not :hasDomainSector, whose domain would classify the profile as a resource.</rdfs:comment>
+        <rdfs:label xml:lang="en">activity sector</rdfs:label>
+        <rdfs:label xml:lang="es">sector de actividad</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/AgoraOWL/concerns -->
+
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/AgoraOWL/concerns">
+        <rdfs:subPropertyOf rdf:resource="http://purl.org/dc/terms/subject"/>
+        <rdfs:domain rdf:resource="https://w3id.org/AgoraOWL/ParticipationIntent"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <rdfs:comment xml:lang="en">A topic the offering or need is about, at whatever level of detail the participant gave (e.g. AGROVOC &apos;olive&apos;, EuroVoc &apos;olive growing&apos;). External-first: AGROVOC, EuroVoc, EU Data Theme. Sub-property of dct:subject.</rdfs:comment>
+        <rdfs:comment xml:lang="es">Un tema del que trata la oferta o necesidad, con el nivel de detalle que dio el participante (p. ej. AGROVOC &apos;aceituna&apos;, EuroVoc &apos;oleicultura&apos;). Vocabularios externos primero: AGROVOC, EuroVoc, EU Data Theme. Subpropiedad de dct:subject.</rdfs:comment>
+        <rdfs:label xml:lang="en">concerns</rdfs:label>
+        <rdfs:label xml:lang="es">trata sobre</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/AgoraOWL/declaresIntent -->
+
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/AgoraOWL/declaresIntent">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#InverseFunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://w3id.org/AgoraOWL/ParticipationProfile"/>
+        <rdfs:range rdf:resource="https://w3id.org/AgoraOWL/ParticipationIntent"/>
+        <rdfs:comment xml:lang="en">Links a profile to one of its offerings or needs. Inverse-functional: an intent belongs to a single profile.</rdfs:comment>
+        <rdfs:comment xml:lang="es">Vincula un perfil con una de sus ofertas o necesidades. Inversa funcional: una intención pertenece a un único perfil.</rdfs:comment>
+        <rdfs:label xml:lang="es">declara la intención</rdfs:label>
+        <rdfs:label xml:lang="en">declares intent</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/AgoraOWL/describesParticipant -->
+
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/AgoraOWL/describesParticipant">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://w3id.org/AgoraOWL/ParticipationProfile"/>
+        <rdfs:range rdf:resource="http://xmlns.com/foaf/0.1/Agent"/>
+        <rdfs:comment xml:lang="es">El agente (normalmente una foaf:Organization) cuyas intenciones declara el perfil.</rdfs:comment>
+        <rdfs:comment xml:lang="en">The agent (usually a foaf:Organization) whose intentions the profile declares.</rdfs:comment>
+        <rdfs:label xml:lang="es">describe al participante</rdfs:label>
+        <rdfs:label xml:lang="en">describes participant</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/AgoraOWL/intentKind -->
+
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/AgoraOWL/intentKind">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://w3id.org/AgoraOWL/ParticipationIntent"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <rdfs:comment xml:lang="es">Qué tipo de cosa se ofrece o se necesita. Valores: agoraowl:IntentKindScheme. Funcional: una intención tiene un único tipo; para &apos;datos y un servicio&apos; se declaran dos intenciones.</rdfs:comment>
+        <rdfs:comment xml:lang="en">What kind of thing is offered or needed. Values: agoraowl:IntentKindScheme. Functional: an intent has exactly one kind; declare two intents for &apos;data and a service&apos;.</rdfs:comment>
+        <rdfs:label xml:lang="en">intent kind</rdfs:label>
+        <rdfs:label xml:lang="es">tipo de intención</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/AgoraOWL/playsRole -->
+
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/AgoraOWL/playsRole">
+        <rdfs:domain rdf:resource="http://xmlns.com/foaf/0.1/Agent"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <rdfs:comment xml:lang="en">A role the agent plays in a data space, as attested by that data space&apos;s authority (for example in a :ParticipantAttributesCredential). Values: agoraowl:ParticipationRoleScheme. The counterpart of :seeksRole, which states a role the participant wants. To relate the role to one data space among several, use org:role on its org:Membership.</rdfs:comment>
+        <rdfs:comment xml:lang="es">Un rol que el agente desempeña en un espacio de datos, según atestigua la autoridad de ese espacio (por ejemplo en una :ParticipantAttributesCredential). Valores: agoraowl:ParticipationRoleScheme. Es la contrapartida de :seeksRole, que indica un rol que el participante quiere. Para ligar el rol a un espacio de datos entre varios, se usa org:role en su org:Membership.</rdfs:comment>
+        <rdfs:label xml:lang="es">desempeña el rol</rdfs:label>
+        <rdfs:label xml:lang="en">plays role</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/AgoraOWL/realizedBy -->
+
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/AgoraOWL/realizedBy">
+        <rdfs:domain rdf:resource="https://w3id.org/AgoraOWL/Offering"/>
+        <rdfs:range>
+            <owl:Class>
+                <owl:unionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://w3id.org/AgoraOWL/DataApp"/>
+                    <rdf:Description rdf:about="https://w3id.org/AgoraOWL/DataAsset"/>
+                </owl:unionOf>
+            </owl:Class>
+        </rdfs:range>
+        <rdfs:comment xml:lang="es">Cuando el participante ya se ha unido a un espacio de datos, el DataAsset o la DataApp que publica esta oferta. Mantiene la traza desde la intención declarada hasta el recurso publicado.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Once the participant has joined a data space, the DataAsset or DataApp that publishes this offering. Keeps the trace from the declared intention to the published resource.</rdfs:comment>
+        <rdfs:label xml:lang="es">materializada en</rdfs:label>
+        <rdfs:label xml:lang="en">realized by</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/AgoraOWL/refinedBy -->
+
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/AgoraOWL/refinedBy">
+        <rdfs:domain rdf:resource="https://w3id.org/AgoraOWL/ParticipationIntent"/>
+        <rdfs:range rdf:resource="https://w3id.org/AgoraOWL/DataProfile"/>
+        <rdfs:comment xml:lang="es">Descripción detallada opcional de una intención de datos mediante un DataProfile del núcleo: OutputProfile para una oferta, InputProfile para una necesidad (lo imponen las restricciones de ambas clases).</rdfs:comment>
+        <rdfs:comment xml:lang="en">Optional detailed description of a data intent as a core DataProfile: OutputProfile for an Offering, InputProfile for a Need (enforced by restrictions on both classes).</rdfs:comment>
+        <rdfs:label xml:lang="es">refinado por</rdfs:label>
+        <rdfs:label xml:lang="en">refined by</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/AgoraOWL/seeksRole -->
+
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/AgoraOWL/seeksRole">
+        <rdfs:domain rdf:resource="https://w3id.org/AgoraOWL/ParticipationProfile"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <rdfs:comment xml:lang="en">A role the participant wants to play in a data space. Values: agoraowl:ParticipationRoleScheme.</rdfs:comment>
+        <rdfs:comment xml:lang="es">Un rol que el participante quiere desempeñar en un espacio de datos. Valores: agoraowl:ParticipationRoleScheme.</rdfs:comment>
+        <rdfs:label xml:lang="es">busca el rol</rdfs:label>
+        <rdfs:label xml:lang="en">seeks role</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+    
+
+
+    <!-- http://purl.org/dc/terms/identifier -->
+
+
+    <owl:DatatypeProperty rdf:about="http://purl.org/dc/terms/identifier"/>
+    
+
+
+    <!-- https://w3id.org/AgoraOWL/participantId -->
+
+
+    <owl:DatatypeProperty rdf:about="https://w3id.org/AgoraOWL/participantId">
+        <rdfs:subPropertyOf rdf:resource="http://purl.org/dc/terms/identifier"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.w3.org/ns/org#Membership"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment xml:lang="es">El identificador que tiene el miembro en ese espacio de datos: su DID (p. ej. did:web:...) o el participantId de EDC. Pertenece a la membresía y no al agente, porque la misma organización tiene uno distinto en cada espacio.</rdfs:comment>
+        <rdfs:comment xml:lang="en">The identifier the member has in that data space: its DID (e.g. did:web:...) or the EDC participantId. It belongs to the membership, not to the agent, because the same organisation has a different one in each data space.</rdfs:comment>
+        <rdfs:label xml:lang="es">identificador de participante</rdfs:label>
+        <rdfs:label xml:lang="en">participant identifier</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+    
+
+
+    <!-- http://www.w3.org/2004/02/skos/core#Concept -->
+
+
+    <owl:Class rdf:about="http://www.w3.org/2004/02/skos/core#Concept"/>
+    
+
+
+    <!-- http://www.w3.org/2004/02/skos/core#ConceptScheme -->
+
+
+    <owl:Class rdf:about="http://www.w3.org/2004/02/skos/core#ConceptScheme"/>
+    
+
+
+    <!-- http://www.w3.org/ns/org#Membership -->
+
+
+    <owl:Class rdf:about="http://www.w3.org/ns/org#Membership">
+        <owl:disjointWith rdf:resource="https://w3id.org/AgoraOWL/ParticipantAttributesCredential"/>
+        <owl:disjointWith rdf:resource="https://w3id.org/AgoraOWL/ParticipationIntent"/>
+        <owl:disjointWith rdf:resource="https://w3id.org/AgoraOWL/ParticipationProfile"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.w3.org/ns/org#OrganizationalCollaboration -->
+
+
+    <owl:Class rdf:about="http://www.w3.org/ns/org#OrganizationalCollaboration"/>
+    
+
+
+    <!-- http://www.w3.org/ns/org#Role -->
+
+
+    <owl:Class rdf:about="http://www.w3.org/ns/org#Role"/>
+    
+
+
+    <!-- http://www.w3.org/ns/prov#Activity -->
+
+
+    <owl:Class rdf:about="http://www.w3.org/ns/prov#Activity"/>
+    
+
+
+    <!-- http://www.w3.org/ns/prov#Person -->
+
+
+    <owl:Class rdf:about="http://www.w3.org/ns/prov#Person"/>
+    
+
+
+    <!-- http://www.w3.org/ns/prov#SoftwareAgent -->
+
+
+    <owl:Class rdf:about="http://www.w3.org/ns/prov#SoftwareAgent"/>
+    
+
+
+    <!-- http://xmlns.com/foaf/0.1/Agent -->
+
+
+    <owl:Class rdf:about="http://xmlns.com/foaf/0.1/Agent">
+        <owl:disjointWith rdf:resource="https://w3id.org/AgoraOWL/ParticipantAttributesCredential"/>
+        <owl:disjointWith rdf:resource="https://w3id.org/AgoraOWL/ParticipationIntent"/>
+        <owl:disjointWith rdf:resource="https://w3id.org/AgoraOWL/ParticipationProfile"/>
+    </owl:Class>
+    
+
+
+    <!-- http://xmlns.com/foaf/0.1/Organization -->
+
+
+    <owl:Class rdf:about="http://xmlns.com/foaf/0.1/Organization">
+        <rdfs:subClassOf rdf:resource="http://xmlns.com/foaf/0.1/Agent"/>
+    </owl:Class>
+    
+
+
+    <!-- http://xmlns.com/foaf/0.1/Person -->
+
+
+    <owl:Class rdf:about="http://xmlns.com/foaf/0.1/Person">
+        <rdfs:subClassOf rdf:resource="http://xmlns.com/foaf/0.1/Agent"/>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/AgoraOWL/DataApp -->
+
+
+    <owl:Class rdf:about="https://w3id.org/AgoraOWL/DataApp"/>
+    
+
+
+    <!-- https://w3id.org/AgoraOWL/DataAsset -->
+
+
+    <owl:Class rdf:about="https://w3id.org/AgoraOWL/DataAsset"/>
+    
+
+
+    <!-- https://w3id.org/AgoraOWL/DataProfile -->
+
+
+    <owl:Class rdf:about="https://w3id.org/AgoraOWL/DataProfile"/>
+    
+
+
+    <!-- https://w3id.org/AgoraOWL/DataSpace -->
+
+
+    <owl:Class rdf:about="https://w3id.org/AgoraOWL/DataSpace">
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/org#OrganizationalCollaboration"/>
+        <owl:disjointWith rdf:resource="https://w3id.org/AgoraOWL/ParticipantAttributesCredential"/>
+        <owl:disjointWith rdf:resource="https://w3id.org/AgoraOWL/ParticipationIntent"/>
+        <owl:disjointWith rdf:resource="https://w3id.org/AgoraOWL/ParticipationProfile"/>
+        <rdfs:comment xml:lang="en">A data space seen as a collaboration of the organisations that take part in it, so that taking part is an org:Membership (agent, data space, role, period, participant identifier). Candidate to move to the core when the core describes data spaces.</rdfs:comment>
+        <rdfs:comment xml:lang="es">Un espacio de datos visto como una colaboración entre las organizaciones que participan en él, de modo que participar es una org:Membership (agente, espacio de datos, rol, periodo, identificador de participante). Candidata a pasar al núcleo cuando el núcleo describa espacios de datos.</rdfs:comment>
+        <rdfs:label xml:lang="en">Data Space</rdfs:label>
+        <rdfs:label xml:lang="es">Espacio de datos</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/AgoraOWL/DataSpecification -->
+
+
+    <owl:Class rdf:about="https://w3id.org/AgoraOWL/DataSpecification"/>
+    
+
+
+    <!-- https://w3id.org/AgoraOWL/FieldMapping -->
+
+
+    <owl:Class rdf:about="https://w3id.org/AgoraOWL/FieldMapping"/>
+    
+
+
+    <!-- https://w3id.org/AgoraOWL/InputProfile -->
+
+
+    <owl:Class rdf:about="https://w3id.org/AgoraOWL/InputProfile"/>
+    
+
+
+    <!-- https://w3id.org/AgoraOWL/Need -->
+
+
+    <owl:Class rdf:about="https://w3id.org/AgoraOWL/Need">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/AgoraOWL/ParticipationIntent"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/AgoraOWL/refinedBy"/>
+                <owl:allValuesFrom rdf:resource="https://w3id.org/AgoraOWL/InputProfile"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:comment xml:lang="es">Algo que un participante busca: datos, un servicio, software o colaboración. Si se detalla, se refina con InputProfiles, la misma construcción que describe lo que necesita una DataApp.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Something a participant is looking for: data, a service, software or collaboration. When detailed, it is refined by InputProfiles, the same construct that describes what a DataApp requires.</rdfs:comment>
+        <rdfs:label xml:lang="es">Necesidad</rdfs:label>
+        <rdfs:label xml:lang="en">Need</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/AgoraOWL/Offering -->
+
+
+    <owl:Class rdf:about="https://w3id.org/AgoraOWL/Offering">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/AgoraOWL/ParticipationIntent"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/AgoraOWL/refinedBy"/>
+                <owl:allValuesFrom rdf:resource="https://w3id.org/AgoraOWL/OutputProfile"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:comment xml:lang="es">Algo que un participante puede proporcionar a otros: datos, un servicio, software o colaboración. Si se detalla, se refina con OutputProfiles, la misma construcción que describe lo que produce una DataApp.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Something a participant can provide to others: data, a service, software or collaboration. When detailed, it is refined by OutputProfiles, the same construct that describes what a DataApp produces.</rdfs:comment>
+        <rdfs:label xml:lang="es">Oferta</rdfs:label>
+        <rdfs:label xml:lang="en">Offering</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/AgoraOWL/OutputProfile -->
+
+
+    <owl:Class rdf:about="https://w3id.org/AgoraOWL/OutputProfile"/>
+    
+
+
+    <!-- https://w3id.org/AgoraOWL/ParticipantAttributesCredential -->
+
+
+    <owl:Class rdf:about="https://w3id.org/AgoraOWL/ParticipantAttributesCredential">
+        <rdfs:subClassOf rdf:resource="https://www.w3.org/2018/credentials#VerifiableCredential"/>
+        <owl:disjointWith rdf:resource="https://w3id.org/AgoraOWL/ParticipationProfile"/>
+        <rdfs:comment xml:lang="es">Credencial verificable en la que la autoridad de un espacio de datos atestigua qué es un participante en ese espacio: los roles que desempeña (:playsRole), su tipo (dct:type, tipo de publicador ADMS) y sus sectores económicos (:activitySector, NACE Rev. 2.1). Su credentialSubject es el participante (un foaf:Agent identificado por su DID). Las ofertas de datos pueden exigir estos atributos en sus políticas. Desde 1.6.0, con un JSON Schema (participant-attributes-credential.schema.json) y un contexto JSON-LD (participant-attributes-credential.context.jsonld) que asignan las afirmaciones participantRoles, organizationType y sector a estas propiedades.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Verifiable credential in which a data space authority attests what a participant is in that data space: the roles it plays (:playsRole), its kind (dct:type, ADMS publisher type) and its economic sectors (:activitySector, NACE Rev. 2.1). Its credentialSubject is the participant (a foaf:Agent identified by its DID). Data offers can require these attributes in their policies. Since 1.6.0, with a JSON Schema (participant-attributes-credential.schema.json) and a JSON-LD context (participant-attributes-credential.context.jsonld) that map the claims participantRoles, organizationType and sector to these properties.</rdfs:comment>
+        <rdfs:label xml:lang="es">Credencial de atributos de participante</rdfs:label>
+        <rdfs:label xml:lang="en">Participant attributes credential</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/AgoraOWL/ParticipationIntent -->
+
+
+    <owl:Class rdf:about="https://w3id.org/AgoraOWL/ParticipationIntent">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/AgoraOWL/concerns"/>
+                <owl:allValuesFrom rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/AgoraOWL/intentKind"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <owl:disjointUnionOf rdf:parseType="Collection">
+            <rdf:Description rdf:about="https://w3id.org/AgoraOWL/Need"/>
+            <rdf:Description rdf:about="https://w3id.org/AgoraOWL/Offering"/>
+        </owl:disjointUnionOf>
+        <rdfs:comment xml:lang="en">A declared offering or need of a participant. Exactly one kind (data, service, software or collaboration) and, ideally, one or more topics. Every intent is either an Offering or a Need, never both.</rdfs:comment>
+        <rdfs:comment xml:lang="es">Una oferta o necesidad declarada por un participante. Tiene exactamente un tipo (datos, servicio, software o colaboración) e, idealmente, uno o varios temas. Toda intención es una oferta o una necesidad, nunca ambas.</rdfs:comment>
+        <rdfs:label xml:lang="es">Intención de participación</rdfs:label>
+        <rdfs:label xml:lang="en">Participation Intent</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/AgoraOWL/ParticipationProfile -->
+
+
+    <owl:Class rdf:about="https://w3id.org/AgoraOWL/ParticipationProfile">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/AgoraOWL/declaresIntent"/>
+                <owl:allValuesFrom rdf:resource="https://w3id.org/AgoraOWL/ParticipationIntent"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/AgoraOWL/describesParticipant"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="http://xmlns.com/foaf/0.1/Agent"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:comment xml:lang="es">Lo que una organización (u otro agente) declara sobre cómo quiere participar en un espacio de datos: su sector de actividad, los roles que busca y sus ofertas y necesidades. Un perfil describe exactamente a un agente.</rdfs:comment>
+        <rdfs:comment xml:lang="en">What an organisation (or other agent) declares about how it wants to take part in a data space: its activity sector, the roles it seeks and its offerings and needs. One profile describes exactly one agent.</rdfs:comment>
+        <rdfs:label xml:lang="en">Participation Profile</rdfs:label>
+        <rdfs:label xml:lang="es">Perfil de participación</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://www.w3.org/2018/credentials#VerifiableCredential -->
+
+
+    <owl:Class rdf:about="https://www.w3.org/2018/credentials#VerifiableCredential"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+    
+
+
+    <!-- https://w3id.org/AgoraOWL/ApplicationProviderRole -->
+
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/AgoraOWL/ApplicationProviderRole">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <rdf:type rdf:resource="http://www.w3.org/ns/org#Role"/>
+        <skos:broader rdf:resource="https://w3id.org/AgoraOWL/ServiceProviderRole"/>
+        <skos:definition xml:lang="en">Offers applications that other participants run on data, such as data apps.</skos:definition>
+        <skos:definition xml:lang="es">Ofrece aplicaciones que otros participantes ejecutan sobre datos, como las apps de datos.</skos:definition>
+        <skos:editorialNote xml:lang="en">Simpl-Open: Application Provider. Added in 1.5.0.</skos:editorialNote>
+        <skos:inScheme rdf:resource="https://w3id.org/AgoraOWL/ParticipationRoleScheme"/>
+        <skos:prefLabel xml:lang="en">Application provider</skos:prefLabel>
+        <skos:prefLabel xml:lang="es">Proveedor de aplicaciones</skos:prefLabel>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/AgoraOWL/CollaborationIntent -->
+
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/AgoraOWL/CollaborationIntent">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <skos:definition xml:lang="en">Joint projects, consortia for funding calls, internships or research cooperation.</skos:definition>
+        <skos:definition xml:lang="es">Proyectos conjuntos, consorcios para convocatorias, prácticas o cooperación en investigación.</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/AgoraOWL/IntentKindScheme"/>
+        <skos:prefLabel xml:lang="es">Colaboración</skos:prefLabel>
+        <skos:prefLabel xml:lang="en">Collaboration</skos:prefLabel>
+        <skos:scopeNote xml:lang="en">Collaboration is symmetric: offering it and needing it both mean being open to it, so a matcher should treat a collaboration Offering and a collaboration Need on the same topic alike.</skos:scopeNote>
+        <skos:scopeNote xml:lang="es">La colaboración es simétrica: ofrecerla y necesitarla significan lo mismo, estar abierto a ella, así que un emparejador debe tratar igual una oferta y una necesidad de colaboración sobre el mismo tema.</skos:scopeNote>
+        <skos:topConceptOf rdf:resource="https://w3id.org/AgoraOWL/IntentKindScheme"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/AgoraOWL/DataConsumerRole -->
+
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/AgoraOWL/DataConsumerRole">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <rdf:type rdf:resource="http://www.w3.org/ns/org#Role"/>
+        <skos:altLabel xml:lang="en">Data recipient</skos:altLabel>
+        <skos:altLabel xml:lang="es">Destinatario de datos</skos:altLabel>
+        <skos:definition xml:lang="en">Obtains and uses data from other participants.</skos:definition>
+        <skos:definition xml:lang="es">Obtiene y usa datos de otros participantes.</skos:definition>
+        <skos:editorialNote xml:lang="en">IDSA RAM 4: Data Consumer. Simpl-Open: Consumer. DSSC Blueprint and the Data Act (Regulation (EU) 2023/2854): data recipient. Added in 1.5.0; replaces :DataRecipientRole.</skos:editorialNote>
+        <skos:inScheme rdf:resource="https://w3id.org/AgoraOWL/ParticipationRoleScheme"/>
+        <skos:prefLabel xml:lang="es">Consumidor de datos</skos:prefLabel>
+        <skos:prefLabel xml:lang="en">Data consumer</skos:prefLabel>
+        <skos:topConceptOf rdf:resource="https://w3id.org/AgoraOWL/ParticipationRoleScheme"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/AgoraOWL/DataIntent -->
+
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/AgoraOWL/DataIntent">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <skos:definition xml:lang="es">Conjuntos o flujos de datos. Es el único tipo que se puede refinar con perfiles de AgoraOWL.</skos:definition>
+        <skos:definition xml:lang="en">Datasets or data streams. The only kind that can be refined by AgoraOWL profiles.</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/AgoraOWL/IntentKindScheme"/>
+        <skos:prefLabel xml:lang="en">Data</skos:prefLabel>
+        <skos:prefLabel xml:lang="es">Datos</skos:prefLabel>
+        <skos:topConceptOf rdf:resource="https://w3id.org/AgoraOWL/IntentKindScheme"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/AgoraOWL/DataProviderRole -->
+
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/AgoraOWL/DataProviderRole">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <rdf:type rdf:resource="http://www.w3.org/ns/org#Role"/>
+        <skos:definition xml:lang="en">Makes data available to other participants.</skos:definition>
+        <skos:definition xml:lang="es">Pone datos a disposición de otros participantes.</skos:definition>
+        <skos:editorialNote xml:lang="en">IDSA RAM 4: Data Provider. DSSC Blueprint: data provider. Simpl-Open: Data Provider.</skos:editorialNote>
+        <skos:inScheme rdf:resource="https://w3id.org/AgoraOWL/ParticipationRoleScheme"/>
+        <skos:prefLabel xml:lang="en">Data provider</skos:prefLabel>
+        <skos:prefLabel xml:lang="es">Proveedor de datos</skos:prefLabel>
+        <skos:topConceptOf rdf:resource="https://w3id.org/AgoraOWL/ParticipationRoleScheme"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/AgoraOWL/DataRecipientRole -->
+
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/AgoraOWL/DataRecipientRole">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <rdf:type rdf:resource="http://www.w3.org/ns/org#Role"/>
+        <terms:isReplacedBy rdf:resource="https://w3id.org/AgoraOWL/DataConsumerRole"/>
+        <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+        <skos:definition xml:lang="en">Deprecated in 1.5.0: use :DataConsumerRole, whose alternative label is &quot;data recipient&quot;. The shapes still accept it, with a warning.</skos:definition>
+        <skos:definition xml:lang="es">Obsoleto en 1.5.0: use :DataConsumerRole, cuya etiqueta alternativa es &quot;destinatario de datos&quot;. Las formas lo siguen aceptando, con un aviso.</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/AgoraOWL/ParticipationRoleScheme"/>
+        <skos:prefLabel xml:lang="en">Data recipient (deprecated)</skos:prefLabel>
+        <skos:prefLabel xml:lang="es">Destinatario de datos (obsoleto)</skos:prefLabel>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/AgoraOWL/DataRightsHolderRole -->
+
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/AgoraOWL/DataRightsHolderRole">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <rdf:type rdf:resource="http://www.w3.org/ns/org#Role"/>
+        <skos:altLabel xml:lang="en">Data owner</skos:altLabel>
+        <skos:altLabel xml:lang="es">Propietario de los datos</skos:altLabel>
+        <skos:definition xml:lang="en">Has rights or obligations to use, grant access to or share certain data, and may authorise a data provider to make it available.</skos:definition>
+        <skos:definition xml:lang="es">Tiene derechos u obligaciones para usar, dar acceso o compartir ciertos datos, y puede autorizar a un proveedor de datos a ponerlos a disposición.</skos:definition>
+        <skos:editorialNote xml:lang="en">DSSC Blueprint: data rights holder. IDSA RAM 4: Data Owner. Added in 1.5.0.</skos:editorialNote>
+        <skos:inScheme rdf:resource="https://w3id.org/AgoraOWL/ParticipationRoleScheme"/>
+        <skos:prefLabel xml:lang="en">Data rights holder</skos:prefLabel>
+        <skos:prefLabel xml:lang="es">Titular de derechos sobre los datos</skos:prefLabel>
+        <skos:topConceptOf rdf:resource="https://w3id.org/AgoraOWL/ParticipationRoleScheme"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/AgoraOWL/DataSpaceOperatorRole -->
+
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/AgoraOWL/DataSpaceOperatorRole">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <rdf:type rdf:resource="http://www.w3.org/ns/org#Role"/>
+        <skos:altLabel xml:lang="es">Autoridad de gobernanza</skos:altLabel>
+        <skos:altLabel xml:lang="en">Governance authority</skos:altLabel>
+        <skos:definition xml:lang="es">Gobierna u opera un espacio de datos.</skos:definition>
+        <skos:definition xml:lang="en">Governs or operates a data space.</skos:definition>
+        <skos:editorialNote xml:lang="en">DSSC Blueprint and Simpl-Open: governance authority. IDSA RAM 4: governance body.</skos:editorialNote>
+        <skos:inScheme rdf:resource="https://w3id.org/AgoraOWL/ParticipationRoleScheme"/>
+        <skos:prefLabel xml:lang="en">Data space operator</skos:prefLabel>
+        <skos:prefLabel xml:lang="es">Operador de espacio de datos</skos:prefLabel>
+        <skos:topConceptOf rdf:resource="https://w3id.org/AgoraOWL/ParticipationRoleScheme"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/AgoraOWL/InfrastructureProviderRole -->
+
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/AgoraOWL/InfrastructureProviderRole">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <rdf:type rdf:resource="http://www.w3.org/ns/org#Role"/>
+        <skos:broader rdf:resource="https://w3id.org/AgoraOWL/ServiceProviderRole"/>
+        <skos:definition xml:lang="es">Proporciona la computación o el almacenamiento con los que otros participantes procesan datos.</skos:definition>
+        <skos:definition xml:lang="en">Provides the compute or storage on which other participants process data.</skos:definition>
+        <skos:editorialNote xml:lang="en">Simpl-Open: Infrastructure Provider. Added in 1.5.0.</skos:editorialNote>
+        <skos:inScheme rdf:resource="https://w3id.org/AgoraOWL/ParticipationRoleScheme"/>
+        <skos:prefLabel xml:lang="en">Infrastructure provider</skos:prefLabel>
+        <skos:prefLabel xml:lang="es">Proveedor de infraestructura</skos:prefLabel>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/AgoraOWL/IntentKindScheme -->
+
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/AgoraOWL/IntentKindScheme">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#ConceptScheme"/>
+        <skos:definition xml:lang="en">Kinds of things a participant can offer or need.</skos:definition>
+        <skos:definition xml:lang="es">Tipos de cosas que un participante puede ofrecer o necesitar.</skos:definition>
+        <skos:hasTopConcept rdf:resource="https://w3id.org/AgoraOWL/CollaborationIntent"/>
+        <skos:hasTopConcept rdf:resource="https://w3id.org/AgoraOWL/DataIntent"/>
+        <skos:hasTopConcept rdf:resource="https://w3id.org/AgoraOWL/ServiceIntent"/>
+        <skos:hasTopConcept rdf:resource="https://w3id.org/AgoraOWL/SoftwareIntent"/>
+        <skos:prefLabel xml:lang="en">Intent kinds</skos:prefLabel>
+        <skos:prefLabel xml:lang="es">Tipos de intención</skos:prefLabel>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/AgoraOWL/IntermediaryRole -->
+
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/AgoraOWL/IntermediaryRole">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <rdf:type rdf:resource="http://www.w3.org/ns/org#Role"/>
+        <skos:definition xml:lang="es">Facilita la compartición de datos entre otros participantes sin ser el proveedor ni el usuario principal.</skos:definition>
+        <skos:definition xml:lang="en">Facilitates data sharing between other participants without being the main provider or user.</skos:definition>
+        <skos:editorialNote xml:lang="en">DSSC Blueprint: intermediary. IDSA RAM 4 groups the broker, the clearing house and similar roles in its intermediary category.</skos:editorialNote>
+        <skos:inScheme rdf:resource="https://w3id.org/AgoraOWL/ParticipationRoleScheme"/>
+        <skos:prefLabel xml:lang="es">Intermediario</skos:prefLabel>
+        <skos:prefLabel xml:lang="en">Intermediary</skos:prefLabel>
+        <skos:topConceptOf rdf:resource="https://w3id.org/AgoraOWL/ParticipationRoleScheme"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/AgoraOWL/ParticipationRoleScheme -->
+
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/AgoraOWL/ParticipationRoleScheme">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#ConceptScheme"/>
+        <skos:definition xml:lang="en">Roles an organisation can seek in a data space (:seeksRole) or play in it (org:role of its org:Membership). Since 1.5.0 the concepts follow the roles used by the IDSA Reference Architecture Model 4, the DSSC Blueprint and Simpl-Open, with the term most of them share as the preferred label. None of them publishes IRIs for its roles, so each correspondence is an editorial note, not a mapping.</skos:definition>
+        <skos:definition xml:lang="es">Roles que una organización puede buscar en un espacio de datos (:seeksRole) o desempeñar en él (org:role de su org:Membership). Desde 1.5.0 los conceptos siguen los roles del IDSA Reference Architecture Model 4, el DSSC Blueprint y Simpl-Open, con el término que comparten la mayoría como etiqueta preferente. Ninguno publica IRIs para sus roles, así que cada correspondencia es una nota editorial, no una correspondencia formal.</skos:definition>
+        <skos:hasTopConcept rdf:resource="https://w3id.org/AgoraOWL/DataConsumerRole"/>
+        <skos:hasTopConcept rdf:resource="https://w3id.org/AgoraOWL/DataProviderRole"/>
+        <skos:hasTopConcept rdf:resource="https://w3id.org/AgoraOWL/DataRightsHolderRole"/>
+        <skos:hasTopConcept rdf:resource="https://w3id.org/AgoraOWL/DataSpaceOperatorRole"/>
+        <skos:hasTopConcept rdf:resource="https://w3id.org/AgoraOWL/IntermediaryRole"/>
+        <skos:hasTopConcept rdf:resource="https://w3id.org/AgoraOWL/ServiceProviderRole"/>
+        <skos:prefLabel xml:lang="en">Participation roles</skos:prefLabel>
+        <skos:prefLabel xml:lang="es">Roles de participación</skos:prefLabel>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/AgoraOWL/ServiceIntent -->
+
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/AgoraOWL/ServiceIntent">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <skos:definition xml:lang="es">Trabajo que realiza el proveedor y cuyo resultado entrega (análisis, logística, consultoría, despliegue, recolección...).</skos:definition>
+        <skos:definition xml:lang="en">Work that the provider carries out and whose result it delivers (analysis, logistics, consultancy, deployment, harvesting...).</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/AgoraOWL/IntentKindScheme"/>
+        <skos:prefLabel xml:lang="en">Service</skos:prefLabel>
+        <skos:prefLabel xml:lang="es">Servicio</skos:prefLabel>
+        <skos:scopeNote xml:lang="en">Service or software? Ask who runs it. If the provider does the work and hands over a result, it is a service. If the other party uses the tool themselves, by installing it or calling it (SaaS and APIs included), it is software.</skos:scopeNote>
+        <skos:scopeNote xml:lang="es">¿Servicio o software? Pregunta quién lo ejecuta. Si el proveedor hace el trabajo y entrega un resultado, es un servicio. Si la otra parte usa la herramienta por sí misma, instalándola o llamándola (incluidos SaaS y API), es software.</skos:scopeNote>
+        <skos:topConceptOf rdf:resource="https://w3id.org/AgoraOWL/IntentKindScheme"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/AgoraOWL/ServiceProviderRole -->
+
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/AgoraOWL/ServiceProviderRole">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <rdf:type rdf:resource="http://www.w3.org/ns/org#Role"/>
+        <skos:definition xml:lang="en">Offers services or applications that create value from data.</skos:definition>
+        <skos:definition xml:lang="es">Ofrece servicios o aplicaciones que generan valor a partir de los datos.</skos:definition>
+        <skos:editorialNote xml:lang="en">IDSA RAM 4 and DSSC Blueprint: service provider. Simpl-Open splits it into Application Provider and Infrastructure Provider (the narrower concepts).</skos:editorialNote>
+        <skos:inScheme rdf:resource="https://w3id.org/AgoraOWL/ParticipationRoleScheme"/>
+        <skos:narrower rdf:resource="https://w3id.org/AgoraOWL/ApplicationProviderRole"/>
+        <skos:narrower rdf:resource="https://w3id.org/AgoraOWL/InfrastructureProviderRole"/>
+        <skos:prefLabel xml:lang="es">Proveedor de servicios</skos:prefLabel>
+        <skos:prefLabel xml:lang="en">Service provider</skos:prefLabel>
+        <skos:topConceptOf rdf:resource="https://w3id.org/AgoraOWL/ParticipationRoleScheme"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/AgoraOWL/SoftwareIntent -->
+
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/AgoraOWL/SoftwareIntent">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <skos:definition xml:lang="en">A tool the other party uses themselves: applications, models, APIs or SaaS. Once in a data space, typically a DataApp.</skos:definition>
+        <skos:definition xml:lang="es">Una herramienta que la otra parte usa por sí misma: aplicaciones, modelos, API o SaaS. Dentro de un espacio de datos, normalmente una DataApp.</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/AgoraOWL/IntentKindScheme"/>
+        <skos:prefLabel xml:lang="en">Software</skos:prefLabel>
+        <skos:prefLabel xml:lang="es">Software</skos:prefLabel>
+        <skos:scopeNote xml:lang="es">La frontera entre servicio y software se explica en la nota de alcance de agoraowl:ServiceIntent.</skos:scopeNote>
+        <skos:scopeNote xml:lang="en">See the scope note of agoraowl:ServiceIntent for the boundary between service and software.</skos:scopeNote>
+        <skos:topConceptOf rdf:resource="https://w3id.org/AgoraOWL/IntentKindScheme"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // General axioms
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="https://w3id.org/AgoraOWL/DataApp"/>
+            <rdf:Description rdf:about="https://w3id.org/AgoraOWL/DataAsset"/>
+            <rdf:Description rdf:about="https://w3id.org/AgoraOWL/DataProfile"/>
+            <rdf:Description rdf:about="https://w3id.org/AgoraOWL/DataSpecification"/>
+            <rdf:Description rdf:about="https://w3id.org/AgoraOWL/FieldMapping"/>
+            <rdf:Description rdf:about="https://w3id.org/AgoraOWL/ParticipationIntent"/>
+            <rdf:Description rdf:about="https://w3id.org/AgoraOWL/ParticipationProfile"/>
+        </owl:members>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+        <owl:distinctMembers rdf:parseType="Collection">
+            <rdf:Description rdf:about="https://w3id.org/AgoraOWL/CollaborationIntent"/>
+            <rdf:Description rdf:about="https://w3id.org/AgoraOWL/DataIntent"/>
+            <rdf:Description rdf:about="https://w3id.org/AgoraOWL/ServiceIntent"/>
+            <rdf:Description rdf:about="https://w3id.org/AgoraOWL/SoftwareIntent"/>
+        </owl:distinctMembers>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+        <owl:distinctMembers rdf:parseType="Collection">
+            <rdf:Description rdf:about="https://w3id.org/AgoraOWL/DataProviderRole"/>
+            <rdf:Description rdf:about="https://w3id.org/AgoraOWL/DataRecipientRole"/>
+            <rdf:Description rdf:about="https://w3id.org/AgoraOWL/DataSpaceOperatorRole"/>
+            <rdf:Description rdf:about="https://w3id.org/AgoraOWL/IntermediaryRole"/>
+            <rdf:Description rdf:about="https://w3id.org/AgoraOWL/ServiceProviderRole"/>
+        </owl:distinctMembers>
+    </rdf:Description>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 5.1.18) https://github.com/owlcs/owlapi/ -->
+
+
