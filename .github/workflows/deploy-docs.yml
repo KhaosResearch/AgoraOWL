@@ -125,6 +125,13 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          # Module pages start with 1.6.0: earlier releases carry no Widoco metadata in
+          # their modules, so republishing them must not create placeholder pages.
+          V="${{ steps.get_version.outputs.VERSION_NO_V }}"
+          if [ "$(printf '%s\n' 1.6.0 "$V" | sort -V | head -n1)" != "1.6.0" ]; then
+            echo "--- $V predates module pages (1.6.0): skipping ---"
+            exit 0
+          fi
           for m in participation alignment; do
             if [ -f "$m.ttl" ]; then
               echo "--- Running Widoco for the $m module ---"
