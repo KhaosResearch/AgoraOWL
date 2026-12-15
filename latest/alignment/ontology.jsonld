@@ -32,6 +32,9 @@
   "@id" : "http://purl.org/dc/terms/RightsStatement",
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ]
 }, {
+  "@id" : "http://purl.org/dc/terms/abstract",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
   "@id" : "http://purl.org/dc/terms/accessRights",
   "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ],
   "http://www.w3.org/2000/01/rdf-schema#range" : [ {
@@ -43,6 +46,9 @@
   "http://www.w3.org/2000/01/rdf-schema#range" : [ {
     "@id" : "http://purl.org/dc/terms/Frequency"
   } ]
+}, {
+  "@id" : "http://purl.org/dc/terms/bibliographicCitation",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
 }, {
   "@id" : "http://purl.org/dc/terms/creator",
   "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ],
@@ -89,6 +95,9 @@
     "@id" : "http://purl.org/dc/terms/LicenseDocument"
   } ]
 }, {
+  "@id" : "http://purl.org/dc/terms/modified",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
   "@id" : "http://purl.org/dc/terms/publisher",
   "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ],
   "http://www.w3.org/2000/01/rdf-schema#range" : [ {
@@ -124,6 +133,9 @@
   "http://www.w3.org/2000/01/rdf-schema#range" : [ {
     "@id" : "http://www.w3.org/2004/02/skos/core#Concept"
   } ]
+}, {
+  "@id" : "http://www.w3.org/2001/XMLSchema#date",
+  "@type" : [ "http://www.w3.org/2000/01/rdf-schema#Datatype" ]
 }, {
   "@id" : "http://www.w3.org/2001/XMLSchema#duration",
   "@type" : [ "http://www.w3.org/2000/01/rdf-schema#Datatype" ]
@@ -413,6 +425,27 @@
     "@id" : "http://www.w3.org/2000/01/rdf-schema#Literal"
   } ]
 }, {
+  "@id" : "https://github.com/MartinM10",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "https://schema.org/name" : [ {
+    "@value" : "Martín J. Salvachúa Galimberti"
+  } ]
+}, {
+  "@id" : "https://khaos.uma.es/",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "https://schema.org/name" : [ {
+    "@value" : "Khaos Research Group, Universidad de Málaga"
+  } ]
+}, {
+  "@id" : "https://schema.org/creator",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "https://schema.org/name",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "https://schema.org/publisher",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
   "@id" : "https://schema.org/thumbnailUrl",
   "@type" : [ "http://www.w3.org/2002/07/owl#DatatypeProperty" ],
   "http://www.w3.org/2000/01/rdf-schema#range" : [ {
@@ -423,9 +456,32 @@
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ]
 }, {
   "@id" : "https://w3id.org/AgoraOWL/alignment/",
-  "@type" : [ "http://www.w3.org/2002/07/owl#Ontology" ],
+  "@type" : [ "http://www.w3.org/2002/07/owl#Ontology", "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://purl.org/dc/terms/abstract" : [ {
+    "@language" : "es",
+    "@value" : "Módulo opcional de AgoraOWL que reformula los axiomas rdfs:domain y rdfs:range de propiedades de terceros que usa AgoraOWL (DCAT, DCT, ODRL, IDS Information Model, DQV y otros), fieles a sus vocabularios de origen, para que un razonador solo los aplique cuando se carga este módulo. El núcleo no lo importa."
+  }, {
+    "@language" : "en",
+    "@value" : "Optional AgoraOWL module that restates the rdfs:domain and rdfs:range axioms of third-party properties used by AgoraOWL (DCAT, DCT, ODRL, IDS Information Model, DQV and others), faithful to their source vocabularies, so that a reasoner applies them only when this module is loaded. The core does not import it."
+  } ],
+  "http://purl.org/dc/terms/bibliographicCitation" : [ {
+    "@value" : "Salvachúa Galimberti, M. J.; Khaos Research. (2026). AgoraOWL third-party alignment module. Version 1.6.0."
+  } ],
   "http://purl.org/dc/terms/isPartOf" : [ {
     "@id" : "https://w3id.org/AgoraOWL/"
+  } ],
+  "http://purl.org/dc/terms/issued" : [ {
+    "@value" : "2026-12-15"
+  } ],
+  "http://purl.org/dc/terms/license" : [ {
+    "@id" : "https://www.apache.org/licenses/LICENSE-2.0"
+  } ],
+  "http://purl.org/dc/terms/modified" : [ {
+    "@type" : "http://www.w3.org/2001/XMLSchema#date",
+    "@value" : "2026-12-15"
+  } ],
+  "http://purl.org/dc/terms/title" : [ {
+    "@value" : "AgoraOWL third-party alignment module"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
     "@language" : "es",
@@ -441,11 +497,29 @@
     "@language" : "es",
     "@value" : "Módulo de alineamiento de AgoraOWL con vocabularios de terceros"
   } ],
+  "http://www.w3.org/2002/07/owl#priorVersion" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/alignment/1.5.0"
+  } ],
   "http://www.w3.org/2002/07/owl#versionIRI" : [ {
     "@id" : "https://w3id.org/AgoraOWL/alignment/1.6.0"
   } ],
   "http://www.w3.org/2002/07/owl#versionInfo" : [ {
     "@value" : "1.6.0"
+  } ],
+  "https://schema.org/creator" : [ {
+    "@id" : "https://github.com/MartinM10"
+  }, {
+    "@id" : "https://khaos.uma.es/"
+  } ],
+  "https://schema.org/publisher" : [ {
+    "@id" : "https://khaos.uma.es/"
+  } ],
+  "https://w3id.org/widoco/vocab#introduction" : [ {
+    "@language" : "es",
+    "@value" : "El núcleo declara las propiedades de terceros que usa sin su dominio ni su rango, para que el razonamiento sobre activos publicados no herede tipos que no necesita. Este módulo reformula esos axiomas tal como los definen los vocabularios de origen, para quien los quiera. Las propiedades están documentadas en sus vocabularios de origen; por eso esta página las lista sin descripción.\n\nVéase también la [documentación del núcleo](../index-es.html)."
+  }, {
+    "@language" : "en",
+    "@value" : "The core declares the third-party properties it uses without their domain and range, so that reasoning over published assets does not inherit typing it does not need. This module restates those axioms exactly as the source vocabularies define them, for those who want them. The properties are documented in their source vocabularies, which is why this page lists them without descriptions.\n\nSee also the [core documentation](../index-en.html)."
   } ]
 }, {
   "@id" : "https://w3id.org/idsa/core/AppEndpoint",
@@ -683,5 +757,14 @@
   } ],
   "http://www.w3.org/2000/01/rdf-schema#range" : [ {
     "@id" : "https://w3id.org/idsa/core/UsagePolicyClass"
+  } ]
+}, {
+  "@id" : "https://w3id.org/widoco/vocab#introduction",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "https://www.apache.org/licenses/LICENSE-2.0",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@value" : "Apache License 2.0"
   } ]
 } ]

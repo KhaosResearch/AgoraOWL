@@ -1972,6 +1972,9 @@
   "http://xmlns.com/foaf/0.1/name" : [ {
     "@language" : "en",
     "@value" : "Martin Jeronimo Salvachua"
+  } ],
+  "https://schema.org/name" : [ {
+    "@value" : "Martín J. Salvachúa Galimberti"
   } ]
 }, {
   "@id" : "https://khaos.uma.es/",
@@ -1982,12 +1985,24 @@
   "http://xmlns.com/foaf/0.1/name" : [ {
     "@language" : "en",
     "@value" : "Khaos Research Group"
+  } ],
+  "https://schema.org/name" : [ {
+    "@value" : "Khaos Research Group, Universidad de Málaga"
   } ]
 }, {
   "@id" : "https://schema.org/codeRepository",
   "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
 }, {
+  "@id" : "https://schema.org/creator",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
   "@id" : "https://schema.org/image",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "https://schema.org/name",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "https://schema.org/publisher",
   "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
 }, {
   "@id" : "https://schema.org/thumbnailUrl",
@@ -2012,19 +2027,15 @@
     "@type" : "http://www.w3.org/2001/XMLSchema#date",
     "@value" : "2025-10-10"
   } ],
-  "http://purl.org/dc/terms/creator" : [ {
-    "@id" : "https://github.com/MartinM10"
-  }, {
-    "@id" : "https://khaos.uma.es/"
-  }, {
-    "@id" : "https://www.linkedin.com/in/martin-jeronimo-salvachua/"
-  } ],
   "http://purl.org/dc/terms/description" : [ {
     "@language" : "en",
     "@value" : "AgoraOWL aims to achieve sectoral semantic interoperability within data spaces by decoupling physical data distributions from their semantic specifications. Version 1.6.0 follows strategic alignment with DCAT-AP-ES, the CRED model, and the IDSA Information Model; it is OWL 2 DL conformant, keeps third-party alignment in a separate opt-in module, and specifies matchmaking precisely enough to be executable. For example, a DataApp requiring 'Soil Moisture' in percentage can automatically discover and consume a Dataset whose distribution (CSV/Parquet) is semantically mapped to that specification through FieldMappings."
   }, {
     "@language" : "es",
     "@value" : "El objetivo principal de AgoraOWL es conseguir la interoperabilidad semántica sectorial en los espacios de datos, desacoplando las distribuciones físicas de los activos de sus especificaciones semánticas. La versión 1.4.0 se ha diseñado siguiendo el alineamiento estratégico con DCAT-AP-ES, el modelo CRED y el Information Model de IDSA; es conforme al perfil OWL 2 DL, mantiene el alineamiento con terceros en un módulo opcional y especifica el emparejamiento con precisión suficiente para ser ejecutable. Por ejemplo, una aplicación que requiera 'Humedad del Suelo' en porcentaje puede descubrir y consumir automáticamente un Dataset cuya distribución (CSV/Parquet) esté mapeada semánticamente a dicha especificación mediante FieldMappings."
+  } ],
+  "http://purl.org/dc/terms/issued" : [ {
+    "@value" : "2026-12-15"
   } ],
   "http://purl.org/dc/terms/language" : [ {
     "@id" : "http://publications.europa.eu/resource/authority/language/ENG"
@@ -2036,17 +2047,10 @@
   } ],
   "http://purl.org/dc/terms/modified" : [ {
     "@type" : "http://www.w3.org/2001/XMLSchema#date",
-    "@value" : "2026-09-07"
-  } ],
-  "http://purl.org/dc/terms/publisher" : [ {
-    "@id" : "https://khaos.uma.es/"
+    "@value" : "2026-12-15"
   } ],
   "http://purl.org/dc/terms/title" : [ {
-    "@language" : "en",
-    "@value" : "AgoraOWL Ontology"
-  }, {
-    "@language" : "es",
-    "@value" : "Ontología AgoraOWL"
+    "@value" : "AgoraOWL"
   } ],
   "http://purl.org/vocab/vann/preferredNamespacePrefix" : [ {
     "@value" : "agoraowl"
@@ -2078,8 +2082,16 @@
   "https://schema.org/codeRepository" : [ {
     "@id" : "https://github.com/KhaosResearch/AgoraOWL"
   } ],
+  "https://schema.org/creator" : [ {
+    "@id" : "https://github.com/MartinM10"
+  }, {
+    "@id" : "https://khaos.uma.es/"
+  } ],
   "https://schema.org/image" : [ {
     "@id" : "https://raw.githubusercontent.com/KhaosResearch/AgoraOWL/refs/heads/main/images/agoraowl-architecture-1.4.0.svg"
+  } ],
+  "https://schema.org/publisher" : [ {
+    "@id" : "https://khaos.uma.es/"
   } ],
   "https://w3id.org/widoco/vocab#introduction" : [ {
     "@language" : "es",
@@ -5469,7 +5481,10 @@
   "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
 }, {
   "@id" : "https://www.apache.org/licenses/LICENSE-2.0",
-  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ]
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@value" : "Apache License 2.0"
+  } ]
 }, {
   "@id" : "https://www.linkedin.com/in/martin-jeronimo-salvachua/",
   "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],

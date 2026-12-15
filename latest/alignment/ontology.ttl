@@ -8,24 +8,70 @@
 
 <https://w3id.org/AgoraOWL/alignment/> rdf:type owl:Ontology ;
                                         owl:versionIRI <https://w3id.org/AgoraOWL/alignment/1.6.0> ;
+                                        <http://purl.org/dc/terms/abstract> "Módulo opcional de AgoraOWL que reformula los axiomas rdfs:domain y rdfs:range de propiedades de terceros que usa AgoraOWL (DCAT, DCT, ODRL, IDS Information Model, DQV y otros), fieles a sus vocabularios de origen, para que un razonador solo los aplique cuando se carga este módulo. El núcleo no lo importa."@es ,
+                                                                            "Optional AgoraOWL module that restates the rdfs:domain and rdfs:range axioms of third-party properties used by AgoraOWL (DCAT, DCT, ODRL, IDS Information Model, DQV and others), faithful to their source vocabularies, so that a reasoner applies them only when this module is loaded. The core does not import it."@en ;
+                                        <http://purl.org/dc/terms/bibliographicCitation> "Salvachúa Galimberti, M. J.; Khaos Research. (2026). AgoraOWL third-party alignment module. Version 1.6.0." ;
                                         <http://purl.org/dc/terms/isPartOf> <https://w3id.org/AgoraOWL/> ;
+                                        <http://purl.org/dc/terms/modified> "2026-12-15"^^xsd:date ;
                                         rdfs:comment "Módulo opcional que reformula los axiomas rdfs:domain/rdfs:range de propiedades de terceros usadas por AgoraOWL. La ontología núcleo NO lo importa."@es ,
                                                      "Optional module restating rdfs:domain/rdfs:range axioms of third-party properties used by AgoraOWL. NOT imported by the core ontology."@en ;
                                         rdfs:label "AgoraOWL third-party alignment module"@en ,
                                                    "Módulo de alineamiento de AgoraOWL con vocabularios de terceros"@es ;
-                                        owl:versionInfo "1.6.0" .
+                                        owl:priorVersion <https://w3id.org/AgoraOWL/alignment/1.5.0> ;
+                                        owl:versionInfo "1.6.0" ;
+                                        <https://schema.org/creator> <https://github.com/MartinM10> ,
+                                                                     <https://khaos.uma.es/> ;
+                                        <https://schema.org/publisher> <https://khaos.uma.es/> ;
+                                        <https://w3id.org/widoco/vocab#introduction> """El núcleo declara las propiedades de terceros que usa sin su dominio ni su rango, para que el razonamiento sobre activos publicados no herede tipos que no necesita. Este módulo reformula esos axiomas tal como los definen los vocabularios de origen, para quien los quiera. Las propiedades están documentadas en sus vocabularios de origen; por eso esta página las lista sin descripción.
+
+Véase también la [documentación del núcleo](../index-es.html)."""@es ,
+                                                                                     """The core declares the third-party properties it uses without their domain and range, so that reasoning over published assets does not inherit typing it does not need. This module restates those axioms exactly as the source vocabularies define them, for those who want them. The properties are documented in their source vocabularies, which is why this page lists them without descriptions.
+
+See also the [core documentation](../index-en.html)."""@en .
 
 #################################################################
 #    Annotation properties
 #################################################################
 
+###  http://purl.org/dc/terms/abstract
+<http://purl.org/dc/terms/abstract> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/bibliographicCitation
+<http://purl.org/dc/terms/bibliographicCitation> rdf:type owl:AnnotationProperty .
+
+
 ###  http://purl.org/dc/terms/isPartOf
 <http://purl.org/dc/terms/isPartOf> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/modified
+<http://purl.org/dc/terms/modified> rdf:type owl:AnnotationProperty .
+
+
+###  https://schema.org/creator
+<https://schema.org/creator> rdf:type owl:AnnotationProperty .
+
+
+###  https://schema.org/name
+<https://schema.org/name> rdf:type owl:AnnotationProperty .
+
+
+###  https://schema.org/publisher
+<https://schema.org/publisher> rdf:type owl:AnnotationProperty .
+
+
+###  https://w3id.org/widoco/vocab#introduction
+<https://w3id.org/widoco/vocab#introduction> rdf:type owl:AnnotationProperty .
 
 
 #################################################################
 #    Datatypes
 #################################################################
+
+###  http://www.w3.org/2001/XMLSchema#date
+xsd:date rdf:type rdfs:Datatype .
+
 
 ###  http://www.w3.org/2001/XMLSchema#duration
 xsd:duration rdf:type rdfs:Datatype .
@@ -601,6 +647,32 @@ xsd:duration rdf:type rdfs:Datatype .
 
 ###  https://w3id.org/idsa/core/UsagePolicyClass
 <https://w3id.org/idsa/core/UsagePolicyClass> rdf:type owl:Class .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  https://github.com/MartinM10
+<https://github.com/MartinM10> rdf:type owl:NamedIndividual ;
+                               <https://schema.org/name> "Martín J. Salvachúa Galimberti" .
+
+
+###  https://khaos.uma.es/
+<https://khaos.uma.es/> rdf:type owl:NamedIndividual ;
+                        <https://schema.org/name> "Khaos Research Group, Universidad de Málaga" .
+
+
+###  https://w3id.org/AgoraOWL/alignment/
+<https://w3id.org/AgoraOWL/alignment/> rdf:type owl:NamedIndividual ;
+                                       <http://purl.org/dc/terms/license> <https://www.apache.org/licenses/LICENSE-2.0> ;
+                                       <http://purl.org/dc/terms/issued> "2026-12-15" ;
+                                       <http://purl.org/dc/terms/title> "AgoraOWL third-party alignment module" .
+
+
+###  https://www.apache.org/licenses/LICENSE-2.0
+<https://www.apache.org/licenses/LICENSE-2.0> rdf:type owl:NamedIndividual ;
+                                              rdfs:label "Apache License 2.0" .
 
 
 ###  Generated by the OWL API (version 5.1.18) https://github.com/owlcs/owlapi/

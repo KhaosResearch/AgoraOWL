@@ -64,6 +64,8 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix vann: <http://purl.org/vocab/vann/> .
+@prefix schema: <https://schema.org/> .
+@prefix widoco: <https://w3id.org/widoco/vocab#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://w3id.org/AgoraOWL/participation> rdf:type owl:Ontology ;
@@ -77,6 +79,34 @@
     owl:versionInfo "1.6.0" ;
     rdfs:comment "Proposal of use, first published with AgoraOWL 1.4.0. Merge it with the core (optionally with alignment.ttl); it is OWL 2 DL with both. Terms may still change in a minor release based on feedback from pre-onboarding matchmaking pilots; the core does not depend on it."@en ,
         "Propuesta de uso, publicada por primera vez con AgoraOWL 1.4.0. Se combina con el núcleo (y, si se desea, con alignment.ttl); es OWL 2 DL en ambos casos. Sus términos pueden cambiar todavía en una versión menor según la experiencia de los pilotos de emparejamiento previo a la incorporación; el núcleo no depende de él."@es .
+
+# Documentation metadata (read by Widoco): title, authors, licence, dates and citation. As in the core,
+# the bibliographic part is stated on the module IRI as an individual.
+<https://w3id.org/AgoraOWL/participation>
+    dct:abstract "Optional AgoraOWL module for the participants of a data space: what organisations offer and need before they join (participation profiles and intents), their membership in data spaces (W3C ORG), the roles they seek or play, aligned with the IDSA Reference Architecture Model, the DSSC Blueprint and Simpl-Open, and the verifiable credential in which a data space authority attests their attributes."@en ,
+        "Módulo opcional de AgoraOWL para los participantes de un espacio de datos: qué ofrecen y qué necesitan las organizaciones antes de entrar (perfiles e intenciones de participación), su pertenencia a espacios de datos (W3C ORG), los roles que buscan o desempeñan, alineados con el IDSA Reference Architecture Model, el DSSC Blueprint y Simpl-Open, y la credencial verificable en la que la autoridad de un espacio de datos atestigua sus atributos."@es ;
+    widoco:introduction """The participation module describes organisations around a data space. Before they join, a participation profile states what they offer and need (intents of kind data, service, software or collaboration, about AGROVOC, EuroVoc or other concepts) and the roles they seek, so that they can be matched. Joining is a W3C ORG membership. Once in, the data space authority can attest the roles they play, their kind (ADMS publisher type) and their sectors (NACE Rev. 2.1) in a participant attributes credential, which data offers can require in their policies.\n\nUse it together with the core: it is OWL 2 DL with it. Published artefacts: the module (participation.ttl), its JSON-LD context (participation.context.jsonld), and the JSON Schema and JSON-LD context of the credential (participant-attributes-credential.schema.json, participant-attributes-credential.context.jsonld). See also the [core documentation](../index-en.html)."""@en ,
+        """El módulo de participación describe a las organizaciones en torno a un espacio de datos. Antes de entrar, un perfil de participación indica qué ofrecen y qué necesitan (intenciones de tipo datos, servicio, software o colaboración, sobre conceptos de AGROVOC, EuroVoc u otros) y los roles que buscan, para poder emparejarlas. Entrar es una pertenencia W3C ORG. Ya dentro, la autoridad del espacio de datos puede atestiguar los roles que desempeñan, su tipo (tipo de publicador ADMS) y sus sectores (NACE Rev. 2.1) en una credencial de atributos de participante, que las ofertas de datos pueden exigir en sus políticas.\n\nSe usa junto con el núcleo: es OWL 2 DL con él. Artefactos publicados: el módulo (participation.ttl), su contexto JSON-LD (participation.context.jsonld), y el JSON Schema y el contexto JSON-LD de la credencial (participant-attributes-credential.schema.json, participant-attributes-credential.context.jsonld). Véase también la [documentación del núcleo](../index-es.html)."""@es ;
+    schema:creator <https://github.com/MartinM10> , <https://khaos.uma.es/> ;
+    schema:publisher <https://khaos.uma.es/> ;
+    dct:bibliographicCitation "Salvachúa Galimberti, M. J.; Khaos Research. (2026). AgoraOWL participation module. Version 1.6.0." ;
+    dct:created "2026-12-02"^^xsd:date ;
+    owl:priorVersion <https://w3id.org/AgoraOWL/participation/1.5.0> .
+
+<https://w3id.org/AgoraOWL/participation> rdf:type owl:NamedIndividual ;
+    dct:title "AgoraOWL participation module" ;
+    dct:license <https://www.apache.org/licenses/LICENSE-2.0> ;
+    dct:issued "2026-12-15" ;
+    dct:modified "2026-12-15"^^xsd:date .
+
+<https://github.com/MartinM10> rdf:type owl:NamedIndividual ;
+    schema:name "Martín J. Salvachúa Galimberti" .
+
+<https://khaos.uma.es/> rdf:type owl:NamedIndividual ;
+    schema:name "Khaos Research Group, Universidad de Málaga" .
+
+<https://www.apache.org/licenses/LICENSE-2.0> rdf:type owl:NamedIndividual ;
+    rdfs:label "Apache License 2.0" .
 
 #################################################################
 #    Declarations of referenced terms (so OWL tooling never guesses entity types)
@@ -112,6 +142,15 @@ prov:wasAssociatedWith rdf:type owl:ObjectProperty .
 dct:type rdf:type owl:ObjectProperty .
 dct:created rdf:type owl:AnnotationProperty .
 dct:modified rdf:type owl:AnnotationProperty .
+dct:abstract rdf:type owl:AnnotationProperty .
+widoco:introduction rdf:type owl:AnnotationProperty .
+dct:bibliographicCitation rdf:type owl:AnnotationProperty .
+dct:title rdf:type owl:DatatypeProperty .
+dct:issued rdf:type owl:DatatypeProperty .
+dct:license rdf:type owl:ObjectProperty .
+schema:name rdf:type owl:AnnotationProperty .
+schema:creator rdf:type owl:AnnotationProperty .
+schema:publisher rdf:type owl:AnnotationProperty .
 skos:Concept rdf:type owl:Class .
 cred:VerifiableCredential rdf:type owl:Class .
 skos:ConceptScheme rdf:type owl:Class .

@@ -8,19 +8,36 @@
      xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
      xmlns:skos="http://www.w3.org/2004/02/skos/core#"
      xmlns:vann="http://purl.org/vocab/vann/"
-     xmlns:terms="http://purl.org/dc/terms/">
+     xmlns:terms="http://purl.org/dc/terms/"
+     xmlns:vocab="https://w3id.org/widoco/vocab#"
+     xmlns:schema="https://schema.org/">
     <owl:Ontology rdf:about="https://w3id.org/AgoraOWL/participation">
         <owl:versionIRI rdf:resource="https://w3id.org/AgoraOWL/participation/1.6.0"/>
+        <terms:abstract xml:lang="es">Módulo opcional de AgoraOWL para los participantes de un espacio de datos: qué ofrecen y qué necesitan las organizaciones antes de entrar (perfiles e intenciones de participación), su pertenencia a espacios de datos (W3C ORG), los roles que buscan o desempeñan, alineados con el IDSA Reference Architecture Model, el DSSC Blueprint y Simpl-Open, y la credencial verificable en la que la autoridad de un espacio de datos atestigua sus atributos.</terms:abstract>
+        <terms:abstract xml:lang="en">Optional AgoraOWL module for the participants of a data space: what organisations offer and need before they join (participation profiles and intents), their membership in data spaces (W3C ORG), the roles they seek or play, aligned with the IDSA Reference Architecture Model, the DSSC Blueprint and Simpl-Open, and the verifiable credential in which a data space authority attests their attributes.</terms:abstract>
+        <terms:bibliographicCitation>Salvachúa Galimberti, M. J.; Khaos Research. (2026). AgoraOWL participation module. Version 1.6.0.</terms:bibliographicCitation>
+        <terms:created rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-12-02</terms:created>
         <terms:description xml:lang="en">Declared intentions of organisations that want to take part in a data space: what they offer and what they need, at a generic level (kind + topic) with an optional refinement into AgoraOWL Input/Output profiles. Optional module, not imported by the core.</terms:description>
         <terms:description xml:lang="es">Intenciones declaradas por organizaciones que quieren participar en un espacio de datos: qué ofrecen y qué necesitan, a nivel genérico (tipo + tema) y con refinamiento opcional en perfiles de entrada y salida de AgoraOWL. Módulo opcional, no importado por el núcleo.</terms:description>
         <terms:isPartOf rdf:resource="https://w3id.org/AgoraOWL/"/>
+        <terms:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-12-15</terms:modified>
         <vann:preferredNamespacePrefix>agoraowl</vann:preferredNamespacePrefix>
         <vann:preferredNamespaceUri>https://w3id.org/AgoraOWL/</vann:preferredNamespaceUri>
         <rdfs:comment xml:lang="en">Proposal of use, first published with AgoraOWL 1.4.0. Merge it with the core (optionally with alignment.ttl); it is OWL 2 DL with both. Terms may still change in a minor release based on feedback from pre-onboarding matchmaking pilots; the core does not depend on it.</rdfs:comment>
         <rdfs:comment xml:lang="es">Propuesta de uso, publicada por primera vez con AgoraOWL 1.4.0. Se combina con el núcleo (y, si se desea, con alignment.ttl); es OWL 2 DL en ambos casos. Sus términos pueden cambiar todavía en una versión menor según la experiencia de los pilotos de emparejamiento previo a la incorporación; el núcleo no depende de él.</rdfs:comment>
         <rdfs:label xml:lang="en">AgoraOWL Participation module</rdfs:label>
         <rdfs:label xml:lang="es">Módulo de participación de AgoraOWL</rdfs:label>
+        <owl:priorVersion rdf:resource="https://w3id.org/AgoraOWL/participation/1.5.0"/>
         <owl:versionInfo>1.6.0</owl:versionInfo>
+        <schema:creator rdf:resource="https://github.com/MartinM10"/>
+        <schema:creator rdf:resource="https://khaos.uma.es/"/>
+        <schema:publisher rdf:resource="https://khaos.uma.es/"/>
+        <vocab:introduction xml:lang="es">El módulo de participación describe a las organizaciones en torno a un espacio de datos. Antes de entrar, un perfil de participación indica qué ofrecen y qué necesitan (intenciones de tipo datos, servicio, software o colaboración, sobre conceptos de AGROVOC, EuroVoc u otros) y los roles que buscan, para poder emparejarlas. Entrar es una pertenencia W3C ORG. Ya dentro, la autoridad del espacio de datos puede atestiguar los roles que desempeñan, su tipo (tipo de publicador ADMS) y sus sectores (NACE Rev. 2.1) en una credencial de atributos de participante, que las ofertas de datos pueden exigir en sus políticas.
+
+Se usa junto con el núcleo: es OWL 2 DL con él. Artefactos publicados: el módulo (participation.ttl), su contexto JSON-LD (participation.context.jsonld), y el JSON Schema y el contexto JSON-LD de la credencial (participant-attributes-credential.schema.json, participant-attributes-credential.context.jsonld). Véase también la [documentación del núcleo](../index-es.html).</vocab:introduction>
+        <vocab:introduction xml:lang="en">The participation module describes organisations around a data space. Before they join, a participation profile states what they offer and need (intents of kind data, service, software or collaboration, about AGROVOC, EuroVoc or other concepts) and the roles they seek, so that they can be matched. Joining is a W3C ORG membership. Once in, the data space authority can attest the roles they play, their kind (ADMS publisher type) and their sectors (NACE Rev. 2.1) in a participant attributes credential, which data offers can require in their policies.
+
+Use it together with the core: it is OWL 2 DL with it. Published artefacts: the module (participation.ttl), its JSON-LD context (participation.context.jsonld), and the JSON Schema and JSON-LD context of the credential (participant-attributes-credential.schema.json, participant-attributes-credential.context.jsonld). See also the [core documentation](../index-en.html).</vocab:introduction>
     </owl:Ontology>
     
 
@@ -34,6 +51,20 @@
      -->
 
 
+    
+
+
+    <!-- http://purl.org/dc/terms/abstract -->
+
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/abstract"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/bibliographicCitation -->
+
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/bibliographicCitation"/>
     
 
 
@@ -156,6 +187,53 @@
     
 
 
+    <!-- https://schema.org/creator -->
+
+
+    <owl:AnnotationProperty rdf:about="https://schema.org/creator"/>
+    
+
+
+    <!-- https://schema.org/name -->
+
+
+    <owl:AnnotationProperty rdf:about="https://schema.org/name"/>
+    
+
+
+    <!-- https://schema.org/publisher -->
+
+
+    <owl:AnnotationProperty rdf:about="https://schema.org/publisher"/>
+    
+
+
+    <!-- https://w3id.org/widoco/vocab#introduction -->
+
+
+    <owl:AnnotationProperty rdf:about="https://w3id.org/widoco/vocab#introduction"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Datatypes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+    
+
+
+    <!-- http://www.w3.org/2001/XMLSchema#date -->
+
+
+    <rdfs:Datatype rdf:about="http://www.w3.org/2001/XMLSchema#date"/>
+    
+
+
     <!-- 
     ///////////////////////////////////////////////////////////////////////////////////////
     //
@@ -165,6 +243,13 @@
      -->
 
 
+    
+
+
+    <!-- http://purl.org/dc/terms/license -->
+
+
+    <owl:ObjectProperty rdf:about="http://purl.org/dc/terms/license"/>
     
 
 
@@ -384,6 +469,20 @@
 
 
     <owl:DatatypeProperty rdf:about="http://purl.org/dc/terms/identifier"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/issued -->
+
+
+    <owl:DatatypeProperty rdf:about="http://purl.org/dc/terms/issued"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/title -->
+
+
+    <owl:DatatypeProperty rdf:about="http://purl.org/dc/terms/title"/>
     
 
 
@@ -694,6 +793,24 @@
     
 
 
+    <!-- https://github.com/MartinM10 -->
+
+
+    <owl:NamedIndividual rdf:about="https://github.com/MartinM10">
+        <schema:name>Martín J. Salvachúa Galimberti</schema:name>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://khaos.uma.es/ -->
+
+
+    <owl:NamedIndividual rdf:about="https://khaos.uma.es/">
+        <schema:name>Khaos Research Group, Universidad de Málaga</schema:name>
+    </owl:NamedIndividual>
+    
+
+
     <!-- https://w3id.org/AgoraOWL/ApplicationProviderRole -->
 
 
@@ -953,6 +1070,26 @@
         <skos:scopeNote xml:lang="es">La frontera entre servicio y software se explica en la nota de alcance de agoraowl:ServiceIntent.</skos:scopeNote>
         <skos:scopeNote xml:lang="en">See the scope note of agoraowl:ServiceIntent for the boundary between service and software.</skos:scopeNote>
         <skos:topConceptOf rdf:resource="https://w3id.org/AgoraOWL/IntentKindScheme"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/AgoraOWL/participation -->
+
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/AgoraOWL/participation">
+        <terms:license rdf:resource="https://www.apache.org/licenses/LICENSE-2.0"/>
+        <terms:issued>2026-12-15</terms:issued>
+        <terms:title>AgoraOWL participation module</terms:title>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://www.apache.org/licenses/LICENSE-2.0 -->
+
+
+    <owl:NamedIndividual rdf:about="https://www.apache.org/licenses/LICENSE-2.0">
+        <rdfs:label>Apache License 2.0</rdfs:label>
     </owl:NamedIndividual>
     
 

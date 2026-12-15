@@ -1,11 +1,21 @@
 <https://w3id.org/AgoraOWL/alignment/> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Ontology> .
 <https://w3id.org/AgoraOWL/alignment/> <http://www.w3.org/2002/07/owl#versionIRI> <https://w3id.org/AgoraOWL/alignment/1.6.0> .
+<https://w3id.org/AgoraOWL/alignment/> <http://purl.org/dc/terms/abstract> "Módulo opcional de AgoraOWL que reformula los axiomas rdfs:domain y rdfs:range de propiedades de terceros que usa AgoraOWL (DCAT, DCT, ODRL, IDS Information Model, DQV y otros), fieles a sus vocabularios de origen, para que un razonador solo los aplique cuando se carga este módulo. El núcleo no lo importa."@es .
+<https://w3id.org/AgoraOWL/alignment/> <http://purl.org/dc/terms/abstract> "Optional AgoraOWL module that restates the rdfs:domain and rdfs:range axioms of third-party properties used by AgoraOWL (DCAT, DCT, ODRL, IDS Information Model, DQV and others), faithful to their source vocabularies, so that a reasoner applies them only when this module is loaded. The core does not import it."@en .
+<https://w3id.org/AgoraOWL/alignment/> <http://purl.org/dc/terms/bibliographicCitation> "Salvachúa Galimberti, M. J.; Khaos Research. (2026). AgoraOWL third-party alignment module. Version 1.6.0." .
 <https://w3id.org/AgoraOWL/alignment/> <http://purl.org/dc/terms/isPartOf> <https://w3id.org/AgoraOWL/> .
+<https://w3id.org/AgoraOWL/alignment/> <http://purl.org/dc/terms/modified> "2026-12-15"^^<http://www.w3.org/2001/XMLSchema#date> .
 <https://w3id.org/AgoraOWL/alignment/> <http://www.w3.org/2000/01/rdf-schema#comment> "Módulo opcional que reformula los axiomas rdfs:domain/rdfs:range de propiedades de terceros usadas por AgoraOWL. La ontología núcleo NO lo importa."@es .
 <https://w3id.org/AgoraOWL/alignment/> <http://www.w3.org/2000/01/rdf-schema#comment> "Optional module restating rdfs:domain/rdfs:range axioms of third-party properties used by AgoraOWL. NOT imported by the core ontology."@en .
 <https://w3id.org/AgoraOWL/alignment/> <http://www.w3.org/2000/01/rdf-schema#label> "AgoraOWL third-party alignment module"@en .
 <https://w3id.org/AgoraOWL/alignment/> <http://www.w3.org/2000/01/rdf-schema#label> "Módulo de alineamiento de AgoraOWL con vocabularios de terceros"@es .
+<https://w3id.org/AgoraOWL/alignment/> <http://www.w3.org/2002/07/owl#priorVersion> <https://w3id.org/AgoraOWL/alignment/1.5.0> .
 <https://w3id.org/AgoraOWL/alignment/> <http://www.w3.org/2002/07/owl#versionInfo> "1.6.0" .
+<https://w3id.org/AgoraOWL/alignment/> <https://schema.org/creator> <https://github.com/MartinM10> .
+<https://w3id.org/AgoraOWL/alignment/> <https://schema.org/creator> <https://khaos.uma.es/> .
+<https://w3id.org/AgoraOWL/alignment/> <https://schema.org/publisher> <https://khaos.uma.es/> .
+<https://w3id.org/AgoraOWL/alignment/> <https://w3id.org/widoco/vocab#introduction> "El núcleo declara las propiedades de terceros que usa sin su dominio ni su rango, para que el razonamiento sobre activos publicados no herede tipos que no necesita. Este módulo reformula esos axiomas tal como los definen los vocabularios de origen, para quien los quiera. Las propiedades están documentadas en sus vocabularios de origen; por eso esta página las lista sin descripción.\n\nVéase también la [documentación del núcleo](../index-es.html)."@es .
+<https://w3id.org/AgoraOWL/alignment/> <https://w3id.org/widoco/vocab#introduction> "The core declares the third-party properties it uses without their domain and range, so that reasoning over published assets does not inherit typing it does not need. This module restates those axioms exactly as the source vocabularies define them, for those who want them. The properties are documented in their source vocabularies, which is why this page lists them without descriptions.\n\nSee also the [core documentation](../index-en.html)."@en .
 # 
 # 
 # #################################################################
@@ -15,8 +25,29 @@
 # #################################################################
 # 
 # 
+# http://purl.org/dc/terms/abstract
+<http://purl.org/dc/terms/abstract> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/bibliographicCitation
+<http://purl.org/dc/terms/bibliographicCitation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
 # http://purl.org/dc/terms/isPartOf
 <http://purl.org/dc/terms/isPartOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/modified
+<http://purl.org/dc/terms/modified> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# https://schema.org/creator
+<https://schema.org/creator> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# https://schema.org/name
+<https://schema.org/name> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# https://schema.org/publisher
+<https://schema.org/publisher> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# https://w3id.org/widoco/vocab#introduction
+<https://w3id.org/widoco/vocab#introduction> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
 # 
 # 
 # 
@@ -26,6 +57,9 @@
 # #
 # #################################################################
 # 
+# 
+# http://www.w3.org/2001/XMLSchema#date
+<http://www.w3.org/2001/XMLSchema#date> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype> .
 # 
 # http://www.w3.org/2001/XMLSchema#duration
 <http://www.w3.org/2001/XMLSchema#duration> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype> .
@@ -502,5 +536,32 @@
 # 
 # https://w3id.org/idsa/core/UsagePolicyClass
 <https://w3id.org/idsa/core/UsagePolicyClass> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# 
+# 
+# #################################################################
+# #
+# #    Individuals
+# #
+# #################################################################
+# 
+# 
+# https://github.com/MartinM10
+<https://github.com/MartinM10> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://github.com/MartinM10> <https://schema.org/name> "Martín J. Salvachúa Galimberti" .
+# 
+# https://khaos.uma.es/
+<https://khaos.uma.es/> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://khaos.uma.es/> <https://schema.org/name> "Khaos Research Group, Universidad de Málaga" .
+# 
+# https://w3id.org/AgoraOWL/alignment/
+<https://w3id.org/AgoraOWL/alignment/> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/AgoraOWL/alignment/> <http://purl.org/dc/terms/license> <https://www.apache.org/licenses/LICENSE-2.0> .
+<https://w3id.org/AgoraOWL/alignment/> <http://purl.org/dc/terms/issued> "2026-12-15" .
+<https://w3id.org/AgoraOWL/alignment/> <http://purl.org/dc/terms/title> "AgoraOWL third-party alignment module" .
+# 
+# https://www.apache.org/licenses/LICENSE-2.0
+<https://www.apache.org/licenses/LICENSE-2.0> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://www.apache.org/licenses/LICENSE-2.0> <http://www.w3.org/2000/01/rdf-schema#label> "Apache License 2.0" .
 # 
 # Generated by the OWL API (version 5.1.18) https://github.com/owlcs/owlapi/

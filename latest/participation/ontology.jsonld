@@ -131,6 +131,12 @@
     "@id" : "https://w3id.org/AgoraOWL/concerns"
   } ]
 }, {
+  "@id" : "http://purl.org/dc/terms/abstract",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://purl.org/dc/terms/bibliographicCitation",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
   "@id" : "http://purl.org/dc/terms/created",
   "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
 }, {
@@ -146,11 +152,20 @@
   "@id" : "http://purl.org/dc/terms/isReplacedBy",
   "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
 }, {
+  "@id" : "http://purl.org/dc/terms/issued",
+  "@type" : [ "http://www.w3.org/2002/07/owl#DatatypeProperty" ]
+}, {
+  "@id" : "http://purl.org/dc/terms/license",
+  "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ]
+}, {
   "@id" : "http://purl.org/dc/terms/modified",
   "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
 }, {
   "@id" : "http://purl.org/dc/terms/subject",
   "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ]
+}, {
+  "@id" : "http://purl.org/dc/terms/title",
+  "@type" : [ "http://www.w3.org/2002/07/owl#DatatypeProperty" ]
 }, {
   "@id" : "http://purl.org/dc/terms/type",
   "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ]
@@ -160,6 +175,9 @@
 }, {
   "@id" : "http://purl.org/vocab/vann/preferredNamespaceUri",
   "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://www.w3.org/2001/XMLSchema#date",
+  "@type" : [ "http://www.w3.org/2000/01/rdf-schema#Datatype" ]
 }, {
   "@id" : "http://www.w3.org/2004/02/skos/core#Concept",
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ]
@@ -261,6 +279,27 @@
   "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
     "@id" : "http://xmlns.com/foaf/0.1/Agent"
   } ]
+}, {
+  "@id" : "https://github.com/MartinM10",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "https://schema.org/name" : [ {
+    "@value" : "Martín J. Salvachúa Galimberti"
+  } ]
+}, {
+  "@id" : "https://khaos.uma.es/",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "https://schema.org/name" : [ {
+    "@value" : "Khaos Research Group, Universidad de Málaga"
+  } ]
+}, {
+  "@id" : "https://schema.org/creator",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "https://schema.org/name",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "https://schema.org/publisher",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
 }, {
   "@id" : "https://w3id.org/AgoraOWL/ApplicationProviderRole",
   "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
@@ -1074,7 +1113,21 @@
   } ]
 }, {
   "@id" : "https://w3id.org/AgoraOWL/participation",
-  "@type" : [ "http://www.w3.org/2002/07/owl#Ontology" ],
+  "@type" : [ "http://www.w3.org/2002/07/owl#Ontology", "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://purl.org/dc/terms/abstract" : [ {
+    "@language" : "es",
+    "@value" : "Módulo opcional de AgoraOWL para los participantes de un espacio de datos: qué ofrecen y qué necesitan las organizaciones antes de entrar (perfiles e intenciones de participación), su pertenencia a espacios de datos (W3C ORG), los roles que buscan o desempeñan, alineados con el IDSA Reference Architecture Model, el DSSC Blueprint y Simpl-Open, y la credencial verificable en la que la autoridad de un espacio de datos atestigua sus atributos."
+  }, {
+    "@language" : "en",
+    "@value" : "Optional AgoraOWL module for the participants of a data space: what organisations offer and need before they join (participation profiles and intents), their membership in data spaces (W3C ORG), the roles they seek or play, aligned with the IDSA Reference Architecture Model, the DSSC Blueprint and Simpl-Open, and the verifiable credential in which a data space authority attests their attributes."
+  } ],
+  "http://purl.org/dc/terms/bibliographicCitation" : [ {
+    "@value" : "Salvachúa Galimberti, M. J.; Khaos Research. (2026). AgoraOWL participation module. Version 1.6.0."
+  } ],
+  "http://purl.org/dc/terms/created" : [ {
+    "@type" : "http://www.w3.org/2001/XMLSchema#date",
+    "@value" : "2026-12-02"
+  } ],
   "http://purl.org/dc/terms/description" : [ {
     "@language" : "en",
     "@value" : "Declared intentions of organisations that want to take part in a data space: what they offer and what they need, at a generic level (kind + topic) with an optional refinement into AgoraOWL Input/Output profiles. Optional module, not imported by the core."
@@ -1084,6 +1137,19 @@
   } ],
   "http://purl.org/dc/terms/isPartOf" : [ {
     "@id" : "https://w3id.org/AgoraOWL/"
+  } ],
+  "http://purl.org/dc/terms/issued" : [ {
+    "@value" : "2026-12-15"
+  } ],
+  "http://purl.org/dc/terms/license" : [ {
+    "@id" : "https://www.apache.org/licenses/LICENSE-2.0"
+  } ],
+  "http://purl.org/dc/terms/modified" : [ {
+    "@type" : "http://www.w3.org/2001/XMLSchema#date",
+    "@value" : "2026-12-15"
+  } ],
+  "http://purl.org/dc/terms/title" : [ {
+    "@value" : "AgoraOWL participation module"
   } ],
   "http://purl.org/vocab/vann/preferredNamespacePrefix" : [ {
     "@value" : "agoraowl"
@@ -1105,11 +1171,29 @@
     "@language" : "es",
     "@value" : "Módulo de participación de AgoraOWL"
   } ],
+  "http://www.w3.org/2002/07/owl#priorVersion" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/participation/1.5.0"
+  } ],
   "http://www.w3.org/2002/07/owl#versionIRI" : [ {
     "@id" : "https://w3id.org/AgoraOWL/participation/1.6.0"
   } ],
   "http://www.w3.org/2002/07/owl#versionInfo" : [ {
     "@value" : "1.6.0"
+  } ],
+  "https://schema.org/creator" : [ {
+    "@id" : "https://github.com/MartinM10"
+  }, {
+    "@id" : "https://khaos.uma.es/"
+  } ],
+  "https://schema.org/publisher" : [ {
+    "@id" : "https://khaos.uma.es/"
+  } ],
+  "https://w3id.org/widoco/vocab#introduction" : [ {
+    "@language" : "es",
+    "@value" : "El módulo de participación describe a las organizaciones en torno a un espacio de datos. Antes de entrar, un perfil de participación indica qué ofrecen y qué necesitan (intenciones de tipo datos, servicio, software o colaboración, sobre conceptos de AGROVOC, EuroVoc u otros) y los roles que buscan, para poder emparejarlas. Entrar es una pertenencia W3C ORG. Ya dentro, la autoridad del espacio de datos puede atestiguar los roles que desempeñan, su tipo (tipo de publicador ADMS) y sus sectores (NACE Rev. 2.1) en una credencial de atributos de participante, que las ofertas de datos pueden exigir en sus políticas.\n\nSe usa junto con el núcleo: es OWL 2 DL con él. Artefactos publicados: el módulo (participation.ttl), su contexto JSON-LD (participation.context.jsonld), y el JSON Schema y el contexto JSON-LD de la credencial (participant-attributes-credential.schema.json, participant-attributes-credential.context.jsonld). Véase también la [documentación del núcleo](../index-es.html)."
+  }, {
+    "@language" : "en",
+    "@value" : "The participation module describes organisations around a data space. Before they join, a participation profile states what they offer and need (intents of kind data, service, software or collaboration, about AGROVOC, EuroVoc or other concepts) and the roles they seek, so that they can be matched. Joining is a W3C ORG membership. Once in, the data space authority can attest the roles they play, their kind (ADMS publisher type) and their sectors (NACE Rev. 2.1) in a participant attributes credential, which data offers can require in their policies.\n\nUse it together with the core: it is OWL 2 DL with it. Published artefacts: the module (participation.ttl), its JSON-LD context (participation.context.jsonld), and the JSON Schema and JSON-LD context of the credential (participant-attributes-credential.schema.json, participant-attributes-credential.context.jsonld). See also the [core documentation](../index-en.html)."
   } ]
 }, {
   "@id" : "https://w3id.org/AgoraOWL/playsRole",
@@ -1202,6 +1286,15 @@
   } ],
   "http://www.w3.org/2000/01/rdf-schema#range" : [ {
     "@id" : "http://www.w3.org/2004/02/skos/core#Concept"
+  } ]
+}, {
+  "@id" : "https://w3id.org/widoco/vocab#introduction",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "https://www.apache.org/licenses/LICENSE-2.0",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@value" : "Apache License 2.0"
   } ]
 }, {
   "@id" : "https://www.w3.org/2018/credentials#VerifiableCredential",

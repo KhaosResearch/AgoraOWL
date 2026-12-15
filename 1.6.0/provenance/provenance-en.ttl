@@ -3,14 +3,12 @@
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
 @prefix : <> .
 <https://w3id.org/AgoraOWL/1.6.0> a prov:Entity;
-	 dc:title "Ontología AgoraOWL";
-	 prov:wasAttributedTo :agent0;
-	 prov:wasAttributedTo :agent1;
-	 prov:wasAttributedTo :agent2;
+	 dc:title "AgoraOWL";
+	 prov:wasAttributedTo <https://github.com/MartinM10>;
+	 dc:creator <https://github.com/MartinM10>;
+	 prov:wasAttributedTo <https://khaos.uma.es/>;
+	 dc:creator <https://khaos.uma.es/>;
 	 prov:wasAttributedTo <https://github.com/dgarijo/Widoco/>,<http://www.essepuntato.it/lode/>;
 	 prov:wasRevisionOf <https://w3id.org/AgoraOWL/1.5.0>;
 	 prov:wasGeneratedAt "2025-10-10";
 .
-:agent0 a prov:Agent; foaf:name "https://www.linkedin.com/in/martin-jeronimo-salvachua/".
-:agent1 a prov:Agent; foaf:name "https://github.com/MartinM10".
-:agent2 a prov:Agent; foaf:name "https://khaos.uma.es/".

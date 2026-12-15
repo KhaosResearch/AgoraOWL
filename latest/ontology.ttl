@@ -13,7 +13,7 @@
                                                                   "Ontología ligera para espacios de datos. La versión 1.6.0 añade al módulo opcional de participación una credencial verificable para los atributos de un participante (roles, tipo y sectores), después de que la 1.5.0 alineara sus roles con el IDSA Reference Architecture Model, el DSSC Blueprint y Simpl-Open. Su núcleo, sin cambios desde 1.4.0, sigue cómo se publican los activos a través de Eclipse EDC y el Dataspace Protocol (mapeos de campo en el dataset, apps de datos como recursos de catálogo), hace que una DataSpecification se identifique por su característica de interés y su propiedad observable para poder reutilizarla por IRI, permite al razonador detectar más errores de modelado con valores controlados distintos y más disyunciones, y añade un módulo opcional de participación para describir qué ofrecen y qué necesitan las organizaciones antes de unirse a un espacio de datos. El modelado se ha diseñado siguiendo el alineamiento con DCAT-AP-ES, el modelo CRED y el Information Model de IDSA para asegurar la interoperabilidad semántica entre dominios."@es ;
                               <http://purl.org/dc/terms/bibliographicCitation> "Salvachúa Galimberti, M. J.; Khaos Research. (2026). AgoraOWL: An ontology for annotating data-space assets aligned with IDSA and BIGOWL. Version 1.6.0." ;
                               <http://purl.org/dc/terms/created> "2025-10-10"^^xsd:date ;
-                              <http://purl.org/dc/terms/modified> "2026-09-07"^^xsd:date ;
+                              <http://purl.org/dc/terms/modified> "2026-12-15"^^xsd:date ;
                               <http://purl.org/vocab/vann/preferredNamespacePrefix> "agoraowl" ;
                               <http://purl.org/vocab/vann/preferredNamespaceUri> "https://w3id.org/AgoraOWL/" ;
                               rdfs:label "AgoraOWL"@en ,
@@ -21,7 +21,10 @@
                               owl:priorVersion <https://w3id.org/AgoraOWL/1.5.0> ;
                               owl:versionInfo "1.6.0" ;
                               <https://schema.org/codeRepository> <https://github.com/KhaosResearch/AgoraOWL> ;
+                              <https://schema.org/creator> <https://github.com/MartinM10> ,
+                                                           <https://khaos.uma.es/> ;
                               <https://schema.org/image> <https://raw.githubusercontent.com/KhaosResearch/AgoraOWL/refs/heads/main/images/agoraowl-architecture-1.4.0.svg> ;
+                              <https://schema.org/publisher> <https://khaos.uma.es/> ;
                               <https://w3id.org/widoco/vocab#introduction> """AgoraOWL proporciona un vocabulario compacto pero expresivo para describir la semántica operacional de los espacios de datos. Su núcleo describe los activos tal como se publican de verdad en los espacios de datos (conectores EDC, Dataspace Protocol). El módulo opcional de participación describe a las organizaciones antes y después de entrar en un espacio de datos, incluida la credencial en la que la autoridad del espacio atestigua sus atributos.
 
 Documentación de los módulos opcionales: [participación](participation/index-es.html) y [alineamiento](alignment/index-es.html). Los vocabularios tienen sus propias páginas en [vocabularies](vocabularies/).
@@ -121,8 +124,20 @@ Documentation of the optional modules: [participation](participation/index-en.ht
 <https://schema.org/codeRepository> rdf:type owl:AnnotationProperty .
 
 
+###  https://schema.org/creator
+<https://schema.org/creator> rdf:type owl:AnnotationProperty .
+
+
 ###  https://schema.org/image
 <https://schema.org/image> rdf:type owl:AnnotationProperty .
+
+
+###  https://schema.org/name
+<https://schema.org/name> rdf:type owl:AnnotationProperty .
+
+
+###  https://schema.org/publisher
+<https://schema.org/publisher> rdf:type owl:AnnotationProperty .
 
 
 ###  https://w3id.org/widoco/vocab#introduction
@@ -2523,30 +2538,28 @@ Identidad (1.4.0): una DataSpecification se identifica por su par (Feature of In
 ###  https://github.com/MartinM10
 <https://github.com/MartinM10> rdf:type owl:NamedIndividual ,
                                         <http://xmlns.com/foaf/0.1/Agent> ;
-                               <http://xmlns.com/foaf/0.1/name> "Martin Jeronimo Salvachua"@en .
+                               <http://xmlns.com/foaf/0.1/name> "Martin Jeronimo Salvachua"@en ;
+                               <https://schema.org/name> "Martín J. Salvachúa Galimberti" .
 
 
 ###  https://khaos.uma.es/
 <https://khaos.uma.es/> rdf:type owl:NamedIndividual ,
                                  <http://xmlns.com/foaf/0.1/Agent> ;
-                        <http://xmlns.com/foaf/0.1/name> "Khaos Research Group"@en .
+                        <http://xmlns.com/foaf/0.1/name> "Khaos Research Group"@en ;
+                        <https://schema.org/name> "Khaos Research Group, Universidad de Málaga" .
 
 
 ###  https://w3id.org/AgoraOWL/
 <https://w3id.org/AgoraOWL/> rdf:type owl:NamedIndividual ;
-                             <http://purl.org/dc/terms/creator> <https://github.com/MartinM10> ,
-                                                                <https://khaos.uma.es/> ,
-                                                                <https://www.linkedin.com/in/martin-jeronimo-salvachua/> ;
                              <http://purl.org/dc/terms/language> <http://publications.europa.eu/resource/authority/language/ENG> ,
                                                                  <http://publications.europa.eu/resource/authority/language/SPA> ;
                              <http://purl.org/dc/terms/license> <https://www.apache.org/licenses/LICENSE-2.0> ;
-                             <http://purl.org/dc/terms/publisher> <https://khaos.uma.es/> ;
                              <http://www.w3.org/ns/dcat#theme> <http://datos.gob.es/kos/sector-publico/sector/ciencia-tecnologia> ,
                                                                <http://publications.europa.eu/resource/authority/data-theme/TECH> ;
                              <http://purl.org/dc/terms/description> "AgoraOWL aims to achieve sectoral semantic interoperability within data spaces by decoupling physical data distributions from their semantic specifications. Version 1.6.0 follows strategic alignment with DCAT-AP-ES, the CRED model, and the IDSA Information Model; it is OWL 2 DL conformant, keeps third-party alignment in a separate opt-in module, and specifies matchmaking precisely enough to be executable. For example, a DataApp requiring 'Soil Moisture' in percentage can automatically discover and consume a Dataset whose distribution (CSV/Parquet) is semantically mapped to that specification through FieldMappings."@en ,
                                                                     "El objetivo principal de AgoraOWL es conseguir la interoperabilidad semántica sectorial en los espacios de datos, desacoplando las distribuciones físicas de los activos de sus especificaciones semánticas. La versión 1.4.0 se ha diseñado siguiendo el alineamiento estratégico con DCAT-AP-ES, el modelo CRED y el Information Model de IDSA; es conforme al perfil OWL 2 DL, mantiene el alineamiento con terceros en un módulo opcional y especifica el emparejamiento con precisión suficiente para ser ejecutable. Por ejemplo, una aplicación que requiera 'Humedad del Suelo' en porcentaje puede descubrir y consumir automáticamente un Dataset cuya distribución (CSV/Parquet) esté mapeada semánticamente a dicha especificación mediante FieldMappings."@es ;
-                             <http://purl.org/dc/terms/title> "AgoraOWL Ontology"@en ,
-                                                              "Ontología AgoraOWL"@es .
+                             <http://purl.org/dc/terms/issued> "2026-12-15" ;
+                             <http://purl.org/dc/terms/title> "AgoraOWL" .
 
 
 ###  https://w3id.org/AgoraOWL/Accuracy
@@ -2741,7 +2754,8 @@ Identidad (1.4.0): una DataSpecification se identifica por su par (Feature of In
 
 
 ###  https://www.apache.org/licenses/LICENSE-2.0
-<https://www.apache.org/licenses/LICENSE-2.0> rdf:type owl:NamedIndividual .
+<https://www.apache.org/licenses/LICENSE-2.0> rdf:type owl:NamedIndividual ;
+                                              rdfs:label "Apache License 2.0" .
 
 
 ###  https://www.linkedin.com/in/martin-jeronimo-salvachua/
