@@ -114,24 +114,34 @@ bigdat:TabularDataSet a owl:Class ;
 
 ## Versioning Checklist (Quick Reference)
 
-Use this checklist before every release:
+Start every release with the script, which makes the mechanical edits:
+
+```bash
+python3 scripts/new_version.py X.Y.Z [--date YYYY-MM-DD]   # default date: today
+```
+
+It copies the latest `src/` folder to `src/X.Y.Z/` and updates the version IRIs, `owl:versionInfo`,
+`owl:priorVersion`, the Widoco metadata (`dct:issued`, `dct:modified`, the citation), the JSON Schemas'
+`$id`, the version paths of the folder's README, `src/X.Y.Z/index.html`, the versions page
+(`src/index.html`), `CITATION.cff`, `SECURITY.md` and the root README. What it cannot write is marked
+`TODO(release)`. `scripts/check_release_consistency.py` (run by `local-validate.sh` and by CI) fails
+while any `TODO(release)` is left or any of those places disagrees with the latest folder.
+
+X.Y.Z must be the version release-please will compute from the commits (`feat:` minor, `fix:` patch,
+`feat!:` major); otherwise `deploy-docs` finds no folder for the release.
+
+What stays manual:
 
 ```markdown
-- [ ] New `src/X.Y.Z/` folder created
-- [ ] `AgoraOWL.ttl`: owl:versionIRI, owl:versionInfo, owl:priorVersion
-- [ ] `AgoraOWL.ttl`: All owl:imports point to X.Y.Z paths
-- [ ] `vocabularies/*.ttl`: @base and owl:Ontology URIs updated
-- [ ] `shapes/*.ttl`: Updated for new classes/properties
-- [ ] `examples/*.ttl`: Valid against new ontology
-- [ ] `src/X.Y.Z/README.md`: Updated
-- [ ] `src/X.Y.Z/index.html`: Updated (badge, and the "View previous version" link points to the previous release)
-- [ ] `src/X.Y.Z/README.md`: "Documentation pages" links point to X.Y.Z (core, participation and alignment modules, vocabularies)
+- [ ] Every `TODO(release)`: core abstract and "What's new" (en, es), theme of `src/X.Y.Z/README.md`, card on the versions page, root README summary, CITATION.cff abstract
+- [ ] `src/X.Y.Z/README.md`: rest of the README reviewed (it is carried over from the previous version)
+- [ ] The release itself: ontology terms, `shapes/*.ttl`, `examples/*.ttl`, negative fixtures (and their row in `examples/negative/README.md`)
+- [ ] `docs/`: updated where the release changes what they describe (`ARCHITECTURE.md` "What changed", `participation-module.md`...)
 - [ ] `AgoraOWL.ttl` widoco:introduction: no "Version X.Y.Z" in history sentences (deploy-docs rewrites every "Version X.Y.Z" to the published version)
-- [ ] `AgoraOWL.ttl`, `participation.ttl`, `alignment.ttl`: documentation metadata on the ontology IRI (read by Widoco) updated: `dct:issued` and `dct:modified` set to the release date, `owl:priorVersion` to the previous release. Authors and publisher go in `schema:creator` / `schema:publisher` on the owl:Ontology (their names in `schema:name`); `dct:issued` stays a plain literal, because a typed `xsd:date` on a data property is not OWL 2 DL
-- [ ] `CHANGELOG.md`: New version section added
-- [ ] `CITATION.cff`: Version and date updated
-- [ ] `README.md` (root): Latest version notes
-- [ ] `SECURITY.md`: Supported versions updated
 - [ ] `images/`: Diagrams consistent with ontology
-- [ ] Validation passes: `check_rdf.py`, `validate_shacl.py`
+- [ ] Validation passes: `bash scripts/local-validate.sh`
 ```
+
+`CHANGELOG.md` is written by release-please. For the Widoco metadata: authors and publisher go in
+`schema:creator` / `schema:publisher` on the owl:Ontology (their names in `schema:name`), and
+`dct:issued` stays a plain literal, because a typed `xsd:date` on a data property is not OWL 2 DL.

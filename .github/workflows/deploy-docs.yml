@@ -272,9 +272,16 @@ jobs:
             echo "Docs copied successfully"
           fi
 
-          echo "Syncing 'latest'..."
-          rm -rf deploy/latest
-          cp -r deploy/$DEST_VERSION deploy/latest
+          # Only the newest version folder is 'latest': republishing an older version
+          # (workflow_dispatch with version=X.Y.Z) must not replace it.
+          NEWEST=$(ls -d src/*/ | xargs -n1 basename | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -n1)
+          if [ "$DEST_VERSION" = "$NEWEST" ]; then
+            echo "Syncing 'latest'..."
+            rm -rf deploy/latest
+            cp -r deploy/$DEST_VERSION deploy/latest
+          else
+            echo "Not syncing 'latest': $DEST_VERSION is not the newest version ($NEWEST)"
+          fi
 
           echo "Disabling Jekyll..."
           touch deploy/.nojekyll
