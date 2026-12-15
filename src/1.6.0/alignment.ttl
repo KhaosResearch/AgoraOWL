@@ -47,9 +47,11 @@
 @prefix ids: <https://w3id.org/idsa/core/> .
 @prefix odrl: <http://www.w3.org/ns/odrl/2/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix schema: <https://schema.org/> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix widoco: <https://w3id.org/widoco/vocab#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 dcatap:applicableLegislation a owl:ObjectProperty ;
@@ -215,6 +217,41 @@ schema:thumbnailUrl a owl:DatatypeProperty ;
         "Módulo opcional que reformula los axiomas rdfs:domain/rdfs:range de propiedades de terceros usadas por AgoraOWL. La ontología núcleo NO lo importa."@es ;
     owl:versionIRI <https://w3id.org/AgoraOWL/alignment/1.6.0> ;
     owl:versionInfo "1.6.0" .
+
+dct:abstract a owl:AnnotationProperty .
+widoco:introduction a owl:AnnotationProperty .
+dct:bibliographicCitation a owl:AnnotationProperty .
+dct:modified a owl:AnnotationProperty .
+schema:name a owl:AnnotationProperty .
+schema:creator a owl:AnnotationProperty .
+schema:publisher a owl:AnnotationProperty .
+
+# Documentation metadata (read by Widoco): title, authors, licence, dates and citation. As in the core,
+# the bibliographic part is stated on the module IRI as an individual.
+<https://w3id.org/AgoraOWL/alignment/>
+    dct:abstract "Optional AgoraOWL module that restates the rdfs:domain and rdfs:range axioms of third-party properties used by AgoraOWL (DCAT, DCT, ODRL, IDS Information Model, DQV and others), faithful to their source vocabularies, so that a reasoner applies them only when this module is loaded. The core does not import it."@en ,
+        "Módulo opcional de AgoraOWL que reformula los axiomas rdfs:domain y rdfs:range de propiedades de terceros que usa AgoraOWL (DCAT, DCT, ODRL, IDS Information Model, DQV y otros), fieles a sus vocabularios de origen, para que un razonador solo los aplique cuando se carga este módulo. El núcleo no lo importa."@es ;
+    widoco:introduction """The core declares the third-party properties it uses without their domain and range, so that reasoning over published assets does not inherit typing it does not need. This module restates those axioms exactly as the source vocabularies define them, for those who want them. The properties are documented in their source vocabularies, which is why this page lists them without descriptions.\n\nSee also the [core documentation](../index-en.html)."""@en ,
+        """El núcleo declara las propiedades de terceros que usa sin su dominio ni su rango, para que el razonamiento sobre activos publicados no herede tipos que no necesita. Este módulo reformula esos axiomas tal como los definen los vocabularios de origen, para quien los quiera. Las propiedades están documentadas en sus vocabularios de origen; por eso esta página las lista sin descripción.\n\nVéase también la [documentación del núcleo](../index-es.html)."""@es ;
+    schema:creator <https://github.com/MartinM10> , <https://khaos.uma.es/> ;
+    schema:publisher <https://khaos.uma.es/> ;
+    dct:bibliographicCitation "Salvachúa Galimberti, M. J.; Khaos Research. (2026). AgoraOWL third-party alignment module. Version 1.6.0." ;
+    owl:priorVersion <https://w3id.org/AgoraOWL/alignment/1.5.0> .
+
+<https://w3id.org/AgoraOWL/alignment/> rdf:type owl:NamedIndividual ;
+    dct:title "AgoraOWL third-party alignment module" ;
+    dct:license <https://www.apache.org/licenses/LICENSE-2.0> ;
+    dct:issued "2026-12-15" ;
+    dct:modified "2026-12-15"^^xsd:date .
+
+<https://github.com/MartinM10> rdf:type owl:NamedIndividual ;
+    schema:name "Martín J. Salvachúa Galimberti" .
+
+<https://khaos.uma.es/> rdf:type owl:NamedIndividual ;
+    schema:name "Khaos Research Group, Universidad de Málaga" .
+
+<https://www.apache.org/licenses/LICENSE-2.0> rdf:type owl:NamedIndividual ;
+    rdfs:label "Apache License 2.0" .
 
 ids:accessURL a owl:DatatypeProperty ;
     rdfs:domain ids:Endpoint ;

@@ -46,6 +46,9 @@
                               owl:priorVersion <https://w3id.org/AgoraOWL/1.5.0> ;
                               owl:versionInfo "1.6.0" ;
                               schema:codeRepository <https://github.com/KhaosResearch/AgoraOWL> ;
+                              schema:creator <https://github.com/MartinM10> ,
+                                             <https://khaos.uma.es/> ;
+                              schema:publisher <https://khaos.uma.es/> ;
                               schema:image <https://raw.githubusercontent.com/KhaosResearch/AgoraOWL/refs/heads/main/images/agoraowl-architecture-1.4.0.svg> ;
                               widoco:introduction """AgoraOWL proporciona un vocabulario compacto pero expresivo para describir la semántica operacional de los espacios de datos. Su núcleo describe los activos tal como se publican de verdad en los espacios de datos (conectores EDC, Dataspace Protocol). El módulo opcional de participación describe a las organizaciones antes y después de entrar en un espacio de datos, incluida la credencial en la que la autoridad del espacio atestigua sus atributos.
 
@@ -1435,6 +1438,9 @@ foaf:name rdf:type owl:DatatypeProperty ;
 ###  https://schema.org/thumbnailUrl
 
 schema:thumbnailUrl rdf:type owl:DatatypeProperty .
+schema:name rdf:type owl:AnnotationProperty .
+schema:creator rdf:type owl:AnnotationProperty .
+schema:publisher rdf:type owl:AnnotationProperty .
 
 
 ###  https://w3id.org/AgoraOWL/accessType
@@ -2733,33 +2739,37 @@ theme:TECH rdf:type owl:NamedIndividual .
 
 <https://github.com/MartinM10> rdf:type owl:NamedIndividual ,
                                         foaf:Agent ;
-                               foaf:name "Martin Jeronimo Salvachua"@en .
+                               foaf:name "Martin Jeronimo Salvachua"@en ;
+                               schema:name "Martín J. Salvachúa Galimberti" .
 
 
 ###  https://khaos.uma.es/
 
 <https://khaos.uma.es/> rdf:type owl:NamedIndividual ,
                                  foaf:Agent ;
-                        foaf:name "Khaos Research Group"@en .
+                        foaf:name "Khaos Research Group"@en ;
+                        schema:name "Khaos Research Group, Universidad de Málaga" .
+
+
+###  https://www.apache.org/licenses/LICENSE-2.0
+
+<https://www.apache.org/licenses/LICENSE-2.0> rdf:type owl:NamedIndividual ;
+                                              rdfs:label "Apache License 2.0" .
 
 
 ###  https://w3id.org/AgoraOWL/
 
 <https://w3id.org/AgoraOWL/> rdf:type owl:NamedIndividual ;
-                             dct:creator <https://github.com/MartinM10> ,
-                                         <https://khaos.uma.es/> ,
-                                         <https://www.linkedin.com/in/martin-jeronimo-salvachua/> ;
                              dct:language <http://publications.europa.eu/resource/authority/language/ENG> ,
                                           <http://publications.europa.eu/resource/authority/language/SPA> ;
                              dct:license <https://www.apache.org/licenses/LICENSE-2.0> ;
-                             dct:publisher <https://khaos.uma.es/> ;
                              dcat:theme <http://datos.gob.es/kos/sector-publico/sector/ciencia-tecnologia> ,
                                         theme:TECH ;
                              dct:description "AgoraOWL aims to achieve sectoral semantic interoperability within data spaces by decoupling physical data distributions from their semantic specifications. Version 1.4.0 follows strategic alignment with DCAT-AP-ES, the CRED model, and the IDSA Information Model; it is OWL 2 DL conformant, keeps third-party alignment in a separate opt-in module, and specifies matchmaking precisely enough to be executable. For example, a DataApp requiring 'Soil Moisture' in percentage can automatically discover and consume a Dataset whose distribution (CSV/Parquet) is semantically mapped to that specification through FieldMappings."@en ,
                                              "El objetivo principal de AgoraOWL es conseguir la interoperabilidad semántica sectorial en los espacios de datos, desacoplando las distribuciones físicas de los activos de sus especificaciones semánticas. La versión 1.4.0 se ha diseñado siguiendo el alineamiento estratégico con DCAT-AP-ES, el modelo CRED y el Information Model de IDSA; es conforme al perfil OWL 2 DL, mantiene el alineamiento con terceros en un módulo opcional y especifica el emparejamiento con precisión suficiente para ser ejecutable. Por ejemplo, una aplicación que requiera 'Humedad del Suelo' en porcentaje puede descubrir y consumir automáticamente un Dataset cuya distribución (CSV/Parquet) esté mapeada semánticamente a dicha especificación mediante FieldMappings."@es ;
-                             dct:modified "2026-09-07"^^xsd:date ;
-                             dct:title "AgoraOWL Ontology"@en ,
-                                       "Ontología AgoraOWL"@es .
+                             dct:issued "2026-12-15" ;
+                             dct:modified "2026-12-15"^^xsd:date ;
+                             dct:title "AgoraOWL" .
 
 
 ###  https://w3id.org/AgoraOWL/Accuracy

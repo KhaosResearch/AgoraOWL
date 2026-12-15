@@ -114,6 +114,7 @@ jobs:
             -htaccess \
             -uniteSections \
             -includeAnnotationProperties \
+            -noPlaceHolderText \
             $VOCAB_IMPORTS
         working-directory: ./src/${{ steps.get_version.outputs.VERSION_NO_V }}
 
@@ -133,7 +134,8 @@ jobs:
                 -lang en-es \
                 -rewriteAll \
                 -uniteSections \
-                -includeAnnotationProperties
+                -includeAnnotationProperties \
+                -noPlaceHolderText
             fi
           done
         working-directory: ./src/${{ steps.get_version.outputs.VERSION_NO_V }}
@@ -146,6 +148,16 @@ jobs:
           shopt -s nullglob
           for f in build/docs/doc/*.html build/docs/doc/*/*.html; do
             sed -i -E "s|(href=\")https://w3id.org/AgoraOWL(/([0-9]+\.[0-9]+\.[0-9]+))?/vocabularies/([A-Za-z0-9._-]+)\"|\\1https://w3id.org/AgoraOWL/${V}/vocabularies/\\4\"|g" "$f"
+          done
+          # Latest version, license name, date labels and empty changelog: see the script.
+          python3 scripts/postprocess_widoco_html.py --latest https://w3id.org/AgoraOWL/ build/docs/doc/index-*.html
+          for m in participation alignment; do
+            pages=(build/module-docs/$m/doc/index-*.html)
+            if [ ${#pages[@]} -gt 0 ]; then
+              latest="https://w3id.org/AgoraOWL/$m"
+              [ "$m" = alignment ] && latest="$latest/"
+              python3 scripts/postprocess_widoco_html.py --latest "$latest" "${pages[@]}"
+            fi
           done
 
       - name: Generate vocabulary documentation

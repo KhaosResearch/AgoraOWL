@@ -38,7 +38,7 @@ We use [Google Release Please](https://github.com/google-github-actions/release-
     - `feat:` → Minor version bump (e.g., 0.5.0 → 0.6.0)
     - `fix:` → Patch version bump (e.g., 0.5.0 → 0.5.1)
     - `feat!:` or `BREAKING CHANGE:` → Major version bump
-    - `docs:`, `chore:`, etc. → No release trigger (unless configured)
+    - `docs:`, `chore:`, `ci:`, `build:`, `test:`, `refactor:`, `style:` → No release, and hidden from the changelog (see `.github/release-please-config.json`)
 
 2.  **Release PR**: When changes are merged into the `main` branch, the **release-please** bot automatically checks commits since the last release.
     - If there are user-facing changes (`feat`, `fix`), it opens a **Release PR**.
@@ -127,6 +127,7 @@ Use this checklist before every release:
 - [ ] `src/X.Y.Z/index.html`: Updated (badge, and the "View previous version" link points to the previous release)
 - [ ] `src/X.Y.Z/README.md`: "Documentation pages" links point to X.Y.Z (core, participation and alignment modules, vocabularies)
 - [ ] `AgoraOWL.ttl` widoco:introduction: no "Version X.Y.Z" in history sentences (deploy-docs rewrites every "Version X.Y.Z" to the published version)
+- [ ] `AgoraOWL.ttl`, `participation.ttl`, `alignment.ttl`: documentation metadata on the ontology IRI (read by Widoco) updated: `dct:issued` and `dct:modified` set to the release date, `owl:priorVersion` to the previous release. Authors and publisher go in `schema:creator` / `schema:publisher` on the owl:Ontology (their names in `schema:name`); `dct:issued` stays a plain literal, because a typed `xsd:date` on a data property is not OWL 2 DL
 - [ ] `CHANGELOG.md`: New version section added
 - [ ] `CITATION.cff`: Version and date updated
 - [ ] `README.md` (root): Latest version notes
