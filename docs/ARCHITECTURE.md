@@ -455,7 +455,7 @@ and changelog generation.
    the branch served at <https://khaosresearch.github.io/AgoraOWL/>. To fix the
    documentation of a released version without a new release, run the workflow
    by hand (`workflow_dispatch`) with `version=X.Y.Z`: it republishes that
-   folder in place.
+   folder in place (`/latest/` is only replaced when X.Y.Z is the newest).
 
    - **Structure**:
      - `/latest/` (A mirror of the most recent version)
@@ -485,7 +485,10 @@ runs against the **latest version folder** under `src/` (e.g. `src/1.6.0/`):
    must not put any node of an example or of the EDC projection in two disjoint classes.
 5. **OWL consistency** (ROBOT + ELK): `examples/test-consistency.ttl` and `examples/eo-instances.ttl`.
 
-The CI workflow also checks that the DSP projection of the EDC example is up to date
+Both also run `scripts/check_release_consistency.py`: every place that names the current version (landing
+pages, versions page, `CITATION.cff`, `SECURITY.md`, root README, Widoco metadata, negative-fixture table)
+must agree with the latest folder, and no `TODO(release)` left by `scripts/new_version.py` may remain. The
+CI workflow also checks that the DSP projection of the EDC example is up to date
 (`scripts/check_projection_sync.py`) and that the vocabulary pages build (`scripts/generate_vocab_docs.py`).
 
 If any step fails, the script stops with a non-zero exit code.

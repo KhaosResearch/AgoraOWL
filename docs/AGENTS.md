@@ -23,21 +23,15 @@ Adhere to these rules in every edit:
 
 ## 3. Standard Procedures
 
-### Procedure A: Generating a New Version (e.g., 1.4.0 → 1.5.0)
+### Procedure A: Generating a New Version (e.g., 1.6.0 → 1.7.0)
 
-1.  **Folder Hierarchy**:
-    - Duplicate the latest version folder: `cp -r src/1.4.0/ src/1.5.0/`
-2.  **Ontology Metadata**:
-    - Update `owl:versionIRI` to `.../1.5.0`
-    - Update `owl:versionInfo` to `1.5.0`
-    - Update `owl:priorVersion` to `.../1.4.0`
-    - Do the same in optional modules that have their own version IRI (`participation.ttl`, `alignment.ttl`)
-    - Update the documentation metadata read by Widoco in the three files (`dct:issued`, `dct:modified`; see the checklist in `CONTRIBUTING.md`)
-3.  **Global Updates**:
-    - Update `CITATION.cff` and root `README.md`.
-    - Update `src/index.html` (Available Versions grid and Latest badge).
-4.  **Documentation**:
-    - Update the version-specific `README.md` and `index.html` inside the new folder.
+1.  Run `python3 scripts/new_version.py 1.7.0` (optionally `--date YYYY-MM-DD`). It copies the latest
+    folder and makes every mechanical edit: version IRIs, `owl:versionInfo`, `owl:priorVersion`, the
+    Widoco metadata, the landing pages, `CITATION.cff`, `SECURITY.md` and the root README.
+2.  Fill in every `TODO(release)` it leaves (the prose of the release), then make the release's changes.
+3.  Run `bash scripts/local-validate.sh`: it includes `check_release_consistency.py`, which fails while
+    a `TODO(release)` is left or any place disagrees with the new folder.
+4.  Follow the "What stays manual" list in `CONTRIBUTING.md`.
 
 ### Procedure B: Adding a New Metric or Property
 

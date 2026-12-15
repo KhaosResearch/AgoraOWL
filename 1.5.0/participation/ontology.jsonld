@@ -1,0 +1,1138 @@
+[ {
+  "@id" : "_:genid1",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2002/07/owl#unionOf" : [ {
+    "@list" : [ {
+      "@id" : "https://w3id.org/AgoraOWL/DataApp"
+    }, {
+      "@id" : "https://w3id.org/AgoraOWL/DataAsset"
+    } ]
+  } ]
+}, {
+  "@id" : "_:genid10",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
+  "http://www.w3.org/2002/07/owl#allValuesFrom" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/ParticipationIntent"
+  } ],
+  "http://www.w3.org/2002/07/owl#onProperty" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/declaresIntent"
+  } ]
+}, {
+  "@id" : "_:genid11",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
+  "http://www.w3.org/2002/07/owl#onClass" : [ {
+    "@id" : "http://xmlns.com/foaf/0.1/Agent"
+  } ],
+  "http://www.w3.org/2002/07/owl#onProperty" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/describesParticipant"
+  } ],
+  "http://www.w3.org/2002/07/owl#qualifiedCardinality" : [ {
+    "@type" : "http://www.w3.org/2001/XMLSchema#nonNegativeInteger",
+    "@value" : "1"
+  } ]
+}, {
+  "@id" : "_:genid12",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
+  "http://www.w3.org/2002/07/owl#members" : [ {
+    "@list" : [ {
+      "@id" : "https://w3id.org/AgoraOWL/DataApp"
+    }, {
+      "@id" : "https://w3id.org/AgoraOWL/DataAsset"
+    }, {
+      "@id" : "https://w3id.org/AgoraOWL/DataProfile"
+    }, {
+      "@id" : "https://w3id.org/AgoraOWL/DataSpecification"
+    }, {
+      "@id" : "https://w3id.org/AgoraOWL/FieldMapping"
+    }, {
+      "@id" : "https://w3id.org/AgoraOWL/ParticipationIntent"
+    }, {
+      "@id" : "https://w3id.org/AgoraOWL/ParticipationProfile"
+    } ]
+  } ]
+}, {
+  "@id" : "_:genid20",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AllDifferent" ],
+  "http://www.w3.org/2002/07/owl#distinctMembers" : [ {
+    "@list" : [ {
+      "@id" : "https://w3id.org/AgoraOWL/CollaborationIntent"
+    }, {
+      "@id" : "https://w3id.org/AgoraOWL/DataIntent"
+    }, {
+      "@id" : "https://w3id.org/AgoraOWL/ServiceIntent"
+    }, {
+      "@id" : "https://w3id.org/AgoraOWL/SoftwareIntent"
+    } ]
+  } ]
+}, {
+  "@id" : "_:genid25",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AllDifferent" ],
+  "http://www.w3.org/2002/07/owl#distinctMembers" : [ {
+    "@list" : [ {
+      "@id" : "https://w3id.org/AgoraOWL/DataProviderRole"
+    }, {
+      "@id" : "https://w3id.org/AgoraOWL/DataRecipientRole"
+    }, {
+      "@id" : "https://w3id.org/AgoraOWL/DataSpaceOperatorRole"
+    }, {
+      "@id" : "https://w3id.org/AgoraOWL/IntermediaryRole"
+    }, {
+      "@id" : "https://w3id.org/AgoraOWL/ServiceProviderRole"
+    } ]
+  } ]
+}, {
+  "@id" : "_:genid4",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
+  "http://www.w3.org/2002/07/owl#allValuesFrom" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/InputProfile"
+  } ],
+  "http://www.w3.org/2002/07/owl#onProperty" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/refinedBy"
+  } ]
+}, {
+  "@id" : "_:genid5",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
+  "http://www.w3.org/2002/07/owl#allValuesFrom" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/OutputProfile"
+  } ],
+  "http://www.w3.org/2002/07/owl#onProperty" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/refinedBy"
+  } ]
+}, {
+  "@id" : "_:genid6",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
+  "http://www.w3.org/2002/07/owl#allValuesFrom" : [ {
+    "@id" : "http://www.w3.org/2004/02/skos/core#Concept"
+  } ],
+  "http://www.w3.org/2002/07/owl#onProperty" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/concerns"
+  } ]
+}, {
+  "@id" : "_:genid7",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
+  "http://www.w3.org/2002/07/owl#onClass" : [ {
+    "@id" : "http://www.w3.org/2004/02/skos/core#Concept"
+  } ],
+  "http://www.w3.org/2002/07/owl#onProperty" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/intentKind"
+  } ],
+  "http://www.w3.org/2002/07/owl#qualifiedCardinality" : [ {
+    "@type" : "http://www.w3.org/2001/XMLSchema#nonNegativeInteger",
+    "@value" : "1"
+  } ]
+}, {
+  "@id" : "http://purl.org/dc/terms/created",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://purl.org/dc/terms/description",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://purl.org/dc/terms/identifier",
+  "@type" : [ "http://www.w3.org/2002/07/owl#DatatypeProperty" ]
+}, {
+  "@id" : "http://purl.org/dc/terms/isPartOf",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://purl.org/dc/terms/isReplacedBy",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://purl.org/dc/terms/modified",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://purl.org/dc/terms/subject",
+  "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ]
+}, {
+  "@id" : "http://purl.org/dc/terms/type",
+  "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ]
+}, {
+  "@id" : "http://purl.org/vocab/vann/preferredNamespacePrefix",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://purl.org/vocab/vann/preferredNamespaceUri",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://www.w3.org/2004/02/skos/core#Concept",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ]
+}, {
+  "@id" : "http://www.w3.org/2004/02/skos/core#ConceptScheme",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ]
+}, {
+  "@id" : "http://www.w3.org/2004/02/skos/core#altLabel",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://www.w3.org/2004/02/skos/core#broader",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://www.w3.org/2004/02/skos/core#definition",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://www.w3.org/2004/02/skos/core#editorialNote",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://www.w3.org/2004/02/skos/core#hasTopConcept",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://www.w3.org/2004/02/skos/core#inScheme",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://www.w3.org/2004/02/skos/core#narrower",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://www.w3.org/2004/02/skos/core#prefLabel",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://www.w3.org/2004/02/skos/core#scopeNote",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://www.w3.org/2004/02/skos/core#topConceptOf",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://www.w3.org/ns/org#Membership",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2002/07/owl#disjointWith" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/ParticipationIntent"
+  }, {
+    "@id" : "https://w3id.org/AgoraOWL/ParticipationProfile"
+  } ]
+}, {
+  "@id" : "http://www.w3.org/ns/org#OrganizationalCollaboration",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ]
+}, {
+  "@id" : "http://www.w3.org/ns/org#Role",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ]
+}, {
+  "@id" : "http://www.w3.org/ns/org#member",
+  "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ]
+}, {
+  "@id" : "http://www.w3.org/ns/org#memberDuring",
+  "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ]
+}, {
+  "@id" : "http://www.w3.org/ns/org#organization",
+  "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ]
+}, {
+  "@id" : "http://www.w3.org/ns/org#role",
+  "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ]
+}, {
+  "@id" : "http://www.w3.org/ns/prov#Activity",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ]
+}, {
+  "@id" : "http://www.w3.org/ns/prov#Person",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ]
+}, {
+  "@id" : "http://www.w3.org/ns/prov#SoftwareAgent",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ]
+}, {
+  "@id" : "http://www.w3.org/ns/prov#wasAssociatedWith",
+  "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ]
+}, {
+  "@id" : "http://www.w3.org/ns/prov#wasGeneratedBy",
+  "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ]
+}, {
+  "@id" : "http://xmlns.com/foaf/0.1/Agent",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2002/07/owl#disjointWith" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/ParticipationIntent"
+  }, {
+    "@id" : "https://w3id.org/AgoraOWL/ParticipationProfile"
+  } ]
+}, {
+  "@id" : "http://xmlns.com/foaf/0.1/Organization",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ]
+}, {
+  "@id" : "http://xmlns.com/foaf/0.1/Person",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ]
+}, {
+  "@id" : "https://w3id.org/AgoraOWL/ApplicationProviderRole",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://www.w3.org/2004/02/skos/core#Concept"
+  }, {
+    "@id" : "http://www.w3.org/ns/org#Role"
+  } ],
+  "http://www.w3.org/2004/02/skos/core#broader" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/ServiceProviderRole"
+  } ],
+  "http://www.w3.org/2004/02/skos/core#definition" : [ {
+    "@language" : "en",
+    "@value" : "Offers applications that other participants run on data, such as data apps."
+  }, {
+    "@language" : "es",
+    "@value" : "Ofrece aplicaciones que otros participantes ejecutan sobre datos, como las apps de datos."
+  } ],
+  "http://www.w3.org/2004/02/skos/core#editorialNote" : [ {
+    "@language" : "en",
+    "@value" : "Simpl-Open: Application Provider. Added in 1.5.0."
+  } ],
+  "http://www.w3.org/2004/02/skos/core#inScheme" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/ParticipationRoleScheme"
+  } ],
+  "http://www.w3.org/2004/02/skos/core#prefLabel" : [ {
+    "@language" : "en",
+    "@value" : "Application provider"
+  }, {
+    "@language" : "es",
+    "@value" : "Proveedor de aplicaciones"
+  } ]
+}, {
+  "@id" : "https://w3id.org/AgoraOWL/CollaborationIntent",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://www.w3.org/2004/02/skos/core#Concept"
+  } ],
+  "http://www.w3.org/2004/02/skos/core#definition" : [ {
+    "@language" : "en",
+    "@value" : "Joint projects, consortia for funding calls, internships or research cooperation."
+  }, {
+    "@language" : "es",
+    "@value" : "Proyectos conjuntos, consorcios para convocatorias, prácticas o cooperación en investigación."
+  } ],
+  "http://www.w3.org/2004/02/skos/core#inScheme" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/IntentKindScheme"
+  } ],
+  "http://www.w3.org/2004/02/skos/core#prefLabel" : [ {
+    "@language" : "es",
+    "@value" : "Colaboración"
+  }, {
+    "@language" : "en",
+    "@value" : "Collaboration"
+  } ],
+  "http://www.w3.org/2004/02/skos/core#scopeNote" : [ {
+    "@language" : "en",
+    "@value" : "Collaboration is symmetric: offering it and needing it both mean being open to it, so a matcher should treat a collaboration Offering and a collaboration Need on the same topic alike."
+  }, {
+    "@language" : "es",
+    "@value" : "La colaboración es simétrica: ofrecerla y necesitarla significan lo mismo, estar abierto a ella, así que un emparejador debe tratar igual una oferta y una necesidad de colaboración sobre el mismo tema."
+  } ],
+  "http://www.w3.org/2004/02/skos/core#topConceptOf" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/IntentKindScheme"
+  } ]
+}, {
+  "@id" : "https://w3id.org/AgoraOWL/DataApp",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ]
+}, {
+  "@id" : "https://w3id.org/AgoraOWL/DataAsset",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ]
+}, {
+  "@id" : "https://w3id.org/AgoraOWL/DataConsumerRole",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://www.w3.org/2004/02/skos/core#Concept"
+  }, {
+    "@id" : "http://www.w3.org/ns/org#Role"
+  } ],
+  "http://www.w3.org/2004/02/skos/core#altLabel" : [ {
+    "@language" : "en",
+    "@value" : "Data recipient"
+  }, {
+    "@language" : "es",
+    "@value" : "Destinatario de datos"
+  } ],
+  "http://www.w3.org/2004/02/skos/core#definition" : [ {
+    "@language" : "en",
+    "@value" : "Obtains and uses data from other participants."
+  }, {
+    "@language" : "es",
+    "@value" : "Obtiene y usa datos de otros participantes."
+  } ],
+  "http://www.w3.org/2004/02/skos/core#editorialNote" : [ {
+    "@language" : "en",
+    "@value" : "IDSA RAM 4: Data Consumer. Simpl-Open: Consumer. DSSC Blueprint and the Data Act (Regulation (EU) 2023/2854): data recipient. Added in 1.5.0; replaces :DataRecipientRole."
+  } ],
+  "http://www.w3.org/2004/02/skos/core#inScheme" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/ParticipationRoleScheme"
+  } ],
+  "http://www.w3.org/2004/02/skos/core#prefLabel" : [ {
+    "@language" : "es",
+    "@value" : "Consumidor de datos"
+  }, {
+    "@language" : "en",
+    "@value" : "Data consumer"
+  } ],
+  "http://www.w3.org/2004/02/skos/core#topConceptOf" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/ParticipationRoleScheme"
+  } ]
+}, {
+  "@id" : "https://w3id.org/AgoraOWL/DataIntent",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://www.w3.org/2004/02/skos/core#Concept"
+  } ],
+  "http://www.w3.org/2004/02/skos/core#definition" : [ {
+    "@language" : "es",
+    "@value" : "Conjuntos o flujos de datos. Es el único tipo que se puede refinar con perfiles de AgoraOWL."
+  }, {
+    "@language" : "en",
+    "@value" : "Datasets or data streams. The only kind that can be refined by AgoraOWL profiles."
+  } ],
+  "http://www.w3.org/2004/02/skos/core#inScheme" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/IntentKindScheme"
+  } ],
+  "http://www.w3.org/2004/02/skos/core#prefLabel" : [ {
+    "@language" : "en",
+    "@value" : "Data"
+  }, {
+    "@language" : "es",
+    "@value" : "Datos"
+  } ],
+  "http://www.w3.org/2004/02/skos/core#topConceptOf" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/IntentKindScheme"
+  } ]
+}, {
+  "@id" : "https://w3id.org/AgoraOWL/DataProfile",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ]
+}, {
+  "@id" : "https://w3id.org/AgoraOWL/DataProviderRole",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://www.w3.org/2004/02/skos/core#Concept"
+  }, {
+    "@id" : "http://www.w3.org/ns/org#Role"
+  } ],
+  "http://www.w3.org/2004/02/skos/core#definition" : [ {
+    "@language" : "en",
+    "@value" : "Makes data available to other participants."
+  }, {
+    "@language" : "es",
+    "@value" : "Pone datos a disposición de otros participantes."
+  } ],
+  "http://www.w3.org/2004/02/skos/core#editorialNote" : [ {
+    "@language" : "en",
+    "@value" : "IDSA RAM 4: Data Provider. DSSC Blueprint: data provider. Simpl-Open: Data Provider."
+  } ],
+  "http://www.w3.org/2004/02/skos/core#inScheme" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/ParticipationRoleScheme"
+  } ],
+  "http://www.w3.org/2004/02/skos/core#prefLabel" : [ {
+    "@language" : "en",
+    "@value" : "Data provider"
+  }, {
+    "@language" : "es",
+    "@value" : "Proveedor de datos"
+  } ],
+  "http://www.w3.org/2004/02/skos/core#topConceptOf" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/ParticipationRoleScheme"
+  } ]
+}, {
+  "@id" : "https://w3id.org/AgoraOWL/DataRecipientRole",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://purl.org/dc/terms/isReplacedBy" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/DataConsumerRole"
+  } ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://www.w3.org/2004/02/skos/core#Concept"
+  }, {
+    "@id" : "http://www.w3.org/ns/org#Role"
+  } ],
+  "http://www.w3.org/2002/07/owl#deprecated" : [ {
+    "@type" : "http://www.w3.org/2001/XMLSchema#boolean",
+    "@value" : "true"
+  } ],
+  "http://www.w3.org/2004/02/skos/core#definition" : [ {
+    "@language" : "en",
+    "@value" : "Deprecated in 1.5.0: use :DataConsumerRole, whose alternative label is \"data recipient\". The shapes still accept it, with a warning."
+  }, {
+    "@language" : "es",
+    "@value" : "Obsoleto en 1.5.0: use :DataConsumerRole, cuya etiqueta alternativa es \"destinatario de datos\". Las formas lo siguen aceptando, con un aviso."
+  } ],
+  "http://www.w3.org/2004/02/skos/core#inScheme" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/ParticipationRoleScheme"
+  } ],
+  "http://www.w3.org/2004/02/skos/core#prefLabel" : [ {
+    "@language" : "en",
+    "@value" : "Data recipient (deprecated)"
+  }, {
+    "@language" : "es",
+    "@value" : "Destinatario de datos (obsoleto)"
+  } ]
+}, {
+  "@id" : "https://w3id.org/AgoraOWL/DataRightsHolderRole",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://www.w3.org/2004/02/skos/core#Concept"
+  }, {
+    "@id" : "http://www.w3.org/ns/org#Role"
+  } ],
+  "http://www.w3.org/2004/02/skos/core#altLabel" : [ {
+    "@language" : "en",
+    "@value" : "Data owner"
+  }, {
+    "@language" : "es",
+    "@value" : "Propietario de los datos"
+  } ],
+  "http://www.w3.org/2004/02/skos/core#definition" : [ {
+    "@language" : "en",
+    "@value" : "Has rights or obligations to use, grant access to or share certain data, and may authorise a data provider to make it available."
+  }, {
+    "@language" : "es",
+    "@value" : "Tiene derechos u obligaciones para usar, dar acceso o compartir ciertos datos, y puede autorizar a un proveedor de datos a ponerlos a disposición."
+  } ],
+  "http://www.w3.org/2004/02/skos/core#editorialNote" : [ {
+    "@language" : "en",
+    "@value" : "DSSC Blueprint: data rights holder. IDSA RAM 4: Data Owner. Added in 1.5.0."
+  } ],
+  "http://www.w3.org/2004/02/skos/core#inScheme" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/ParticipationRoleScheme"
+  } ],
+  "http://www.w3.org/2004/02/skos/core#prefLabel" : [ {
+    "@language" : "en",
+    "@value" : "Data rights holder"
+  }, {
+    "@language" : "es",
+    "@value" : "Titular de derechos sobre los datos"
+  } ],
+  "http://www.w3.org/2004/02/skos/core#topConceptOf" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/ParticipationRoleScheme"
+  } ]
+}, {
+  "@id" : "https://w3id.org/AgoraOWL/DataSpace",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "A data space seen as a collaboration of the organisations that take part in it, so that taking part is an org:Membership (agent, data space, role, period, participant identifier). Candidate to move to the core when the core describes data spaces."
+  }, {
+    "@language" : "es",
+    "@value" : "Un espacio de datos visto como una colaboración entre las organizaciones que participan en él, de modo que participar es una org:Membership (agente, espacio de datos, rol, periodo, identificador de participante). Candidata a pasar al núcleo cuando el núcleo describa espacios de datos."
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "Data Space"
+  }, {
+    "@language" : "es",
+    "@value" : "Espacio de datos"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
+    "@id" : "http://www.w3.org/ns/org#OrganizationalCollaboration"
+  } ],
+  "http://www.w3.org/2002/07/owl#disjointWith" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/ParticipationIntent"
+  }, {
+    "@id" : "https://w3id.org/AgoraOWL/ParticipationProfile"
+  } ]
+}, {
+  "@id" : "https://w3id.org/AgoraOWL/DataSpaceOperatorRole",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://www.w3.org/2004/02/skos/core#Concept"
+  }, {
+    "@id" : "http://www.w3.org/ns/org#Role"
+  } ],
+  "http://www.w3.org/2004/02/skos/core#altLabel" : [ {
+    "@language" : "es",
+    "@value" : "Autoridad de gobernanza"
+  }, {
+    "@language" : "en",
+    "@value" : "Governance authority"
+  } ],
+  "http://www.w3.org/2004/02/skos/core#definition" : [ {
+    "@language" : "es",
+    "@value" : "Gobierna u opera un espacio de datos."
+  }, {
+    "@language" : "en",
+    "@value" : "Governs or operates a data space."
+  } ],
+  "http://www.w3.org/2004/02/skos/core#editorialNote" : [ {
+    "@language" : "en",
+    "@value" : "DSSC Blueprint and Simpl-Open: governance authority. IDSA RAM 4: governance body."
+  } ],
+  "http://www.w3.org/2004/02/skos/core#inScheme" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/ParticipationRoleScheme"
+  } ],
+  "http://www.w3.org/2004/02/skos/core#prefLabel" : [ {
+    "@language" : "en",
+    "@value" : "Data space operator"
+  }, {
+    "@language" : "es",
+    "@value" : "Operador de espacio de datos"
+  } ],
+  "http://www.w3.org/2004/02/skos/core#topConceptOf" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/ParticipationRoleScheme"
+  } ]
+}, {
+  "@id" : "https://w3id.org/AgoraOWL/DataSpecification",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ]
+}, {
+  "@id" : "https://w3id.org/AgoraOWL/FieldMapping",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ]
+}, {
+  "@id" : "https://w3id.org/AgoraOWL/InfrastructureProviderRole",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://www.w3.org/2004/02/skos/core#Concept"
+  }, {
+    "@id" : "http://www.w3.org/ns/org#Role"
+  } ],
+  "http://www.w3.org/2004/02/skos/core#broader" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/ServiceProviderRole"
+  } ],
+  "http://www.w3.org/2004/02/skos/core#definition" : [ {
+    "@language" : "es",
+    "@value" : "Proporciona la computación o el almacenamiento con los que otros participantes procesan datos."
+  }, {
+    "@language" : "en",
+    "@value" : "Provides the compute or storage on which other participants process data."
+  } ],
+  "http://www.w3.org/2004/02/skos/core#editorialNote" : [ {
+    "@language" : "en",
+    "@value" : "Simpl-Open: Infrastructure Provider. Added in 1.5.0."
+  } ],
+  "http://www.w3.org/2004/02/skos/core#inScheme" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/ParticipationRoleScheme"
+  } ],
+  "http://www.w3.org/2004/02/skos/core#prefLabel" : [ {
+    "@language" : "en",
+    "@value" : "Infrastructure provider"
+  }, {
+    "@language" : "es",
+    "@value" : "Proveedor de infraestructura"
+  } ]
+}, {
+  "@id" : "https://w3id.org/AgoraOWL/InputProfile",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ]
+}, {
+  "@id" : "https://w3id.org/AgoraOWL/IntentKindScheme",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://www.w3.org/2004/02/skos/core#ConceptScheme"
+  } ],
+  "http://www.w3.org/2004/02/skos/core#definition" : [ {
+    "@language" : "en",
+    "@value" : "Kinds of things a participant can offer or need."
+  }, {
+    "@language" : "es",
+    "@value" : "Tipos de cosas que un participante puede ofrecer o necesitar."
+  } ],
+  "http://www.w3.org/2004/02/skos/core#hasTopConcept" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/CollaborationIntent"
+  }, {
+    "@id" : "https://w3id.org/AgoraOWL/DataIntent"
+  }, {
+    "@id" : "https://w3id.org/AgoraOWL/ServiceIntent"
+  }, {
+    "@id" : "https://w3id.org/AgoraOWL/SoftwareIntent"
+  } ],
+  "http://www.w3.org/2004/02/skos/core#prefLabel" : [ {
+    "@language" : "en",
+    "@value" : "Intent kinds"
+  }, {
+    "@language" : "es",
+    "@value" : "Tipos de intención"
+  } ]
+}, {
+  "@id" : "https://w3id.org/AgoraOWL/IntermediaryRole",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://www.w3.org/2004/02/skos/core#Concept"
+  }, {
+    "@id" : "http://www.w3.org/ns/org#Role"
+  } ],
+  "http://www.w3.org/2004/02/skos/core#definition" : [ {
+    "@language" : "es",
+    "@value" : "Facilita la compartición de datos entre otros participantes sin ser el proveedor ni el usuario principal."
+  }, {
+    "@language" : "en",
+    "@value" : "Facilitates data sharing between other participants without being the main provider or user."
+  } ],
+  "http://www.w3.org/2004/02/skos/core#editorialNote" : [ {
+    "@language" : "en",
+    "@value" : "DSSC Blueprint: intermediary. IDSA RAM 4 groups the broker, the clearing house and similar roles in its intermediary category."
+  } ],
+  "http://www.w3.org/2004/02/skos/core#inScheme" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/ParticipationRoleScheme"
+  } ],
+  "http://www.w3.org/2004/02/skos/core#prefLabel" : [ {
+    "@language" : "es",
+    "@value" : "Intermediario"
+  }, {
+    "@language" : "en",
+    "@value" : "Intermediary"
+  } ],
+  "http://www.w3.org/2004/02/skos/core#topConceptOf" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/ParticipationRoleScheme"
+  } ]
+}, {
+  "@id" : "https://w3id.org/AgoraOWL/Need",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "es",
+    "@value" : "Algo que un participante busca: datos, un servicio, software o colaboración. Si se detalla, se refina con InputProfiles, la misma construcción que describe lo que necesita una DataApp."
+  }, {
+    "@language" : "en",
+    "@value" : "Something a participant is looking for: data, a service, software or collaboration. When detailed, it is refined by InputProfiles, the same construct that describes what a DataApp requires."
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "es",
+    "@value" : "Necesidad"
+  }, {
+    "@language" : "en",
+    "@value" : "Need"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/ParticipationIntent"
+  }, {
+    "@id" : "_:genid4"
+  } ]
+}, {
+  "@id" : "https://w3id.org/AgoraOWL/Offering",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "es",
+    "@value" : "Algo que un participante puede proporcionar a otros: datos, un servicio, software o colaboración. Si se detalla, se refina con OutputProfiles, la misma construcción que describe lo que produce una DataApp."
+  }, {
+    "@language" : "en",
+    "@value" : "Something a participant can provide to others: data, a service, software or collaboration. When detailed, it is refined by OutputProfiles, the same construct that describes what a DataApp produces."
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "es",
+    "@value" : "Oferta"
+  }, {
+    "@language" : "en",
+    "@value" : "Offering"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/ParticipationIntent"
+  }, {
+    "@id" : "_:genid5"
+  } ]
+}, {
+  "@id" : "https://w3id.org/AgoraOWL/OutputProfile",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ]
+}, {
+  "@id" : "https://w3id.org/AgoraOWL/ParticipationIntent",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "A declared offering or need of a participant. Exactly one kind (data, service, software or collaboration) and, ideally, one or more topics. Every intent is either an Offering or a Need, never both."
+  }, {
+    "@language" : "es",
+    "@value" : "Una oferta o necesidad declarada por un participante. Tiene exactamente un tipo (datos, servicio, software o colaboración) e, idealmente, uno o varios temas. Toda intención es una oferta o una necesidad, nunca ambas."
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "es",
+    "@value" : "Intención de participación"
+  }, {
+    "@language" : "en",
+    "@value" : "Participation Intent"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
+    "@id" : "_:genid6"
+  }, {
+    "@id" : "_:genid7"
+  } ],
+  "http://www.w3.org/2002/07/owl#disjointUnionOf" : [ {
+    "@list" : [ {
+      "@id" : "https://w3id.org/AgoraOWL/Need"
+    }, {
+      "@id" : "https://w3id.org/AgoraOWL/Offering"
+    } ]
+  } ]
+}, {
+  "@id" : "https://w3id.org/AgoraOWL/ParticipationProfile",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "es",
+    "@value" : "Lo que una organización (u otro agente) declara sobre cómo quiere participar en un espacio de datos: su sector de actividad, los roles que busca y sus ofertas y necesidades. Un perfil describe exactamente a un agente."
+  }, {
+    "@language" : "en",
+    "@value" : "What an organisation (or other agent) declares about how it wants to take part in a data space: its activity sector, the roles it seeks and its offerings and needs. One profile describes exactly one agent."
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "Participation Profile"
+  }, {
+    "@language" : "es",
+    "@value" : "Perfil de participación"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
+    "@id" : "_:genid10"
+  }, {
+    "@id" : "_:genid11"
+  } ]
+}, {
+  "@id" : "https://w3id.org/AgoraOWL/ParticipationRoleScheme",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://www.w3.org/2004/02/skos/core#ConceptScheme"
+  } ],
+  "http://www.w3.org/2004/02/skos/core#definition" : [ {
+    "@language" : "en",
+    "@value" : "Roles an organisation can seek in a data space (:seeksRole) or play in it (org:role of its org:Membership). Since 1.5.0 the concepts follow the roles used by the IDSA Reference Architecture Model 4, the DSSC Blueprint and Simpl-Open, with the term most of them share as the preferred label. None of them publishes IRIs for its roles, so each correspondence is an editorial note, not a mapping."
+  }, {
+    "@language" : "es",
+    "@value" : "Roles que una organización puede buscar en un espacio de datos (:seeksRole) o desempeñar en él (org:role de su org:Membership). Desde 1.5.0 los conceptos siguen los roles del IDSA Reference Architecture Model 4, el DSSC Blueprint y Simpl-Open, con el término que comparten la mayoría como etiqueta preferente. Ninguno publica IRIs para sus roles, así que cada correspondencia es una nota editorial, no una correspondencia formal."
+  } ],
+  "http://www.w3.org/2004/02/skos/core#hasTopConcept" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/DataConsumerRole"
+  }, {
+    "@id" : "https://w3id.org/AgoraOWL/DataProviderRole"
+  }, {
+    "@id" : "https://w3id.org/AgoraOWL/DataRightsHolderRole"
+  }, {
+    "@id" : "https://w3id.org/AgoraOWL/DataSpaceOperatorRole"
+  }, {
+    "@id" : "https://w3id.org/AgoraOWL/IntermediaryRole"
+  }, {
+    "@id" : "https://w3id.org/AgoraOWL/ServiceProviderRole"
+  } ],
+  "http://www.w3.org/2004/02/skos/core#prefLabel" : [ {
+    "@language" : "en",
+    "@value" : "Participation roles"
+  }, {
+    "@language" : "es",
+    "@value" : "Roles de participación"
+  } ]
+}, {
+  "@id" : "https://w3id.org/AgoraOWL/ServiceIntent",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://www.w3.org/2004/02/skos/core#Concept"
+  } ],
+  "http://www.w3.org/2004/02/skos/core#definition" : [ {
+    "@language" : "es",
+    "@value" : "Trabajo que realiza el proveedor y cuyo resultado entrega (análisis, logística, consultoría, despliegue, recolección...)."
+  }, {
+    "@language" : "en",
+    "@value" : "Work that the provider carries out and whose result it delivers (analysis, logistics, consultancy, deployment, harvesting...)."
+  } ],
+  "http://www.w3.org/2004/02/skos/core#inScheme" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/IntentKindScheme"
+  } ],
+  "http://www.w3.org/2004/02/skos/core#prefLabel" : [ {
+    "@language" : "en",
+    "@value" : "Service"
+  }, {
+    "@language" : "es",
+    "@value" : "Servicio"
+  } ],
+  "http://www.w3.org/2004/02/skos/core#scopeNote" : [ {
+    "@language" : "en",
+    "@value" : "Service or software? Ask who runs it. If the provider does the work and hands over a result, it is a service. If the other party uses the tool themselves, by installing it or calling it (SaaS and APIs included), it is software."
+  }, {
+    "@language" : "es",
+    "@value" : "¿Servicio o software? Pregunta quién lo ejecuta. Si el proveedor hace el trabajo y entrega un resultado, es un servicio. Si la otra parte usa la herramienta por sí misma, instalándola o llamándola (incluidos SaaS y API), es software."
+  } ],
+  "http://www.w3.org/2004/02/skos/core#topConceptOf" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/IntentKindScheme"
+  } ]
+}, {
+  "@id" : "https://w3id.org/AgoraOWL/ServiceProviderRole",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://www.w3.org/2004/02/skos/core#Concept"
+  }, {
+    "@id" : "http://www.w3.org/ns/org#Role"
+  } ],
+  "http://www.w3.org/2004/02/skos/core#definition" : [ {
+    "@language" : "en",
+    "@value" : "Offers services or applications that create value from data."
+  }, {
+    "@language" : "es",
+    "@value" : "Ofrece servicios o aplicaciones que generan valor a partir de los datos."
+  } ],
+  "http://www.w3.org/2004/02/skos/core#editorialNote" : [ {
+    "@language" : "en",
+    "@value" : "IDSA RAM 4 and DSSC Blueprint: service provider. Simpl-Open splits it into Application Provider and Infrastructure Provider (the narrower concepts)."
+  } ],
+  "http://www.w3.org/2004/02/skos/core#inScheme" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/ParticipationRoleScheme"
+  } ],
+  "http://www.w3.org/2004/02/skos/core#narrower" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/ApplicationProviderRole"
+  }, {
+    "@id" : "https://w3id.org/AgoraOWL/InfrastructureProviderRole"
+  } ],
+  "http://www.w3.org/2004/02/skos/core#prefLabel" : [ {
+    "@language" : "es",
+    "@value" : "Proveedor de servicios"
+  }, {
+    "@language" : "en",
+    "@value" : "Service provider"
+  } ],
+  "http://www.w3.org/2004/02/skos/core#topConceptOf" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/ParticipationRoleScheme"
+  } ]
+}, {
+  "@id" : "https://w3id.org/AgoraOWL/SoftwareIntent",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://www.w3.org/2004/02/skos/core#Concept"
+  } ],
+  "http://www.w3.org/2004/02/skos/core#definition" : [ {
+    "@language" : "en",
+    "@value" : "A tool the other party uses themselves: applications, models, APIs or SaaS. Once in a data space, typically a DataApp."
+  }, {
+    "@language" : "es",
+    "@value" : "Una herramienta que la otra parte usa por sí misma: aplicaciones, modelos, API o SaaS. Dentro de un espacio de datos, normalmente una DataApp."
+  } ],
+  "http://www.w3.org/2004/02/skos/core#inScheme" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/IntentKindScheme"
+  } ],
+  "http://www.w3.org/2004/02/skos/core#prefLabel" : [ {
+    "@language" : "en",
+    "@value" : "Software"
+  }, {
+    "@language" : "es",
+    "@value" : "Software"
+  } ],
+  "http://www.w3.org/2004/02/skos/core#scopeNote" : [ {
+    "@language" : "es",
+    "@value" : "La frontera entre servicio y software se explica en la nota de alcance de agoraowl:ServiceIntent."
+  }, {
+    "@language" : "en",
+    "@value" : "See the scope note of agoraowl:ServiceIntent for the boundary between service and software."
+  } ],
+  "http://www.w3.org/2004/02/skos/core#topConceptOf" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/IntentKindScheme"
+  } ]
+}, {
+  "@id" : "https://w3id.org/AgoraOWL/activitySector",
+  "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "es",
+    "@value" : "Actividad económica del participante. RECOMENDADO: NACE Rev. 2.1 (http://data.europa.eu/ux2/nace2.1/...), cuya adaptación española es la CNAE. No se usa :hasDomainSector porque su dominio clasificaría el perfil como recurso."
+  }, {
+    "@language" : "en",
+    "@value" : "Economic activity of the participant. RECOMMENDED: NACE Rev. 2.1 (http://data.europa.eu/ux2/nace2.1/...), whose Spanish adaptation is CNAE. Not :hasDomainSector, whose domain would classify the profile as a resource."
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/ParticipationProfile"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "activity sector"
+  }, {
+    "@language" : "es",
+    "@value" : "sector de actividad"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#range" : [ {
+    "@id" : "http://www.w3.org/2004/02/skos/core#Concept"
+  } ]
+}, {
+  "@id" : "https://w3id.org/AgoraOWL/concerns",
+  "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "A topic the offering or need is about, at whatever level of detail the participant gave (e.g. AGROVOC 'olive', EuroVoc 'olive growing'). External-first: AGROVOC, EuroVoc, EU Data Theme. Sub-property of dct:subject."
+  }, {
+    "@language" : "es",
+    "@value" : "Un tema del que trata la oferta o necesidad, con el nivel de detalle que dio el participante (p. ej. AGROVOC 'aceituna', EuroVoc 'oleicultura'). Vocabularios externos primero: AGROVOC, EuroVoc, EU Data Theme. Subpropiedad de dct:subject."
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/ParticipationIntent"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "concerns"
+  }, {
+    "@language" : "es",
+    "@value" : "trata sobre"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#range" : [ {
+    "@id" : "http://www.w3.org/2004/02/skos/core#Concept"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#subPropertyOf" : [ {
+    "@id" : "http://purl.org/dc/terms/subject"
+  } ]
+}, {
+  "@id" : "https://w3id.org/AgoraOWL/declaresIntent",
+  "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty", "http://www.w3.org/2002/07/owl#InverseFunctionalProperty" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "Links a profile to one of its offerings or needs. Inverse-functional: an intent belongs to a single profile."
+  }, {
+    "@language" : "es",
+    "@value" : "Vincula un perfil con una de sus ofertas o necesidades. Inversa funcional: una intención pertenece a un único perfil."
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/ParticipationProfile"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "es",
+    "@value" : "declara la intención"
+  }, {
+    "@language" : "en",
+    "@value" : "declares intent"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#range" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/ParticipationIntent"
+  } ]
+}, {
+  "@id" : "https://w3id.org/AgoraOWL/describesParticipant",
+  "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty", "http://www.w3.org/2002/07/owl#FunctionalProperty" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "es",
+    "@value" : "El agente (normalmente una foaf:Organization) cuyas intenciones declara el perfil."
+  }, {
+    "@language" : "en",
+    "@value" : "The agent (usually a foaf:Organization) whose intentions the profile declares."
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/ParticipationProfile"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "es",
+    "@value" : "describe al participante"
+  }, {
+    "@language" : "en",
+    "@value" : "describes participant"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#range" : [ {
+    "@id" : "http://xmlns.com/foaf/0.1/Agent"
+  } ]
+}, {
+  "@id" : "https://w3id.org/AgoraOWL/intentKind",
+  "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty", "http://www.w3.org/2002/07/owl#FunctionalProperty" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "es",
+    "@value" : "Qué tipo de cosa se ofrece o se necesita. Valores: agoraowl:IntentKindScheme. Funcional: una intención tiene un único tipo; para 'datos y un servicio' se declaran dos intenciones."
+  }, {
+    "@language" : "en",
+    "@value" : "What kind of thing is offered or needed. Values: agoraowl:IntentKindScheme. Functional: an intent has exactly one kind; declare two intents for 'data and a service'."
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/ParticipationIntent"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "intent kind"
+  }, {
+    "@language" : "es",
+    "@value" : "tipo de intención"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#range" : [ {
+    "@id" : "http://www.w3.org/2004/02/skos/core#Concept"
+  } ]
+}, {
+  "@id" : "https://w3id.org/AgoraOWL/participantId",
+  "@type" : [ "http://www.w3.org/2002/07/owl#DatatypeProperty", "http://www.w3.org/2002/07/owl#FunctionalProperty" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "es",
+    "@value" : "El identificador que tiene el miembro en ese espacio de datos: su DID (p. ej. did:web:...) o el participantId de EDC. Pertenece a la membresía y no al agente, porque la misma organización tiene uno distinto en cada espacio."
+  }, {
+    "@language" : "en",
+    "@value" : "The identifier the member has in that data space: its DID (e.g. did:web:...) or the EDC participantId. It belongs to the membership, not to the agent, because the same organisation has a different one in each data space."
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
+    "@id" : "http://www.w3.org/ns/org#Membership"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "es",
+    "@value" : "identificador de participante"
+  }, {
+    "@language" : "en",
+    "@value" : "participant identifier"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#range" : [ {
+    "@id" : "http://www.w3.org/2001/XMLSchema#string"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#subPropertyOf" : [ {
+    "@id" : "http://purl.org/dc/terms/identifier"
+  } ]
+}, {
+  "@id" : "https://w3id.org/AgoraOWL/participation",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Ontology" ],
+  "http://purl.org/dc/terms/description" : [ {
+    "@language" : "en",
+    "@value" : "Declared intentions of organisations that want to take part in a data space: what they offer and what they need, at a generic level (kind + topic) with an optional refinement into AgoraOWL Input/Output profiles. Optional module, not imported by the core."
+  }, {
+    "@language" : "es",
+    "@value" : "Intenciones declaradas por organizaciones que quieren participar en un espacio de datos: qué ofrecen y qué necesitan, a nivel genérico (tipo + tema) y con refinamiento opcional en perfiles de entrada y salida de AgoraOWL. Módulo opcional, no importado por el núcleo."
+  } ],
+  "http://purl.org/dc/terms/isPartOf" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/"
+  } ],
+  "http://purl.org/vocab/vann/preferredNamespacePrefix" : [ {
+    "@value" : "agoraowl"
+  } ],
+  "http://purl.org/vocab/vann/preferredNamespaceUri" : [ {
+    "@value" : "https://w3id.org/AgoraOWL/"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "Proposal of use, first published with AgoraOWL 1.4.0. Merge it with the core (optionally with alignment.ttl); it is OWL 2 DL with both. Terms may still change in a minor release based on feedback from pre-onboarding matchmaking pilots; the core does not depend on it."
+  }, {
+    "@language" : "es",
+    "@value" : "Propuesta de uso, publicada por primera vez con AgoraOWL 1.4.0. Se combina con el núcleo (y, si se desea, con alignment.ttl); es OWL 2 DL en ambos casos. Sus términos pueden cambiar todavía en una versión menor según la experiencia de los pilotos de emparejamiento previo a la incorporación; el núcleo no depende de él."
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "AgoraOWL Participation module"
+  }, {
+    "@language" : "es",
+    "@value" : "Módulo de participación de AgoraOWL"
+  } ],
+  "http://www.w3.org/2002/07/owl#versionIRI" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/participation/1.5.0"
+  } ],
+  "http://www.w3.org/2002/07/owl#versionInfo" : [ {
+    "@value" : "1.5.0"
+  } ]
+}, {
+  "@id" : "https://w3id.org/AgoraOWL/realizedBy",
+  "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "es",
+    "@value" : "Cuando el participante ya se ha unido a un espacio de datos, el DataAsset o la DataApp que publica esta oferta. Mantiene la traza desde la intención declarada hasta el recurso publicado."
+  }, {
+    "@language" : "en",
+    "@value" : "Once the participant has joined a data space, the DataAsset or DataApp that publishes this offering. Keeps the trace from the declared intention to the published resource."
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/Offering"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "es",
+    "@value" : "materializada en"
+  }, {
+    "@language" : "en",
+    "@value" : "realized by"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#range" : [ {
+    "@id" : "_:genid1"
+  } ]
+}, {
+  "@id" : "https://w3id.org/AgoraOWL/refinedBy",
+  "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "es",
+    "@value" : "Descripción detallada opcional de una intención de datos mediante un DataProfile del núcleo: OutputProfile para una oferta, InputProfile para una necesidad (lo imponen las restricciones de ambas clases)."
+  }, {
+    "@language" : "en",
+    "@value" : "Optional detailed description of a data intent as a core DataProfile: OutputProfile for an Offering, InputProfile for a Need (enforced by restrictions on both classes)."
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/ParticipationIntent"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "es",
+    "@value" : "refinado por"
+  }, {
+    "@language" : "en",
+    "@value" : "refined by"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#range" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/DataProfile"
+  } ]
+}, {
+  "@id" : "https://w3id.org/AgoraOWL/seeksRole",
+  "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "A role the participant wants to play in a data space. Values: agoraowl:ParticipationRoleScheme."
+  }, {
+    "@language" : "es",
+    "@value" : "Un rol que el participante quiere desempeñar en un espacio de datos. Valores: agoraowl:ParticipationRoleScheme."
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/ParticipationProfile"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "es",
+    "@value" : "busca el rol"
+  }, {
+    "@language" : "en",
+    "@value" : "seeks role"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#range" : [ {
+    "@id" : "http://www.w3.org/2004/02/skos/core#Concept"
+  } ]
+} ]
