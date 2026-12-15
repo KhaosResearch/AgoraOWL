@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.6.1](https://github.com/KhaosResearch/AgoraOWL/compare/v1.6.0...v1.6.1) (2026-12-15)
+
+
+### Changed
+
+* documentation pages for the optional modules, and a version-neutral introduction ([#115](https://github.com/KhaosResearch/AgoraOWL/issues/115)) ([06733e7](https://github.com/KhaosResearch/AgoraOWL/commit/06733e77a08bd78c9d0404c33cbb93587932227f))
+* **vocabularies:** search the vocabulary pages by label or code, ignoring case and accents ([#117](https://github.com/KhaosResearch/AgoraOWL/issues/117)) ([2470a2e](https://github.com/KhaosResearch/AgoraOWL/commit/2470a2e77752346496f57b85551774791d26ac08))
+
 ## [1.6.0](https://github.com/KhaosResearch/AgoraOWL/compare/v1.5.0...v1.6.0) (2026-12-15)
 
 
