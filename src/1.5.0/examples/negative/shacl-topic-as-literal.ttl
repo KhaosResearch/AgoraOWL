@@ -1,0 +1,8 @@
+# MUST FAIL: SHACL (participation-shapes.ttl). Topics are concept IRIs, not free text.
+@prefix :    <https://w3id.org/AgoraOWL/> .
+@prefix ex:  <http://example.org/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix agrovoc: <http://aims.fao.org/aos/agrovoc/> .
+
+ex:I a :Offering ; :intentKind :DataIntent ; :concerns "aceituna" .

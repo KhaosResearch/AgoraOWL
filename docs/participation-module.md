@@ -62,7 +62,7 @@ classDiagram
 | `:describesParticipant` | functional | The `foaf:Agent` (usually `foaf:Organization`) the profile is about. |
 | `:declaresIntent` | inverse-functional | Profile → intent. An intent belongs to one profile. |
 | `:activitySector` | object property | Economic activity. Recommended: NACE Rev. 2.1 (`http://data.europa.eu/ux2/nace2.1/…`). |
-| `:seeksRole` | object property | Values of `:ParticipationRoleScheme` (data provider, data recipient, service provider, intermediary, operator). |
+| `:seeksRole` | object property | Values of `:ParticipationRoleScheme` (since 1.5.0: data provider, data consumer, data rights holder, service provider with its narrower application and infrastructure providers, intermediary, data space operator; `:DataRecipientRole` is deprecated in favour of `:DataConsumerRole`). The terms follow IDSA RAM 4, the DSSC Blueprint and Simpl-Open; see `src/1.5.0/README.md`. |
 | `:intentKind` | functional | Values of `:IntentKindScheme`: `:DataIntent`, `:ServiceIntent`, `:SoftwareIntent`, `:CollaborationIntent`. |
 | `:concerns` | ⊑ `dct:subject` | The topic(s), external-first (AGROVOC, EuroVoc, EU Data Theme). |
 | `:refinedBy` | object property | Optional detail as core profiles: Offering → `OutputProfile`, Need → `InputProfile`. |
