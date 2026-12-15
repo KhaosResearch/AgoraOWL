@@ -1,0 +1,16 @@
+# MUST FAIL: OWL reasoning (1.4.0). :constraintOperator is functional and the operators are declared
+# all different, so a constraint with two operators is a contradiction. Before 1.4.0 the reasoner
+# silently concluded that :GreaterThan and :LessThan were the same individual.
+@prefix :     <https://w3id.org/AgoraOWL/> .
+@prefix ex:   <http://example.org/> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+<http://example.org/negative/two-operators> rdf:type owl:Ontology ;
+    owl:imports <https://w3id.org/AgoraOWL/> .
+
+ex:Constraint rdf:type :DataConstraint ;
+    :constraintMetricType :Accuracy ;
+    :constraintOperator :GreaterThan , :LessThan ;
+    :constraintValue "0.9"^^xsd:decimal .
