@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.6.0](https://github.com/KhaosResearch/AgoraOWL/compare/v1.5.0...v1.6.0) (2026-12-15)
+
+
+### Added
+
+* **participation:** participant attributes credential ([#113](https://github.com/KhaosResearch/AgoraOWL/issues/113)) ([abf2946](https://github.com/KhaosResearch/AgoraOWL/commit/abf2946a51ff0cebb63bb82e303cec9945d1e5c3))
+
 ## [1.5.0](https://github.com/KhaosResearch/AgoraOWL/compare/v1.4.0...v1.5.0) (2026-12-15)
 
 
