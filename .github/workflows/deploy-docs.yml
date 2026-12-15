@@ -164,7 +164,9 @@ jobs:
           # registers AgoraOWL via edc.dataspace.profiles.*.jsonld.context.urls,
           # so it MUST be reachable at https://w3id.org/AgoraOWL/context.jsonld.
           # v1.4.0: the optional participation module and its own JSON-LD context.
-          for artefact in alignment.ttl context.jsonld participation.ttl participation.context.jsonld; do
+          # v1.6.0: JSON Schema and JSON-LD context of the participant attributes credential.
+          for artefact in alignment.ttl context.jsonld participation.ttl participation.context.jsonld \
+                          participant-attributes-credential.schema.json participant-attributes-credential.context.jsonld; do
             if [ -f "src/$DEST_VERSION/$artefact" ]; then
               echo "Copying $artefact..."
               cp -f "src/$DEST_VERSION/$artefact" "deploy/$DEST_VERSION/$artefact"

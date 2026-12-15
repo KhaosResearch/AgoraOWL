@@ -1,0 +1,11 @@
+# MUST FAIL: SHACL (participation-shapes.ttl). An intent without :intentKind - the kind is mandatory.
+@prefix :    <https://w3id.org/AgoraOWL/> .
+@prefix ex:  <http://example.org/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix agrovoc: <http://aims.fao.org/aos/agrovoc/> .
+
+ex:P a :ParticipationProfile ; :describesParticipant ex:Org ; :declaresIntent ex:I .
+ex:Org a foaf:Organization ; foaf:name "Ejemplo" .
+ex:I a :Offering ; :concerns agrovoc:c_12926 .
+agrovoc:c_12926 a skos:Concept .
