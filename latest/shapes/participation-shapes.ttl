@@ -10,7 +10,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 #################################################################
-### Participation module shapes (AgoraOWL 1.5.0, proposal of use)
+### Participation module shapes (AgoraOWL 1.6.0, proposal of use)
 ###
 ### Validate the graph WITHOUT a reasoner, like every other AgoraOWL shape: they target :Offering and
 ### :Need directly instead of their superclass, and they check :refinedBy, which the OWL
@@ -121,11 +121,32 @@
 # 1.5.0: :DataRecipientRole is deprecated in favour of :DataConsumerRole. Still accepted, with a warning,
 # so profiles written for 1.4.0 keep validating.
 :DeprecatedRoleShape a sh:NodeShape ;
-    sh:targetObjectsOf :seeksRole , org:role ;
+    sh:targetObjectsOf :seeksRole , :playsRole , org:role ;
     rdfs:label "Deprecated role"@en , "Rol obsoleto"@es ;
     sh:severity sh:Warning ;
     sh:not [ sh:in ( :DataRecipientRole ) ] ;
     sh:message ":DataRecipientRole is deprecated since 1.5.0: use :DataConsumerRole."@en .
+
+:AttestedAttributesShape a sh:NodeShape ;
+    sh:targetSubjectsOf :playsRole ;
+    rdfs:label "Attested participant attributes"@en , "Atributos atestados del participante"@es ;
+    rdfs:comment "1.6.0: the attributes a data space authority attests about an agent, as in a :ParticipantAttributesCredential. Values are IRIs, because policies compare them as exact text."@en ;
+    sh:property [
+        sh:path :playsRole ;
+        sh:in ( :DataProviderRole :DataConsumerRole :DataRightsHolderRole :ServiceProviderRole :ApplicationProviderRole
+                :InfrastructureProviderRole :IntermediaryRole :DataSpaceOperatorRole :DataRecipientRole ) ;
+        sh:message "Attested roles MUST come from :ParticipationRoleScheme."@en ;
+    ] ;
+    sh:property [
+        sh:path :activitySector ;
+        sh:nodeKind sh:IRI ;
+        sh:message "An attested sector MUST be a concept IRI (NACE Rev. 2.1 recommended)."@en ;
+    ] ;
+    sh:property [
+        sh:path dct:type ;
+        sh:nodeKind sh:IRI ;
+        sh:message "The kind of participant MUST be an IRI (ADMS publisher type recommended)."@en ;
+    ] .
 
 :ParticipantShape a sh:NodeShape ;
     rdfs:label "Participant"@en , "Participante"@es ;

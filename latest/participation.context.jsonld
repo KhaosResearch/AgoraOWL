@@ -38,6 +38,11 @@
       "@type": "@vocab",
       "@container": "@set"
     },
+    "playsRole": {
+      "@id": "agoraowl:playsRole",
+      "@type": "@vocab",
+      "@container": "@set"
+    },
     "intentKind": {
       "@id": "agoraowl:intentKind",
       "@type": "@vocab"
@@ -93,6 +98,7 @@
     "ServiceIntent": "agoraowl:ServiceIntent",
     "SoftwareIntent": "agoraowl:SoftwareIntent",
     "CollaborationIntent": "agoraowl:CollaborationIntent",
+    "ParticipantAttributesCredential": "agoraowl:ParticipantAttributesCredential",
     "DataProviderRole": "agoraowl:DataProviderRole",
     "DataConsumerRole": "agoraowl:DataConsumerRole",
     "DataRightsHolderRole": "agoraowl:DataRightsHolderRole",

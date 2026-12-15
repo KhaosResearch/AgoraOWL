@@ -61,8 +61,10 @@ classDiagram
 | `:Offering` / `:Need` | classes | Something the participant can provide / is looking for. |
 | `:describesParticipant` | functional | The `foaf:Agent` (usually `foaf:Organization`) the profile is about. |
 | `:declaresIntent` | inverse-functional | Profile → intent. An intent belongs to one profile. |
-| `:activitySector` | object property | Economic activity. Recommended: NACE Rev. 2.1 (`http://data.europa.eu/ux2/nace2.1/…`). |
+| `:activitySector` | object property | Economic activity of a profile or, since 1.6.0, of an agent. Recommended: NACE Rev. 2.1 (`http://data.europa.eu/ux2/nace2.1/…`). |
 | `:seeksRole` | object property | Values of `:ParticipationRoleScheme` (since 1.5.0: data provider, data consumer, data rights holder, service provider with its narrower application and infrastructure providers, intermediary, data space operator; `:DataRecipientRole` is deprecated in favour of `:DataConsumerRole`). The terms follow IDSA RAM 4, the DSSC Blueprint and Simpl-Open; see `src/1.5.0/README.md`. |
+| `:playsRole` | object property | Since 1.6.0. A role the agent plays in a data space, as its authority attests (for example in a `:ParticipantAttributesCredential`). Same values as `:seeksRole`. |
+| `:ParticipantAttributesCredential` | class | Since 1.6.0. Verifiable credential in which a data space authority attests a participant's roles (`:playsRole`), kind (`dct:type`, ADMS) and sectors (`:activitySector`, NACE Rev. 2.1 with every broader code). JSON Schema and JSON-LD context: `participant-attributes-credential.schema.json`, `participant-attributes-credential.context.jsonld`. |
 | `:intentKind` | functional | Values of `:IntentKindScheme`: `:DataIntent`, `:ServiceIntent`, `:SoftwareIntent`, `:CollaborationIntent`. |
 | `:concerns` | ⊑ `dct:subject` | The topic(s), external-first (AGROVOC, EuroVoc, EU Data Theme). |
 | `:refinedBy` | object property | Optional detail as core profiles: Offering → `OutputProfile`, Need → `InputProfile`. |

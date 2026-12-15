@@ -1,4 +1,4 @@
-# AgoraOWL 1.5.0 - Participation module (OPTIONAL, NOT imported by the core) - proposal of use
+# AgoraOWL 1.6.0 - Participation module (OPTIONAL, NOT imported by the core) - proposal of use
 #
 # Purpose
 # -------
@@ -53,6 +53,7 @@
 
 @prefix agoraowl: <https://w3id.org/AgoraOWL/> .
 @prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix cred: <https://www.w3.org/2018/credentials#> .
 @prefix dct: <http://purl.org/dc/terms/> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
 @prefix ids: <https://w3id.org/idsa/core/> .
@@ -72,8 +73,8 @@
     dct:isPartOf <https://w3id.org/AgoraOWL/> ;
     vann:preferredNamespacePrefix "agoraowl" ;
     vann:preferredNamespaceUri "https://w3id.org/AgoraOWL/" ;
-    owl:versionIRI <https://w3id.org/AgoraOWL/participation/1.5.0> ;
-    owl:versionInfo "1.5.0" ;
+    owl:versionIRI <https://w3id.org/AgoraOWL/participation/1.6.0> ;
+    owl:versionInfo "1.6.0" ;
     rdfs:comment "Proposal of use, first published with AgoraOWL 1.4.0. Merge it with the core (optionally with alignment.ttl); it is OWL 2 DL with both. Terms may still change in a minor release based on feedback from pre-onboarding matchmaking pilots; the core does not depend on it."@en ,
         "Propuesta de uso, publicada por primera vez con AgoraOWL 1.4.0. Se combina con el núcleo (y, si se desea, con alignment.ttl); es OWL 2 DL en ambos casos. Sus términos pueden cambiar todavía en una versión menor según la experiencia de los pilotos de emparejamiento previo a la incorporación; el núcleo no depende de él."@es .
 
@@ -91,6 +92,10 @@ agoraowl:DataApp rdf:type owl:Class .
 foaf:Agent rdf:type owl:Class .
 foaf:Organization rdf:type owl:Class .
 foaf:Person rdf:type owl:Class .
+# 1.6.0: the FOAF hierarchy, as FOAF states it, so that the disjointness of profiles, intents and
+# credentials with foaf:Agent also reaches organisations and persons.
+foaf:Organization rdfs:subClassOf foaf:Agent .
+foaf:Person rdfs:subClassOf foaf:Agent .
 org:Membership rdf:type owl:Class .
 org:OrganizationalCollaboration rdf:type owl:Class .
 org:Role rdf:type owl:Class .
@@ -108,6 +113,7 @@ dct:type rdf:type owl:ObjectProperty .
 dct:created rdf:type owl:AnnotationProperty .
 dct:modified rdf:type owl:AnnotationProperty .
 skos:Concept rdf:type owl:Class .
+cred:VerifiableCredential rdf:type owl:Class .
 skos:ConceptScheme rdf:type owl:Class .
 dct:subject rdf:type owl:ObjectProperty .
 # SKOS structure is annotation-level, exactly as in the core (which declares skos:inScheme as an
@@ -188,11 +194,11 @@ agoraowl:declaresIntent rdf:type owl:ObjectProperty , owl:InverseFunctionalPrope
         "Vincula un perfil con una de sus ofertas o necesidades. Inversa funcional: una intención pertenece a un único perfil."@es .
 
 agoraowl:activitySector rdf:type owl:ObjectProperty ;
-    rdfs:domain agoraowl:ParticipationProfile ;
+    rdfs:domain [ rdf:type owl:Class ; owl:unionOf ( agoraowl:ParticipationProfile foaf:Agent ) ] ;
     rdfs:range skos:Concept ;
     rdfs:label "activity sector"@en , "sector de actividad"@es ;
-    rdfs:comment "Economic activity of the participant. RECOMMENDED: NACE Rev. 2.1 (http://data.europa.eu/ux2/nace2.1/...), whose Spanish adaptation is CNAE. Not :hasDomainSector, whose domain would classify the profile as a resource."@en ,
-        "Actividad económica del participante. RECOMENDADO: NACE Rev. 2.1 (http://data.europa.eu/ux2/nace2.1/...), cuya adaptación española es la CNAE. No se usa :hasDomainSector porque su dominio clasificaría el perfil como recurso."@es .
+    rdfs:comment "Economic activity of the participant, stated on its participation profile or, since 1.6.0, on the agent itself (as in a participant attributes credential). RECOMMENDED: NACE Rev. 2.1 (http://data.europa.eu/ux2/nace2.1/...), whose Spanish adaptation is CNAE. When values are compared as exact text (credential-based policies), state every broader code too (01.26 -> 01.2, 01, A). Not :hasDomainSector, whose domain would classify the profile as a resource."@en ,
+        "Actividad económica del participante, en su perfil de participación o, desde 1.6.0, en el propio agente (como en una credencial de atributos de participante). RECOMENDADO: NACE Rev. 2.1 (http://data.europa.eu/ux2/nace2.1/...), cuya adaptación española es la CNAE. Cuando los valores se comparan como texto exacto (políticas basadas en credenciales), se indican también todos los códigos superiores (01.26 -> 01.2, 01, A). No se usa :hasDomainSector porque su dominio clasificaría el perfil como recurso."@es .
 
 agoraowl:seeksRole rdf:type owl:ObjectProperty ;
     rdfs:domain agoraowl:ParticipationProfile ;
@@ -200,6 +206,13 @@ agoraowl:seeksRole rdf:type owl:ObjectProperty ;
     rdfs:label "seeks role"@en , "busca el rol"@es ;
     rdfs:comment "A role the participant wants to play in a data space. Values: agoraowl:ParticipationRoleScheme."@en ,
         "Un rol que el participante quiere desempeñar en un espacio de datos. Valores: agoraowl:ParticipationRoleScheme."@es .
+
+agoraowl:playsRole rdf:type owl:ObjectProperty ;
+    rdfs:domain foaf:Agent ;
+    rdfs:range skos:Concept ;
+    rdfs:label "plays role"@en , "desempeña el rol"@es ;
+    rdfs:comment "A role the agent plays in a data space, as attested by that data space's authority (for example in a :ParticipantAttributesCredential). Values: agoraowl:ParticipationRoleScheme. The counterpart of :seeksRole, which states a role the participant wants. To relate the role to one data space among several, use org:role on its org:Membership."@en ,
+        "Un rol que el agente desempeña en un espacio de datos, según atestigua la autoridad de ese espacio (por ejemplo en una :ParticipantAttributesCredential). Valores: agoraowl:ParticipationRoleScheme. Es la contrapartida de :seeksRole, que indica un rol que el participante quiere. Para ligar el rol a un espacio de datos entre varios, se usa org:role en su org:Membership."@es .
 
 agoraowl:intentKind rdf:type owl:ObjectProperty , owl:FunctionalProperty ;
     rdfs:domain agoraowl:ParticipationIntent ;
@@ -254,6 +267,13 @@ agoraowl:participantId rdf:type owl:DatatypeProperty , owl:FunctionalProperty ;
 
 # A profile or an intent is a statement ABOUT an agent, never the agent, its membership or the data space.
 # Typical mistake caught: an organisation used as its own profile (":P :describesParticipant :P").
+agoraowl:ParticipantAttributesCredential rdf:type owl:Class ;
+    rdfs:subClassOf cred:VerifiableCredential ;
+    rdfs:label "Participant attributes credential"@en , "Credencial de atributos de participante"@es ;
+    rdfs:comment "Verifiable credential in which a data space authority attests what a participant is in that data space: the roles it plays (:playsRole), its kind (dct:type, ADMS publisher type) and its economic sectors (:activitySector, NACE Rev. 2.1). Its credentialSubject is the participant (a foaf:Agent identified by its DID). Data offers can require these attributes in their policies. Since 1.6.0, with a JSON Schema (participant-attributes-credential.schema.json) and a JSON-LD context (participant-attributes-credential.context.jsonld) that map the claims participantRoles, organizationType and sector to these properties."@en ,
+        "Credencial verificable en la que la autoridad de un espacio de datos atestigua qué es un participante en ese espacio: los roles que desempeña (:playsRole), su tipo (dct:type, tipo de publicador ADMS) y sus sectores económicos (:activitySector, NACE Rev. 2.1). Su credentialSubject es el participante (un foaf:Agent identificado por su DID). Las ofertas de datos pueden exigir estos atributos en sus políticas. Desde 1.6.0, con un JSON Schema (participant-attributes-credential.schema.json) y un contexto JSON-LD (participant-attributes-credential.context.jsonld) que asignan las afirmaciones participantRoles, organizationType y sector a estas propiedades."@es .
+
+agoraowl:ParticipantAttributesCredential owl:disjointWith foaf:Agent , org:Membership , agoraowl:DataSpace , agoraowl:ParticipationProfile .
 agoraowl:ParticipationProfile owl:disjointWith foaf:Agent , org:Membership , agoraowl:DataSpace .
 agoraowl:ParticipationIntent owl:disjointWith foaf:Agent , org:Membership , agoraowl:DataSpace .
 

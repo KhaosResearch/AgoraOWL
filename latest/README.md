@@ -1,43 +1,39 @@
-# AgoraOWL v1.5.0
+# AgoraOWL v1.6.0
 
-**Theme: participation roles aligned with the IDSA Reference Architecture Model, the DSSC Blueprint
-and Simpl-Open.**
+**Theme: a verifiable credential for the attributes of a data space participant.**
 
-The core ontology, `alignment.ttl`, the vocabularies and the core shapes are unchanged since 1.4.0;
-what they are and why they look as they do is in [`../1.4.0/README.md`](../1.4.0/README.md), and the
-sections below keep describing them. 1.5.0 only changes the participation module, so that the roles an
-organisation seeks or plays use the terms of the frameworks data spaces are built on.
+The core ontology, `alignment.ttl`, the vocabularies and the core shapes are unchanged since 1.4.0
+([`../1.4.0/README.md`](../1.4.0/README.md)); the participation roles are those of 1.5.0
+([`../1.5.0/README.md`](../1.5.0/README.md)). 1.6.0 adds to the participation module what a data space
+authority needs to attest, in a verifiable credential, what a participant is in that data space, so that
+data offers can require it in their policies.
 
-| Framework | Roles it names |
-| --- | --- |
-| IDSA RAM 4 | Data Owner, Data Provider, Data Consumer, Data User, Service Provider, intermediaries (broker, clearing house), governance body |
-| Simpl-Open | Governance Authority, Data Provider, Application Provider, Infrastructure Provider, Consumer |
-| DSSC Blueprint, Data Act | data provider, data recipient, data rights holder, intermediary, governance authority |
+| Claim (JSON) | Property | Recommended values |
+| --- | --- | --- |
+| `participantRoles` | `:playsRole` (**new**, domain `foaf:Agent`) | `:ParticipationRoleScheme` (IDSA, DSSC, Simpl-Open) |
+| `organizationType` | `dct:type` | ADMS publisher type, as in DCAT-AP |
+| `sector` | `:activitySector` (domain widened to `:ParticipationProfile ⊔ foaf:Agent`) | NACE Rev. 2.1, every broader code included |
 
-None of them publishes IRIs for its roles, so `:ParticipationRoleScheme` keeps its own concepts and
-records the correspondence of each one in a `skos:editorialNote`:
+* **`:ParticipantAttributesCredential`** (new class, `⊑ cred:VerifiableCredential`, disjoint with
+  `foaf:Agent`): its `credentialSubject` is the participant, identified by its DID.
+* **`participant-attributes-credential.schema.json`**: JSON Schema of the credential, for its
+  `credentialSchema`.
+* **`participant-attributes-credential.context.jsonld`**: JSON-LD context that maps the three claims to the
+  properties above, with IRI values. Read with it, the credential gives the same graph as
+  `examples/participant-attributes-credential-example.ttl` (see `examples/participant-attributes-credential.json`).
+* **`:playsRole`** is the counterpart of `:seeksRole`: the role a participant plays, as attested, versus the
+  role it wants. With several data spaces, `org:role` on each `org:Membership` keeps them apart.
+* **Exact comparison.** Credential-based policies compare values as text, so full IRIs are used, and a
+  sector is stated with every broader NACE code (35.12 → 35.1, 35, D): a policy on the section, the division
+  or the class then matches.
+* **FOAF hierarchy.** The module now states `foaf:Organization ⊑ foaf:Agent` and `foaf:Person ⊑ foaf:Agent`,
+  as FOAF does, so the disjointness of profiles, intents and credentials with agents reaches organisations.
+* **Shapes.** `:AttestedAttributesShape` checks the attested values (roles from the scheme, IRIs for type
+  and sector); the deprecated-role warning also covers `:playsRole`. New fixtures:
+  `shacl-plays-role-out-of-scheme.ttl`, `owl-credential-is-agent.ttl`.
 
-| Concept | Preferred label | Alternative label | Since |
-| --- | --- | --- | --- |
-| `:DataProviderRole` | Data provider | | 1.4.0 |
-| `:DataConsumerRole` | Data consumer | data recipient (DSSC, Data Act) | **1.5.0** |
-| `:DataRightsHolderRole` | Data rights holder | data owner (IDSA) | **1.5.0** |
-| `:ServiceProviderRole` | Service provider | | 1.4.0 |
-| ↳ `:ApplicationProviderRole` | Application provider (Simpl) | | **1.5.0** |
-| ↳ `:InfrastructureProviderRole` | Infrastructure provider (Simpl) | | **1.5.0** |
-| `:IntermediaryRole` | Intermediary | | 1.4.0 |
-| `:DataSpaceOperatorRole` | Data space operator | governance authority (DSSC, Simpl) | 1.4.0 |
-| `:DataRecipientRole` | *deprecated*, `dct:isReplacedBy :DataConsumerRole` | | 1.4.0 |
-
-"Consumer" is the term shared by IDSA, Simpl-Open and the Eclipse EDC documentation, so it becomes the
-preferred label; "data recipient", the DSSC and Data Act term, stays as an alternative label of the
-same concept. `:DataRecipientRole` is deprecated, not removed: the participation shapes still accept
-it with a warning, so profiles written for 1.4.0 keep validating. The application and infrastructure
-providers are narrower than the service provider (`skos:broader`), so a match on the service provider
-also covers them.
-
-Compatibility: every 1.4.0 IRI still exists with the same meaning. The JSON-LD context of the module
-adds the short names of the new roles.
+Compatibility: every 1.5.0 IRI keeps its meaning. `:activitySector` accepts more subjects than before; nothing
+that conformed stops conforming.
 
 ## What is in this folder
 

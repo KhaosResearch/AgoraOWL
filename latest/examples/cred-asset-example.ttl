@@ -102,7 +102,7 @@
     dcat:theme theme:AGRI , theme:ENVI , <http://datos.gob.es/kos/sector-publico/sector/medio-rural-pesca> ;
     dcat:keyword "olivar"@es , "NDVI"@en , "teledetección"@es , "remote sensing"@en ;
     dct:accrualPeriodicity <http://publications.europa.eu/resource/authority/frequency/DAILY> ;
-    owl:versionInfo "1.5.0" ;
+    owl:versionInfo "1.6.0" ;
     dcatap:applicableLegislation <https://www.boe.es/eli/es/rd/2023/12/19/1089> ;
     dcat:landingPage <https://example.org/olivar-monitoring> ;
     dcat:distribution <https://w3id.org/AgoraOWL/examples/cred/distribution/olive-csv> ;

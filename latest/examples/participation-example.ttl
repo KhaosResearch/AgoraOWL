@@ -1,4 +1,4 @@
-# Participation module (AgoraOWL 1.5.0, proposal of use) - authoring example.
+# Participation module (AgoraOWL 1.6.0, proposal of use) - authoring example.
 #
 # Four fictitious organisations that are not yet in a data space declare what they offer and what they
 # need. The first three use only the generic level (kind + topics): enough to suggest that the olive
