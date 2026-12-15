@@ -108,7 +108,9 @@ def render_concept(record: dict, base: str) -> str:
 
     body = "".join(f"<tr><th>{key}</th><td>{value}</td></tr>" for key, value in rows)
     return (
-        f'<section class="concept" id="{html.escape(record["id"])}">'
+        f'<section class="concept" id="{html.escape(record["id"])}" '
+        f'data-text="{html.escape(" ".join([*record["pref"].values(), *record["alt"], record["id"]]))}" '
+        f'data-code="{html.escape(record["notation"] or "")}">'
         f'<h3>{html.escape(label_of(record))} '
         f'<a class="anchor" href="#{html.escape(record["id"])}" title="Permalink">#</a></h3>'
         f'<p class="iri"><code>{html.escape(base + record["id"])}</code></p>'
@@ -139,6 +141,19 @@ table{border-collapse:collapse;width:100%;overflow-x:auto;display:block}
 th,td{text-align:left;vertical-align:top;padding:.3rem .6rem;border-top:1px solid var(--line);font-size:.92rem}
 th{color:var(--muted);font-weight:600;white-space:nowrap;width:14rem}
 .hint{color:var(--muted);font-size:.9rem}
+.hits{padding-left:1.2rem}.hits li{margin:.15rem 0}
+#filter,#q{width:100%;max-width:32rem;padding:.4rem .6rem;font:inherit}
+"""
+
+NORM_JS = """
+// Search keys: lowercase, without accents or other diacritics (á, ñ, ç...), a few letters that do
+// not decompose (ß, æ, ø, œ, ł, đ) spelled out, and anything that is not a letter or digit (hyphens,
+// commas, dots, repeated spaces) as one space. Codes are also compared without separators.
+const FOLD = {'ß':'ss','æ':'ae','ø':'o','œ':'oe','ł':'l','đ':'d','þ':'th'};
+const norm = s => String(s || '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase()
+  .replace(/[ßæøœłđþ]/g, c => FOLD[c]).replace(/[^a-z0-9]+/g, ' ').trim();
+const compact = s => norm(s).replace(/ /g, '');
+const esc = s => String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 """
 
 LOOKUP_JS = """
@@ -188,11 +203,76 @@ async function lookup(fragment){
     out.innerHTML = `<p class="hint">Lookup failed: ${err}. The Turtle file is always available above.</p>`;
   }
 }
+// Text search over labels and codes (see NORM_JS). The label index is only downloaded the first
+// time someone searches by text: {"schemes": [...], "rows": [[id, label, notation, scheme index]]}.
+let LABELS = null;
+async function labels(){
+  if(!LABELS){
+    const data = await (await fetch(`./${%(name)s}.labels.json`)).json();
+    LABELS = data.rows.map(r => ({id: r[0], label: r[1], notation: r[2], scheme: data.schemes[r[3]] || '',
+                                  key: norm(r[1]), code: norm(r[2]), codeCompact: compact(r[2])}));
+  }
+  return LABELS;
+}
+async function search(text){
+  const out = document.getElementById('result');
+  const q = norm(text), qc = compact(text), words = q.split(' ').filter(Boolean);
+  if(q.length < 2){ out.innerHTML = '<p class="hint">Type at least two characters.</p>'; return; }
+  out.innerHTML = '<p class="hint">Searching…</p>';
+  try {
+    const all = await labels();
+    const exact = [], starts = [], contains = [];
+    for(const r of all){
+      if(r.key === q || r.code === q || (qc && r.codeCompact === qc)) exact.push(r);
+      else if(r.key.startsWith(q) || r.code.startsWith(q) || (qc && r.codeCompact.startsWith(qc))) starts.push(r);
+      else if(words.every(w => r.key.includes(w))) contains.push(r);
+    }
+    const hits = exact.concat(starts, contains);
+    if(!hits.length){ out.innerHTML = `<p class="hint">No concept whose label or code matches <code>${esc(text)}</code>.</p>`; return; }
+    const shown = hits.slice(0, 100);
+    out.innerHTML = `<p class="hint">${hits.length} result${hits.length === 1 ? '' : 's'}${hits.length > shown.length ? ', first ' + shown.length + ' shown' : ''}. Choose one to see the concept.</p><ul class="hits">`
+      + shown.map(r => `<li><a href="#${esc(r.id)}">${esc(r.label || r.id)}</a> <code>${esc(r.notation)}</code> <span class="hint">${esc(r.scheme)}</span></li>`).join('')
+      + '</ul>';
+  } catch (err) {
+    out.innerHTML = `<p class="hint">Search failed: ${esc(err)}. The Turtle file is always available above.</p>`;
+  }
+}
+const isIdentifier = v => v.startsWith(%(name)s + '_') && !/\\s/.test(v);
 function fromHash(){ lookup(decodeURIComponent(location.hash.replace(/^#/,'')).trim()); }
 addEventListener('hashchange', fromHash);
 addEventListener('DOMContentLoaded', () => {
   fromHash();
-  document.getElementById('q').addEventListener('change', e => { location.hash = e.target.value.trim(); });
+  const q = document.getElementById('q');
+  let timer = null;
+  q.addEventListener('input', () => {
+    clearTimeout(timer);
+    const v = q.value.trim();
+    if(v.length >= 3 && !isIdentifier(v)) timer = setTimeout(() => search(v), 250);
+  });
+  q.addEventListener('change', () => {
+    const v = q.value.trim();
+    if(isIdentifier(v)) location.hash = v; else search(v);
+  });
+});
+"""
+
+
+INLINE_JS = """
+// Filter for vocabularies rendered in one page (see NORM_JS): a concept stays visible when every
+// word typed appears in its labels, or the typed code matches its notation.
+addEventListener('DOMContentLoaded', () => {
+  const box = document.getElementById('filter'), count = document.getElementById('count');
+  const items = [...document.querySelectorAll('section.concept')].map(el => ({
+    el, key: norm(el.dataset.text), code: compact(el.dataset.code)}));
+  box.addEventListener('input', () => {
+    const q = norm(box.value), qc = compact(box.value), words = q.split(' ').filter(Boolean);
+    let shown = 0;
+    for(const it of items){
+      const ok = !q || words.every(w => it.key.includes(w)) || (qc && it.code.startsWith(qc));
+      it.el.hidden = !ok; if(ok) shown++;
+    }
+    count.textContent = q ? `${shown} of ${items.length}` : '';
+  });
 });
 """
 
@@ -222,17 +302,21 @@ def build_page(name: str, version: str, base: str, title: dict, description: dic
         listing = "".join(render_concept(record, base) for record in records)
         search = (
             "<p class='hint'>Every concept below has a permanent anchor: append "
-            "<code>#&lt;identifier&gt;</code> to this page's URL.</p>"
+            "<code>#&lt;identifier&gt;</code> to this page's URL. Filter by label or code "
+            "(case and accents do not matter):</p>"
+            "<input id='filter' type='search' aria-label='Filter concepts by label or code' "
+            "placeholder='Filter…' autocomplete='off'> <span id='count' class='hint'></span>"
         )
-        script = ""
+        script = "<script>" + NORM_JS + INLINE_JS + "</script>"
     else:
         listing = "<div id='result'></div>"
         search = (
-            "<p class='hint'>This vocabulary is too large to render in one page. "
-            "Append <code>#&lt;identifier&gt;</code> to the URL, or search below.</p>"
-            "<input id='q' type='search' placeholder='e.g. siex_MeasurementUnit_9' autocomplete='off'>"
+            "<p class='hint'>This vocabulary is too large to render in one page. Search by label or code "
+            "(case and accents do not matter), or by identifier; or append <code>#&lt;identifier&gt;</code> to the URL.</p>"
+            "<input id='q' type='search' aria-label='Search concepts by label, code or identifier' "
+            "placeholder='e.g. antzara, 100010 or siex_AnimalBreed_100010' autocomplete='off'>"
         )
-        script = "<script>" + LOOKUP_JS % {
+        script = "<script>" + NORM_JS + LOOKUP_JS % {
             "digits": SHARD_DIGITS, "base": json.dumps(base), "name": json.dumps(name)
         } + "</script>"
 
@@ -304,6 +388,17 @@ def process(path: Path, version: str, out_dir: Path, inline_limit: int) -> dict:
             (index_dir / f"{shard}.json").write_text(
                 json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         shards = len(buckets)
+        # Label index for the text search: each scheme name once, then [id, label, notation, scheme
+        # index] per concept, label in Spanish or English, whichever the concept has. The page only
+        # downloads it on the first text search.
+        scheme_names = sorted({record["scheme"] or "" for record in records})
+        position = {s: i for i, s in enumerate(scheme_names)}
+        rows = [[record["id"], (record["pref"] or {}).get("es") or (record["pref"] or {}).get("en")
+                 or next(iter((record["pref"] or {}).values()), ""), record["notation"] or "",
+                 position[record["scheme"] or ""]] for record in records]
+        (out_dir / f"{name}.labels.json").write_text(
+            json.dumps({"schemes": scheme_names, "rows": rows}, ensure_ascii=False, separators=(",", ":")),
+            encoding="utf-8")
 
     mode = "inline anchors" if inline else f"sharded index ({shards} shards)"
     size = (out_dir / f"{name}.html").stat().st_size // 1024
