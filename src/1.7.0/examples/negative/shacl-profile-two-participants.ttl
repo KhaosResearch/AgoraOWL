@@ -1,0 +1,12 @@
+# MUST FAIL: SHACL (participation-shapes.ttl). A profile describes exactly one participant, and that participant needs a foaf:name.
+@prefix :    <https://w3id.org/AgoraOWL/> .
+@prefix ex:  <http://example.org/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix agrovoc: <http://aims.fao.org/aos/agrovoc/> .
+
+ex:P a :ParticipationProfile ; :describesParticipant ex:OrgA , ex:OrgB ; :declaresIntent ex:I .
+ex:OrgA a foaf:Organization ; foaf:name "A" .
+ex:OrgB a foaf:Organization .
+ex:I a :Offering ; :intentKind :DataIntent ; :concerns agrovoc:c_12926 .
+agrovoc:c_12926 a skos:Concept .

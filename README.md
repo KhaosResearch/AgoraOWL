@@ -3,11 +3,11 @@
 [![Deploy Ontology to GitHub Pages](https://github.com/KhaosResearch/AgoraOWL/actions/workflows/deploy-docs.yml/badge.svg)](https://github.com/KhaosResearch/AgoraOWL/actions/workflows/deploy-docs.yml)
 [![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-1f6feb)](https://khaosresearch.github.io/AgoraOWL/)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-green.svg)](LICENSE)
-[![Ontology Version](https://img.shields.io/badge/stable-1.6.0-blue.svg)](src/1.6.0/)
+[![Ontology Version](https://img.shields.io/badge/stable-1.7.0-blue.svg)](src/1.7.0/)
 [![PURL](https://img.shields.io/badge/purl-w3id.org-blue)](https://w3id.org/AgoraOWL/)
-[![SHACL Validation](https://img.shields.io/badge/SHACL-Conformant-success)](src/1.6.0/shapes/edaan-shapes.ttl)
+[![SHACL Validation](https://img.shields.io/badge/SHACL-Conformant-success)](src/1.7.0/shapes/edaan-shapes.ttl)
 [![DCAT-AP-ES Alignment](https://img.shields.io/badge/DCAT--AP--ES-Alignment-brightgreen.svg)](https://github.com/datosgobes/DCAT-AP-ES)
-[![OWL 2 DL](https://img.shields.io/badge/OWL_2-DL_conformant-blueviolet.svg)](src/1.6.0/AgoraOWL.ttl)
+[![OWL 2 DL](https://img.shields.io/badge/OWL_2-DL_conformant-blueviolet.svg)](src/1.7.0/AgoraOWL.ttl)
 
 > **Sectoral Semantic Interoperability for Data Spaces**: Decoupling domain logic from technical schemas to enable automated matchmaking.
 
@@ -18,7 +18,8 @@
 **AgoraOWL** is a lightweight ontology designed to operationalize Data Spaces. It bridges the gap between the **IDSA Information Model** (governance) and **BIGOWL** (analytical workflows), enabling:
 
 - **DCAT-AP-ES 1.0.0 & DCAT 3.0 Alignment**: Standardized metadata and local SHACL shapes for validating the supported profile.
-- **Symmetric App Profiling**: Formalized Input and Output ports for DataApps, enabling automated pipeline chaining.
+- **Symmetric App Profiling**: Formalized Input and Output ports for data apps and services, enabling automated pipeline chaining.
+- **Data apps and services told apart (1.7.0)**: a data app is software the consumer runs (`dct:type dctype:Software`); a service runs at the provider (`dctype:Service`, `dct:conformsTo` to its API).
 - **Decoupled Architecture**: A reusable `DataSpecification` (feature of interest + observable property) is linked to the physical layout of a dataset or distribution through `FieldMappings`, preventing schema leakage.
 - **Technical Matchmaking**: Support for unit-aware, quality-aware, and data-type-aware constraints for formal interoperability, with an explicit enforcement policy for constraints that cannot be evaluated.
 - **OWL 2 DL Conformant**: The core ontology asserts no logical axiom over third-party vocabulary properties; that alignment lives in an optional, opt-in module (`alignment.ttl`).
@@ -36,6 +37,7 @@ Annotate a Data Asset and a Data App using the decoupled model:
 @prefix agrovoc: <http://aims.fao.org/aos/agrovoc/> .
 @prefix dcat: <http://www.w3.org/ns/dcat#> .
 @prefix dct: <http://purl.org/dc/terms/> .
+@prefix dctype: <http://purl.org/dc/dcmitype/> .
 @prefix ex: <https://example.org/> .
 @prefix unit: <http://qudt.org/vocab/unit/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -58,9 +60,12 @@ ex:MyDataset a :DataAsset, dcat:Dataset ;
         :hasDataType xsd:float
     ] .
 
-# 3. Requirement Layer: what an app needs on one of its input ports
-ex:MyAnalysisApp a :DataApp ;
+# 3. Requirement Layer: what a service needs on one of its input ports
+#    (a service runs at the provider; software the consumer runs is a :DataApp with dctype:Software)
+ex:FrostRiskService a dcat:Dataset ;
     dct:title "Frost risk analysis"@en ;
+    dct:type dctype:Service ;
+    dct:conformsTo <http://example.org/frost-risk/openapi.json> ;
     :hasInputProfile [
         a :InputProfile ;
         :hasDataSpecification ex:AirTemperature ;
@@ -93,7 +98,7 @@ AgoraOWL reinforces the **[Marco de Interoperabilidad Técnico (MIT)](https://cr
 - **[Interoperability Examples (ES)](docs/INTEROPERABILITY_EXAMPLES_ES.md)**: Real-world Spanish scenarios.
 - **[Interactive Documentation (WIDOCO)](https://khaosresearch.github.io/AgoraOWL/latest/index-en.html)**: the core, plus one page per optional module ([participation](https://khaosresearch.github.io/AgoraOWL/latest/participation/index-en.html), [alignment](https://khaosresearch.github.io/AgoraOWL/latest/alignment/index-en.html)).
 - **[Vocabularies](https://khaosresearch.github.io/AgoraOWL/latest/vocabularies/)**: the SKOS vocabularies, one anchor per concept, searchable by label or code.
-- **[Version-specific README (v1.6.0)](src/1.6.0/README.md)**: A verifiable credential for the attributes of a data space participant ([v1.5.0](src/1.5.0/README.md): participation roles aligned with IDSA, DSSC and Simpl-Open; the core is unchanged since [v1.4.0](src/1.4.0/README.md)).
+- **[Version-specific README (v1.7.0)](src/1.7.0/README.md)**: data apps and services told apart with the DCMI Type vocabulary (previous: [v1.6.0](src/1.6.0/README.md)).
 - **[Core review for 1.4.0](docs/core-review-1.4.0.md)**: Every finding of the review against real connector data, and the decision taken.
 - **[Participation module](docs/participation-module.md)**: Optional module (proposal of use) for organisations that want to join a data space.
 

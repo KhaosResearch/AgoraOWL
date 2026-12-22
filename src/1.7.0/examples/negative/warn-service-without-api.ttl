@@ -1,0 +1,9 @@
+# MUST WARN (sh:Warning, no Violation): SHACL (edaan-shapes.ttl, 1.7.0). A service (dct:type dctype:Service)
+# whose dct:conformsTo does not point to the description of its API: consumers cannot know how to call it.
+@prefix :       <https://w3id.org/AgoraOWL/> .
+@prefix ex:     <http://example.org/> .
+@prefix dct:    <http://purl.org/dc/terms/> .
+@prefix dctype: <http://purl.org/dc/dcmitype/> .
+
+ex:WeatherAlerts dct:title "Weather alerts"@en ;
+    dct:type dctype:Service .

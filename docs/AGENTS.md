@@ -56,7 +56,8 @@ check if the `docs/` files are updated with the new property or metric.
 | **Metric Definition**  | `dqv:Metric`                      |
 | **Field Mapping**      | `agoraowl:FieldMapping`           |
 | **Data Specification** | `agoraowl:DataSpecification`      |
-| **Data App**           | `ids:DataApp` + `ids:AppResource` (since 1.4.0); BIGOWL component via `:implementsComponent` |
+| **Data App**           | Software the consumer deploys and runs: `ids:DataApp` + `ids:AppResource` (since 1.4.0) + `dct:type dctype:Software` (since 1.7.0); BIGOWL component via `:implementsComponent` |
+| **Service**            | Runs at the provider: `dcat:Dataset` + `dct:type dctype:Service` + `dct:conformsTo` (API description) (since 1.7.0); never `:DataApp` |
 | **Data Asset**         | `ids:Resource` / `dcat:Dataset`   |
 | **Lineage**            | `prov:generatedAtTime`            |
 | **Format**             | `dct:format` (MIME or URI)        |
