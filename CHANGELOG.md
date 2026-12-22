@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.7.0](https://github.com/KhaosResearch/AgoraOWL/compare/v1.6.0...v1.7.0) (2026-12-22)
+
+
+### Added
+
+* tell data apps and services apart with the DCMI Type vocabulary ([#122](https://github.com/KhaosResearch/AgoraOWL/issues/122)) ([5de90a1](https://github.com/KhaosResearch/AgoraOWL/commit/5de90a19451b6a32a46d4619e579dae01e857af5))
+
 ## [1.6.0](https://github.com/KhaosResearch/AgoraOWL/compare/v1.5.0...v1.6.0) (2026-12-15)
 
 
