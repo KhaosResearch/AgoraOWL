@@ -1,0 +1,9 @@
+# MUST WARN (sh:Warning, no Violation): SHACL (edaan-shapes.ttl, 1.7.0). A :DataApp that does not carry
+# dct:type dctype:Software: a catalogue that does not know AgoraOWL cannot tell it is software the consumer runs.
+@prefix :       <https://w3id.org/AgoraOWL/> .
+@prefix ex:     <http://example.org/> .
+@prefix dct:    <http://purl.org/dc/terms/> .
+@prefix dctype: <http://purl.org/dc/dcmitype/> .
+
+ex:YieldModel a :DataApp ;
+    dct:title "Yield model"@en .

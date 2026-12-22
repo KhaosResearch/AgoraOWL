@@ -2,6 +2,8 @@
 
 Este documento presenta los diagramas que reflejan la arquitectura **simétrica de 4 capas** adoptada en la versión 1.2.1, actualizados a la v1.4.0.
 
+> **Vigencia (v1.7.0):** las capas y los diagramas siguen vigentes. La v1.7.0 distingue las data apps de los servicios: una `:DataApp` es software que el consumidor despliega y ejecuta (`dct:type dctype:Software`), y un servicio que corre en el proveedor es un recurso de catálogo con `dct:type dctype:Service` y `dct:conformsTo` hacia su API, con los mismos perfiles de entrada y salida. Donde un diagrama dice DataApp en el lado de la demanda, vale igual para un servicio. Ver [ARCHITECTURE.md](ARCHITECTURE.md#-what-changed-in-170).
+
 > **Vigencia (v1.6.0):** el núcleo no ha cambiado desde la v1.4.0, así que este documento sigue vigente. Las v1.5.0 y v1.6.0 solo amplían el módulo opcional de participación (roles alineados con IDSA, DSSC y Simpl-Open, y la credencial de atributos de participante): véase [participation-module.md](participation-module.md).
 
 > **Vigencia (v1.4.0):** las 4 capas se mantienen. La v1.4.0 permite colgar los mapeos del

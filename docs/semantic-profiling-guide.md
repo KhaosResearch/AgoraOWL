@@ -104,14 +104,19 @@ Las aplicaciones no solo piden "Humedad", sino que pueden exigir requisitos téc
 
 ### 3.1 La DataApp y su perfil de entrada (Demand)
 
+Un servicio que corre en el proveedor declara sus entradas igual, pero no es una DataApp: es un recurso de catálogo con `dct:type dctype:Service` y `dct:conformsTo` hacia la descripción de su API (desde la 1.7.0; ver el caso 2b de `examples/eo-instances.ttl`).
+
 ```turtle
 @prefix : <https://w3id.org/AgoraOWL/> .
 @prefix dct: <http://purl.org/dc/terms/> .
+@prefix dctype: <http://purl.org/dc/dcmitype/> .
 @prefix unit: <http://qudt.org/vocab/unit/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <app/smart-irrigator> a :DataApp ;
     dct:title "Irrigador Inteligente v1.0"@es ;
+    # Desde la 1.7.0, una DataApp es software que el consumidor despliega y ejecuta.
+    dct:type dctype:Software ;
     # Fragmento: una app publicada en un catálogo DCAT/DSP es un dcat:Dataset y necesita además su
     # dcat:distribution (ver examples/eo-instances.ttl).
 

@@ -33,7 +33,7 @@ from pathlib import Path
 
 from pyshacl import validate
 import owlrl
-from rdflib import Graph, Namespace, RDF, OWL, URIRef
+from rdflib import DCTERMS, Graph, Namespace, RDF, OWL, URIRef
 from rdflib.collection import Collection
 
 SH = Namespace("http://www.w3.org/ns/shacl#")
@@ -111,6 +111,23 @@ def inferred_clashes(data_file: Path, ontology: Graph, pairs) -> list[str]:
         types = set(graph.objects(node, RDF.type))
         clashes += [f"{node} is {a.n3()} and {b.n3()}" for a, b in pairs if a in types and b in types]
     return clashes
+
+
+DCTYPE_SERVICE = URIRef("http://purl.org/dc/dcmitype/Service")
+AGORAOWL_DATA_APP = URIRef("https://w3id.org/AgoraOWL/DataApp")
+
+
+def services_made_data_apps(data_file: Path, ontology: Graph) -> list[str]:
+    """Services (dct:type dctype:Service) that RDFS inference with the core types as :DataApp. Up to
+    1.6.0 the domain of :hasInputProfile and its siblings was :DataApp alone, so describing a service's
+    inputs or outputs turned it into a data app, which is software the consumer runs (1.7.0)."""
+    graph = Graph()
+    graph.parse(data_file, format="turtle")
+    services = {s for s in graph.subjects(DCTERMS.type, DCTYPE_SERVICE)
+                if (s, RDF.type, AGORAOWL_DATA_APP) not in graph}
+    graph += ontology
+    owlrl.DeductiveClosure(owlrl.RDFS_Semantics).expand(graph)
+    return [str(s) for s in services if (s, RDF.type, AGORAOWL_DATA_APP) in graph]
 
 
 def find_robot() -> list[str] | None:
@@ -210,6 +227,13 @@ def main() -> int:
         print(f"   {'PASS' if not clashes else 'FAIL'}  {example.name}" + ("" if not clashes else f"  ({clashes[0]})"))
         if clashes:
             failures.append(f"inference {example.name}: {len(clashes)} clash(es)")
+
+    print("\n-- inference: RDFS + core MUST NOT make a service (dct:type dctype:Service) a :DataApp")
+    for example in sorted((base / "examples").glob("*.ttl")):
+        wrong = services_made_data_apps(example, core)
+        print(f"   {'PASS' if not wrong else 'FAIL'}  {example.name}" + ("" if not wrong else f"  ({wrong[0]})"))
+        if wrong:
+            failures.append(f"inference {example.name}: {len(wrong)} service(s) inferred as :DataApp")
 
     print("\n-- negative: SHACL fixtures MUST be rejected")
     combined = Graph()

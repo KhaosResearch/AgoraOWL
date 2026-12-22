@@ -144,7 +144,7 @@ The figure above shows how AgoraOWL connects real-world data-space assets with s
 As of version 1.2.1, AgoraOWL provides an alignment layer for the **Spanish Data Office (CRED)**, the **UNE 0087:2025** standard, and **DCAT-AP 3.0**. Conformance to a specific application profile must be established by running the corresponding official SHACL suite.
 
 - **`dcat:Catalog`**: Acts as the root container for all assets and services within a data space.
-- **`dcat:DataService`**: Describes the technical access points (APIs) to the data, effectively wrapping `ids:DataApp` or smart data apps.
+- **`dcat:DataService`**: Describes technical access points. In a DSP catalogue the data service is the connector itself; a service offered to consumers is a `dcat:Dataset` with `dct:type dctype:Service` (since 1.7.0).
 - **`odrl:Policy` / `odrl:Offer`**: Provides a standardized way to describe usage conditions, rights, and prohibitions, replacing generic text with machine-readable rules.
 - **`foaf:Agent`**: Standardizes the representation of publishers, providers, and consumers.
 - **ADMS Metadata**: Uses the Asset Description Metadata Schema for versioning (`adms:versionNotes`) and status tracking (`adms:status`).
@@ -165,7 +165,11 @@ The app itself, as software, is **`ids:DataApp`**, which is not a resource in ID
 - **`DataApp`** specialises both `ids:DataApp` and, since 1.4.0, `ids:AppResource` (demand side): a
   DataApp published in a data space is also the catalogue entry that offers it. This is exactly how
   a DSP catalogue presents apps (every offered resource is a `dcat:Dataset`), so the
-  properties whose domain is `ids:Resource` apply to apps as well.
+  properties whose domain is `ids:Resource` apply to apps as well. Since 1.7.0 it keeps only its IDS
+  meaning, software the consumer deploys and runs, and carries `dct:type dctype:Software`.
+- **Services** that run at the provider are not data apps: they are catalogue resources with
+  `dct:type dctype:Service` and `dct:conformsTo` to their API description (since 1.7.0). Profiles,
+  metrics and parameters apply to them as to data apps.
 - Field mappings may hang from the dataset (the asset itself, as in EDC, where an asset
   has one physical layout) or from a distribution (when distributions of the same dataset differ).
   `:hasProfile` on datasets or distributions is deprecated in favour of `:hasFieldMapping`.
@@ -392,6 +396,16 @@ vocabularies and the core shapes are unchanged since 1.4.0.
   authority attests a participant's roles (`:playsRole`), kind (`dct:type`, ADMS) and sectors
   (`:activitySector`, NACE Rev. 2.1 with every broader code), with its JSON Schema and JSON-LD context.
   See [`src/1.6.0/README.md`](../src/1.6.0/README.md).
+
+## 🧭 What changed in 1.7.0
+
+1.7.0 tells data apps and services apart with the DCMI Type vocabulary, the one DCAT recommends for
+`dct:type`. A `:DataApp` keeps its IDS Information Model meaning, software the consumer deploys and runs
+(`dctype:Software`); a service that runs at the provider is a catalogue resource with `dctype:Service`
+and `dct:conformsTo` to its API description. The domains of `:hasInputProfile`, `:hasOutputProfile`,
+`:hasPerformanceMetric`, `:implementsComponent` and `:parameter` become `:DataApp ⊔ dcat:Resource`, so
+describing a service no longer makes a reasoner classify it as a data app. New shapes warn when the type
+is missing or contradictory. See [`src/1.7.0/README.md`](../src/1.7.0/README.md).
 
 ---
 
