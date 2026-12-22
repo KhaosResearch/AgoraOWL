@@ -2,6 +2,7 @@
 @prefix ex: <http://example.org/data/eo/> .
 @prefix ids: <https://w3id.org/idsa/core/> .
 @prefix dct: <http://purl.org/dc/terms/> .
+@prefix dctype: <http://purl.org/dc/dcmitype/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix gsp: <http://www.opengis.net/ont/geosparql#> .
@@ -82,11 +83,10 @@ ex:Sentinel2_NDVI_Jaen_2024 a :DataAsset, dcat:Dataset ;
     ids:representation ex:Sentinel2Distribution .
 
 ex:SmartIrrigatorAppDistribution a ids:SoftwareRepresentation, dcat:Distribution ;
-    dct:title "Automated Irrigation App API"@en , "API de la Aplicación de Riego Automático"@es ;
-    dct:format <http://publications.europa.eu/resource/authority/file-type/JSON> ;
-    dcat:mediaType <https://www.iana.org/assignments/media-types/application/json> ;
+    dct:title "Automated Irrigation App container image"@en , "Imagen de contenedor de la Aplicación de Riego Automático"@es ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/vnd.oci.image.manifest.v1+json> ;
     dct:license <http://publications.europa.eu/resource/authority/licence/CC_BY_4_0> ;
-    dcat:accessURL <http://example.org/apps/smart-irrigator/api> .
+    dcat:accessURL <http://example.org/registry/smart-irrigator/manifests/1.0.0> .
 
 ex:Sentinel2Distribution a :DataRepresentation, dcat:Distribution ;
     dct:title "Sentinel-2 NDVI TIFF Distribution"@en , "Distribución TIFF de NDVI de Sentinel-2"@es ;
@@ -124,8 +124,10 @@ ex:SmartIrrigatorApp a :DataApp, ids:DataApp ;
     dct:description "App that consumes soil moisture data for irrigation control."@en , "Aplicación que consume datos de humedad del suelo para control de riego."@es ;
     dct:publisher <http://datos.gob.es/recurso/sector-publico/org/Organismo/U01100001> ;
     dcat:theme theme:AGRI , <http://datos.gob.es/kos/sector-publico/sector/medio-rural-pesca> ;
-    # v1.4.0: a DataApp is an ids:AppResource, hence a dcat:Dataset, as a DSP catalogue presents it,
-    # and it has the distribution through which it is reached.
+    # v1.4.0: a DataApp is an ids:AppResource, hence a dcat:Dataset, as a DSP catalogue presents it.
+    # v1.7.0: a DataApp is software the consumer deploys and runs itself, so it says so with the DCMI
+    # Type vocabulary, and its distribution is the container image the consumer pulls.
+    dct:type dctype:Software ;
     dcat:distribution ex:SmartIrrigatorAppDistribution ;
 
     # Matching Requirements via InputProfile
@@ -159,6 +161,47 @@ spec:IrrigationRecommendation a :DataSpecification ;
     rdfs:label "Irrigation Recommendation"@en ;
     :hasFeatureOfInterest agrovoc:c_12926 ;
     :hasObservableProperty agrovoc:c_7176 . # placeholder for irrigation property
+
+# --- Use Case 2b: Irrigation Advice Service (runs at the provider) ---
+# v1.7.0: the same input and output profiles, but the software runs at the provider and the consumer
+# only sends it requests. It is NOT a DataApp: a catalogue resource (a dcat:Dataset, as a DSP catalogue
+# presents it) whose dct:type is dctype:Service and whose dct:conformsTo points to its API description.
+# Its endpoint is not in the catalogue: the connector hands it over after the contract.
+
+ex:IrrigationAdviceService a dcat:Dataset ;
+    dct:title "Irrigation Advice Service"@en , "Servicio de Recomendación de Riego"@es ;
+    dct:description "Service that returns irrigation recommendations from soil moisture data."@en , "Servicio que devuelve recomendaciones de riego a partir de datos de humedad del suelo."@es ;
+    dct:publisher <http://datos.gob.es/recurso/sector-publico/org/Organismo/U01100001> ;
+    dcat:theme theme:AGRI , <http://datos.gob.es/kos/sector-publico/sector/medio-rural-pesca> ;
+    dcat:keyword "Irrigation"@en , "Riego"@es ;
+    dcat:contactPoint [
+        a vcard:Organization ;
+        vcard:fn "Khaos Research"@en , "Khaos Research"@es ;
+        vcard:organization-name "Khaos Research"@en , "Khaos Research"@es ;
+        vcard:hasEmail <mailto:info@khaos.uma.es> ;
+        vcard:hasURL <https://khaos.uma.es> ;
+        vcard:hasTelephone <tel:+34952131000> ;
+        vcard:hasUID <http://datos.gob.es/recurso/sector-publico/org/Organismo/U01100001id/U01100001>
+    ] ;
+    dct:type dctype:Service ;
+    dct:conformsTo <http://example.org/services/irrigation-advice/openapi.json> ;
+    dcat:distribution ex:IrrigationAdviceServiceDistribution ;
+    :hasInputProfile [
+        a :InputProfile ;
+        :hasDataSpecification spec:SoilMoisture_Olives
+    ] ;
+    :hasOutputProfile [
+        a :OutputProfile ;
+        :hasDataSpecification spec:IrrigationRecommendation
+    ] .
+
+ex:IrrigationAdviceServiceDistribution a dcat:Distribution ;
+    dct:title "Irrigation Advice Service responses"@en , "Respuestas del Servicio de Recomendación de Riego"@es ;
+    dct:description "JSON responses of the service, reached through the connector once a contract is agreed."@en , "Respuestas JSON del servicio, accesibles a través del conector una vez acordado un contrato."@es ;
+    dct:format <http://publications.europa.eu/resource/authority/file-type/JSON> ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/json> ;
+    dct:license <http://publications.europa.eu/resource/authority/licence/CC_BY_4_0> ;
+    dcat:accessURL <http://example.org/connector/public> .
 
 # --- Use Case 3: Mixed CSV (Weather Station) ---
 

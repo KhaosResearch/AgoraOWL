@@ -1,21 +1,21 @@
 <https://w3id.org/AgoraOWL/participation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Ontology> .
-<https://w3id.org/AgoraOWL/participation> <http://www.w3.org/2002/07/owl#versionIRI> <https://w3id.org/AgoraOWL/participation/1.6.0> .
+<https://w3id.org/AgoraOWL/participation> <http://www.w3.org/2002/07/owl#versionIRI> <https://w3id.org/AgoraOWL/participation/1.7.0> .
 <https://w3id.org/AgoraOWL/participation> <http://purl.org/dc/terms/abstract> "Módulo opcional de AgoraOWL para los participantes de un espacio de datos: qué ofrecen y qué necesitan las organizaciones antes de entrar (perfiles e intenciones de participación), su pertenencia a espacios de datos (W3C ORG), los roles que buscan o desempeñan, alineados con el IDSA Reference Architecture Model, el DSSC Blueprint y Simpl-Open, y la credencial verificable en la que la autoridad de un espacio de datos atestigua sus atributos."@es .
 <https://w3id.org/AgoraOWL/participation> <http://purl.org/dc/terms/abstract> "Optional AgoraOWL module for the participants of a data space: what organisations offer and need before they join (participation profiles and intents), their membership in data spaces (W3C ORG), the roles they seek or play, aligned with the IDSA Reference Architecture Model, the DSSC Blueprint and Simpl-Open, and the verifiable credential in which a data space authority attests their attributes."@en .
-<https://w3id.org/AgoraOWL/participation> <http://purl.org/dc/terms/bibliographicCitation> "Salvachúa Galimberti, M. J.; Khaos Research. (2026). AgoraOWL participation module. Version 1.6.0." .
+<https://w3id.org/AgoraOWL/participation> <http://purl.org/dc/terms/bibliographicCitation> "Salvachúa Galimberti, M. J.; Khaos Research. (2026). AgoraOWL participation module. Version 1.7.0." .
 <https://w3id.org/AgoraOWL/participation> <http://purl.org/dc/terms/created> "2026-12-02"^^<http://www.w3.org/2001/XMLSchema#date> .
 <https://w3id.org/AgoraOWL/participation> <http://purl.org/dc/terms/description> "Declared intentions of organisations that want to take part in a data space: what they offer and what they need, at a generic level (kind + topic) with an optional refinement into AgoraOWL Input/Output profiles. Optional module, not imported by the core."@en .
 <https://w3id.org/AgoraOWL/participation> <http://purl.org/dc/terms/description> "Intenciones declaradas por organizaciones que quieren participar en un espacio de datos: qué ofrecen y qué necesitan, a nivel genérico (tipo + tema) y con refinamiento opcional en perfiles de entrada y salida de AgoraOWL. Módulo opcional, no importado por el núcleo."@es .
 <https://w3id.org/AgoraOWL/participation> <http://purl.org/dc/terms/isPartOf> <https://w3id.org/AgoraOWL/> .
-<https://w3id.org/AgoraOWL/participation> <http://purl.org/dc/terms/modified> "2026-12-15"^^<http://www.w3.org/2001/XMLSchema#date> .
+<https://w3id.org/AgoraOWL/participation> <http://purl.org/dc/terms/modified> "2026-12-22"^^<http://www.w3.org/2001/XMLSchema#date> .
 <https://w3id.org/AgoraOWL/participation> <http://purl.org/vocab/vann/preferredNamespacePrefix> "agoraowl" .
 <https://w3id.org/AgoraOWL/participation> <http://purl.org/vocab/vann/preferredNamespaceUri> "https://w3id.org/AgoraOWL/" .
 <https://w3id.org/AgoraOWL/participation> <http://www.w3.org/2000/01/rdf-schema#comment> "Proposal of use, first published with AgoraOWL 1.4.0. Merge it with the core (optionally with alignment.ttl); it is OWL 2 DL with both. Terms may still change in a minor release based on feedback from pre-onboarding matchmaking pilots; the core does not depend on it."@en .
 <https://w3id.org/AgoraOWL/participation> <http://www.w3.org/2000/01/rdf-schema#comment> "Propuesta de uso, publicada por primera vez con AgoraOWL 1.4.0. Se combina con el núcleo (y, si se desea, con alignment.ttl); es OWL 2 DL en ambos casos. Sus términos pueden cambiar todavía en una versión menor según la experiencia de los pilotos de emparejamiento previo a la incorporación; el núcleo no depende de él."@es .
 <https://w3id.org/AgoraOWL/participation> <http://www.w3.org/2000/01/rdf-schema#label> "AgoraOWL Participation module"@en .
 <https://w3id.org/AgoraOWL/participation> <http://www.w3.org/2000/01/rdf-schema#label> "Módulo de participación de AgoraOWL"@es .
-<https://w3id.org/AgoraOWL/participation> <http://www.w3.org/2002/07/owl#priorVersion> <https://w3id.org/AgoraOWL/participation/1.5.0> .
-<https://w3id.org/AgoraOWL/participation> <http://www.w3.org/2002/07/owl#versionInfo> "1.6.0" .
+<https://w3id.org/AgoraOWL/participation> <http://www.w3.org/2002/07/owl#priorVersion> <https://w3id.org/AgoraOWL/participation/1.6.0> .
+<https://w3id.org/AgoraOWL/participation> <http://www.w3.org/2002/07/owl#versionInfo> "1.7.0" .
 <https://w3id.org/AgoraOWL/participation> <https://schema.org/creator> <https://github.com/MartinM10> .
 <https://w3id.org/AgoraOWL/participation> <https://schema.org/creator> <https://khaos.uma.es/> .
 <https://w3id.org/AgoraOWL/participation> <https://schema.org/publisher> <https://khaos.uma.es/> .
@@ -217,16 +217,19 @@ _:genid1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/20
 <https://w3id.org/AgoraOWL/realizedBy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
 <https://w3id.org/AgoraOWL/realizedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/AgoraOWL/Offering> .
 <https://w3id.org/AgoraOWL/realizedBy> <http://www.w3.org/2000/01/rdf-schema#range> _:genid4 .
-_:genid4 <http://www.w3.org/2002/07/owl#unionOf> _:genid6 .
+_:genid4 <http://www.w3.org/2002/07/owl#unionOf> _:genid7 .
+_:genid7 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid6 .
 _:genid6 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid5 .
 _:genid5 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
 _:genid5 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/DataAsset> .
 _:genid5 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
 _:genid6 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/DataApp> .
 _:genid6 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid7 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://www.w3.org/ns/dcat#Dataset> .
+_:genid7 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
 _:genid4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<https://w3id.org/AgoraOWL/realizedBy> <http://www.w3.org/2000/01/rdf-schema#comment> "Cuando el participante ya se ha unido a un espacio de datos, el DataAsset o la DataApp que publica esta oferta. Mantiene la traza desde la intención declarada hasta el recurso publicado."@es .
-<https://w3id.org/AgoraOWL/realizedBy> <http://www.w3.org/2000/01/rdf-schema#comment> "Once the participant has joined a data space, the DataAsset or DataApp that publishes this offering. Keeps the trace from the declared intention to the published resource."@en .
+<https://w3id.org/AgoraOWL/realizedBy> <http://www.w3.org/2000/01/rdf-schema#comment> "Cuando el participante ya se ha unido a un espacio de datos, el DataAsset, la DataApp o el servicio (un recurso de catálogo, dcat:Dataset en un catálogo DSP, con dct:type dctype:Service) que publica esta oferta. Mantiene la traza desde la intención declarada hasta el recurso publicado."@es .
+<https://w3id.org/AgoraOWL/realizedBy> <http://www.w3.org/2000/01/rdf-schema#comment> "Once the participant has joined a data space, the DataAsset, DataApp or service (a catalogue resource, a dcat:Dataset in a DSP catalogue, with dct:type dctype:Service) that publishes this offering. Keeps the trace from the declared intention to the published resource."@en .
 <https://w3id.org/AgoraOWL/realizedBy> <http://www.w3.org/2000/01/rdf-schema#label> "materializada en"@es .
 <https://w3id.org/AgoraOWL/realizedBy> <http://www.w3.org/2000/01/rdf-schema#label> "realized by"@en .
 # 
@@ -291,6 +294,9 @@ _:genid4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/20
 # 
 # http://www.w3.org/2004/02/skos/core#ConceptScheme
 <http://www.w3.org/2004/02/skos/core#ConceptScheme> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# http://www.w3.org/ns/dcat#Dataset
+<http://www.w3.org/ns/dcat#Dataset> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 # 
 # http://www.w3.org/ns/org#Membership
 <http://www.w3.org/ns/org#Membership> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
@@ -359,10 +365,10 @@ _:genid4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/20
 # https://w3id.org/AgoraOWL/Need
 <https://w3id.org/AgoraOWL/Need> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://w3id.org/AgoraOWL/Need> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/AgoraOWL/ParticipationIntent> .
-<https://w3id.org/AgoraOWL/Need> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid7 .
-_:genid7 <http://www.w3.org/2002/07/owl#allValuesFrom> <https://w3id.org/AgoraOWL/InputProfile> .
-_:genid7 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/AgoraOWL/refinedBy> .
-_:genid7 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<https://w3id.org/AgoraOWL/Need> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid8 .
+_:genid8 <http://www.w3.org/2002/07/owl#allValuesFrom> <https://w3id.org/AgoraOWL/InputProfile> .
+_:genid8 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/AgoraOWL/refinedBy> .
+_:genid8 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <https://w3id.org/AgoraOWL/Need> <http://www.w3.org/2000/01/rdf-schema#comment> "Algo que un participante busca: datos, un servicio, software o colaboración. Si se detalla, se refina con InputProfiles, la misma construcción que describe lo que necesita una DataApp."@es .
 <https://w3id.org/AgoraOWL/Need> <http://www.w3.org/2000/01/rdf-schema#comment> "Something a participant is looking for: data, a service, software or collaboration. When detailed, it is refined by InputProfiles, the same construct that describes what a DataApp requires."@en .
 <https://w3id.org/AgoraOWL/Need> <http://www.w3.org/2000/01/rdf-schema#label> "Necesidad"@es .
@@ -371,10 +377,10 @@ _:genid7 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/20
 # https://w3id.org/AgoraOWL/Offering
 <https://w3id.org/AgoraOWL/Offering> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://w3id.org/AgoraOWL/Offering> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/AgoraOWL/ParticipationIntent> .
-<https://w3id.org/AgoraOWL/Offering> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid8 .
-_:genid8 <http://www.w3.org/2002/07/owl#allValuesFrom> <https://w3id.org/AgoraOWL/OutputProfile> .
-_:genid8 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/AgoraOWL/refinedBy> .
-_:genid8 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<https://w3id.org/AgoraOWL/Offering> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid9 .
+_:genid9 <http://www.w3.org/2002/07/owl#allValuesFrom> <https://w3id.org/AgoraOWL/OutputProfile> .
+_:genid9 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/AgoraOWL/refinedBy> .
+_:genid9 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <https://w3id.org/AgoraOWL/Offering> <http://www.w3.org/2000/01/rdf-schema#comment> "Algo que un participante puede proporcionar a otros: datos, un servicio, software o colaboración. Si se detalla, se refina con OutputProfiles, la misma construcción que describe lo que produce una DataApp."@es .
 <https://w3id.org/AgoraOWL/Offering> <http://www.w3.org/2000/01/rdf-schema#comment> "Something a participant can provide to others: data, a service, software or collaboration. When detailed, it is refined by OutputProfiles, the same construct that describes what a DataApp produces."@en .
 <https://w3id.org/AgoraOWL/Offering> <http://www.w3.org/2000/01/rdf-schema#label> "Oferta"@es .
@@ -394,22 +400,22 @@ _:genid8 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/20
 # 
 # https://w3id.org/AgoraOWL/ParticipationIntent
 <https://w3id.org/AgoraOWL/ParticipationIntent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<https://w3id.org/AgoraOWL/ParticipationIntent> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid9 .
-_:genid9 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://www.w3.org/2004/02/skos/core#Concept> .
-_:genid9 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/AgoraOWL/concerns> .
-_:genid9 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <https://w3id.org/AgoraOWL/ParticipationIntent> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid10 .
-_:genid10 <http://www.w3.org/2002/07/owl#onClass> <http://www.w3.org/2004/02/skos/core#Concept> .
-_:genid10 <http://www.w3.org/2002/07/owl#qualifiedCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid10 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/AgoraOWL/intentKind> .
+_:genid10 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://www.w3.org/2004/02/skos/core#Concept> .
+_:genid10 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/AgoraOWL/concerns> .
 _:genid10 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<https://w3id.org/AgoraOWL/ParticipationIntent> <http://www.w3.org/2002/07/owl#disjointUnionOf> _:genid12 .
-_:genid12 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid11 .
-_:genid11 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
-_:genid11 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/Offering> .
-_:genid11 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid12 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/Need> .
+<https://w3id.org/AgoraOWL/ParticipationIntent> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid11 .
+_:genid11 <http://www.w3.org/2002/07/owl#onClass> <http://www.w3.org/2004/02/skos/core#Concept> .
+_:genid11 <http://www.w3.org/2002/07/owl#qualifiedCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid11 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/AgoraOWL/intentKind> .
+_:genid11 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<https://w3id.org/AgoraOWL/ParticipationIntent> <http://www.w3.org/2002/07/owl#disjointUnionOf> _:genid13 .
+_:genid13 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid12 .
+_:genid12 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:genid12 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/Offering> .
 _:genid12 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid13 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/Need> .
+_:genid13 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
 <https://w3id.org/AgoraOWL/ParticipationIntent> <http://www.w3.org/2000/01/rdf-schema#comment> "A declared offering or need of a participant. Exactly one kind (data, service, software or collaboration) and, ideally, one or more topics. Every intent is either an Offering or a Need, never both."@en .
 <https://w3id.org/AgoraOWL/ParticipationIntent> <http://www.w3.org/2000/01/rdf-schema#comment> "Una oferta o necesidad declarada por un participante. Tiene exactamente un tipo (datos, servicio, software o colaboración) e, idealmente, uno o varios temas. Toda intención es una oferta o una necesidad, nunca ambas."@es .
 <https://w3id.org/AgoraOWL/ParticipationIntent> <http://www.w3.org/2000/01/rdf-schema#label> "Intención de participación"@es .
@@ -417,15 +423,15 @@ _:genid12 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1
 # 
 # https://w3id.org/AgoraOWL/ParticipationProfile
 <https://w3id.org/AgoraOWL/ParticipationProfile> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<https://w3id.org/AgoraOWL/ParticipationProfile> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid13 .
-_:genid13 <http://www.w3.org/2002/07/owl#allValuesFrom> <https://w3id.org/AgoraOWL/ParticipationIntent> .
-_:genid13 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/AgoraOWL/declaresIntent> .
-_:genid13 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <https://w3id.org/AgoraOWL/ParticipationProfile> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid14 .
-_:genid14 <http://www.w3.org/2002/07/owl#onClass> <http://xmlns.com/foaf/0.1/Agent> .
-_:genid14 <http://www.w3.org/2002/07/owl#qualifiedCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid14 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/AgoraOWL/describesParticipant> .
+_:genid14 <http://www.w3.org/2002/07/owl#allValuesFrom> <https://w3id.org/AgoraOWL/ParticipationIntent> .
+_:genid14 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/AgoraOWL/declaresIntent> .
 _:genid14 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<https://w3id.org/AgoraOWL/ParticipationProfile> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid15 .
+_:genid15 <http://www.w3.org/2002/07/owl#onClass> <http://xmlns.com/foaf/0.1/Agent> .
+_:genid15 <http://www.w3.org/2002/07/owl#qualifiedCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid15 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/AgoraOWL/describesParticipant> .
+_:genid15 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <https://w3id.org/AgoraOWL/ParticipationProfile> <http://www.w3.org/2000/01/rdf-schema#comment> "Lo que una organización (u otro agente) declara sobre cómo quiere participar en un espacio de datos: su sector de actividad, los roles que busca y sus ofertas y necesidades. Un perfil describe exactamente a un agente."@es .
 <https://w3id.org/AgoraOWL/ParticipationProfile> <http://www.w3.org/2000/01/rdf-schema#comment> "What an organisation (or other agent) declares about how it wants to take part in a data space: its activity sector, the roles it seeks and its offerings and needs. One profile describes exactly one agent."@en .
 <https://w3id.org/AgoraOWL/ParticipationProfile> <http://www.w3.org/2000/01/rdf-schema#label> "Participation Profile"@en .
@@ -630,8 +636,8 @@ _:genid14 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 # https://w3id.org/AgoraOWL/SoftwareIntent
 <https://w3id.org/AgoraOWL/SoftwareIntent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
 <https://w3id.org/AgoraOWL/SoftwareIntent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#Concept> .
-<https://w3id.org/AgoraOWL/SoftwareIntent> <http://www.w3.org/2004/02/skos/core#definition> "A tool the other party uses themselves: applications, models, APIs or SaaS. Once in a data space, typically a DataApp."@en .
-<https://w3id.org/AgoraOWL/SoftwareIntent> <http://www.w3.org/2004/02/skos/core#definition> "Una herramienta que la otra parte usa por sí misma: aplicaciones, modelos, API o SaaS. Dentro de un espacio de datos, normalmente una DataApp."@es .
+<https://w3id.org/AgoraOWL/SoftwareIntent> <http://www.w3.org/2004/02/skos/core#definition> "A tool the other party uses themselves: applications, models, APIs or SaaS. Once in a data space, a DataApp (dct:type dctype:Software) if the other party installs and runs it, or a service offered as a catalogue resource (dct:type dctype:Service) if it is called remotely, as SaaS and APIs are."@en .
+<https://w3id.org/AgoraOWL/SoftwareIntent> <http://www.w3.org/2004/02/skos/core#definition> "Una herramienta que la otra parte usa por sí misma: aplicaciones, modelos, API o SaaS. Dentro de un espacio de datos, una DataApp (dct:type dctype:Software) si la otra parte la instala y la ejecuta, o un servicio ofrecido como recurso de catálogo (dct:type dctype:Service) si se la llama a distancia, como los SaaS y las API."@es .
 <https://w3id.org/AgoraOWL/SoftwareIntent> <http://www.w3.org/2004/02/skos/core#inScheme> <https://w3id.org/AgoraOWL/IntentKindScheme> .
 <https://w3id.org/AgoraOWL/SoftwareIntent> <http://www.w3.org/2004/02/skos/core#prefLabel> "Software"@en .
 <https://w3id.org/AgoraOWL/SoftwareIntent> <http://www.w3.org/2004/02/skos/core#prefLabel> "Software"@es .
@@ -642,7 +648,7 @@ _:genid14 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 # https://w3id.org/AgoraOWL/participation
 <https://w3id.org/AgoraOWL/participation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
 <https://w3id.org/AgoraOWL/participation> <http://purl.org/dc/terms/license> <https://www.apache.org/licenses/LICENSE-2.0> .
-<https://w3id.org/AgoraOWL/participation> <http://purl.org/dc/terms/issued> "2026-12-15" .
+<https://w3id.org/AgoraOWL/participation> <http://purl.org/dc/terms/issued> "2026-12-22" .
 <https://w3id.org/AgoraOWL/participation> <http://purl.org/dc/terms/title> "AgoraOWL participation module" .
 # 
 # https://www.apache.org/licenses/LICENSE-2.0
@@ -658,61 +664,61 @@ _:genid14 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 # #################################################################
 # 
 # 
-_:genid15 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AllDisjointClasses> .
-_:genid15 <http://www.w3.org/2002/07/owl#members> _:genid22 .
+_:genid16 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AllDisjointClasses> .
+_:genid16 <http://www.w3.org/2002/07/owl#members> _:genid23 .
+_:genid23 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid22 .
 _:genid22 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid21 .
 _:genid21 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid20 .
 _:genid20 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid19 .
 _:genid19 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid18 .
 _:genid18 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid17 .
-_:genid17 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid16 .
-_:genid16 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
-_:genid16 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/ParticipationProfile> .
-_:genid16 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid17 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/ParticipationIntent> .
+_:genid17 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:genid17 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/ParticipationProfile> .
 _:genid17 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid18 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/FieldMapping> .
+_:genid18 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/ParticipationIntent> .
 _:genid18 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid19 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/DataSpecification> .
+_:genid19 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/FieldMapping> .
 _:genid19 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid20 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/DataProfile> .
+_:genid20 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/DataSpecification> .
 _:genid20 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid21 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/DataAsset> .
+_:genid21 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/DataProfile> .
 _:genid21 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid22 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/DataApp> .
+_:genid22 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/DataAsset> .
 _:genid22 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid23 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/DataApp> .
+_:genid23 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
 # 
-_:genid23 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AllDifferent> .
-_:genid23 <http://www.w3.org/2002/07/owl#distinctMembers> _:genid27 .
+_:genid24 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AllDifferent> .
+_:genid24 <http://www.w3.org/2002/07/owl#distinctMembers> _:genid28 .
+_:genid28 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid27 .
 _:genid27 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid26 .
 _:genid26 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid25 .
-_:genid25 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid24 .
-_:genid24 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
-_:genid24 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/SoftwareIntent> .
-_:genid24 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid25 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/ServiceIntent> .
+_:genid25 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:genid25 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/SoftwareIntent> .
 _:genid25 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid26 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/DataIntent> .
+_:genid26 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/ServiceIntent> .
 _:genid26 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid27 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/CollaborationIntent> .
+_:genid27 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/DataIntent> .
 _:genid27 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid28 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/CollaborationIntent> .
+_:genid28 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
 # 
-_:genid28 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AllDifferent> .
-_:genid28 <http://www.w3.org/2002/07/owl#distinctMembers> _:genid33 .
+_:genid29 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AllDifferent> .
+_:genid29 <http://www.w3.org/2002/07/owl#distinctMembers> _:genid34 .
+_:genid34 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid33 .
 _:genid33 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid32 .
 _:genid32 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid31 .
 _:genid31 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid30 .
-_:genid30 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid29 .
-_:genid29 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
-_:genid29 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/ServiceProviderRole> .
-_:genid29 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid30 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/IntermediaryRole> .
+_:genid30 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:genid30 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/ServiceProviderRole> .
 _:genid30 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid31 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/DataSpaceOperatorRole> .
+_:genid31 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/IntermediaryRole> .
 _:genid31 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid32 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/DataRecipientRole> .
+_:genid32 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/DataSpaceOperatorRole> .
 _:genid32 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid33 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/DataProviderRole> .
+_:genid33 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/DataRecipientRole> .
 _:genid33 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid34 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/AgoraOWL/DataProviderRole> .
+_:genid34 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
 # 
 # Generated by the OWL API (version 5.1.18) https://github.com/owlcs/owlapi/

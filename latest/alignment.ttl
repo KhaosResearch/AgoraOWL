@@ -1,4 +1,4 @@
-# AgoraOWL 1.6.0 - Third-party vocabulary alignment module (OPTIONAL, NOT imported)
+# AgoraOWL 1.7.0 - Third-party vocabulary alignment module (OPTIONAL, NOT imported)
 #
 # Up to v1.2.1 these rdfs:domain / rdfs:range axioms over FOREIGN properties lived
 # inside AgoraOWL.ttl. Any consumer merging AgoraOWL with the real DCAT / DCMI /
@@ -215,8 +215,8 @@ schema:thumbnailUrl a owl:DatatypeProperty ;
     dct:isPartOf agoraowl: ;
     rdfs:comment "Optional module restating rdfs:domain/rdfs:range axioms of third-party properties used by AgoraOWL. NOT imported by the core ontology."@en,
         "Módulo opcional que reformula los axiomas rdfs:domain/rdfs:range de propiedades de terceros usadas por AgoraOWL. La ontología núcleo NO lo importa."@es ;
-    owl:versionIRI <https://w3id.org/AgoraOWL/alignment/1.6.0> ;
-    owl:versionInfo "1.6.0" .
+    owl:versionIRI <https://w3id.org/AgoraOWL/alignment/1.7.0> ;
+    owl:versionInfo "1.7.0" .
 
 dct:abstract a owl:AnnotationProperty .
 widoco:introduction a owl:AnnotationProperty .
@@ -236,15 +236,15 @@ schema:publisher a owl:AnnotationProperty .
         """El núcleo declara las propiedades de terceros que usa sin su dominio ni su rango, para que el razonamiento sobre activos publicados no herede tipos que no necesita. Este módulo reformula esos axiomas tal como los definen los vocabularios de origen, para quien los quiera. Las propiedades están documentadas en sus vocabularios de origen; por eso esta página las lista sin descripción.\n\nVéase también la [documentación del núcleo](../index-es.html)."""@es ;
     schema:creator <https://github.com/MartinM10> , <https://khaos.uma.es/> ;
     schema:publisher <https://khaos.uma.es/> ;
-    dct:bibliographicCitation "Salvachúa Galimberti, M. J.; Khaos Research. (2026). AgoraOWL third-party alignment module. Version 1.6.0." ;
+    dct:bibliographicCitation "Salvachúa Galimberti, M. J.; Khaos Research. (2026). AgoraOWL third-party alignment module. Version 1.7.0." ;
     dct:created "2026-09-07"^^xsd:date ;
-    owl:priorVersion <https://w3id.org/AgoraOWL/alignment/1.5.0> .
+    owl:priorVersion <https://w3id.org/AgoraOWL/alignment/1.6.0> .
 
 <https://w3id.org/AgoraOWL/alignment/> rdf:type owl:NamedIndividual ;
     dct:title "AgoraOWL third-party alignment module" ;
     dct:license <https://www.apache.org/licenses/LICENSE-2.0> ;
-    dct:issued "2026-12-15" ;
-    dct:modified "2026-12-15"^^xsd:date .
+    dct:issued "2026-12-22" ;
+    dct:modified "2026-12-22"^^xsd:date .
 
 <https://github.com/MartinM10> rdf:type owl:NamedIndividual ;
     schema:name "Martín J. Salvachúa Galimberti" .

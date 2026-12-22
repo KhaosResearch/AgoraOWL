@@ -29,7 +29,7 @@
 #################################################################
 
 <https://w3id.org/AgoraOWL/edc-profile/> rdf:type owl:Ontology ;
-    owl:versionInfo "1.6.0" ;
+    owl:versionInfo "1.7.0" ;
     sh:declare [ sh:prefix "agoraowl" ; sh:namespace "https://w3id.org/AgoraOWL/"^^xsd:anyURI ] ;
     sh:declare [ sh:prefix "dcat" ; sh:namespace "http://www.w3.org/ns/dcat#"^^xsd:anyURI ] ;
     sh:declare [ sh:prefix "dct" ; sh:namespace "http://purl.org/dc/terms/"^^xsd:anyURI ] ;

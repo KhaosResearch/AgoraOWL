@@ -1,0 +1,1199 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="https://w3id.org/AgoraOWL/alignment/"
+     xml:base="https://w3id.org/AgoraOWL/alignment/"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:terms="http://purl.org/dc/terms/"
+     xmlns:vocab="https://w3id.org/widoco/vocab#"
+     xmlns:schema="https://schema.org/">
+    <owl:Ontology rdf:about="https://w3id.org/AgoraOWL/alignment/">
+        <owl:versionIRI rdf:resource="https://w3id.org/AgoraOWL/alignment/1.7.0"/>
+        <terms:abstract xml:lang="es">Módulo opcional de AgoraOWL que reformula los axiomas rdfs:domain y rdfs:range de propiedades de terceros que usa AgoraOWL (DCAT, DCT, ODRL, IDS Information Model, DQV y otros), fieles a sus vocabularios de origen, para que un razonador solo los aplique cuando se carga este módulo. El núcleo no lo importa.</terms:abstract>
+        <terms:abstract xml:lang="en">Optional AgoraOWL module that restates the rdfs:domain and rdfs:range axioms of third-party properties used by AgoraOWL (DCAT, DCT, ODRL, IDS Information Model, DQV and others), faithful to their source vocabularies, so that a reasoner applies them only when this module is loaded. The core does not import it.</terms:abstract>
+        <terms:bibliographicCitation>Salvachúa Galimberti, M. J.; Khaos Research. (2026). AgoraOWL third-party alignment module. Version 1.7.0.</terms:bibliographicCitation>
+        <terms:created rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-09-07</terms:created>
+        <terms:isPartOf rdf:resource="https://w3id.org/AgoraOWL/"/>
+        <terms:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-12-22</terms:modified>
+        <rdfs:comment xml:lang="es">Módulo opcional que reformula los axiomas rdfs:domain/rdfs:range de propiedades de terceros usadas por AgoraOWL. La ontología núcleo NO lo importa.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Optional module restating rdfs:domain/rdfs:range axioms of third-party properties used by AgoraOWL. NOT imported by the core ontology.</rdfs:comment>
+        <rdfs:label xml:lang="en">AgoraOWL third-party alignment module</rdfs:label>
+        <rdfs:label xml:lang="es">Módulo de alineamiento de AgoraOWL con vocabularios de terceros</rdfs:label>
+        <owl:priorVersion rdf:resource="https://w3id.org/AgoraOWL/alignment/1.6.0"/>
+        <owl:versionInfo>1.7.0</owl:versionInfo>
+        <schema:creator rdf:resource="https://github.com/MartinM10"/>
+        <schema:creator rdf:resource="https://khaos.uma.es/"/>
+        <schema:publisher rdf:resource="https://khaos.uma.es/"/>
+        <vocab:introduction xml:lang="es">El núcleo declara las propiedades de terceros que usa sin su dominio ni su rango, para que el razonamiento sobre activos publicados no herede tipos que no necesita. Este módulo reformula esos axiomas tal como los definen los vocabularios de origen, para quien los quiera. Las propiedades están documentadas en sus vocabularios de origen; por eso esta página las lista sin descripción.
+
+Véase también la [documentación del núcleo](../index-es.html).</vocab:introduction>
+        <vocab:introduction xml:lang="en">The core declares the third-party properties it uses without their domain and range, so that reasoning over published assets does not inherit typing it does not need. This module restates those axioms exactly as the source vocabularies define them, for those who want them. The properties are documented in their source vocabularies, which is why this page lists them without descriptions.
+
+See also the [core documentation](../index-en.html).</vocab:introduction>
+    </owl:Ontology>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Annotation properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+    
+
+
+    <!-- http://purl.org/dc/terms/abstract -->
+
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/abstract"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/bibliographicCitation -->
+
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/bibliographicCitation"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/created -->
+
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/created"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/isPartOf -->
+
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/isPartOf"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/modified -->
+
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/modified"/>
+    
+
+
+    <!-- https://schema.org/creator -->
+
+
+    <owl:AnnotationProperty rdf:about="https://schema.org/creator"/>
+    
+
+
+    <!-- https://schema.org/name -->
+
+
+    <owl:AnnotationProperty rdf:about="https://schema.org/name"/>
+    
+
+
+    <!-- https://schema.org/publisher -->
+
+
+    <owl:AnnotationProperty rdf:about="https://schema.org/publisher"/>
+    
+
+
+    <!-- https://w3id.org/widoco/vocab#introduction -->
+
+
+    <owl:AnnotationProperty rdf:about="https://w3id.org/widoco/vocab#introduction"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Datatypes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+    
+
+
+    <!-- http://www.w3.org/2001/XMLSchema#date -->
+
+
+    <rdfs:Datatype rdf:about="http://www.w3.org/2001/XMLSchema#date"/>
+    
+
+
+    <!-- http://www.w3.org/2001/XMLSchema#duration -->
+
+
+    <rdfs:Datatype rdf:about="http://www.w3.org/2001/XMLSchema#duration"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+    
+
+
+    <!-- http://data.europa.eu/r5r/applicableLegislation -->
+
+
+    <owl:ObjectProperty rdf:about="http://data.europa.eu/r5r/applicableLegislation">
+        <rdfs:range rdf:resource="http://data.europa.eu/r5r/LegalResource"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://purl.org/dc/terms/accessRights -->
+
+
+    <owl:ObjectProperty rdf:about="http://purl.org/dc/terms/accessRights">
+        <rdfs:range rdf:resource="http://purl.org/dc/terms/RightsStatement"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://purl.org/dc/terms/accrualPeriodicity -->
+
+
+    <owl:ObjectProperty rdf:about="http://purl.org/dc/terms/accrualPeriodicity">
+        <rdfs:range rdf:resource="http://purl.org/dc/terms/Frequency"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://purl.org/dc/terms/creator -->
+
+
+    <owl:ObjectProperty rdf:about="http://purl.org/dc/terms/creator">
+        <rdfs:range rdf:resource="http://xmlns.com/foaf/0.1/Agent"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://purl.org/dc/terms/format -->
+
+
+    <owl:ObjectProperty rdf:about="http://purl.org/dc/terms/format">
+        <rdfs:range rdf:resource="http://purl.org/dc/terms/MediaTypeOrExtent"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://purl.org/dc/terms/language -->
+
+
+    <owl:ObjectProperty rdf:about="http://purl.org/dc/terms/language">
+        <rdfs:range rdf:resource="http://purl.org/dc/terms/LinguisticSystem"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://purl.org/dc/terms/license -->
+
+
+    <owl:ObjectProperty rdf:about="http://purl.org/dc/terms/license">
+        <rdfs:range rdf:resource="http://purl.org/dc/terms/LicenseDocument"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://purl.org/dc/terms/publisher -->
+
+
+    <owl:ObjectProperty rdf:about="http://purl.org/dc/terms/publisher">
+        <rdfs:range rdf:resource="http://xmlns.com/foaf/0.1/Agent"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://purl.org/dc/terms/rights -->
+
+
+    <owl:ObjectProperty rdf:about="http://purl.org/dc/terms/rights">
+        <rdfs:range rdf:resource="http://purl.org/dc/terms/RightsStatement"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://purl.org/dc/terms/spatial -->
+
+
+    <owl:ObjectProperty rdf:about="http://purl.org/dc/terms/spatial">
+        <rdfs:range rdf:resource="http://purl.org/dc/terms/Location"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://purl.org/dc/terms/temporal -->
+
+
+    <owl:ObjectProperty rdf:about="http://purl.org/dc/terms/temporal">
+        <rdfs:range rdf:resource="http://purl.org/dc/terms/PeriodOfTime"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://purl.org/dc/terms/type -->
+
+
+    <owl:ObjectProperty rdf:about="http://purl.org/dc/terms/type">
+        <rdfs:range rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.w3.org/ns/adms#status -->
+
+
+    <owl:ObjectProperty rdf:about="http://www.w3.org/ns/adms#status">
+        <rdfs:range rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.w3.org/ns/dcat#accessURL -->
+
+
+    <owl:ObjectProperty rdf:about="http://www.w3.org/ns/dcat#accessURL">
+        <rdfs:domain rdf:resource="http://www.w3.org/ns/dcat#Distribution"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.w3.org/ns/dcat#dataset -->
+
+
+    <owl:ObjectProperty rdf:about="http://www.w3.org/ns/dcat#dataset">
+        <rdfs:domain rdf:resource="http://www.w3.org/ns/dcat#Catalog"/>
+        <rdfs:range rdf:resource="http://www.w3.org/ns/dcat#Dataset"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.w3.org/ns/dcat#distribution -->
+
+
+    <owl:ObjectProperty rdf:about="http://www.w3.org/ns/dcat#distribution">
+        <rdfs:domain rdf:resource="http://www.w3.org/ns/dcat#Dataset"/>
+        <rdfs:range rdf:resource="http://www.w3.org/ns/dcat#Distribution"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.w3.org/ns/dcat#endpointURL -->
+
+
+    <owl:ObjectProperty rdf:about="http://www.w3.org/ns/dcat#endpointURL">
+        <rdfs:domain rdf:resource="http://www.w3.org/ns/dcat#DataService"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.w3.org/ns/dcat#inSeries -->
+
+
+    <owl:ObjectProperty rdf:about="http://www.w3.org/ns/dcat#inSeries">
+        <rdfs:domain rdf:resource="http://www.w3.org/ns/dcat#Dataset"/>
+        <rdfs:range rdf:resource="http://www.w3.org/ns/dcat#DatasetSeries"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.w3.org/ns/dcat#landingPage -->
+
+
+    <owl:ObjectProperty rdf:about="http://www.w3.org/ns/dcat#landingPage">
+        <rdfs:range rdf:resource="http://xmlns.com/foaf/0.1/Document"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.w3.org/ns/dcat#mediaType -->
+
+
+    <owl:ObjectProperty rdf:about="http://www.w3.org/ns/dcat#mediaType">
+        <rdfs:domain rdf:resource="http://www.w3.org/ns/dcat#Distribution"/>
+        <rdfs:range rdf:resource="http://purl.org/dc/terms/MediaType"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.w3.org/ns/dcat#servesDataset -->
+
+
+    <owl:ObjectProperty rdf:about="http://www.w3.org/ns/dcat#servesDataset">
+        <rdfs:domain rdf:resource="http://www.w3.org/ns/dcat#DataService"/>
+        <rdfs:range rdf:resource="http://www.w3.org/ns/dcat#Dataset"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.w3.org/ns/dcat#service -->
+
+
+    <owl:ObjectProperty rdf:about="http://www.w3.org/ns/dcat#service">
+        <rdfs:domain rdf:resource="http://www.w3.org/ns/dcat#Catalog"/>
+        <rdfs:range rdf:resource="http://www.w3.org/ns/dcat#DataService"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.w3.org/ns/dqv#computedOn -->
+
+
+    <owl:ObjectProperty rdf:about="http://www.w3.org/ns/dqv#computedOn"/>
+    
+
+
+    <!-- http://www.w3.org/ns/dqv#hasQualityMeasurement -->
+
+
+    <owl:ObjectProperty rdf:about="http://www.w3.org/ns/dqv#hasQualityMeasurement">
+        <rdfs:range rdf:resource="http://www.w3.org/ns/dqv#QualityMeasurement"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.w3.org/ns/dqv#hasQualityMetadata -->
+
+
+    <owl:ObjectProperty rdf:about="http://www.w3.org/ns/dqv#hasQualityMetadata">
+        <rdfs:range rdf:resource="http://www.w3.org/ns/dqv#QualityMetadata"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.w3.org/ns/odrl/2/action -->
+
+
+    <owl:ObjectProperty rdf:about="http://www.w3.org/ns/odrl/2/action">
+        <rdfs:domain rdf:resource="http://www.w3.org/ns/odrl/2/Rule"/>
+        <rdfs:range rdf:resource="http://www.w3.org/ns/odrl/2/Action"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.w3.org/ns/odrl/2/assigner -->
+
+
+    <owl:ObjectProperty rdf:about="http://www.w3.org/ns/odrl/2/assigner">
+        <rdfs:range rdf:resource="http://www.w3.org/ns/odrl/2/Party"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.w3.org/ns/odrl/2/constraint -->
+
+
+    <owl:ObjectProperty rdf:about="http://www.w3.org/ns/odrl/2/constraint">
+        <rdfs:domain rdf:resource="http://www.w3.org/ns/odrl/2/Rule"/>
+        <rdfs:range rdf:resource="http://www.w3.org/ns/odrl/2/Constraint"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.w3.org/ns/odrl/2/hasPolicy -->
+
+
+    <owl:ObjectProperty rdf:about="http://www.w3.org/ns/odrl/2/hasPolicy">
+        <rdfs:range rdf:resource="http://www.w3.org/ns/odrl/2/Policy"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.w3.org/ns/odrl/2/leftOperand -->
+
+
+    <owl:ObjectProperty rdf:about="http://www.w3.org/ns/odrl/2/leftOperand">
+        <rdfs:domain rdf:resource="http://www.w3.org/ns/odrl/2/Constraint"/>
+        <rdfs:range rdf:resource="http://www.w3.org/ns/odrl/2/LeftOperand"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.w3.org/ns/odrl/2/obligation -->
+
+
+    <owl:ObjectProperty rdf:about="http://www.w3.org/ns/odrl/2/obligation">
+        <rdfs:domain rdf:resource="http://www.w3.org/ns/odrl/2/Policy"/>
+        <rdfs:range rdf:resource="http://www.w3.org/ns/odrl/2/Duty"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.w3.org/ns/odrl/2/operator -->
+
+
+    <owl:ObjectProperty rdf:about="http://www.w3.org/ns/odrl/2/operator">
+        <rdfs:domain rdf:resource="http://www.w3.org/ns/odrl/2/Constraint"/>
+        <rdfs:range rdf:resource="http://www.w3.org/ns/odrl/2/Operator"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.w3.org/ns/odrl/2/permission -->
+
+
+    <owl:ObjectProperty rdf:about="http://www.w3.org/ns/odrl/2/permission">
+        <rdfs:domain rdf:resource="http://www.w3.org/ns/odrl/2/Policy"/>
+        <rdfs:range rdf:resource="http://www.w3.org/ns/odrl/2/Permission"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.w3.org/ns/odrl/2/prohibition -->
+
+
+    <owl:ObjectProperty rdf:about="http://www.w3.org/ns/odrl/2/prohibition">
+        <rdfs:domain rdf:resource="http://www.w3.org/ns/odrl/2/Policy"/>
+        <rdfs:range rdf:resource="http://www.w3.org/ns/odrl/2/Prohibition"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.w3.org/ns/odrl/2/target -->
+
+
+    <owl:ObjectProperty rdf:about="http://www.w3.org/ns/odrl/2/target">
+        <rdfs:domain rdf:resource="http://www.w3.org/ns/odrl/2/Rule"/>
+        <rdfs:range rdf:resource="http://www.w3.org/ns/odrl/2/Asset"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/idsa/core/appEndpoint -->
+
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/idsa/core/appEndpoint">
+        <rdfs:domain rdf:resource="https://w3id.org/idsa/core/DataApp"/>
+        <rdfs:range rdf:resource="https://w3id.org/idsa/core/AppEndpoint"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/idsa/core/contractOffer -->
+
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/idsa/core/contractOffer">
+        <rdfs:domain rdf:resource="https://w3id.org/idsa/core/Resource"/>
+        <rdfs:range rdf:resource="https://w3id.org/idsa/core/ContractOffer"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/idsa/core/dataAppInformation -->
+
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/idsa/core/dataAppInformation">
+        <rdfs:domain rdf:resource="https://w3id.org/idsa/core/AppRepresentation"/>
+        <rdfs:range rdf:resource="https://w3id.org/idsa/core/DataApp"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/idsa/core/dataTypeSchema -->
+
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/idsa/core/dataTypeSchema">
+        <rdfs:domain rdf:resource="https://w3id.org/AgoraOWL/DataRepresentation"/>
+        <rdfs:range rdf:resource="https://w3id.org/idsa/core/Resource"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/idsa/core/defaultRepresentation -->
+
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/idsa/core/defaultRepresentation">
+        <rdfs:domain rdf:resource="https://w3id.org/idsa/core/DigitalContent"/>
+        <rdfs:range rdf:resource="http://www.w3.org/ns/dcat#Distribution"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/idsa/core/endpointArtifact -->
+
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/idsa/core/endpointArtifact">
+        <rdfs:domain rdf:resource="https://w3id.org/idsa/core/ConnectorEndpoint"/>
+        <rdfs:range rdf:resource="https://w3id.org/idsa/core/Artifact"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/idsa/core/instance -->
+
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/idsa/core/instance">
+        <rdfs:domain rdf:resource="http://www.w3.org/ns/dcat#Distribution"/>
+        <rdfs:range rdf:resource="https://w3id.org/idsa/core/RepresentationInstance"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/idsa/core/listedAppResource -->
+
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/idsa/core/listedAppResource">
+        <rdfs:domain rdf:resource="https://w3id.org/idsa/core/AppResourceCatalog"/>
+        <rdfs:range rdf:resource="https://w3id.org/idsa/core/AppResource"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/idsa/core/representation -->
+
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/idsa/core/representation">
+        <rdfs:domain rdf:resource="https://w3id.org/idsa/core/Resource"/>
+        <rdfs:range rdf:resource="http://www.w3.org/ns/dcat#Distribution"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/idsa/core/requiredDataApp -->
+
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/idsa/core/requiredDataApp">
+        <rdfs:domain rdf:resource="https://w3id.org/idsa/core/RouteStep"/>
+        <rdfs:range rdf:resource="https://w3id.org/idsa/core/AppRepresentation"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/idsa/core/resourceEndpoint -->
+
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/idsa/core/resourceEndpoint">
+        <rdfs:domain rdf:resource="https://w3id.org/idsa/core/Resource"/>
+        <rdfs:range rdf:resource="https://w3id.org/idsa/core/ConnectorEndpoint"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/idsa/core/supportedUsagePolicies -->
+
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/idsa/core/supportedUsagePolicies">
+        <rdfs:domain rdf:resource="https://w3id.org/idsa/core/DataApp"/>
+        <rdfs:range rdf:resource="https://w3id.org/idsa/core/UsagePolicyClass"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+    
+
+
+    <!-- http://purl.org/dc/terms/description -->
+
+
+    <owl:DatatypeProperty rdf:about="http://purl.org/dc/terms/description">
+        <rdfs:range rdf:resource="http://www.w3.org/2000/01/rdf-schema#Literal"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://purl.org/dc/terms/identifier -->
+
+
+    <owl:DatatypeProperty rdf:about="http://purl.org/dc/terms/identifier">
+        <rdfs:range rdf:resource="http://www.w3.org/2000/01/rdf-schema#Literal"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://purl.org/dc/terms/issued -->
+
+
+    <owl:DatatypeProperty rdf:about="http://purl.org/dc/terms/issued">
+        <rdfs:range rdf:resource="http://www.w3.org/2000/01/rdf-schema#Literal"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://purl.org/dc/terms/title -->
+
+
+    <owl:DatatypeProperty rdf:about="http://purl.org/dc/terms/title">
+        <rdfs:range rdf:resource="http://www.w3.org/2000/01/rdf-schema#Literal"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.w3.org/ns/adms#versionNotes -->
+
+
+    <owl:DatatypeProperty rdf:about="http://www.w3.org/ns/adms#versionNotes">
+        <rdfs:range rdf:resource="http://www.w3.org/2000/01/rdf-schema#Literal"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.w3.org/ns/dcat#byteSize -->
+
+
+    <owl:DatatypeProperty rdf:about="http://www.w3.org/ns/dcat#byteSize">
+        <rdfs:domain rdf:resource="http://www.w3.org/ns/dcat#Distribution"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#nonNegativeInteger"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.w3.org/ns/dcat#keyword -->
+
+
+    <owl:DatatypeProperty rdf:about="http://www.w3.org/ns/dcat#keyword">
+        <rdfs:range rdf:resource="http://www.w3.org/2000/01/rdf-schema#Literal"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.w3.org/ns/dcat#spatialResolutionInDegrees -->
+
+
+    <owl:DatatypeProperty rdf:about="http://www.w3.org/ns/dcat#spatialResolutionInDegrees">
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.w3.org/ns/dcat#spatialResolutionInMeters -->
+
+
+    <owl:DatatypeProperty rdf:about="http://www.w3.org/ns/dcat#spatialResolutionInMeters">
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.w3.org/ns/dcat#temporalResolution -->
+
+
+    <owl:DatatypeProperty rdf:about="http://www.w3.org/ns/dcat#temporalResolution">
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#duration"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://xmlns.com/foaf/0.1/name -->
+
+
+    <owl:DatatypeProperty rdf:about="http://xmlns.com/foaf/0.1/name">
+        <rdfs:range rdf:resource="http://www.w3.org/2000/01/rdf-schema#Literal"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://schema.org/thumbnailUrl -->
+
+
+    <owl:DatatypeProperty rdf:about="https://schema.org/thumbnailUrl">
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#anyURI"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://w3id.org/idsa/core/accessURL -->
+
+
+    <owl:DatatypeProperty rdf:about="https://w3id.org/idsa/core/accessURL">
+        <rdfs:domain rdf:resource="https://w3id.org/idsa/core/Endpoint"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#anyURI"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://w3id.org/idsa/core/appDocumentation -->
+
+
+    <owl:DatatypeProperty rdf:about="https://w3id.org/idsa/core/appDocumentation">
+        <rdfs:domain rdf:resource="https://w3id.org/idsa/core/DataApp"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://w3id.org/idsa/core/appEndpointPort -->
+
+
+    <owl:DatatypeProperty rdf:about="https://w3id.org/idsa/core/appEndpointPort">
+        <rdfs:domain rdf:resource="https://w3id.org/idsa/core/AppEndpoint"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://w3id.org/idsa/core/appEndpointProtocol -->
+
+
+    <owl:DatatypeProperty rdf:about="https://w3id.org/idsa/core/appEndpointProtocol">
+        <rdfs:domain rdf:resource="https://w3id.org/idsa/core/AppEndpoint"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#anyURI"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://w3id.org/idsa/core/appEnvironmentVariables -->
+
+
+    <owl:DatatypeProperty rdf:about="https://w3id.org/idsa/core/appEnvironmentVariables">
+        <rdfs:domain rdf:resource="https://w3id.org/idsa/core/DataApp"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://w3id.org/idsa/core/appStorageConfiguration -->
+
+
+    <owl:DatatypeProperty rdf:about="https://w3id.org/idsa/core/appStorageConfiguration">
+        <rdfs:domain rdf:resource="https://w3id.org/idsa/core/DataApp"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://w3id.org/idsa/core/checkSum -->
+
+
+    <owl:DatatypeProperty rdf:about="https://w3id.org/idsa/core/checkSum">
+        <rdfs:domain rdf:resource="https://w3id.org/idsa/core/Artifact"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://w3id.org/idsa/core/dataAppDistributionService -->
+
+
+    <owl:DatatypeProperty rdf:about="https://w3id.org/idsa/core/dataAppDistributionService">
+        <rdfs:domain rdf:resource="https://w3id.org/idsa/core/AppRepresentation"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#anyURI"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://w3id.org/idsa/core/endpointURI -->
+
+
+    <owl:DatatypeProperty rdf:about="https://w3id.org/idsa/core/endpointURI">
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#anyURI"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://w3id.org/idsa/core/fileName -->
+
+
+    <owl:DatatypeProperty rdf:about="https://w3id.org/idsa/core/fileName">
+        <rdfs:domain rdf:resource="https://w3id.org/idsa/core/Artifact"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+    
+
+
+    <!-- http://data.europa.eu/r5r/LegalResource -->
+
+
+    <owl:Class rdf:about="http://data.europa.eu/r5r/LegalResource"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/Frequency -->
+
+
+    <owl:Class rdf:about="http://purl.org/dc/terms/Frequency"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/LicenseDocument -->
+
+
+    <owl:Class rdf:about="http://purl.org/dc/terms/LicenseDocument"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/LinguisticSystem -->
+
+
+    <owl:Class rdf:about="http://purl.org/dc/terms/LinguisticSystem"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/Location -->
+
+
+    <owl:Class rdf:about="http://purl.org/dc/terms/Location"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/MediaType -->
+
+
+    <owl:Class rdf:about="http://purl.org/dc/terms/MediaType"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/MediaTypeOrExtent -->
+
+
+    <owl:Class rdf:about="http://purl.org/dc/terms/MediaTypeOrExtent"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/PeriodOfTime -->
+
+
+    <owl:Class rdf:about="http://purl.org/dc/terms/PeriodOfTime"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/RightsStatement -->
+
+
+    <owl:Class rdf:about="http://purl.org/dc/terms/RightsStatement"/>
+    
+
+
+    <!-- http://www.w3.org/2004/02/skos/core#Concept -->
+
+
+    <owl:Class rdf:about="http://www.w3.org/2004/02/skos/core#Concept"/>
+    
+
+
+    <!-- http://www.w3.org/ns/dcat#Catalog -->
+
+
+    <owl:Class rdf:about="http://www.w3.org/ns/dcat#Catalog"/>
+    
+
+
+    <!-- http://www.w3.org/ns/dcat#DataService -->
+
+
+    <owl:Class rdf:about="http://www.w3.org/ns/dcat#DataService"/>
+    
+
+
+    <!-- http://www.w3.org/ns/dcat#Dataset -->
+
+
+    <owl:Class rdf:about="http://www.w3.org/ns/dcat#Dataset"/>
+    
+
+
+    <!-- http://www.w3.org/ns/dcat#DatasetSeries -->
+
+
+    <owl:Class rdf:about="http://www.w3.org/ns/dcat#DatasetSeries"/>
+    
+
+
+    <!-- http://www.w3.org/ns/dcat#Distribution -->
+
+
+    <owl:Class rdf:about="http://www.w3.org/ns/dcat#Distribution"/>
+    
+
+
+    <!-- http://www.w3.org/ns/dqv#QualityMeasurement -->
+
+
+    <owl:Class rdf:about="http://www.w3.org/ns/dqv#QualityMeasurement"/>
+    
+
+
+    <!-- http://www.w3.org/ns/dqv#QualityMetadata -->
+
+
+    <owl:Class rdf:about="http://www.w3.org/ns/dqv#QualityMetadata"/>
+    
+
+
+    <!-- http://www.w3.org/ns/odrl/2/Action -->
+
+
+    <owl:Class rdf:about="http://www.w3.org/ns/odrl/2/Action"/>
+    
+
+
+    <!-- http://www.w3.org/ns/odrl/2/Asset -->
+
+
+    <owl:Class rdf:about="http://www.w3.org/ns/odrl/2/Asset"/>
+    
+
+
+    <!-- http://www.w3.org/ns/odrl/2/Constraint -->
+
+
+    <owl:Class rdf:about="http://www.w3.org/ns/odrl/2/Constraint"/>
+    
+
+
+    <!-- http://www.w3.org/ns/odrl/2/Duty -->
+
+
+    <owl:Class rdf:about="http://www.w3.org/ns/odrl/2/Duty"/>
+    
+
+
+    <!-- http://www.w3.org/ns/odrl/2/LeftOperand -->
+
+
+    <owl:Class rdf:about="http://www.w3.org/ns/odrl/2/LeftOperand"/>
+    
+
+
+    <!-- http://www.w3.org/ns/odrl/2/Operator -->
+
+
+    <owl:Class rdf:about="http://www.w3.org/ns/odrl/2/Operator"/>
+    
+
+
+    <!-- http://www.w3.org/ns/odrl/2/Party -->
+
+
+    <owl:Class rdf:about="http://www.w3.org/ns/odrl/2/Party"/>
+    
+
+
+    <!-- http://www.w3.org/ns/odrl/2/Permission -->
+
+
+    <owl:Class rdf:about="http://www.w3.org/ns/odrl/2/Permission"/>
+    
+
+
+    <!-- http://www.w3.org/ns/odrl/2/Policy -->
+
+
+    <owl:Class rdf:about="http://www.w3.org/ns/odrl/2/Policy"/>
+    
+
+
+    <!-- http://www.w3.org/ns/odrl/2/Prohibition -->
+
+
+    <owl:Class rdf:about="http://www.w3.org/ns/odrl/2/Prohibition"/>
+    
+
+
+    <!-- http://www.w3.org/ns/odrl/2/Rule -->
+
+
+    <owl:Class rdf:about="http://www.w3.org/ns/odrl/2/Rule"/>
+    
+
+
+    <!-- http://xmlns.com/foaf/0.1/Agent -->
+
+
+    <owl:Class rdf:about="http://xmlns.com/foaf/0.1/Agent"/>
+    
+
+
+    <!-- http://xmlns.com/foaf/0.1/Document -->
+
+
+    <owl:Class rdf:about="http://xmlns.com/foaf/0.1/Document"/>
+    
+
+
+    <!-- https://w3id.org/AgoraOWL/DataRepresentation -->
+
+
+    <owl:Class rdf:about="https://w3id.org/AgoraOWL/DataRepresentation"/>
+    
+
+
+    <!-- https://w3id.org/idsa/core/AppEndpoint -->
+
+
+    <owl:Class rdf:about="https://w3id.org/idsa/core/AppEndpoint"/>
+    
+
+
+    <!-- https://w3id.org/idsa/core/AppRepresentation -->
+
+
+    <owl:Class rdf:about="https://w3id.org/idsa/core/AppRepresentation"/>
+    
+
+
+    <!-- https://w3id.org/idsa/core/AppResource -->
+
+
+    <owl:Class rdf:about="https://w3id.org/idsa/core/AppResource"/>
+    
+
+
+    <!-- https://w3id.org/idsa/core/AppResourceCatalog -->
+
+
+    <owl:Class rdf:about="https://w3id.org/idsa/core/AppResourceCatalog"/>
+    
+
+
+    <!-- https://w3id.org/idsa/core/Artifact -->
+
+
+    <owl:Class rdf:about="https://w3id.org/idsa/core/Artifact"/>
+    
+
+
+    <!-- https://w3id.org/idsa/core/ConnectorEndpoint -->
+
+
+    <owl:Class rdf:about="https://w3id.org/idsa/core/ConnectorEndpoint"/>
+    
+
+
+    <!-- https://w3id.org/idsa/core/ContractOffer -->
+
+
+    <owl:Class rdf:about="https://w3id.org/idsa/core/ContractOffer"/>
+    
+
+
+    <!-- https://w3id.org/idsa/core/DataApp -->
+
+
+    <owl:Class rdf:about="https://w3id.org/idsa/core/DataApp"/>
+    
+
+
+    <!-- https://w3id.org/idsa/core/DigitalContent -->
+
+
+    <owl:Class rdf:about="https://w3id.org/idsa/core/DigitalContent"/>
+    
+
+
+    <!-- https://w3id.org/idsa/core/Endpoint -->
+
+
+    <owl:Class rdf:about="https://w3id.org/idsa/core/Endpoint"/>
+    
+
+
+    <!-- https://w3id.org/idsa/core/RepresentationInstance -->
+
+
+    <owl:Class rdf:about="https://w3id.org/idsa/core/RepresentationInstance"/>
+    
+
+
+    <!-- https://w3id.org/idsa/core/Resource -->
+
+
+    <owl:Class rdf:about="https://w3id.org/idsa/core/Resource"/>
+    
+
+
+    <!-- https://w3id.org/idsa/core/RouteStep -->
+
+
+    <owl:Class rdf:about="https://w3id.org/idsa/core/RouteStep"/>
+    
+
+
+    <!-- https://w3id.org/idsa/core/UsagePolicyClass -->
+
+
+    <owl:Class rdf:about="https://w3id.org/idsa/core/UsagePolicyClass"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+    
+
+
+    <!-- https://github.com/MartinM10 -->
+
+
+    <owl:NamedIndividual rdf:about="https://github.com/MartinM10">
+        <schema:name>Martín J. Salvachúa Galimberti</schema:name>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://khaos.uma.es/ -->
+
+
+    <owl:NamedIndividual rdf:about="https://khaos.uma.es/">
+        <schema:name>Khaos Research Group, Universidad de Málaga</schema:name>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/AgoraOWL/alignment/ -->
+
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/AgoraOWL/alignment/">
+        <terms:license rdf:resource="https://www.apache.org/licenses/LICENSE-2.0"/>
+        <terms:issued>2026-12-22</terms:issued>
+        <terms:title>AgoraOWL third-party alignment module</terms:title>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://www.apache.org/licenses/LICENSE-2.0 -->
+
+
+    <owl:NamedIndividual rdf:about="https://www.apache.org/licenses/LICENSE-2.0">
+        <rdfs:label>Apache License 2.0</rdfs:label>
+    </owl:NamedIndividual>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 5.1.18) https://github.com/owlcs/owlapi/ -->
+
+

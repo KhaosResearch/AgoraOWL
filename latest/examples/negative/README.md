@@ -40,3 +40,7 @@ positive examples still conform AND that every fixture here is rejected.
 | `shacl-plays-role-out-of-scheme.ttl` | SHACL | `:playsRole` with a NACE sector instead of a concept of `:ParticipationRoleScheme` (1.6.0) |
 | `warn-role-without-intent.ttl` | SHACL, Warning | seeks the data provider role but only declares a need (must warn, not fail) |
 | `warn-annotation-without-agent.ttl` | SHACL, Warning | an annotation activity that names no model or person (must warn, not fail) |
+| `warn-service-without-api.ttl` | SHACL, Warning | a service (`dct:type dctype:Service`) with no `dct:conformsTo` to its API description (1.7.0) |
+| `warn-data-app-without-software-type.ttl` | SHACL, Warning | a `:DataApp` without `dct:type dctype:Software` (1.7.0) |
+| `warn-service-typed-data-app.ttl` | SHACL, Warning | a service that runs at the provider also typed `:DataApp` (1.7.0) |
+| `warn-profiled-resource-without-type.ttl` | SHACL, Warning | a resource with an input profile that says neither `dctype:Service` nor `dctype:Software` (1.7.0) |

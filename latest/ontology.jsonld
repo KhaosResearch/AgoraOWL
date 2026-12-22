@@ -11,7 +11,174 @@
     } ]
   } ]
 }, {
+  "@id" : "_:genid100",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
+  "http://www.w3.org/2002/07/owl#maxCardinality" : [ {
+    "@type" : "http://www.w3.org/2001/XMLSchema#nonNegativeInteger",
+    "@value" : "1"
+  } ],
+  "http://www.w3.org/2002/07/owl#onProperty" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/constraintValue"
+  } ]
+}, {
+  "@id" : "_:genid101",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
+  "http://www.w3.org/2002/07/owl#onClass" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/FeatureOfInterest"
+  } ],
+  "http://www.w3.org/2002/07/owl#onProperty" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/hasFeatureOfInterest"
+  } ],
+  "http://www.w3.org/2002/07/owl#qualifiedCardinality" : [ {
+    "@type" : "http://www.w3.org/2001/XMLSchema#nonNegativeInteger",
+    "@value" : "1"
+  } ]
+}, {
+  "@id" : "_:genid102",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
+  "http://www.w3.org/2002/07/owl#onClass" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/ObservableProperty"
+  } ],
+  "http://www.w3.org/2002/07/owl#onProperty" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/hasObservableProperty"
+  } ],
+  "http://www.w3.org/2002/07/owl#qualifiedCardinality" : [ {
+    "@type" : "http://www.w3.org/2001/XMLSchema#nonNegativeInteger",
+    "@value" : "1"
+  } ]
+}, {
+  "@id" : "_:genid105",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
+  "http://www.w3.org/2002/07/owl#allValuesFrom" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/Metric"
+  } ],
+  "http://www.w3.org/2002/07/owl#onProperty" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/hasMetric"
+  } ]
+}, {
+  "@id" : "_:genid106",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
+  "http://www.w3.org/2002/07/owl#onClass" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/DataSpecification"
+  } ],
+  "http://www.w3.org/2002/07/owl#onProperty" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/mapsToSpecification"
+  } ],
+  "http://www.w3.org/2002/07/owl#qualifiedCardinality" : [ {
+    "@type" : "http://www.w3.org/2001/XMLSchema#nonNegativeInteger",
+    "@value" : "1"
+  } ]
+}, {
+  "@id" : "_:genid107",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
+  "http://www.w3.org/2002/07/owl#onDataRange" : [ {
+    "@id" : "http://www.w3.org/2001/XMLSchema#string"
+  } ],
+  "http://www.w3.org/2002/07/owl#onProperty" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/mapsField"
+  } ],
+  "http://www.w3.org/2002/07/owl#qualifiedCardinality" : [ {
+    "@type" : "http://www.w3.org/2001/XMLSchema#nonNegativeInteger",
+    "@value" : "1"
+  } ]
+}, {
+  "@id" : "_:genid108",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
+  "http://www.w3.org/2002/07/owl#allValuesFrom" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/DataConstraint"
+  } ],
+  "http://www.w3.org/2002/07/owl#onProperty" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/hasConstraint"
+  } ]
+}, {
   "@id" : "_:genid109",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
+  "http://www.w3.org/2002/07/owl#minQualifiedCardinality" : [ {
+    "@type" : "http://www.w3.org/2001/XMLSchema#nonNegativeInteger",
+    "@value" : "1"
+  } ],
+  "http://www.w3.org/2002/07/owl#onClass" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/DataSpecification"
+  } ],
+  "http://www.w3.org/2002/07/owl#onProperty" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/hasDataSpecification"
+  } ]
+}, {
+  "@id" : "_:genid110",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
+  "http://www.w3.org/2002/07/owl#cardinality" : [ {
+    "@type" : "http://www.w3.org/2001/XMLSchema#nonNegativeInteger",
+    "@value" : "1"
+  } ],
+  "http://www.w3.org/2002/07/owl#onProperty" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/metricValue"
+  } ]
+}, {
+  "@id" : "_:genid111",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
+  "http://www.w3.org/2002/07/owl#maxQualifiedCardinality" : [ {
+    "@type" : "http://www.w3.org/2001/XMLSchema#nonNegativeInteger",
+    "@value" : "1"
+  } ],
+  "http://www.w3.org/2002/07/owl#onDataRange" : [ {
+    "@id" : "http://www.w3.org/2001/XMLSchema#string"
+  } ],
+  "http://www.w3.org/2002/07/owl#onProperty" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/metricName"
+  } ]
+}, {
+  "@id" : "_:genid112",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
+  "http://www.w3.org/2002/07/owl#minQualifiedCardinality" : [ {
+    "@type" : "http://www.w3.org/2001/XMLSchema#nonNegativeInteger",
+    "@value" : "1"
+  } ],
+  "http://www.w3.org/2002/07/owl#onClass" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/DataSpecification"
+  } ],
+  "http://www.w3.org/2002/07/owl#onProperty" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/hasDataSpecification"
+  } ]
+}, {
+  "@id" : "_:genid113",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
+  "http://www.w3.org/2002/07/owl#members" : [ {
+    "@list" : [ {
+      "@id" : "https://w3id.org/AgoraOWL/ConstraintEnforcement"
+    }, {
+      "@id" : "https://w3id.org/AgoraOWL/ConstraintOperator"
+    }, {
+      "@id" : "https://w3id.org/AgoraOWL/DataApp"
+    }, {
+      "@id" : "https://w3id.org/AgoraOWL/DataAsset"
+    }, {
+      "@id" : "https://w3id.org/AgoraOWL/DataConstraint"
+    }, {
+      "@id" : "https://w3id.org/AgoraOWL/DataProfile"
+    }, {
+      "@id" : "https://w3id.org/AgoraOWL/DataSpecification"
+    }, {
+      "@id" : "https://w3id.org/AgoraOWL/FieldMapping"
+    }, {
+      "@id" : "https://w3id.org/AgoraOWL/Metric"
+    }, {
+      "@id" : "https://w3id.org/AgoraOWL/MetricType"
+    }, {
+      "@id" : "https://w3id.org/AgoraOWL/ObservationMetric"
+    } ]
+  } ]
+}, {
+  "@id" : "_:genid12",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2002/07/owl#unionOf" : [ {
+    "@list" : [ {
+      "@id" : "https://w3id.org/AgoraOWL/DataApp"
+    }, {
+      "@id" : "https://w3id.org/idsa/core/Resource"
+    } ]
+  } ]
+}, {
+  "@id" : "_:genid125",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDifferent" ],
   "http://www.w3.org/2002/07/owl#distinctMembers" : [ {
     "@list" : [ {
@@ -29,7 +196,7 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid116",
+  "@id" : "_:genid132",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDifferent" ],
   "http://www.w3.org/2002/07/owl#distinctMembers" : [ {
     "@list" : [ {
@@ -43,17 +210,7 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid12",
-  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
-  "http://www.w3.org/2002/07/owl#unionOf" : [ {
-    "@list" : [ {
-      "@id" : "https://w3id.org/AgoraOWL/DataApp"
-    }, {
-      "@id" : "https://w3id.org/idsa/core/Resource"
-    } ]
-  } ]
-}, {
-  "@id" : "_:genid121",
+  "@id" : "_:genid137",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDifferent" ],
   "http://www.w3.org/2002/07/owl#distinctMembers" : [ {
     "@list" : [ {
@@ -69,7 +226,7 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid127",
+  "@id" : "_:genid143",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDifferent" ],
   "http://www.w3.org/2002/07/owl#distinctMembers" : [ {
     "@list" : [ {
@@ -93,7 +250,19 @@
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
   "http://www.w3.org/2002/07/owl#unionOf" : [ {
     "@list" : [ {
+      "@id" : "http://www.w3.org/ns/dcat#Resource"
+    }, {
+      "@id" : "https://w3id.org/AgoraOWL/DataApp"
+    } ]
+  } ]
+}, {
+  "@id" : "_:genid21",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2002/07/owl#unionOf" : [ {
+    "@list" : [ {
       "@id" : "http://www.w3.org/ns/dcat#Distribution"
+    }, {
+      "@id" : "http://www.w3.org/ns/dcat#Resource"
     }, {
       "@id" : "https://w3id.org/AgoraOWL/DataApp"
     }, {
@@ -105,7 +274,27 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid24",
+  "@id" : "_:genid28",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2002/07/owl#unionOf" : [ {
+    "@list" : [ {
+      "@id" : "http://www.w3.org/ns/dcat#Resource"
+    }, {
+      "@id" : "https://w3id.org/AgoraOWL/DataApp"
+    } ]
+  } ]
+}, {
+  "@id" : "_:genid31",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2002/07/owl#unionOf" : [ {
+    "@list" : [ {
+      "@id" : "http://www.w3.org/ns/dcat#Resource"
+    }, {
+      "@id" : "https://w3id.org/AgoraOWL/DataApp"
+    } ]
+  } ]
+}, {
+  "@id" : "_:genid34",
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
   "http://www.w3.org/2002/07/owl#unionOf" : [ {
     "@list" : [ {
@@ -115,7 +304,17 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid27",
+  "@id" : "_:genid37",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2002/07/owl#unionOf" : [ {
+    "@list" : [ {
+      "@id" : "http://www.w3.org/ns/dcat#Resource"
+    }, {
+      "@id" : "https://w3id.org/AgoraOWL/DataApp"
+    } ]
+  } ]
+}, {
+  "@id" : "_:genid40",
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
   "http://www.w3.org/2002/07/owl#unionOf" : [ {
     "@list" : [ {
@@ -125,7 +324,17 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid30",
+  "@id" : "_:genid43",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2002/07/owl#unionOf" : [ {
+    "@list" : [ {
+      "@id" : "http://www.w3.org/ns/dcat#Resource"
+    }, {
+      "@id" : "https://w3id.org/AgoraOWL/DataApp"
+    } ]
+  } ]
+}, {
+  "@id" : "_:genid46",
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
   "http://www.w3.org/2002/07/owl#unionOf" : [ {
     "@list" : [ {
@@ -135,63 +344,13 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid33",
+  "@id" : "_:genid49",
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
   "http://www.w3.org/2002/07/owl#unionOf" : [ {
     "@list" : [ {
       "@id" : "https://w3id.org/AgoraOWL/DataApp"
     }, {
       "@id" : "https://w3id.org/AgoraOWL/InputProfile"
-    } ]
-  } ]
-}, {
-  "@id" : "_:genid36",
-  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
-  "http://www.w3.org/2002/07/owl#unionOf" : [ {
-    "@list" : [ {
-      "@id" : "https://w3id.org/AgoraOWL/DataApp"
-    }, {
-      "@id" : "https://w3id.org/idsa/core/Resource"
-    } ]
-  } ]
-}, {
-  "@id" : "_:genid39",
-  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
-  "http://www.w3.org/2002/07/owl#unionOf" : [ {
-    "@list" : [ {
-      "@id" : "https://w3id.org/AgoraOWL/DataApp"
-    }, {
-      "@id" : "https://w3id.org/idsa/core/Resource"
-    } ]
-  } ]
-}, {
-  "@id" : "_:genid42",
-  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
-  "http://www.w3.org/2002/07/owl#unionOf" : [ {
-    "@list" : [ {
-      "@id" : "https://w3id.org/AgoraOWL/DataSpecification"
-    }, {
-      "@id" : "https://w3id.org/AgoraOWL/Metric"
-    } ]
-  } ]
-}, {
-  "@id" : "_:genid45",
-  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
-  "http://www.w3.org/2002/07/owl#unionOf" : [ {
-    "@list" : [ {
-      "@id" : "https://w3id.org/AgoraOWL/DataSpecification"
-    }, {
-      "@id" : "https://w3id.org/idsa/core/Resource"
-    } ]
-  } ]
-}, {
-  "@id" : "_:genid48",
-  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
-  "http://www.w3.org/2002/07/owl#unionOf" : [ {
-    "@list" : [ {
-      "@id" : "https://w3id.org/AgoraOWL/DataApp"
-    }, {
-      "@id" : "https://w3id.org/idsa/core/Resource"
     } ]
   } ]
 }, {
@@ -207,7 +366,7 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid51",
+  "@id" : "_:genid52",
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
   "http://www.w3.org/2002/07/owl#unionOf" : [ {
     "@list" : [ {
@@ -217,13 +376,11 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid54",
+  "@id" : "_:genid55",
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
   "http://www.w3.org/2002/07/owl#unionOf" : [ {
     "@list" : [ {
       "@id" : "https://w3id.org/AgoraOWL/DataApp"
-    }, {
-      "@id" : "https://w3id.org/AgoraOWL/DataSpecification"
     }, {
       "@id" : "https://w3id.org/idsa/core/Resource"
     } ]
@@ -233,9 +390,9 @@
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
   "http://www.w3.org/2002/07/owl#unionOf" : [ {
     "@list" : [ {
-      "@id" : "https://w3id.org/AgoraOWL/DataApp"
+      "@id" : "https://w3id.org/AgoraOWL/DataSpecification"
     }, {
-      "@id" : "https://w3id.org/idsa/core/Resource"
+      "@id" : "https://w3id.org/AgoraOWL/Metric"
     } ]
   } ]
 }, {
@@ -243,9 +400,9 @@
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
   "http://www.w3.org/2002/07/owl#unionOf" : [ {
     "@list" : [ {
-      "@id" : "http://www.w3.org/ns/dcat#Dataset"
+      "@id" : "https://w3id.org/AgoraOWL/DataSpecification"
     }, {
-      "@id" : "http://www.w3.org/ns/dcat#Distribution"
+      "@id" : "https://w3id.org/idsa/core/Resource"
     } ]
   } ]
 }, {
@@ -273,163 +430,71 @@
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
   "http://www.w3.org/2002/07/owl#unionOf" : [ {
     "@list" : [ {
+      "@id" : "https://w3id.org/AgoraOWL/DataApp"
+    }, {
+      "@id" : "https://w3id.org/AgoraOWL/DataSpecification"
+    }, {
+      "@id" : "https://w3id.org/idsa/core/Resource"
+    } ]
+  } ]
+}, {
+  "@id" : "_:genid74",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2002/07/owl#unionOf" : [ {
+    "@list" : [ {
+      "@id" : "https://w3id.org/AgoraOWL/DataApp"
+    }, {
+      "@id" : "https://w3id.org/idsa/core/Resource"
+    } ]
+  } ]
+}, {
+  "@id" : "_:genid77",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2002/07/owl#unionOf" : [ {
+    "@list" : [ {
+      "@id" : "http://www.w3.org/ns/dcat#Dataset"
+    }, {
+      "@id" : "http://www.w3.org/ns/dcat#Distribution"
+    } ]
+  } ]
+}, {
+  "@id" : "_:genid80",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2002/07/owl#unionOf" : [ {
+    "@list" : [ {
+      "@id" : "https://w3id.org/AgoraOWL/DataApp"
+    }, {
+      "@id" : "https://w3id.org/idsa/core/Resource"
+    } ]
+  } ]
+}, {
+  "@id" : "_:genid83",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2002/07/owl#unionOf" : [ {
+    "@list" : [ {
+      "@id" : "https://w3id.org/AgoraOWL/DataApp"
+    }, {
+      "@id" : "https://w3id.org/idsa/core/Resource"
+    } ]
+  } ]
+}, {
+  "@id" : "_:genid86",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2002/07/owl#unionOf" : [ {
+    "@list" : [ {
       "@id" : "https://w3id.org/AgoraOWL/CertificationReport"
     }, {
       "@id" : "https://w3id.org/AgoraOWL/QualityReport"
     } ]
   } ]
 }, {
-  "@id" : "_:genid73",
-  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
-  "http://www.w3.org/2002/07/owl#allValuesFrom" : [ {
-    "@id" : "http://www.w3.org/2001/XMLSchema#decimal"
-  } ],
-  "http://www.w3.org/2002/07/owl#onProperty" : [ {
-    "@id" : "http://www.w3.org/ns/dcat#spatialResolutionInDegrees"
-  } ]
-}, {
-  "@id" : "_:genid74",
-  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
-  "http://www.w3.org/2002/07/owl#allValuesFrom" : [ {
-    "@id" : "http://www.w3.org/2001/XMLSchema#decimal"
-  } ],
-  "http://www.w3.org/2002/07/owl#onProperty" : [ {
-    "@id" : "http://www.w3.org/ns/dcat#spatialResolutionInMeters"
-  } ]
-}, {
-  "@id" : "_:genid75",
-  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
-  "http://www.w3.org/2002/07/owl#allValuesFrom" : [ {
-    "@id" : "http://www.w3.org/2001/XMLSchema#duration"
-  } ],
-  "http://www.w3.org/2002/07/owl#onProperty" : [ {
-    "@id" : "http://www.w3.org/ns/dcat#temporalResolution"
-  } ]
-}, {
-  "@id" : "_:genid76",
-  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
-  "http://www.w3.org/2002/07/owl#allValuesFrom" : [ {
-    "@id" : "https://w3id.org/BIGOWLData/Data"
-  } ],
-  "http://www.w3.org/2002/07/owl#onProperty" : [ {
-    "@id" : "https://w3id.org/AgoraOWL/declaresDataClass"
-  } ]
-}, {
-  "@id" : "_:genid77",
-  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
-  "http://www.w3.org/2002/07/owl#allValuesFrom" : [ {
-    "@id" : "https://w3id.org/AgoraOWL/Metric"
-  } ],
-  "http://www.w3.org/2002/07/owl#onProperty" : [ {
-    "@id" : "https://w3id.org/AgoraOWL/hasMetric"
-  } ]
-}, {
-  "@id" : "_:genid78",
-  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
-  "http://www.w3.org/2002/07/owl#minCardinality" : [ {
-    "@type" : "http://www.w3.org/2001/XMLSchema#nonNegativeInteger",
-    "@value" : "0"
-  } ],
-  "http://www.w3.org/2002/07/owl#onProperty" : [ {
-    "@id" : "https://w3id.org/AgoraOWL/hasFieldMapping"
-  } ]
-}, {
-  "@id" : "_:genid79",
-  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
-  "http://www.w3.org/2002/07/owl#allValuesFrom" : [ {
-    "@id" : "http://www.w3.org/2001/XMLSchema#decimal"
-  } ],
-  "http://www.w3.org/2002/07/owl#onProperty" : [ {
-    "@id" : "http://www.w3.org/ns/dcat#spatialResolutionInDegrees"
-  } ]
-}, {
-  "@id" : "_:genid80",
-  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
-  "http://www.w3.org/2002/07/owl#allValuesFrom" : [ {
-    "@id" : "http://www.w3.org/2001/XMLSchema#decimal"
-  } ],
-  "http://www.w3.org/2002/07/owl#onProperty" : [ {
-    "@id" : "http://www.w3.org/ns/dcat#spatialResolutionInMeters"
-  } ]
-}, {
-  "@id" : "_:genid81",
-  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
-  "http://www.w3.org/2002/07/owl#allValuesFrom" : [ {
-    "@id" : "http://www.w3.org/2001/XMLSchema#duration"
-  } ],
-  "http://www.w3.org/2002/07/owl#onProperty" : [ {
-    "@id" : "http://www.w3.org/ns/dcat#temporalResolution"
-  } ]
-}, {
-  "@id" : "_:genid82",
-  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
-  "http://www.w3.org/2002/07/owl#maxQualifiedCardinality" : [ {
-    "@type" : "http://www.w3.org/2001/XMLSchema#nonNegativeInteger",
-    "@value" : "1"
-  } ],
-  "http://www.w3.org/2002/07/owl#onClass" : [ {
-    "@id" : "https://w3id.org/AgoraOWL/MetricType"
-  } ],
-  "http://www.w3.org/2002/07/owl#onProperty" : [ {
-    "@id" : "https://w3id.org/AgoraOWL/constraintMetricType"
-  } ]
-}, {
-  "@id" : "_:genid83",
-  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
-  "http://www.w3.org/2002/07/owl#maxQualifiedCardinality" : [ {
-    "@type" : "http://www.w3.org/2001/XMLSchema#nonNegativeInteger",
-    "@value" : "1"
-  } ],
-  "http://www.w3.org/2002/07/owl#onClass" : [ {
-    "@id" : "https://w3id.org/AgoraOWL/ConstraintOperator"
-  } ],
-  "http://www.w3.org/2002/07/owl#onProperty" : [ {
-    "@id" : "https://w3id.org/AgoraOWL/constraintOperator"
-  } ]
-}, {
-  "@id" : "_:genid84",
-  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
-  "http://www.w3.org/2002/07/owl#maxCardinality" : [ {
-    "@type" : "http://www.w3.org/2001/XMLSchema#nonNegativeInteger",
-    "@value" : "1"
-  } ],
-  "http://www.w3.org/2002/07/owl#onProperty" : [ {
-    "@id" : "https://w3id.org/AgoraOWL/constraintValue"
-  } ]
-}, {
-  "@id" : "_:genid85",
-  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
-  "http://www.w3.org/2002/07/owl#onClass" : [ {
-    "@id" : "https://w3id.org/AgoraOWL/FeatureOfInterest"
-  } ],
-  "http://www.w3.org/2002/07/owl#onProperty" : [ {
-    "@id" : "https://w3id.org/AgoraOWL/hasFeatureOfInterest"
-  } ],
-  "http://www.w3.org/2002/07/owl#qualifiedCardinality" : [ {
-    "@type" : "http://www.w3.org/2001/XMLSchema#nonNegativeInteger",
-    "@value" : "1"
-  } ]
-}, {
-  "@id" : "_:genid86",
-  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
-  "http://www.w3.org/2002/07/owl#onClass" : [ {
-    "@id" : "https://w3id.org/AgoraOWL/ObservableProperty"
-  } ],
-  "http://www.w3.org/2002/07/owl#onProperty" : [ {
-    "@id" : "https://w3id.org/AgoraOWL/hasObservableProperty"
-  } ],
-  "http://www.w3.org/2002/07/owl#qualifiedCardinality" : [ {
-    "@type" : "http://www.w3.org/2001/XMLSchema#nonNegativeInteger",
-    "@value" : "1"
-  } ]
-}, {
   "@id" : "_:genid89",
   "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
   "http://www.w3.org/2002/07/owl#allValuesFrom" : [ {
-    "@id" : "https://w3id.org/AgoraOWL/Metric"
+    "@id" : "http://www.w3.org/2001/XMLSchema#decimal"
   } ],
   "http://www.w3.org/2002/07/owl#onProperty" : [ {
-    "@id" : "https://w3id.org/AgoraOWL/hasMetric"
+    "@id" : "http://www.w3.org/ns/dcat#spatialResolutionInDegrees"
   } ]
 }, {
   "@id" : "_:genid9",
@@ -444,114 +509,101 @@
 }, {
   "@id" : "_:genid90",
   "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
-  "http://www.w3.org/2002/07/owl#onClass" : [ {
-    "@id" : "https://w3id.org/AgoraOWL/DataSpecification"
+  "http://www.w3.org/2002/07/owl#allValuesFrom" : [ {
+    "@id" : "http://www.w3.org/2001/XMLSchema#decimal"
   } ],
   "http://www.w3.org/2002/07/owl#onProperty" : [ {
-    "@id" : "https://w3id.org/AgoraOWL/mapsToSpecification"
-  } ],
-  "http://www.w3.org/2002/07/owl#qualifiedCardinality" : [ {
-    "@type" : "http://www.w3.org/2001/XMLSchema#nonNegativeInteger",
-    "@value" : "1"
+    "@id" : "http://www.w3.org/ns/dcat#spatialResolutionInMeters"
   } ]
 }, {
   "@id" : "_:genid91",
   "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
-  "http://www.w3.org/2002/07/owl#onDataRange" : [ {
-    "@id" : "http://www.w3.org/2001/XMLSchema#string"
+  "http://www.w3.org/2002/07/owl#allValuesFrom" : [ {
+    "@id" : "http://www.w3.org/2001/XMLSchema#duration"
   } ],
   "http://www.w3.org/2002/07/owl#onProperty" : [ {
-    "@id" : "https://w3id.org/AgoraOWL/mapsField"
-  } ],
-  "http://www.w3.org/2002/07/owl#qualifiedCardinality" : [ {
-    "@type" : "http://www.w3.org/2001/XMLSchema#nonNegativeInteger",
-    "@value" : "1"
+    "@id" : "http://www.w3.org/ns/dcat#temporalResolution"
   } ]
 }, {
   "@id" : "_:genid92",
   "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
   "http://www.w3.org/2002/07/owl#allValuesFrom" : [ {
-    "@id" : "https://w3id.org/AgoraOWL/DataConstraint"
+    "@id" : "https://w3id.org/BIGOWLData/Data"
   } ],
   "http://www.w3.org/2002/07/owl#onProperty" : [ {
-    "@id" : "https://w3id.org/AgoraOWL/hasConstraint"
+    "@id" : "https://w3id.org/AgoraOWL/declaresDataClass"
   } ]
 }, {
   "@id" : "_:genid93",
   "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
-  "http://www.w3.org/2002/07/owl#minQualifiedCardinality" : [ {
-    "@type" : "http://www.w3.org/2001/XMLSchema#nonNegativeInteger",
-    "@value" : "1"
-  } ],
-  "http://www.w3.org/2002/07/owl#onClass" : [ {
-    "@id" : "https://w3id.org/AgoraOWL/DataSpecification"
+  "http://www.w3.org/2002/07/owl#allValuesFrom" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/Metric"
   } ],
   "http://www.w3.org/2002/07/owl#onProperty" : [ {
-    "@id" : "https://w3id.org/AgoraOWL/hasDataSpecification"
+    "@id" : "https://w3id.org/AgoraOWL/hasMetric"
   } ]
 }, {
   "@id" : "_:genid94",
   "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
-  "http://www.w3.org/2002/07/owl#cardinality" : [ {
+  "http://www.w3.org/2002/07/owl#minCardinality" : [ {
     "@type" : "http://www.w3.org/2001/XMLSchema#nonNegativeInteger",
-    "@value" : "1"
+    "@value" : "0"
   } ],
   "http://www.w3.org/2002/07/owl#onProperty" : [ {
-    "@id" : "https://w3id.org/AgoraOWL/metricValue"
+    "@id" : "https://w3id.org/AgoraOWL/hasFieldMapping"
   } ]
 }, {
   "@id" : "_:genid95",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
+  "http://www.w3.org/2002/07/owl#allValuesFrom" : [ {
+    "@id" : "http://www.w3.org/2001/XMLSchema#decimal"
+  } ],
+  "http://www.w3.org/2002/07/owl#onProperty" : [ {
+    "@id" : "http://www.w3.org/ns/dcat#spatialResolutionInDegrees"
+  } ]
+}, {
+  "@id" : "_:genid96",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
+  "http://www.w3.org/2002/07/owl#allValuesFrom" : [ {
+    "@id" : "http://www.w3.org/2001/XMLSchema#decimal"
+  } ],
+  "http://www.w3.org/2002/07/owl#onProperty" : [ {
+    "@id" : "http://www.w3.org/ns/dcat#spatialResolutionInMeters"
+  } ]
+}, {
+  "@id" : "_:genid97",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
+  "http://www.w3.org/2002/07/owl#allValuesFrom" : [ {
+    "@id" : "http://www.w3.org/2001/XMLSchema#duration"
+  } ],
+  "http://www.w3.org/2002/07/owl#onProperty" : [ {
+    "@id" : "http://www.w3.org/ns/dcat#temporalResolution"
+  } ]
+}, {
+  "@id" : "_:genid98",
   "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
   "http://www.w3.org/2002/07/owl#maxQualifiedCardinality" : [ {
     "@type" : "http://www.w3.org/2001/XMLSchema#nonNegativeInteger",
     "@value" : "1"
   } ],
-  "http://www.w3.org/2002/07/owl#onDataRange" : [ {
-    "@id" : "http://www.w3.org/2001/XMLSchema#string"
+  "http://www.w3.org/2002/07/owl#onClass" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/MetricType"
   } ],
   "http://www.w3.org/2002/07/owl#onProperty" : [ {
-    "@id" : "https://w3id.org/AgoraOWL/metricName"
+    "@id" : "https://w3id.org/AgoraOWL/constraintMetricType"
   } ]
 }, {
-  "@id" : "_:genid96",
+  "@id" : "_:genid99",
   "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
-  "http://www.w3.org/2002/07/owl#minQualifiedCardinality" : [ {
+  "http://www.w3.org/2002/07/owl#maxQualifiedCardinality" : [ {
     "@type" : "http://www.w3.org/2001/XMLSchema#nonNegativeInteger",
     "@value" : "1"
   } ],
   "http://www.w3.org/2002/07/owl#onClass" : [ {
-    "@id" : "https://w3id.org/AgoraOWL/DataSpecification"
+    "@id" : "https://w3id.org/AgoraOWL/ConstraintOperator"
   } ],
   "http://www.w3.org/2002/07/owl#onProperty" : [ {
-    "@id" : "https://w3id.org/AgoraOWL/hasDataSpecification"
-  } ]
-}, {
-  "@id" : "_:genid97",
-  "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
-  "http://www.w3.org/2002/07/owl#members" : [ {
-    "@list" : [ {
-      "@id" : "https://w3id.org/AgoraOWL/ConstraintEnforcement"
-    }, {
-      "@id" : "https://w3id.org/AgoraOWL/ConstraintOperator"
-    }, {
-      "@id" : "https://w3id.org/AgoraOWL/DataApp"
-    }, {
-      "@id" : "https://w3id.org/AgoraOWL/DataAsset"
-    }, {
-      "@id" : "https://w3id.org/AgoraOWL/DataConstraint"
-    }, {
-      "@id" : "https://w3id.org/AgoraOWL/DataProfile"
-    }, {
-      "@id" : "https://w3id.org/AgoraOWL/DataSpecification"
-    }, {
-      "@id" : "https://w3id.org/AgoraOWL/FieldMapping"
-    }, {
-      "@id" : "https://w3id.org/AgoraOWL/Metric"
-    }, {
-      "@id" : "https://w3id.org/AgoraOWL/MetricType"
-    }, {
-      "@id" : "https://w3id.org/AgoraOWL/ObservationMetric"
-    } ]
+    "@id" : "https://w3id.org/AgoraOWL/constraintOperator"
   } ]
 }, {
   "@id" : "http://data.europa.eu/r5r/LegalResource",
@@ -1064,10 +1116,10 @@
   "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ],
   "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
     "@language" : "es",
-    "@value" : "La naturaleza o género del recurso (DCAT-AP 3.0). Usar EU Authority Tables para tipos de dataset."
+    "@value" : "La naturaleza o género del recurso (DCAT-AP 3.0). Para conjuntos de datos, la tabla de autoridad de tipos de dataset de la UE; para un servicio que corre en el proveedor, dctype:Service, y para software que el consumidor despliega y ejecuta (una DataApp), dctype:Software, del vocabulario DCMI Type (http://purl.org/dc/dcmitype/). Admite varios valores."
   }, {
     "@language" : "en",
-    "@value" : "The nature or genre of the resource (DCAT-AP 3.0). Use EU Authority Tables for dataset types."
+    "@value" : "The nature or genre of the resource (DCAT-AP 3.0). For datasets, the EU dataset-type authority table; for a service that runs at the provider, dctype:Service, and for software the consumer deploys and runs (a DataApp), dctype:Software, from the DCMI Type vocabulary (http://purl.org/dc/dcmitype/). It takes several values."
   } ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@language" : "es",
@@ -1225,11 +1277,11 @@
   "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
     "@id" : "http://www.w3.org/ns/dcat#Resource"
   }, {
-    "@id" : "_:genid73"
+    "@id" : "_:genid89"
   }, {
-    "@id" : "_:genid74"
+    "@id" : "_:genid90"
   }, {
-    "@id" : "_:genid75"
+    "@id" : "_:genid91"
   } ]
 }, {
   "@id" : "http://www.w3.org/ns/dcat#DatasetSeries",
@@ -1255,17 +1307,17 @@
   "@id" : "http://www.w3.org/ns/dcat#Distribution",
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
   "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
-    "@id" : "_:genid76"
+    "@id" : "_:genid92"
   }, {
-    "@id" : "_:genid77"
+    "@id" : "_:genid93"
   }, {
-    "@id" : "_:genid78"
+    "@id" : "_:genid94"
   }, {
-    "@id" : "_:genid79"
+    "@id" : "_:genid95"
   }, {
-    "@id" : "_:genid80"
+    "@id" : "_:genid96"
   }, {
-    "@id" : "_:genid81"
+    "@id" : "_:genid97"
   } ]
 }, {
   "@id" : "http://www.w3.org/ns/dcat#Resource",
@@ -1899,10 +1951,10 @@
   "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ],
   "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
     "@language" : "en",
-    "@value" : "Links a resource to the prov:Activity that generated it (PROV-O, DCAT-AP-ES). When a DataApp produced a DataAsset, the app is the agent of that activity: asset prov:wasGeneratedBy [ a prov:Activity ; prov:wasAssociatedWith app ; prov:used input ]. Do not point it at the DataApp itself: PROV-O gives it the range prov:Activity, so merging with PROV-O would turn the app into an activity."
+    "@value" : "Links a resource to the prov:Activity that generated it (PROV-O, DCAT-AP-ES). When a DataApp or a service produced a DataAsset, the app or service is the agent of that activity: asset prov:wasGeneratedBy [ a prov:Activity ; prov:wasAssociatedWith app ; prov:used input ]. Do not point it at the app or service itself: PROV-O gives it the range prov:Activity, so merging with PROV-O would turn it into an activity."
   }, {
     "@language" : "es",
-    "@value" : "Vincula un recurso con la prov:Activity que lo generó (PROV-O, DCAT-AP-ES). Si una DataApp produjo un DataAsset, la app es el agente de esa actividad: activo prov:wasGeneratedBy [ a prov:Activity ; prov:wasAssociatedWith app ; prov:used entrada ]. No lo apunte a la DataApp: PROV-O le da el rango prov:Activity, así que al combinar con PROV-O la app pasaría a ser una actividad."
+    "@value" : "Vincula un recurso con la prov:Activity que lo generó (PROV-O, DCAT-AP-ES). Si una DataApp o un servicio produjo un DataAsset, la app o el servicio es el agente de esa actividad: activo prov:wasGeneratedBy [ a prov:Activity ; prov:wasAssociatedWith app ; prov:used entrada ]. No lo apunte a la app ni al servicio: PROV-O le da el rango prov:Activity, así que al combinar con PROV-O pasaría a ser una actividad."
   } ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@language" : "es",
@@ -2015,13 +2067,13 @@
   } ],
   "http://purl.org/dc/terms/abstract" : [ {
     "@language" : "en",
-    "@value" : "Lightweight ontology for data spaces. Version 1.6.0 adds to the optional participation module a verifiable credential for the attributes of a data space participant (roles, kind and sectors), after 1.5.0 aligned its roles with the IDSA Reference Architecture Model, the DSSC Blueprint and Simpl-Open. Its core, unchanged since 1.4.0, follows how assets are published through Eclipse EDC and the Dataspace Protocol (field mappings on the dataset, data apps as catalogue resources), makes a DataSpecification identifiable by its feature of interest and observable property so it can be reused by IRI, lets the reasoner catch more modelling errors with distinct controlled values and wider disjointness, and adds an optional participation module to describe what organisations offer and need before they join a data space. The modeling follows alignment with DCAT-AP-ES, the CRED model, and the IDSA Information Model to ensure cross-domain semantic interoperability."
+    "@value" : "Lightweight ontology for data spaces. Version 1.7.0 tells data apps, software the consumer deploys and runs as in the IDSA Information Model, apart from services that run at the provider, described with dct:type dctype:Service and dct:conformsTo, so that describing a service's inputs and outputs no longer makes it a data app. The modeling follows alignment with DCAT-AP-ES, the CRED model, and the IDSA Information Model to ensure cross-domain semantic interoperability."
   }, {
     "@language" : "es",
-    "@value" : "Ontología ligera para espacios de datos. La versión 1.6.0 añade al módulo opcional de participación una credencial verificable para los atributos de un participante (roles, tipo y sectores), después de que la 1.5.0 alineara sus roles con el IDSA Reference Architecture Model, el DSSC Blueprint y Simpl-Open. Su núcleo, sin cambios desde 1.4.0, sigue cómo se publican los activos a través de Eclipse EDC y el Dataspace Protocol (mapeos de campo en el dataset, apps de datos como recursos de catálogo), hace que una DataSpecification se identifique por su característica de interés y su propiedad observable para poder reutilizarla por IRI, permite al razonador detectar más errores de modelado con valores controlados distintos y más disyunciones, y añade un módulo opcional de participación para describir qué ofrecen y qué necesitan las organizaciones antes de unirse a un espacio de datos. El modelado se ha diseñado siguiendo el alineamiento con DCAT-AP-ES, el modelo CRED y el Information Model de IDSA para asegurar la interoperabilidad semántica entre dominios."
+    "@value" : "Ontología ligera para espacios de datos. La versión 1.7.0 distingue las data apps, software que el consumidor despliega y ejecuta como en el IDSA Information Model, de los servicios que corren en el proveedor, descritos con dct:type dctype:Service y dct:conformsTo, de modo que describir las entradas y salidas de un servicio ya no lo convierte en data app. El modelado se alinea con DCAT-AP-ES, el modelo CRED y el IDSA Information Model para asegurar la interoperabilidad semántica entre dominios."
   } ],
   "http://purl.org/dc/terms/bibliographicCitation" : [ {
-    "@value" : "Salvachúa Galimberti, M. J.; Khaos Research. (2026). AgoraOWL: An ontology for annotating data-space assets aligned with IDSA and BIGOWL. Version 1.6.0."
+    "@value" : "Salvachúa Galimberti, M. J.; Khaos Research. (2026). AgoraOWL: An ontology for annotating data-space assets aligned with IDSA and BIGOWL. Version 1.7.0."
   } ],
   "http://purl.org/dc/terms/created" : [ {
     "@type" : "http://www.w3.org/2001/XMLSchema#date",
@@ -2029,13 +2081,13 @@
   } ],
   "http://purl.org/dc/terms/description" : [ {
     "@language" : "en",
-    "@value" : "AgoraOWL aims to achieve sectoral semantic interoperability within data spaces by decoupling physical data distributions from their semantic specifications. Version 1.6.0 follows strategic alignment with DCAT-AP-ES, the CRED model, and the IDSA Information Model; it is OWL 2 DL conformant, keeps third-party alignment in a separate opt-in module, and specifies matchmaking precisely enough to be executable. For example, a DataApp requiring 'Soil Moisture' in percentage can automatically discover and consume a Dataset whose distribution (CSV/Parquet) is semantically mapped to that specification through FieldMappings."
+    "@value" : "AgoraOWL aims to achieve sectoral semantic interoperability within data spaces by decoupling physical data distributions from their semantic specifications. Version 1.7.0 follows strategic alignment with DCAT-AP-ES, the CRED model, and the IDSA Information Model; it is OWL 2 DL conformant, keeps third-party alignment in a separate opt-in module, and specifies matchmaking precisely enough to be executable. For example, a DataApp requiring 'Soil Moisture' in percentage can automatically discover and consume a Dataset whose distribution (CSV/Parquet) is semantically mapped to that specification through FieldMappings."
   }, {
     "@language" : "es",
     "@value" : "El objetivo principal de AgoraOWL es conseguir la interoperabilidad semántica sectorial en los espacios de datos, desacoplando las distribuciones físicas de los activos de sus especificaciones semánticas. La versión 1.4.0 se ha diseñado siguiendo el alineamiento estratégico con DCAT-AP-ES, el modelo CRED y el Information Model de IDSA; es conforme al perfil OWL 2 DL, mantiene el alineamiento con terceros en un módulo opcional y especifica el emparejamiento con precisión suficiente para ser ejecutable. Por ejemplo, una aplicación que requiera 'Humedad del Suelo' en porcentaje puede descubrir y consumir automáticamente un Dataset cuya distribución (CSV/Parquet) esté mapeada semánticamente a dicha especificación mediante FieldMappings."
   } ],
   "http://purl.org/dc/terms/issued" : [ {
-    "@value" : "2026-12-15"
+    "@value" : "2026-12-22"
   } ],
   "http://purl.org/dc/terms/language" : [ {
     "@id" : "http://publications.europa.eu/resource/authority/language/ENG"
@@ -2047,7 +2099,7 @@
   } ],
   "http://purl.org/dc/terms/modified" : [ {
     "@type" : "http://www.w3.org/2001/XMLSchema#date",
-    "@value" : "2026-12-15"
+    "@value" : "2026-12-22"
   } ],
   "http://purl.org/dc/terms/title" : [ {
     "@value" : "AgoraOWL"
@@ -2066,13 +2118,13 @@
     "@value" : "AgoraOWL"
   } ],
   "http://www.w3.org/2002/07/owl#priorVersion" : [ {
-    "@id" : "https://w3id.org/AgoraOWL/1.5.0"
-  } ],
-  "http://www.w3.org/2002/07/owl#versionIRI" : [ {
     "@id" : "https://w3id.org/AgoraOWL/1.6.0"
   } ],
+  "http://www.w3.org/2002/07/owl#versionIRI" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/1.7.0"
+  } ],
   "http://www.w3.org/2002/07/owl#versionInfo" : [ {
-    "@value" : "1.6.0"
+    "@value" : "1.7.0"
   } ],
   "http://www.w3.org/ns/dcat#theme" : [ {
     "@id" : "http://datos.gob.es/kos/sector-publico/sector/ciencia-tecnologia"
@@ -2095,10 +2147,10 @@
   } ],
   "https://w3id.org/widoco/vocab#introduction" : [ {
     "@language" : "es",
-    "@value" : "AgoraOWL proporciona un vocabulario compacto pero expresivo para describir la semántica operacional de los espacios de datos. Su núcleo describe los activos tal como se publican de verdad en los espacios de datos (conectores EDC, Dataspace Protocol). El módulo opcional de participación describe a las organizaciones antes y después de entrar en un espacio de datos, incluida la credencial en la que la autoridad del espacio atestigua sus atributos.\n\nDocumentación de los módulos opcionales: [participación](participation/index-es.html) y [alineamiento](alignment/index-es.html). Los vocabularios tienen sus propias páginas en [vocabularies](vocabularies/).\n\n### Novedades de la v1.6.0\n- **Credencial de atributos de participante**: `:ParticipantAttributesCredential`, la nueva propiedad `:playsRole` (rol que se desempeña, frente a `:seeksRole`), `:activitySector` también sobre agentes, y un JSON Schema y un contexto JSON-LD para la credencial. El núcleo no cambia.\n\n### Novedades de la v1.5.0\n- **Roles de participación alineados con IDSA, DSSC y Simpl-Open**: consumidor de datos (con \"destinatario de datos\" del DSSC y la Data Act como etiqueta alternativa), titular de derechos sobre los datos, y proveedores de aplicaciones y de infraestructura como roles más específicos del proveedor de servicios. `:DataRecipientRole` queda obsoleto en favor de `:DataConsumerRole`. El núcleo no cambia.\n\n### Novedades de la v1.4.0\n- **Alineado con los conectores EDC**: `:hasFieldMapping` se puede colgar del dataset (un activo de EDC tiene una única estructura física) o de una distribución, y una `:DataApp` es también un `ids:AppResource`, como la publica el catálogo DSP. Antes, la inferencia convertía cada asset publicado en una distribución.\n- **Especificaciones reutilizables de verdad**: una `:DataSpecification` se identifica por su par (característica de interés, propiedad observable) con `owl:hasKey`; \"Manzana + Tamaño\" es una sola especificación, y la unidad sigue en el mapeo.\n- **La capa OWL discrimina más**: valores controlados distintos (operadores, políticas, tipos de métrica) y más disyunciones; usar una definición de métrica como medición ya es una contradicción.\n- **Módulo de participación (opcional, propuesta de uso)**: `participation.ttl` describe ofertas y necesidades de organizaciones candidatas, su pertenencia a espacios de datos con W3C ORG y la procedencia de su anotación.\n- **Limpieza**: unidades QUDT, valor ADMS correcto, patrón PROV-O, sustitutos legibles por máquina para cada término obsoleto.\n\n### Arquitectura Desacoplada\n1. **DataSpecification (Semántica)**: Unidad atómica reutilizable (FOI + Observable Property).\n2. **FieldMapping (Puente)**: Vincula semántica con campos físicos, unidades y métricas de calidad.\n3. **Profiles (Requisitos)**: `InputProfile` y `OutputProfile` definen los requisitos/ofertas semánticas de las Apps."
+    "@value" : "AgoraOWL proporciona un vocabulario compacto pero expresivo para describir la semántica operacional de los espacios de datos. Su núcleo describe los activos tal como se publican de verdad en los espacios de datos (conectores EDC, Dataspace Protocol). El módulo opcional de participación describe a las organizaciones antes y después de entrar en un espacio de datos, incluida la credencial en la que la autoridad del espacio atestigua sus atributos.\n\nDocumentación de los módulos opcionales: [participación](participation/index-es.html) y [alineamiento](alignment/index-es.html). Los vocabularios tienen sus propias páginas en [vocabularies](vocabularies/).\n\n### Novedades de la v1.7.0\n- **Data apps y servicios, con vocabulario estándar**: una `:DataApp` conserva su sentido del IDS Information Model, software que el consumidor despliega y ejecuta, y debería llevar `dct:type` `dctype:Software`. Un servicio que corre en el proveedor no es una DataApp: es un recurso de catálogo con `dct:type` `dctype:Service` y `dct:conformsTo` hacia la descripción de su API. Los dominios de `:hasInputProfile`, `:hasOutputProfile`, `:hasPerformanceMetric`, `:implementsComponent` y `:parameter` pasan a ser `:DataApp` o `dcat:Resource`, así que describir un servicio ya no lo clasifica como DataApp. Formas SHACL nuevas (avisos) y prefijo `dctype` en el contexto JSON-LD.\n\n### Novedades de la v1.6.0\n- **Credencial de atributos de participante**: `:ParticipantAttributesCredential`, la nueva propiedad `:playsRole` (rol que se desempeña, frente a `:seeksRole`), `:activitySector` también sobre agentes, y un JSON Schema y un contexto JSON-LD para la credencial. El núcleo no cambia.\n\n### Novedades de la v1.5.0\n- **Roles de participación alineados con IDSA, DSSC y Simpl-Open**: consumidor de datos (con \"destinatario de datos\" del DSSC y la Data Act como etiqueta alternativa), titular de derechos sobre los datos, y proveedores de aplicaciones y de infraestructura como roles más específicos del proveedor de servicios. `:DataRecipientRole` queda obsoleto en favor de `:DataConsumerRole`. El núcleo no cambia.\n\n### Novedades de la v1.4.0\n- **Alineado con los conectores EDC**: `:hasFieldMapping` se puede colgar del dataset (un activo de EDC tiene una única estructura física) o de una distribución, y una `:DataApp` es también un `ids:AppResource`, como la publica el catálogo DSP. Antes, la inferencia convertía cada asset publicado en una distribución.\n- **Especificaciones reutilizables de verdad**: una `:DataSpecification` se identifica por su par (característica de interés, propiedad observable) con `owl:hasKey`; \"Manzana + Tamaño\" es una sola especificación, y la unidad sigue en el mapeo.\n- **La capa OWL discrimina más**: valores controlados distintos (operadores, políticas, tipos de métrica) y más disyunciones; usar una definición de métrica como medición ya es una contradicción.\n- **Módulo de participación (opcional, propuesta de uso)**: `participation.ttl` describe ofertas y necesidades de organizaciones candidatas, su pertenencia a espacios de datos con W3C ORG y la procedencia de su anotación.\n- **Limpieza**: unidades QUDT, valor ADMS correcto, patrón PROV-O, sustitutos legibles por máquina para cada término obsoleto.\n\n### Arquitectura Desacoplada\n1. **DataSpecification (Semántica)**: Unidad atómica reutilizable (FOI + Observable Property).\n2. **FieldMapping (Puente)**: Vincula semántica con campos físicos, unidades y métricas de calidad.\n3. **Profiles (Requisitos)**: `InputProfile` y `OutputProfile` definen los requisitos/ofertas semánticas de las Apps."
   }, {
     "@language" : "en",
-    "@value" : "AgoraOWL provides a compact yet expressive vocabulary to describe the operational semantics of data spaces. Its core describes assets as they are actually published in data spaces (EDC connectors, the Dataspace Protocol). The optional participation module describes organisations before and after they join a data space, including the credential in which the data space authority attests their attributes.\n\nDocumentation of the optional modules: [participation](participation/index-en.html) and [alignment](alignment/index-en.html). The vocabularies have their own pages under [vocabularies](vocabularies/).\n\n### What's new in v1.6.0\n- **Participant attributes credential**: `:ParticipantAttributesCredential`, the new `:playsRole` (the role played, as opposed to `:seeksRole`), `:activitySector` also on agents, and a JSON Schema and JSON-LD context for the credential. The core is unchanged.\n\n### What's new in v1.5.0\n- **Participation roles aligned with IDSA, DSSC and Simpl-Open**: data consumer (with \"data recipient\", the DSSC and Data Act term, as alternative label), data rights holder, and application and infrastructure providers as narrower roles of the service provider. `:DataRecipientRole` is deprecated in favour of `:DataConsumerRole`. The core is unchanged.\n\n### What's new in v1.4.0\n- **Aligned with EDC connectors**: `:hasFieldMapping` may hang from the dataset (an EDC asset has a single physical layout) or from a distribution, and a `:DataApp` is also an `ids:AppResource`, as the DSP catalogue publishes it. Before, inference turned every published asset into a distribution.\n- **Truly reusable specifications**: a `:DataSpecification` is identified by its (feature of interest, observable property) pair with `owl:hasKey`; \"Apple + Size\" is one specification, and the unit stays in the mapping.\n- **A more discriminating OWL layer**: distinct controlled values (operators, policies, metric types) and wider disjointness; using a metric definition as a measurement is now a contradiction.\n- **Participation module (optional, proposal of use)**: `participation.ttl` describes the offerings and needs of candidate organisations, their membership in data spaces with W3C ORG and the provenance of their annotation.\n- **Clean-up**: QUDT units, a valid ADMS value, the PROV-O pattern, machine-readable replacements for every deprecated term.\n\n### Decoupled Architecture\n1. **DataSpecification (Semantics)**: Atomic reusable unit (FOI + Observable Property).\n2. **FieldMapping (Bridge)**: Links semantics to physical fields, units, and quality metrics.\n3. **Profiles (Requirements)**: `InputProfile` and `OutputProfile` define the semantic requirements/offers of Apps."
+    "@value" : "AgoraOWL provides a compact yet expressive vocabulary to describe the operational semantics of data spaces. Its core describes assets as they are actually published in data spaces (EDC connectors, the Dataspace Protocol). The optional participation module describes organisations before and after they join a data space, including the credential in which the data space authority attests their attributes.\n\nDocumentation of the optional modules: [participation](participation/index-en.html) and [alignment](alignment/index-en.html). The vocabularies have their own pages under [vocabularies](vocabularies/).\n\n### What's new in v1.7.0\n- **Data apps and services, with standard vocabularies**: a `:DataApp` keeps its IDS Information Model meaning, software the consumer deploys and runs, and should carry `dct:type` `dctype:Software`. A service that runs at the provider is not a DataApp: it is a catalogue resource with `dct:type` `dctype:Service` and `dct:conformsTo` to its API description. The domains of `:hasInputProfile`, `:hasOutputProfile`, `:hasPerformanceMetric`, `:implementsComponent` and `:parameter` become `:DataApp` or `dcat:Resource`, so describing a service no longer classifies it as a DataApp. New SHACL shapes (warnings) and the `dctype` prefix in the JSON-LD context.\n\n### What's new in v1.6.0\n- **Participant attributes credential**: `:ParticipantAttributesCredential`, the new `:playsRole` (the role played, as opposed to `:seeksRole`), `:activitySector` also on agents, and a JSON Schema and JSON-LD context for the credential. The core is unchanged.\n\n### What's new in v1.5.0\n- **Participation roles aligned with IDSA, DSSC and Simpl-Open**: data consumer (with \"data recipient\", the DSSC and Data Act term, as alternative label), data rights holder, and application and infrastructure providers as narrower roles of the service provider. `:DataRecipientRole` is deprecated in favour of `:DataConsumerRole`. The core is unchanged.\n\n### What's new in v1.4.0\n- **Aligned with EDC connectors**: `:hasFieldMapping` may hang from the dataset (an EDC asset has a single physical layout) or from a distribution, and a `:DataApp` is also an `ids:AppResource`, as the DSP catalogue publishes it. Before, inference turned every published asset into a distribution.\n- **Truly reusable specifications**: a `:DataSpecification` is identified by its (feature of interest, observable property) pair with `owl:hasKey`; \"Apple + Size\" is one specification, and the unit stays in the mapping.\n- **A more discriminating OWL layer**: distinct controlled values (operators, policies, metric types) and wider disjointness; using a metric definition as a measurement is now a contradiction.\n- **Participation module (optional, proposal of use)**: `participation.ttl` describes the offerings and needs of candidate organisations, their membership in data spaces with W3C ORG and the provenance of their annotation.\n- **Clean-up**: QUDT units, a valid ADMS value, the PROV-O pattern, machine-readable replacements for every deprecated term.\n\n### Decoupled Architecture\n1. **DataSpecification (Semantics)**: Atomic reusable unit (FOI + Observable Property).\n2. **FieldMapping (Bridge)**: Links semantics to physical fields, units, and quality metrics.\n3. **Profiles (Requirements)**: `InputProfile` and `OutputProfile` define the semantic requirements/offers of Apps."
   } ]
 }, {
   "@id" : "https://w3id.org/AgoraOWL/Accuracy",
@@ -2301,10 +2353,10 @@
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
   "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
     "@language" : "es",
-    "@value" : "Especialización de ids:DataApp para AgoraOWL. Permite la declaración de requisitos de entrada (hasInputProfile), perfiles de salida (hasOutputProfile) y métricas de rendimiento (hasPerformanceMetric). Una DataApp publicada en un espacio de datos es también el recurso de catálogo que la ofrece, ids:AppResource (subclase de ids:Resource en el IDS Information Model), y en un catálogo DSP todo recurso ofrecido, apps incluidas, es un dcat:Dataset."
+    "@value" : "Especialización de ids:DataApp para AgoraOWL, con su sentido del IDS Information Model: un paquete de software autocontenido que el consumidor despliega y ejecuta en su propio entorno o conector, cerca de los datos. Permite declarar requisitos de entrada (hasInputProfile), perfiles de salida (hasOutputProfile) y métricas de rendimiento (hasPerformanceMetric). Una DataApp publicada en un espacio de datos es también el recurso de catálogo que la ofrece, ids:AppResource; en un catálogo DSP todo recurso ofrecido es un dcat:Dataset, y su dct:type DEBERÍA incluir dctype:Software (http://purl.org/dc/dcmitype/Software). Un servicio que corre en el proveedor y al que el consumidor solo envía peticiones NO es una DataApp: se publica como recurso de catálogo con dct:type dctype:Service (http://purl.org/dc/dcmitype/Service) y dct:conformsTo apuntando a la descripción de su API (p. ej., OpenAPI), y usa los mismos perfiles, métricas y parámetros."
   }, {
     "@language" : "en",
-    "@value" : "Specialization of ids:DataApp for AgoraOWL. Enables declaration of input requirements (hasInputProfile), output profiles (hasOutputProfile), and performance metrics (hasPerformanceMetric). A DataApp published in a data space is also the catalogue resource that offers it, ids:AppResource (a sub-class of ids:Resource in the IDS Information Model), and in a DSP catalogue every offered resource, apps included, is a dcat:Dataset."
+    "@value" : "Specialization of ids:DataApp for AgoraOWL, in its IDS Information Model sense: a self-contained software package that the consumer deploys and runs in its own environment or connector, close to the data. Enables declaration of input requirements (hasInputProfile), output profiles (hasOutputProfile), and performance metrics (hasPerformanceMetric). A DataApp published in a data space is also the catalogue resource that offers it, ids:AppResource; in a DSP catalogue every offered resource is a dcat:Dataset, and its dct:type SHOULD include dctype:Software (http://purl.org/dc/dcmitype/Software). A service that runs at the provider and that the consumer only sends requests to is NOT a DataApp: it is published as a catalogue resource with dct:type dctype:Service (http://purl.org/dc/dcmitype/Service) and dct:conformsTo pointing to its API description (e.g., OpenAPI), and uses the same profiles, metrics and parameters."
   } ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@language" : "es",
@@ -2356,11 +2408,11 @@
     "@value" : "Restricción de Datos"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
-    "@id" : "_:genid82"
+    "@id" : "_:genid98"
   }, {
-    "@id" : "_:genid83"
+    "@id" : "_:genid99"
   }, {
-    "@id" : "_:genid84"
+    "@id" : "_:genid100"
   } ]
 }, {
   "@id" : "https://w3id.org/AgoraOWL/DataProfile",
@@ -2417,9 +2469,9 @@
     "@value" : "Especificación de Datos"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
-    "@id" : "_:genid85"
+    "@id" : "_:genid101"
   }, {
-    "@id" : "_:genid86"
+    "@id" : "_:genid102"
   } ],
   "http://www.w3.org/2002/07/owl#hasKey" : [ {
     "@list" : [ {
@@ -2518,11 +2570,11 @@
     "@value" : "Mapeo de Campo"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
-    "@id" : "_:genid89"
+    "@id" : "_:genid105"
   }, {
-    "@id" : "_:genid90"
+    "@id" : "_:genid106"
   }, {
-    "@id" : "_:genid91"
+    "@id" : "_:genid107"
   } ]
 }, {
   "@id" : "https://w3id.org/AgoraOWL/GreaterOrEqual",
@@ -2569,10 +2621,10 @@
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
   "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
     "@language" : "es",
-    "@value" : "Subclase de DataProfile. Define un requisito estructurado para un puerto de entrada de DataApp, especificando exactamente qué DataSpecification se necesita y qué umbrales de calidad deben cumplirse mediante DataConstraints."
+    "@value" : "Subclase de DataProfile. Define un requisito estructurado para el puerto de entrada de una DataApp o un servicio, especificando exactamente qué DataSpecification se necesita y qué umbrales de calidad deben cumplirse mediante DataConstraints."
   }, {
     "@language" : "en",
-    "@value" : "Subclass of DataProfile. Defines a structured requirement for a DataApp input port, specifying exactly which DataSpecification is needed and what quality thresholds must be met via DataConstraints."
+    "@value" : "Subclass of DataProfile. Defines a structured requirement for the input port of a DataApp or a service, specifying exactly which DataSpecification is needed and what quality thresholds must be met via DataConstraints."
   } ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@language" : "en",
@@ -2584,9 +2636,9 @@
   "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
     "@id" : "https://w3id.org/AgoraOWL/DataProfile"
   }, {
-    "@id" : "_:genid92"
+    "@id" : "_:genid108"
   }, {
-    "@id" : "_:genid93"
+    "@id" : "_:genid109"
   } ],
   "http://www.w3.org/2002/07/owl#disjointWith" : [ {
     "@id" : "https://w3id.org/AgoraOWL/OutputProfile"
@@ -2711,9 +2763,9 @@
   "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
     "@id" : "http://www.w3.org/ns/dqv#QualityMeasurement"
   }, {
-    "@id" : "_:genid94"
+    "@id" : "_:genid110"
   }, {
-    "@id" : "_:genid95"
+    "@id" : "_:genid111"
   } ]
 }, {
   "@id" : "https://w3id.org/AgoraOWL/MetricType",
@@ -2797,10 +2849,10 @@
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
   "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
     "@language" : "es",
-    "@value" : "Subclase de DataProfile. Define una declaración estructurada para un puerto de salida de DataApp, especificando exactamente qué DataSpecifications produce."
+    "@value" : "Subclase de DataProfile. Define una declaración estructurada para el puerto de salida de una DataApp o un servicio, especificando exactamente qué DataSpecifications produce."
   }, {
     "@language" : "en",
-    "@value" : "Subclass of DataProfile. Defines a structured declaration for a DataApp output port, specifying exactly which DataSpecifications it produces."
+    "@value" : "Subclass of DataProfile. Defines a structured declaration for the output port of a DataApp or a service, specifying exactly which DataSpecifications it produces."
   } ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@language" : "en",
@@ -2812,7 +2864,7 @@
   "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
     "@id" : "https://w3id.org/AgoraOWL/DataProfile"
   }, {
-    "@id" : "_:genid96"
+    "@id" : "_:genid112"
   } ]
 }, {
   "@id" : "https://w3id.org/AgoraOWL/PerformanceMetric",
@@ -3149,7 +3201,7 @@
     "@value" : "The technique used to anonymize personal data (e.g., 'k-anonymity', 'differential privacy')."
   } ],
   "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
-    "@id" : "_:genid45"
+    "@id" : "_:genid61"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@language" : "en",
@@ -3248,7 +3300,7 @@
     "@value" : "Indicates if audit logs for the asset or DataApp usage are available."
   } ],
   "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
-    "@id" : "_:genid48"
+    "@id" : "_:genid64"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@language" : "en",
@@ -3294,7 +3346,7 @@
     "@value" : "The method used to collect the data or the App's acquisition mode (e.g., 'sensor', 'survey', 'satellite')."
   } ],
   "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
-    "@id" : "_:genid51"
+    "@id" : "_:genid67"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@language" : "en",
@@ -3540,7 +3592,7 @@
     "@value" : "Indicates whether the resource (specification, asset or App) includes Personally Identifiable Information (PII) or data subject to GDPR."
   } ],
   "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
-    "@id" : "_:genid54"
+    "@id" : "_:genid70"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@language" : "en",
@@ -3860,13 +3912,13 @@
   "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ],
   "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
     "@language" : "en",
-    "@value" : "Links a DataApp to a structured input requirement, aggregating a required profile and optional quality constraints."
+    "@value" : "Links a DataApp, or a service offered as a catalogue resource, to a structured input requirement, aggregating a required profile and optional quality constraints. The domain is DataApp or dcat:Resource, not DataApp alone, so that describing a service this way does not classify it as a DataApp."
   }, {
     "@language" : "es",
-    "@value" : "Vincula una DataApp con un requisito de entrada estructurado, agregando un perfil requerido y restricciones de calidad opcionales."
+    "@value" : "Vincula una DataApp, o un servicio ofrecido como recurso de catálogo, con un requisito de entrada estructurado, agregando un perfil requerido y restricciones de calidad opcionales. El dominio es DataApp o dcat:Resource, no solo DataApp, para que describir así un servicio no lo clasifique como DataApp."
   } ],
   "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
-    "@id" : "https://w3id.org/AgoraOWL/DataApp"
+    "@id" : "_:genid18"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@language" : "en",
@@ -3883,13 +3935,13 @@
   "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ],
   "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
     "@language" : "en",
-    "@value" : "Links a FieldMapping, DataSpecification, DataAsset, DataApp or Distribution to a quality, performance, or descriptive metric. DataApp is included because :hasPerformanceMetric is a sub-property."
+    "@value" : "Links a FieldMapping, DataSpecification, DataAsset, DataApp or Distribution to a quality, performance, or descriptive metric. DataApp and dcat:Resource are included because :hasPerformanceMetric, a sub-property, applies to data apps and to services offered as catalogue resources."
   }, {
     "@language" : "es",
-    "@value" : "Vincula un FieldMapping, DataSpecification, DataAsset, DataApp o Distribution con una métrica de calidad, rendimiento o descriptiva. DataApp se incluye porque :hasPerformanceMetric es subpropiedad."
+    "@value" : "Vincula un FieldMapping, DataSpecification, DataAsset, DataApp o Distribution con una métrica de calidad, rendimiento o descriptiva. DataApp y dcat:Resource se incluyen porque :hasPerformanceMetric, subpropiedad suya, se aplica a las data apps y a los servicios ofrecidos como recursos de catálogo."
   } ],
   "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
-    "@id" : "_:genid18"
+    "@id" : "_:genid21"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@language" : "en",
@@ -3996,13 +4048,13 @@
   "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ],
   "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
     "@language" : "en",
-    "@value" : "Links a DataApp to a structured output declaration, specifying which DataSpecifications the application produces."
+    "@value" : "Links a DataApp, or a service offered as a catalogue resource, to a structured output declaration, specifying which DataSpecifications it produces. The domain is DataApp or dcat:Resource, not DataApp alone, so that describing a service this way does not classify it as a DataApp."
   }, {
     "@language" : "es",
-    "@value" : "Vincula una DataApp con una declaración de salida estructurada, especificando qué DataSpecifications produce la aplicación."
+    "@value" : "Vincula una DataApp, o un servicio ofrecido como recurso de catálogo, con una declaración de salida estructurada, especificando qué DataSpecifications produce. El dominio es DataApp o dcat:Resource, no solo DataApp, para que describir así un servicio no lo clasifique como DataApp."
   } ],
   "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
-    "@id" : "https://w3id.org/AgoraOWL/DataApp"
+    "@id" : "_:genid28"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@language" : "en",
@@ -4019,13 +4071,13 @@
   "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ],
   "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
     "@language" : "en",
-    "@value" : "Links a DataApp to a specific performance metric (e.g., accuracy, execution time)."
+    "@value" : "Links a DataApp, or a service offered as a catalogue resource, to a specific performance metric (e.g., accuracy, execution time). The domain is DataApp or dcat:Resource, not DataApp alone, so that describing a service this way does not classify it as a DataApp."
   }, {
     "@language" : "es",
-    "@value" : "Vincula una DataApp con una métrica de rendimiento específica (p. ej., precisión, tiempo de ejecución)."
+    "@value" : "Vincula una DataApp, o un servicio ofrecido como recurso de catálogo, con una métrica de rendimiento específica (p. ej., precisión, tiempo de ejecución). El dominio es DataApp o dcat:Resource, no solo DataApp, para que describir así un servicio no lo clasifique como DataApp."
   } ],
   "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
-    "@id" : "https://w3id.org/AgoraOWL/DataApp"
+    "@id" : "_:genid31"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@language" : "en",
@@ -4054,7 +4106,7 @@
     "@value" : "OBSOLETO: use :hasFieldMapping. Vincula un dataset o distribución con un DataProfile que agrupa DataSpecifications sin indicar qué campo lleva cada una, así que aporta estrictamente menos que :hasFieldMapping y los matchmakers lo ignoran. La reutilización no lo necesita: las DataSpecifications se reutilizan apuntando :mapsToSpecification a la misma IRI de especificación, y un dataset que sigue un grupo de especificaciones publicado y reutilizable (un perfil compartido por muchos datasets) lo declara con dct:conformsTo <IRI del perfil>, la forma DCAT de declarar conformidad. Las apps de datos siguen usando :hasInputProfile / :hasOutputProfile."
   } ],
   "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
-    "@id" : "_:genid24"
+    "@id" : "_:genid34"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@language" : "en",
@@ -4165,13 +4217,13 @@
   "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ],
   "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
     "@language" : "en",
-    "@value" : "Links an IDSA DataApp to the BIGOWL workflow Component it implements."
+    "@value" : "Links a DataApp, or a service offered as a catalogue resource, to the BIGOWL workflow Component it implements. The domain is DataApp or dcat:Resource, not DataApp alone, so that describing a service this way does not classify it as a DataApp."
   }, {
     "@language" : "es",
-    "@value" : "Vincula una DataApp IDSA con el Componente de flujo de trabajo BIGOWL que implementa."
+    "@value" : "Vincula una DataApp, o un servicio ofrecido como recurso de catálogo, con el Componente de flujo de trabajo BIGOWL que implementa. El dominio es DataApp o dcat:Resource, no solo DataApp, para que describir así un servicio no lo clasifique como DataApp."
   } ],
   "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
-    "@id" : "https://w3id.org/AgoraOWL/DataApp"
+    "@id" : "_:genid37"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@language" : "es",
@@ -4194,7 +4246,7 @@
     "@value" : "Indicates if the asset or App is actively maintained and expects future updates."
   } ],
   "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
-    "@id" : "_:genid58"
+    "@id" : "_:genid74"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@language" : "es",
@@ -4217,7 +4269,7 @@
     "@value" : "Indicates whether the data of this dataset or distribution is provided in real time as a continuous stream instead of a static dataset."
   } ],
   "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
-    "@id" : "_:genid61"
+    "@id" : "_:genid77"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@language" : "es",
@@ -4240,7 +4292,7 @@
     "@value" : "Human-readable description of any known limitations, biases, or quality issues of the asset or DataApp."
   } ],
   "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
-    "@id" : "_:genid64"
+    "@id" : "_:genid80"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@language" : "en",
@@ -4263,7 +4315,7 @@
     "@value" : "Un punto de contacto específico para consultas legales sobre el activo o DataApp."
   } ],
   "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
-    "@id" : "_:genid27"
+    "@id" : "_:genid40"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@language" : "es",
@@ -4514,13 +4566,13 @@
   "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ],
   "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
     "@language" : "en",
-    "@value" : "Links a DataApp to an execution parameter it accepts."
+    "@value" : "Links a DataApp, or a service offered as a catalogue resource, to an execution parameter it accepts. The domain is DataApp or dcat:Resource, not DataApp alone, so that describing a service this way does not classify it as a DataApp."
   }, {
     "@language" : "es",
-    "@value" : "Vincula una DataApp con un parámetro de ejecución que acepta."
+    "@value" : "Vincula una DataApp, o un servicio ofrecido como recurso de catálogo, con un parámetro de ejecución que acepta. El dominio es DataApp o dcat:Resource, no solo DataApp, para que describir así un servicio no lo clasifique como DataApp."
   } ],
   "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
-    "@id" : "https://w3id.org/AgoraOWL/DataApp"
+    "@id" : "_:genid43"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@language" : "en",
@@ -4543,7 +4595,7 @@
     "@value" : "Una descripción legible del modelo de precios o pago (p. ej., 'Suscripción Mensual', 'Pago por uso') para el activo o App."
   } ],
   "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
-    "@id" : "_:genid67"
+    "@id" : "_:genid83"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@language" : "es",
@@ -4882,7 +4934,7 @@
     "@value" : "The date when the report was issued."
   } ],
   "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
-    "@id" : "_:genid70"
+    "@id" : "_:genid86"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@language" : "es",
@@ -4905,7 +4957,7 @@
     "@value" : "The agent that issued the quality or certification report: an organisation, a person or an automated quality tool."
   } ],
   "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
-    "@id" : "_:genid30"
+    "@id" : "_:genid46"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@language" : "es",
@@ -5020,7 +5072,7 @@
     "@value" : "OBSOLETO: Use :hasInputProfile y :hasDataSpecification en su lugar. Vincula una DataApp o InputProfile con un DataSpecification que requiere como entrada."
   } ],
   "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
-    "@id" : "_:genid33"
+    "@id" : "_:genid49"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@language" : "es",
@@ -5169,7 +5221,7 @@
     "@value" : "Standard contact point for support about the asset or DataApp, using vCard."
   } ],
   "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
-    "@id" : "_:genid36"
+    "@id" : "_:genid52"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@language" : "es",
@@ -5195,7 +5247,7 @@
     "@value" : "Una sub-propiedad de dct:subject para vincular un activo o DataApp con un concepto SKOS descriptivo (p. ej., de AGROVOC)."
   } ],
   "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
-    "@id" : "_:genid39"
+    "@id" : "_:genid55"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@language" : "es",
@@ -5247,7 +5299,7 @@
     "@value" : "OBSOLETO: Use :hasMetricStandard en su lugar. Vincula un perfil o una métrica con un esquema de conceptos (vocabulario controlado) que define los valores permitidos para los datos (p. ej., un tesauro SIEX o AGROVOC). Útil para columnas categóricas."
   } ],
   "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
-    "@id" : "_:genid42"
+    "@id" : "_:genid58"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@language" : "es",

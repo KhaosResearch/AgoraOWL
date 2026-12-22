@@ -17,7 +17,7 @@
 
 
 <!-- SCHEMA.ORG METADATA -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","url":"https://w3id.org/AgoraOWL/","image":"http://vowl.visualdataweb.org/webvowl/#iri=https://w3id.org/AgoraOWL/","name":"AgoraOWL", "headline":"Ontología ligera para espacios de datos. La versión 1.6.0 añade al módulo opcional de participación una credencial verificable para los atributos de un participante (roles, tipo y sectores), después de que la 1.5.0 alineara sus roles con el IDSA Reference Architecture Model, el DSSC Blueprint y Simpl-Open. Su núcleo, sin cambios desde 1.4.0, sigue cómo se publican los activos a través de Eclipse EDC y el Dataspace Protocol (mapeos de campo en el dataset, apps de datos como recursos de catálogo), hace que una DataSpecification se identifique por su característica de interés y su propiedad observable para poder reutilizarla por IRI, permite al razonador detectar más errores de modelado con valores controlados distintos y más disyunciones, y añade un módulo opcional de participación para describir qué ofrecen y qué necesitan las organizaciones antes de unirse a un espacio de datos. El modelado se ha diseñado siguiendo el alineamiento con DCAT-AP-ES, el modelo CRED y el Information Model de IDSA para asegurar la interoperabilidad semántica entre dominios.", "dateReleased":"2025-10-10", "dateModified":"2026-12-15", "version":"1.6.0", "license":"https://www.apache.org/licenses/LICENSE-2.0", "codeRepository":"https://github.com/KhaosResearch/AgoraOWL", "author":[{"@type":"Person","name":"Martín J. Salvachúa Galimberti","url":"https://github.com/MartinM10"},{"@type":"Person","name":"Khaos Research Group, Universidad de Málaga","url":"https://khaos.uma.es/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","url":"https://w3id.org/AgoraOWL/","image":"http://vowl.visualdataweb.org/webvowl/#iri=https://w3id.org/AgoraOWL/","name":"AgoraOWL", "headline":"Ontología ligera para espacios de datos. La versión 1.7.0 distingue las data apps, software que el consumidor despliega y ejecuta como en el IDSA Information Model, de los servicios que corren en el proveedor, descritos con dct:type dctype:Service y dct:conformsTo, de modo que describir las entradas y salidas de un servicio ya no lo convierte en data app. El modelado se alinea con DCAT-AP-ES, el modelo CRED y el IDSA Information Model para asegurar la interoperabilidad semántica entre dominios.", "dateReleased":"2025-10-10", "dateModified":"2026-12-22", "version":"1.7.0", "license":"https://www.apache.org/licenses/LICENSE-2.0", "codeRepository":"https://github.com/KhaosResearch/AgoraOWL", "author":[{"@type":"Person","name":"Martín J. Salvachúa Galimberti","url":"https://github.com/MartinM10"},{"@type":"Person","name":"Khaos Research Group, Universidad de Málaga","url":"https://khaos.uma.es/"}]}</script>
 
 <script src="resources/jquery.js"></script> 
 <script src="resources/marked.min.js"></script> 
@@ -70,17 +70,17 @@ $(function(){
 
 
 <dl>
-<dt>Fecha de modificaci&oacute;n: 2026-12-15</dt>
+<dt>Fecha de modificaci&oacute;n: 2026-12-22</dt>
 <dt>Versi&oacute;n:</dt>
-<dd><a href="https://w3id.org/AgoraOWL/1.6.0">https://w3id.org/AgoraOWL/1.6.0</a></dd>
+<dd><a href="https://w3id.org/AgoraOWL/1.7.0">https://w3id.org/AgoraOWL/1.7.0</a></dd>
 <dt>&Uacute;ltima versi&oacute;n:</dt>
 <dd><a href="https://w3id.org/AgoraOWL/">https://w3id.org/AgoraOWL/</a></dd>
 <dt>Versi&oacute;n previa:</dt>
-<dd><a href="https://w3id.org/AgoraOWL/1.5.0">https://w3id.org/AgoraOWL/1.5.0</a></dd>
+<dd><a href="https://w3id.org/AgoraOWL/1.6.0">https://w3id.org/AgoraOWL/1.6.0</a></dd>
 <dt>Revisi&oacute;n n&uacute;mero:</dt>
-<dd>1.6.0</dd>
+<dd>1.7.0</dd>
 <dt>Fecha de emisi&oacute;n:</dt>
-<dd>2026-12-15</dd>
+<dd>2026-12-22</dd>
 <dt>Autores:</dt>
 <dd><a href="https://github.com/MartinM10">Martín J. Salvachúa Galimberti</a></dd><dd><a href="https://khaos.uma.es/">Khaos Research Group, Universidad de Málaga</a></dd>
 
@@ -88,8 +88,8 @@ $(function(){
 <dd><a href="https://khaos.uma.es/">Khaos Research Group, Universidad de Málaga</a></dd>
 <dt>Descargar serializaci&oacute;n:</dt><dd><span><a href="ontology.jsonld" target="_blank"><img src="https://img.shields.io/badge/Format-JSON_LD-blue.svg" alt="JSON-LD" /></a> </span><span><a href="ontology.owl" target="_blank"><img src="https://img.shields.io/badge/Format-RDF/XML-blue.svg" alt="RDF/XML" /></a> </span><span><a href="ontology.nt" target="_blank"><img src="https://img.shields.io/badge/Format-N_Triples-blue.svg" alt="N-Triples" /></a> </span><span><a href="ontology.ttl" target="_blank"><img src="https://img.shields.io/badge/Format-TTL-blue.svg" alt="TTL" /></a> </span></dd><dt>Licencia:</dt><dd><a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank"><img src="https://img.shields.io/badge/License-Apache_License_2.0-blue.svg" alt="Apache License 2.0" /></a>
 </dd><dt>Visualizaci&oacute;n:</dt><dd><a href="webvowl/index.html#" target="_blank"><img src="https://img.shields.io/badge/Visualize_with-WebVowl-blue.svg" alt="Visualize with WebVowl" /></a></dd>
-<dt>Evaluation:</dt><dd><a href="OOPSevaluation/oopsEval.html#" target="_blank"><img src="https://img.shields.io/badge/Evaluate_with-OOPS! (OntOlogy Pitfall Scanner!)-blue.svg" alt="Evaluate with OOPS!" /></a></dd><dt>Citar como:</dt>
-<dd>Salvachúa Galimberti, M. J.; Khaos Research. (2026). AgoraOWL: An ontology for annotating data-space assets aligned with IDSA and BIGOWL. Version 1.6.0.</dd>
+<!-- <dt>Evaluation:</dt><dd><a href="OOPSevaluation/oopsEval.html#" target="_blank"><img src="https://img.shields.io/badge/Evaluate_with-OOPS! (OntOlogy Pitfall Scanner!)-blue.svg" alt="Evaluate with OOPS!" /></a></dd> --><dt>Citar como:</dt>
+<dd>Salvachúa Galimberti, M. J.; Khaos Research. (2026). AgoraOWL: An ontology for annotating data-space assets aligned with IDSA and BIGOWL. Version 1.7.0.</dd>
 <dt>Vocabulario mantenido en:</dt>
 <dd><a href="https://github.com/KhaosResearch/AgoraOWL">https://github.com/KhaosResearch/AgoraOWL</a></dd>
 </dl>
@@ -101,7 +101,7 @@ $(function(){
 <span>Ontology Specification Draft</span>
 </div>
 </div>     <div id="abstract"><h2>S&iacute;ntesis</h2><span class="markdown">
-Ontología ligera para espacios de datos. La versión 1.6.0 añade al módulo opcional de participación una credencial verificable para los atributos de un participante (roles, tipo y sectores), después de que la 1.5.0 alineara sus roles con el IDSA Reference Architecture Model, el DSSC Blueprint y Simpl-Open. Su núcleo, sin cambios desde 1.4.0, sigue cómo se publican los activos a través de Eclipse EDC y el Dataspace Protocol (mapeos de campo en el dataset, apps de datos como recursos de catálogo), hace que una DataSpecification se identifique por su característica de interés y su propiedad observable para poder reutilizarla por IRI, permite al razonador detectar más errores de modelado con valores controlados distintos y más disyunciones, y añade un módulo opcional de participación para describir qué ofrecen y qué necesitan las organizaciones antes de unirse a un espacio de datos. El modelado se ha diseñado siguiendo el alineamiento con DCAT-AP-ES, el modelo CRED y el Information Model de IDSA para asegurar la interoperabilidad semántica entre dominios.</span>
+Ontología ligera para espacios de datos. La versión 1.7.0 distingue las data apps, software que el consumidor despliega y ejecuta como en el IDSA Information Model, de los servicios que corren en el proveedor, descritos con dct:type dctype:Service y dct:conformsTo, de modo que describir las entradas y salidas de un servicio ya no lo convierte en data app. El modelado se alinea con DCAT-AP-ES, el modelo CRED y el IDSA Information Model para asegurar la interoperabilidad semántica entre dominios.</span>
 </div>
 <div id="toc"></div> 
 
@@ -110,6 +110,9 @@ Ontología ligera para espacios de datos. La versión 1.6.0 añade al módulo op
 <span class="markdown">AgoraOWL proporciona un vocabulario compacto pero expresivo para describir la semántica operacional de los espacios de datos. Su núcleo describe los activos tal como se publican de verdad en los espacios de datos (conectores EDC, Dataspace Protocol). El módulo opcional de participación describe a las organizaciones antes y después de entrar en un espacio de datos, incluida la credencial en la que la autoridad del espacio atestigua sus atributos.
 
 Documentación de los módulos opcionales: [participación](participation/index-es.html) y [alineamiento](alignment/index-es.html). Los vocabularios tienen sus propias páginas en [vocabularies](vocabularies/).
+
+### Novedades de la v1.7.0
+- **Data apps y servicios, con vocabulario estándar**: una `:DataApp` conserva su sentido del IDS Information Model, software que el consumidor despliega y ejecuta, y debería llevar `dct:type` `dctype:Software`. Un servicio que corre en el proveedor no es una DataApp: es un recurso de catálogo con `dct:type` `dctype:Service` y `dct:conformsTo` hacia la descripción de su API. Los dominios de `:hasInputProfile`, `:hasOutputProfile`, `:hasPerformanceMetric`, `:implementsComponent` y `:parameter` pasan a ser `:DataApp` o `dcat:Resource`, así que describir un servicio ya no lo clasifica como DataApp. Formas SHACL nuevas (avisos) y prefijo `dctype` en el contexto JSON-LD.
 
 ### Novedades de la v1.6.0
 - **Credencial de atributos de participante**: `:ParticipantAttributesCredential`, la nueva propiedad `:playsRole` (rol que se desempeña, frente a `:seeksRole`), `:activitySector` también sobre agentes, y un JSON Schema y un contexto JSON-LD para la credencial. El núcleo no cambia.
@@ -1003,7 +1006,7 @@ Documentación de los módulos opcionales: [participación](participation/index-
 <!--DESCRIPTION SECTION-->
     <div id="description"><h2 id="desc" class="list">AgoraOWL: Descripci&oacute;n <span class="backlink"> volver a <a href="#toc">&iacute;ndice</a></span></h2>
 
-<span class="markdown">AgoraOWL aims to achieve sectoral semantic interoperability within data spaces by decoupling physical data distributions from their semantic specifications. Version 1.6.0 follows strategic alignment with DCAT-AP-ES, the CRED model, and the IDSA Information Model; it is OWL 2 DL conformant, keeps third-party alignment in a separate opt-in module, and specifies matchmaking precisely enough to be executable. For example, a DataApp requiring 'Soil Moisture' in percentage can automatically discover and consume a Dataset whose distribution (CSV/Parquet) is semantically mapped to that specification through FieldMappings.</span><img src="https://raw.githubusercontent.com/KhaosResearch/AgoraOWL/refs/heads/main/images/agoraowl-architecture-1.4.0.svg"></div>
+<span class="markdown">El objetivo principal de AgoraOWL es conseguir la interoperabilidad semántica sectorial en los espacios de datos, desacoplando las distribuciones físicas de los activos de sus especificaciones semánticas. La versión 1.4.0 se ha diseñado siguiendo el alineamiento estratégico con DCAT-AP-ES, el modelo CRED y el Information Model de IDSA; es conforme al perfil OWL 2 DL, mantiene el alineamiento con terceros en un módulo opcional y especifica el emparejamiento con precisión suficiente para ser ejecutable. Por ejemplo, una aplicación que requiera 'Humedad del Suelo' en porcentaje puede descubrir y consumir automáticamente un Dataset cuya distribución (CSV/Parquet) esté mapeada semánticamente a dicha especificación mediante FieldMappings.</span><img src="https://raw.githubusercontent.com/KhaosResearch/AgoraOWL/refs/heads/main/images/agoraowl-architecture-1.4.0.svg"></div>
    
 
 <!--CROSSREF SECTION-->
@@ -1191,7 +1194,7 @@ Esta secci&oacute;n introduce m&aacute;s detalles sobre cada clase y propiedad d
   <h3>Aplicación de Datos<sup class="type-c" title="clase">c</sup> <span class="backlink"> Volver a <a href="#toc">índice</a> o <a href="#classes">Índice de clases</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/AgoraOWL/DataApp</p>
   <div class="comment">
-   <span class="markdown">Especialización de ids:DataApp para AgoraOWL. Permite la declaración de requisitos de entrada (hasInputProfile), perfiles de salida (hasOutputProfile) y métricas de rendimiento (hasPerformanceMetric). Una DataApp publicada en un espacio de datos es también el recurso de catálogo que la ofrece, ids:AppResource (subclase de ids:Resource en el IDS Information Model), y en un catálogo DSP todo recurso ofrecido, apps incluidas, es un dcat:Dataset.</span>
+   <span class="markdown">Especialización de ids:DataApp para AgoraOWL, con su sentido del IDS Information Model: un paquete de software autocontenido que el consumidor despliega y ejecuta en su propio entorno o conector, cerca de los datos. Permite declarar requisitos de entrada (hasInputProfile), perfiles de salida (hasOutputProfile) y métricas de rendimiento (hasPerformanceMetric). Una DataApp publicada en un espacio de datos es también el recurso de catálogo que la ofrece, ids:AppResource; en un catálogo DSP todo recurso ofrecido es un dcat:Dataset, y su dct:type DEBERÍA incluir dctype:Software (http://purl.org/dc/dcmitype/Software). Un servicio que corre en el proveedor y al que el consumidor solo envía peticiones NO es una DataApp: se publica como recurso de catálogo con dct:type dctype:Service (http://purl.org/dc/dcmitype/Service) y dct:conformsTo apuntando a la descripción de su API (p. ej., OpenAPI), y usa los mismos perfiles, métricas y parámetros.</span>
   </div>
   <dl class="description">
    <dt>
@@ -1940,7 +1943,7 @@ Esta secci&oacute;n introduce m&aacute;s detalles sobre cada clase y propiedad d
   <h3>Perfil de Entrada<sup class="type-c" title="clase">c</sup> <span class="backlink"> Volver a <a href="#toc">índice</a> o <a href="#classes">Índice de clases</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/AgoraOWL/InputProfile</p>
   <div class="comment">
-   <span class="markdown">Subclase de DataProfile. Define un requisito estructurado para un puerto de entrada de DataApp, especificando exactamente qué DataSpecification se necesita y qué umbrales de calidad deben cumplirse mediante DataConstraints.</span>
+   <span class="markdown">Subclase de DataProfile. Define un requisito estructurado para el puerto de entrada de una DataApp o un servicio, especificando exactamente qué DataSpecification se necesita y qué umbrales de calidad deben cumplirse mediante DataConstraints.</span>
   </div>
   <dl class="description">
    <dt>
@@ -1973,7 +1976,7 @@ Esta secci&oacute;n introduce m&aacute;s detalles sobre cada clase y propiedad d
   <h3>Perfil de Salida<sup class="type-c" title="clase">c</sup> <span class="backlink"> Volver a <a href="#toc">índice</a> o <a href="#classes">Índice de clases</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/AgoraOWL/OutputProfile</p>
   <div class="comment">
-   <span class="markdown">Subclase de DataProfile. Define una declaración estructurada para un puerto de salida de DataApp, especificando exactamente qué DataSpecifications produce.</span>
+   <span class="markdown">Subclase de DataProfile. Define una declaración estructurada para el puerto de salida de una DataApp o un servicio, especificando exactamente qué DataSpecifications produce.</span>
   </div>
   <dl class="description">
    <dt>
@@ -2078,6 +2081,12 @@ Esta secci&oacute;n introduce m&aacute;s detalles sobre cada clase y propiedad d
    </dt>
    <dd>
     <a href="#http://www.w3.org/ns/dcat#Dataset" title="http://www.w3.org/ns/dcat#Dataset">Dataset</a> <sup class="type-c" title="clase">c</sup>, <a href="#http://www.w3.org/ns/dcat#DataService" title="http://www.w3.org/ns/dcat#DataService">Servicio de Datos</a> <sup class="type-c" title="clase">c</sup>
+   </dd>
+   <dt>
+    en dominio de
+   </dt>
+   <dd>
+    <a href="#implementsComponent" title="https://w3id.org/AgoraOWL/implementsComponent">implementa componente</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>, <a href="#parameter" title="https://w3id.org/AgoraOWL/parameter">parámetro</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>, <a href="#hasMetric" title="https://w3id.org/AgoraOWL/hasMetric">tiene métrica</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>, <a href="#hasPerformanceMetric" title="https://w3id.org/AgoraOWL/hasPerformanceMetric">tiene métrica de rendimiento</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>, <a href="#hasOutputProfile" title="https://w3id.org/AgoraOWL/hasOutputProfile">tiene perfil de salida</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>, <a href="#hasInputProfile" title="https://w3id.org/AgoraOWL/hasInputProfile">tiene requisito de entrada</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>
    </dd>
   </dl>
  </div>
@@ -2740,7 +2749,7 @@ Esta secci&oacute;n introduce m&aacute;s detalles sobre cada clase y propiedad d
   <h3>fue generado por<sup class="type-op" title="Propiedad entre objetos">op</sup> <span class="backlink"> Volver a <a href="#toc">índice</a> o <a href="#objectproperties">Índice de propiedades de objetos</a> </span></h3>
   <p><strong>IRI:</strong> http://www.w3.org/ns/prov#wasGeneratedBy</p>
   <div class="comment">
-   <span class="markdown">Vincula un recurso con la prov:Activity que lo generó (PROV-O, DCAT-AP-ES). Si una DataApp produjo un DataAsset, la app es el agente de esa actividad: activo prov:wasGeneratedBy [ a prov:Activity ; prov:wasAssociatedWith app ; prov:used entrada ]. No lo apunte a la DataApp: PROV-O le da el rango prov:Activity, así que al combinar con PROV-O la app pasaría a ser una actividad.</span>
+   <span class="markdown">Vincula un recurso con la prov:Activity que lo generó (PROV-O, DCAT-AP-ES). Si una DataApp o un servicio produjo un DataAsset, la app o el servicio es el agente de esa actividad: activo prov:wasGeneratedBy [ a prov:Activity ; prov:wasAssociatedWith app ; prov:used entrada ]. No lo apunte a la app ni al servicio: PROV-O le da el rango prov:Activity, así que al combinar con PROV-O pasaría a ser una actividad.</span>
   </div>
  </div>
  <div class="entity" id="spatialGranularityConcept">
@@ -2777,7 +2786,7 @@ Esta secci&oacute;n introduce m&aacute;s detalles sobre cada clase y propiedad d
   <h3>implementa componente<sup class="type-op" title="Propiedad entre objetos">op</sup> <span class="backlink"> Volver a <a href="#toc">índice</a> o <a href="#objectproperties">Índice de propiedades de objetos</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/AgoraOWL/implementsComponent</p>
   <div class="comment">
-   <span class="markdown">Vincula una DataApp IDSA con el Componente de flujo de trabajo BIGOWL que implementa.</span>
+   <span class="markdown">Vincula una DataApp, o un servicio ofrecido como recurso de catálogo, con el Componente de flujo de trabajo BIGOWL que implementa. El dominio es DataApp o dcat:Resource, no solo DataApp, para que describir así un servicio no lo clasifique como DataApp.</span>
   </div>
   <div class="description">
    <dl>
@@ -2785,7 +2794,7 @@ Esta secci&oacute;n introduce m&aacute;s detalles sobre cada clase y propiedad d
      dominio
     </dt>
     <dd>
-     <a href="#DataApp" title="https://w3id.org/AgoraOWL/DataApp">Aplicación de Datos</a> <sup class="type-c" title="clase">c</sup>
+     <a href="#http://www.w3.org/ns/dcat#Resource" title="http://www.w3.org/ns/dcat#Resource">Recurso</a> <sup class="type-c" title="clase">c</sup> <span class="logic">or</span> <a href="#DataApp" title="https://w3id.org/AgoraOWL/DataApp">Aplicación de Datos</a> <sup class="type-c" title="clase">c</sup>
     </dd>
     <dt>
      rango
@@ -2953,7 +2962,7 @@ Esta secci&oacute;n introduce m&aacute;s detalles sobre cada clase y propiedad d
   <h3>parámetro<sup class="type-op" title="Propiedad entre objetos">op</sup> <span class="backlink"> Volver a <a href="#toc">índice</a> o <a href="#objectproperties">Índice de propiedades de objetos</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/AgoraOWL/parameter</p>
   <div class="comment">
-   <span class="markdown">Vincula una DataApp con un parámetro de ejecución que acepta.</span>
+   <span class="markdown">Vincula una DataApp, o un servicio ofrecido como recurso de catálogo, con un parámetro de ejecución que acepta. El dominio es DataApp o dcat:Resource, no solo DataApp, para que describir así un servicio no lo clasifique como DataApp.</span>
   </div>
   <div class="description">
    <dl>
@@ -2961,7 +2970,7 @@ Esta secci&oacute;n introduce m&aacute;s detalles sobre cada clase y propiedad d
      dominio
     </dt>
     <dd>
-     <a href="#DataApp" title="https://w3id.org/AgoraOWL/DataApp">Aplicación de Datos</a> <sup class="type-c" title="clase">c</sup>
+     <a href="#http://www.w3.org/ns/dcat#Resource" title="http://www.w3.org/ns/dcat#Resource">Recurso</a> <sup class="type-c" title="clase">c</sup> <span class="logic">or</span> <a href="#DataApp" title="https://w3id.org/AgoraOWL/DataApp">Aplicación de Datos</a> <sup class="type-c" title="clase">c</sup>
     </dd>
     <dt>
      rango
@@ -3598,7 +3607,7 @@ Esta secci&oacute;n introduce m&aacute;s detalles sobre cada clase y propiedad d
   <h3>tiene métrica<sup class="type-op" title="Propiedad entre objetos">op</sup> <span class="backlink"> Volver a <a href="#toc">índice</a> o <a href="#objectproperties">Índice de propiedades de objetos</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/AgoraOWL/hasMetric</p>
   <div class="comment">
-   <span class="markdown">Vincula un FieldMapping, DataSpecification, DataAsset, DataApp o Distribution con una métrica de calidad, rendimiento o descriptiva. DataApp se incluye porque :hasPerformanceMetric es subpropiedad.</span>
+   <span class="markdown">Vincula un FieldMapping, DataSpecification, DataAsset, DataApp o Distribution con una métrica de calidad, rendimiento o descriptiva. DataApp y dcat:Resource se incluyen porque :hasPerformanceMetric, subpropiedad suya, se aplica a las data apps y a los servicios ofrecidos como recursos de catálogo.</span>
   </div>
   <div class="description">
    <dl>
@@ -3612,7 +3621,7 @@ Esta secci&oacute;n introduce m&aacute;s detalles sobre cada clase y propiedad d
      dominio
     </dt>
     <dd>
-     <a href="#http://www.w3.org/ns/dcat#Distribution" title="http://www.w3.org/ns/dcat#Distribution">Distribution</a> <sup class="type-c" title="clase">c</sup> <span class="logic">or</span> <a href="#DataApp" title="https://w3id.org/AgoraOWL/DataApp">Aplicación de Datos</a> <sup class="type-c" title="clase">c</sup> <span class="logic">or</span> <a href="#DataAsset" title="https://w3id.org/AgoraOWL/DataAsset">Activo de Datos</a> <sup class="type-c" title="clase">c</sup> <span class="logic">or</span> <a href="#DataSpecification" title="https://w3id.org/AgoraOWL/DataSpecification">Especificación de Datos</a> <sup class="type-c" title="clase">c</sup> <span class="logic">or</span> <a href="#FieldMapping" title="https://w3id.org/AgoraOWL/FieldMapping">Mapeo de Campo</a> <sup class="type-c" title="clase">c</sup>
+     <a href="#http://www.w3.org/ns/dcat#Distribution" title="http://www.w3.org/ns/dcat#Distribution">Distribution</a> <sup class="type-c" title="clase">c</sup> <span class="logic">or</span> <a href="#http://www.w3.org/ns/dcat#Resource" title="http://www.w3.org/ns/dcat#Resource">Recurso</a> <sup class="type-c" title="clase">c</sup> <span class="logic">or</span> <a href="#DataApp" title="https://w3id.org/AgoraOWL/DataApp">Aplicación de Datos</a> <sup class="type-c" title="clase">c</sup> <span class="logic">or</span> <a href="#DataAsset" title="https://w3id.org/AgoraOWL/DataAsset">Activo de Datos</a> <sup class="type-c" title="clase">c</sup> <span class="logic">or</span> <a href="#DataSpecification" title="https://w3id.org/AgoraOWL/DataSpecification">Especificación de Datos</a> <sup class="type-c" title="clase">c</sup> <span class="logic">or</span> <a href="#FieldMapping" title="https://w3id.org/AgoraOWL/FieldMapping">Mapeo de Campo</a> <sup class="type-c" title="clase">c</sup>
     </dd>
     <dt>
      rango
@@ -3650,7 +3659,7 @@ Esta secci&oacute;n introduce m&aacute;s detalles sobre cada clase y propiedad d
   <h3>tiene métrica de rendimiento<sup class="type-op" title="Propiedad entre objetos">op</sup> <span class="backlink"> Volver a <a href="#toc">índice</a> o <a href="#objectproperties">Índice de propiedades de objetos</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/AgoraOWL/hasPerformanceMetric</p>
   <div class="comment">
-   <span class="markdown">Vincula una DataApp con una métrica de rendimiento específica (p. ej., precisión, tiempo de ejecución).</span>
+   <span class="markdown">Vincula una DataApp, o un servicio ofrecido como recurso de catálogo, con una métrica de rendimiento específica (p. ej., precisión, tiempo de ejecución). El dominio es DataApp o dcat:Resource, no solo DataApp, para que describir así un servicio no lo clasifique como DataApp.</span>
   </div>
   <div class="description">
    <dl>
@@ -3664,7 +3673,7 @@ Esta secci&oacute;n introduce m&aacute;s detalles sobre cada clase y propiedad d
      dominio
     </dt>
     <dd>
-     <a href="#DataApp" title="https://w3id.org/AgoraOWL/DataApp">Aplicación de Datos</a> <sup class="type-c" title="clase">c</sup>
+     <a href="#http://www.w3.org/ns/dcat#Resource" title="http://www.w3.org/ns/dcat#Resource">Recurso</a> <sup class="type-c" title="clase">c</sup> <span class="logic">or</span> <a href="#DataApp" title="https://w3id.org/AgoraOWL/DataApp">Aplicación de Datos</a> <sup class="type-c" title="clase">c</sup>
     </dd>
     <dt>
      rango
@@ -3710,7 +3719,7 @@ Esta secci&oacute;n introduce m&aacute;s detalles sobre cada clase y propiedad d
   <h3>tiene perfil de salida<sup class="type-op" title="Propiedad entre objetos">op</sup> <span class="backlink"> Volver a <a href="#toc">índice</a> o <a href="#objectproperties">Índice de propiedades de objetos</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/AgoraOWL/hasOutputProfile</p>
   <div class="comment">
-   <span class="markdown">Vincula una DataApp con una declaración de salida estructurada, especificando qué DataSpecifications produce la aplicación.</span>
+   <span class="markdown">Vincula una DataApp, o un servicio ofrecido como recurso de catálogo, con una declaración de salida estructurada, especificando qué DataSpecifications produce. El dominio es DataApp o dcat:Resource, no solo DataApp, para que describir así un servicio no lo clasifique como DataApp.</span>
   </div>
   <div class="description">
    <dl>
@@ -3718,7 +3727,7 @@ Esta secci&oacute;n introduce m&aacute;s detalles sobre cada clase y propiedad d
      dominio
     </dt>
     <dd>
-     <a href="#DataApp" title="https://w3id.org/AgoraOWL/DataApp">Aplicación de Datos</a> <sup class="type-c" title="clase">c</sup>
+     <a href="#http://www.w3.org/ns/dcat#Resource" title="http://www.w3.org/ns/dcat#Resource">Recurso</a> <sup class="type-c" title="clase">c</sup> <span class="logic">or</span> <a href="#DataApp" title="https://w3id.org/AgoraOWL/DataApp">Aplicación de Datos</a> <sup class="type-c" title="clase">c</sup>
     </dd>
     <dt>
      rango
@@ -3764,7 +3773,7 @@ Esta secci&oacute;n introduce m&aacute;s detalles sobre cada clase y propiedad d
   <h3>tiene requisito de entrada<sup class="type-op" title="Propiedad entre objetos">op</sup> <span class="backlink"> Volver a <a href="#toc">índice</a> o <a href="#objectproperties">Índice de propiedades de objetos</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/AgoraOWL/hasInputProfile</p>
   <div class="comment">
-   <span class="markdown">Vincula una DataApp con un requisito de entrada estructurado, agregando un perfil requerido y restricciones de calidad opcionales.</span>
+   <span class="markdown">Vincula una DataApp, o un servicio ofrecido como recurso de catálogo, con un requisito de entrada estructurado, agregando un perfil requerido y restricciones de calidad opcionales. El dominio es DataApp o dcat:Resource, no solo DataApp, para que describir así un servicio no lo clasifique como DataApp.</span>
   </div>
   <div class="description">
    <dl>
@@ -3772,7 +3781,7 @@ Esta secci&oacute;n introduce m&aacute;s detalles sobre cada clase y propiedad d
      dominio
     </dt>
     <dd>
-     <a href="#DataApp" title="https://w3id.org/AgoraOWL/DataApp">Aplicación de Datos</a> <sup class="type-c" title="clase">c</sup>
+     <a href="#http://www.w3.org/ns/dcat#Resource" title="http://www.w3.org/ns/dcat#Resource">Recurso</a> <sup class="type-c" title="clase">c</sup> <span class="logic">or</span> <a href="#DataApp" title="https://w3id.org/AgoraOWL/DataApp">Aplicación de Datos</a> <sup class="type-c" title="clase">c</sup>
     </dd>
     <dt>
      rango
@@ -3964,7 +3973,7 @@ Esta secci&oacute;n introduce m&aacute;s detalles sobre cada clase y propiedad d
   <h3>tipo<sup class="type-op" title="Propiedad entre objetos">op</sup> <span class="backlink"> Volver a <a href="#toc">índice</a> o <a href="#objectproperties">Índice de propiedades de objetos</a> </span></h3>
   <p><strong>IRI:</strong> http://purl.org/dc/terms/type</p>
   <div class="comment">
-   <span class="markdown">La naturaleza o género del recurso (DCAT-AP 3.0). Usar EU Authority Tables para tipos de dataset.</span>
+   <span class="markdown">La naturaleza o género del recurso (DCAT-AP 3.0). Para conjuntos de datos, la tabla de autoridad de tipos de dataset de la UE; para un servicio que corre en el proveedor, dctype:Service, y para software que el consumidor despliega y ejecuta (una DataApp), dctype:Software, del vocabulario DCMI Type (http://purl.org/dc/dcmitype/). Admite varios valores.</span>
   </div>
  </div>
  <div class="entity" id="accessTypeConcept">
@@ -5163,13 +5172,13 @@ Esta secci&oacute;n introduce m&aacute;s detalles sobre cada clase y propiedad d
     <a href="http://www.w3.org/ns/dcat#theme" target="_blank" title="http://www.w3.org/ns/dcat#theme">theme</a> <sup class="type-op" title="Propiedad entre objetos">op</sup> <a href="http://publications.europa.eu/resource/authority/data-theme/TECH" target="_blank" title="http://publications.europa.eu/resource/authority/data-theme/TECH">T E C H</a> <sup class="type-ni" title="Individuo">ni</sup>
    </dd>
    <dd>
-    <a href="#http://purl.org/dc/terms/description" title="http://purl.org/dc/terms/description">descripción</a> <sup class="type-dp" title="Propiedad de datos">dp</sup> <span class="literal">"AgoraOWL aims to achieve sectoral semantic interoperability within data spaces by decoupling physical data distributions from their semantic specifications. Version 1.6.0 follows strategic alignment with DCAT-AP-ES, the CRED model, and the IDSA Information Model; it is OWL 2 DL conformant, keeps third-party alignment in a separate opt-in module, and specifies matchmaking precisely enough to be executable. For example, a DataApp requiring 'Soil Moisture' in percentage can automatically discover and consume a Dataset whose distribution (CSV/Parquet) is semantically mapped to that specification through FieldMappings."@en</span>
+    <a href="#http://purl.org/dc/terms/description" title="http://purl.org/dc/terms/description">descripción</a> <sup class="type-dp" title="Propiedad de datos">dp</sup> <span class="literal">"AgoraOWL aims to achieve sectoral semantic interoperability within data spaces by decoupling physical data distributions from their semantic specifications. Version 1.7.0 follows strategic alignment with DCAT-AP-ES, the CRED model, and the IDSA Information Model; it is OWL 2 DL conformant, keeps third-party alignment in a separate opt-in module, and specifies matchmaking precisely enough to be executable. For example, a DataApp requiring 'Soil Moisture' in percentage can automatically discover and consume a Dataset whose distribution (CSV/Parquet) is semantically mapped to that specification through FieldMappings."@en</span>
    </dd>
    <dd>
     <a href="#http://purl.org/dc/terms/description" title="http://purl.org/dc/terms/description">descripción</a> <sup class="type-dp" title="Propiedad de datos">dp</sup> <span class="literal">"El objetivo principal de AgoraOWL es conseguir la interoperabilidad semántica sectorial en los espacios de datos, desacoplando las distribuciones físicas de los activos de sus especificaciones semánticas. La versión 1.4.0 se ha diseñado siguiendo el alineamiento estratégico con DCAT-AP-ES, el modelo CRED y el Information Model de IDSA; es conforme al perfil OWL 2 DL, mantiene el alineamiento con terceros en un módulo opcional y especifica el emparejamiento con precisión suficiente para ser ejecutable. Por ejemplo, una aplicación que requiera 'Humedad del Suelo' en porcentaje puede descubrir y consumir automáticamente un Dataset cuya distribución (CSV/Parquet) esté mapeada semánticamente a dicha especificación mediante FieldMappings."@es</span>
    </dd>
    <dd>
-    <a href="#http://purl.org/dc/terms/issued" title="http://purl.org/dc/terms/issued">fecha de publicación</a> <sup class="type-dp" title="Propiedad de datos">dp</sup> <span class="literal">"2026-12-15"</span>
+    <a href="#http://purl.org/dc/terms/issued" title="http://purl.org/dc/terms/issued">fecha de publicación</a> <sup class="type-dp" title="Propiedad de datos">dp</sup> <span class="literal">"2026-12-22"</span>
    </dd>
    <dd>
     <a href="#http://purl.org/dc/terms/title" title="http://purl.org/dc/terms/title">título</a> <sup class="type-dp" title="Propiedad de datos">dp</sup> <span class="literal">"AgoraOWL"</span>
@@ -5746,7 +5755,133 @@ Esta secci&oacute;n introduce m&aacute;s detalles sobre cada clase y propiedad d
 <!--CHANGELOG SECTION-->
    <div id="changelog"><div id="changelog">
 <h2 id="changes" class="list">Cambios desde la &uacute;ltima versi&oacute;n</h2>
-<p>La comparaci&oacute;n autom&aacute;tica con la versi&oacute;n anterior no encontr&oacute; cambios en clases ni propiedades. El resto de cambios est&aacute; en las <a href="https://github.com/KhaosResearch/AgoraOWL/blob/main/CHANGELOG.md">notas de la versi&oacute;n</a>.</p>
+<h3 id="changeClass" class="list">Clases</h3>
+<details><summary><u>Clases modificadas</u></summary>
+<ul><li><a href="#DataApp">https://w3id.org/AgoraOWL/DataApp</a>
+<ul>
+<li>Nuevo: rdfs:comment "Especialización de ids:DataApp para AgoraOWL, con su sentido del IDS Information Model: un paquete de software autocontenido que el consumidor despliega y ejecuta en su propio entorno o conector, cerca de los datos. Permite declarar requisitos de entrada (hasInputProfile), perfiles de salida (hasOutputProfile) y métricas de rendimiento (hasPerformanceMetric). Una DataApp publicada en un espacio de datos es también el recurso de catálogo que la ofrece, ids:AppResource; en un catálogo DSP todo recurso ofrecido es un dcat:Dataset, y su dct:type DEBERÍA incluir dctype:Software (http://purl.org/dc/dcmitype/Software). Un servicio que corre en el proveedor y al que el consumidor solo envía peticiones NO es una DataApp: se publica como recurso de catálogo con dct:type dctype:Service (http://purl.org/dc/dcmitype/Service) y dct:conformsTo apuntando a la descripción de su API (p. ej., OpenAPI), y usa los mismos perfiles, métricas y parámetros."@es</li>
+<li>Nuevo: rdfs:comment "Specialization of ids:DataApp for AgoraOWL, in its IDS Information Model sense: a self-contained software package that the consumer deploys and runs in its own environment or connector, close to the data. Enables declaration of input requirements (hasInputProfile), output profiles (hasOutputProfile), and performance metrics (hasPerformanceMetric). A DataApp published in a data space is also the catalogue resource that offers it, ids:AppResource; in a DSP catalogue every offered resource is a dcat:Dataset, and its dct:type SHOULD include dctype:Software (http://purl.org/dc/dcmitype/Software). A service that runs at the provider and that the consumer only sends requests to is NOT a DataApp: it is published as a catalogue resource with dct:type dctype:Service (http://purl.org/dc/dcmitype/Service) and dct:conformsTo pointing to its API description (e.g., OpenAPI), and uses the same profiles, metrics and parameters."@en</li>
+</ul>
+<ul>
+<li>Eliminado: rdfs:comment "Specialization of ids:DataApp for AgoraOWL. Enables declaration of input requirements (hasInputProfile), output profiles (hasOutputProfile), and performance metrics (hasPerformanceMetric). A DataApp published in a data space is also the catalogue resource that offers it, ids:AppResource (a sub-class of ids:Resource in the IDS Information Model), and in a DSP catalogue every offered resource, apps included, is a dcat:Dataset."@en</li>
+<li>Eliminado: rdfs:comment "Especialización de ids:DataApp para AgoraOWL. Permite la declaración de requisitos de entrada (hasInputProfile), perfiles de salida (hasOutputProfile) y métricas de rendimiento (hasPerformanceMetric). Una DataApp publicada en un espacio de datos es también el recurso de catálogo que la ofrece, ids:AppResource (subclase de ids:Resource en el IDS Information Model), y en un catálogo DSP todo recurso ofrecido, apps incluidas, es un dcat:Dataset."@es</li>
+</ul>
+</li>
+<li><a href="#InputProfile">https://w3id.org/AgoraOWL/InputProfile</a>
+<ul>
+<li>Nuevo: rdfs:comment "Subclass of DataProfile. Defines a structured requirement for the input port of a DataApp or a service, specifying exactly which DataSpecification is needed and what quality thresholds must be met via DataConstraints."@en</li>
+<li>Nuevo: rdfs:comment "Subclase de DataProfile. Define un requisito estructurado para el puerto de entrada de una DataApp o un servicio, especificando exactamente qué DataSpecification se necesita y qué umbrales de calidad deben cumplirse mediante DataConstraints."@es</li>
+</ul>
+<ul>
+<li>Eliminado: rdfs:comment "Subclase de DataProfile. Define un requisito estructurado para un puerto de entrada de DataApp, especificando exactamente qué DataSpecification se necesita y qué umbrales de calidad deben cumplirse mediante DataConstraints."@es</li>
+<li>Eliminado: rdfs:comment "Subclass of DataProfile. Defines a structured requirement for a DataApp input port, specifying exactly which DataSpecification is needed and what quality thresholds must be met via DataConstraints."@en</li>
+</ul>
+</li>
+<li><a href="#OutputProfile">https://w3id.org/AgoraOWL/OutputProfile</a>
+<ul>
+<li>Nuevo: rdfs:comment "Subclase de DataProfile. Define una declaración estructurada para el puerto de salida de una DataApp o un servicio, especificando exactamente qué DataSpecifications produce."@es</li>
+<li>Nuevo: rdfs:comment "Subclass of DataProfile. Defines a structured declaration for the output port of a DataApp or a service, specifying exactly which DataSpecifications it produces."@en</li>
+</ul>
+<ul>
+<li>Eliminado: rdfs:comment "Subclase de DataProfile. Define una declaración estructurada para un puerto de salida de DataApp, especificando exactamente qué DataSpecifications produce."@es</li>
+<li>Eliminado: rdfs:comment "Subclass of DataProfile. Defines a structured declaration for a DataApp output port, specifying exactly which DataSpecifications it produces."@en</li>
+</ul>
+</li>
+</ul></details><h3 id="changeProp" class="list">Propiedades de objeto</h3>
+<details><summary><u>Propiedades de objeto modificadas</u></summary>
+<ul><li><a href="#http://purl.org/dc/terms/type">http://purl.org/dc/terms/type</a>
+<ul>
+<li>Nuevo: rdfs:comment "La naturaleza o género del recurso (DCAT-AP 3.0). Para conjuntos de datos, la tabla de autoridad de tipos de dataset de la UE; para un servicio que corre en el proveedor, dctype:Service, y para software que el consumidor despliega y ejecuta (una DataApp), dctype:Software, del vocabulario DCMI Type (http://purl.org/dc/dcmitype/). Admite varios valores."@es</li>
+<li>Nuevo: rdfs:comment "The nature or genre of the resource (DCAT-AP 3.0). For datasets, the EU dataset-type authority table; for a service that runs at the provider, dctype:Service, and for software the consumer deploys and runs (a DataApp), dctype:Software, from the DCMI Type vocabulary (http://purl.org/dc/dcmitype/). It takes several values."@en</li>
+</ul>
+<ul>
+<li>Eliminado: rdfs:comment "La naturaleza o género del recurso (DCAT-AP 3.0). Usar EU Authority Tables para tipos de dataset."@es</li>
+<li>Eliminado: rdfs:comment "The nature or genre of the resource (DCAT-AP 3.0). Use EU Authority Tables for dataset types."@en</li>
+</ul>
+</li>
+<li><a href="#http://www.w3.org/ns/prov#wasGeneratedBy">http://www.w3.org/ns/prov#wasGeneratedBy</a>
+<ul>
+<li>Nuevo: rdfs:comment "Vincula un recurso con la prov:Activity que lo generó (PROV-O, DCAT-AP-ES). Si una DataApp o un servicio produjo un DataAsset, la app o el servicio es el agente de esa actividad: activo prov:wasGeneratedBy [ a prov:Activity ; prov:wasAssociatedWith app ; prov:used entrada ]. No lo apunte a la app ni al servicio: PROV-O le da el rango prov:Activity, así que al combinar con PROV-O pasaría a ser una actividad."@es</li>
+<li>Nuevo: rdfs:comment "Links a resource to the prov:Activity that generated it (PROV-O, DCAT-AP-ES). When a DataApp or a service produced a DataAsset, the app or service is the agent of that activity: asset prov:wasGeneratedBy [ a prov:Activity ; prov:wasAssociatedWith app ; prov:used input ]. Do not point it at the app or service itself: PROV-O gives it the range prov:Activity, so merging with PROV-O would turn it into an activity."@en</li>
+</ul>
+<ul>
+<li>Eliminado: rdfs:comment "Vincula un recurso con la prov:Activity que lo generó (PROV-O, DCAT-AP-ES). Si una DataApp produjo un DataAsset, la app es el agente de esa actividad: activo prov:wasGeneratedBy [ a prov:Activity ; prov:wasAssociatedWith app ; prov:used entrada ]. No lo apunte a la DataApp: PROV-O le da el rango prov:Activity, así que al combinar con PROV-O la app pasaría a ser una actividad."@es</li>
+<li>Eliminado: rdfs:comment "Links a resource to the prov:Activity that generated it (PROV-O, DCAT-AP-ES). When a DataApp produced a DataAsset, the app is the agent of that activity: asset prov:wasGeneratedBy [ a prov:Activity ; prov:wasAssociatedWith app ; prov:used input ]. Do not point it at the DataApp itself: PROV-O gives it the range prov:Activity, so merging with PROV-O would turn the app into an activity."@en</li>
+</ul>
+</li>
+<li><a href="#hasInputProfile">https://w3id.org/AgoraOWL/hasInputProfile</a>
+<ul>
+<li>Nuevo: rdfs:comment "Links a DataApp, or a service offered as a catalogue resource, to a structured input requirement, aggregating a required profile and optional quality constraints. The domain is DataApp or dcat:Resource, not DataApp alone, so that describing a service this way does not classify it as a DataApp."@en</li>
+<li>Nuevo: domain Union de (http://www.w3.org/ns/dcat#Resource, https://w3id.org/AgoraOWL/DataApp)</li>
+<li>Nuevo: rdfs:comment "Vincula una DataApp, o un servicio ofrecido como recurso de catálogo, con un requisito de entrada estructurado, agregando un perfil requerido y restricciones de calidad opcionales. El dominio es DataApp o dcat:Resource, no solo DataApp, para que describir así un servicio no lo clasifique como DataApp."@es</li>
+</ul>
+<ul>
+<li>Eliminado: domain https://w3id.org/AgoraOWL/DataApp</li>
+<li>Eliminado: rdfs:comment "Links a DataApp to a structured input requirement, aggregating a required profile and optional quality constraints."@en</li>
+<li>Eliminado: rdfs:comment "Vincula una DataApp con un requisito de entrada estructurado, agregando un perfil requerido y restricciones de calidad opcionales."@es</li>
+</ul>
+</li>
+<li><a href="#hasMetric">https://w3id.org/AgoraOWL/hasMetric</a>
+<ul>
+<li>Nuevo: rdfs:comment "Links a FieldMapping, DataSpecification, DataAsset, DataApp or Distribution to a quality, performance, or descriptive metric. DataApp and dcat:Resource are included because :hasPerformanceMetric, a sub-property, applies to data apps and to services offered as catalogue resources."@en</li>
+<li>Nuevo: domain Union de (http://www.w3.org/ns/dcat#Distribution, http://www.w3.org/ns/dcat#Resource, https://w3id.org/AgoraOWL/DataApp, https://w3id.org/AgoraOWL/DataAsset, https://w3id.org/AgoraOWL/DataSpecification, https://w3id.org/AgoraOWL/FieldMapping)</li>
+<li>Nuevo: rdfs:comment "Vincula un FieldMapping, DataSpecification, DataAsset, DataApp o Distribution con una métrica de calidad, rendimiento o descriptiva. DataApp y dcat:Resource se incluyen porque :hasPerformanceMetric, subpropiedad suya, se aplica a las data apps y a los servicios ofrecidos como recursos de catálogo."@es</li>
+</ul>
+<ul>
+<li>Eliminado: rdfs:comment "Vincula un FieldMapping, DataSpecification, DataAsset, DataApp o Distribution con una métrica de calidad, rendimiento o descriptiva. DataApp se incluye porque :hasPerformanceMetric es subpropiedad."@es</li>
+<li>Eliminado: rdfs:comment "Links a FieldMapping, DataSpecification, DataAsset, DataApp or Distribution to a quality, performance, or descriptive metric. DataApp is included because :hasPerformanceMetric is a sub-property."@en</li>
+<li>Eliminado: domain Union de (http://www.w3.org/ns/dcat#Distribution, https://w3id.org/AgoraOWL/DataApp, https://w3id.org/AgoraOWL/DataAsset, https://w3id.org/AgoraOWL/DataSpecification, https://w3id.org/AgoraOWL/FieldMapping)</li>
+</ul>
+</li>
+<li><a href="#hasOutputProfile">https://w3id.org/AgoraOWL/hasOutputProfile</a>
+<ul>
+<li>Nuevo: rdfs:comment "Vincula una DataApp, o un servicio ofrecido como recurso de catálogo, con una declaración de salida estructurada, especificando qué DataSpecifications produce. El dominio es DataApp o dcat:Resource, no solo DataApp, para que describir así un servicio no lo clasifique como DataApp."@es</li>
+<li>Nuevo: domain Union de (http://www.w3.org/ns/dcat#Resource, https://w3id.org/AgoraOWL/DataApp)</li>
+<li>Nuevo: rdfs:comment "Links a DataApp, or a service offered as a catalogue resource, to a structured output declaration, specifying which DataSpecifications it produces. The domain is DataApp or dcat:Resource, not DataApp alone, so that describing a service this way does not classify it as a DataApp."@en</li>
+</ul>
+<ul>
+<li>Eliminado: rdfs:comment "Links a DataApp to a structured output declaration, specifying which DataSpecifications the application produces."@en</li>
+<li>Eliminado: domain https://w3id.org/AgoraOWL/DataApp</li>
+<li>Eliminado: rdfs:comment "Vincula una DataApp con una declaración de salida estructurada, especificando qué DataSpecifications produce la aplicación."@es</li>
+</ul>
+</li>
+<li><a href="#hasPerformanceMetric">https://w3id.org/AgoraOWL/hasPerformanceMetric</a>
+<ul>
+<li>Nuevo: rdfs:comment "Vincula una DataApp, o un servicio ofrecido como recurso de catálogo, con una métrica de rendimiento específica (p. ej., precisión, tiempo de ejecución). El dominio es DataApp o dcat:Resource, no solo DataApp, para que describir así un servicio no lo clasifique como DataApp."@es</li>
+<li>Nuevo: rdfs:comment "Links a DataApp, or a service offered as a catalogue resource, to a specific performance metric (e.g., accuracy, execution time). The domain is DataApp or dcat:Resource, not DataApp alone, so that describing a service this way does not classify it as a DataApp."@en</li>
+<li>Nuevo: domain Union de (http://www.w3.org/ns/dcat#Resource, https://w3id.org/AgoraOWL/DataApp)</li>
+</ul>
+<ul>
+<li>Eliminado: rdfs:comment "Links a DataApp to a specific performance metric (e.g., accuracy, execution time)."@en</li>
+<li>Eliminado: domain https://w3id.org/AgoraOWL/DataApp</li>
+<li>Eliminado: rdfs:comment "Vincula una DataApp con una métrica de rendimiento específica (p. ej., precisión, tiempo de ejecución)."@es</li>
+</ul>
+</li>
+<li><a href="#implementsComponent">https://w3id.org/AgoraOWL/implementsComponent</a>
+<ul>
+<li>Nuevo: domain Union de (http://www.w3.org/ns/dcat#Resource, https://w3id.org/AgoraOWL/DataApp)</li>
+<li>Nuevo: rdfs:comment "Vincula una DataApp, o un servicio ofrecido como recurso de catálogo, con el Componente de flujo de trabajo BIGOWL que implementa. El dominio es DataApp o dcat:Resource, no solo DataApp, para que describir así un servicio no lo clasifique como DataApp."@es</li>
+<li>Nuevo: rdfs:comment "Links a DataApp, or a service offered as a catalogue resource, to the BIGOWL workflow Component it implements. The domain is DataApp or dcat:Resource, not DataApp alone, so that describing a service this way does not classify it as a DataApp."@en</li>
+</ul>
+<ul>
+<li>Eliminado: rdfs:comment "Vincula una DataApp IDSA con el Componente de flujo de trabajo BIGOWL que implementa."@es</li>
+<li>Eliminado: rdfs:comment "Links an IDSA DataApp to the BIGOWL workflow Component it implements."@en</li>
+<li>Eliminado: domain https://w3id.org/AgoraOWL/DataApp</li>
+</ul>
+</li>
+<li><a href="#parameter">https://w3id.org/AgoraOWL/parameter</a>
+<ul>
+<li>Nuevo: rdfs:comment "Links a DataApp, or a service offered as a catalogue resource, to an execution parameter it accepts. The domain is DataApp or dcat:Resource, not DataApp alone, so that describing a service this way does not classify it as a DataApp."@en</li>
+<li>Nuevo: rdfs:comment "Vincula una DataApp, o un servicio ofrecido como recurso de catálogo, con un parámetro de ejecución que acepta. El dominio es DataApp o dcat:Resource, no solo DataApp, para que describir así un servicio no lo clasifique como DataApp."@es</li>
+<li>Nuevo: domain Union de (http://www.w3.org/ns/dcat#Resource, https://w3id.org/AgoraOWL/DataApp)</li>
+</ul>
+<ul>
+<li>Eliminado: rdfs:comment "Links a DataApp to an execution parameter it accepts."@en</li>
+<li>Eliminado: domain https://w3id.org/AgoraOWL/DataApp</li>
+<li>Eliminado: rdfs:comment "Vincula una DataApp con un parámetro de ejecución que acepta."@es</li>
+</ul>
+</li>
+</ul></details><h3 id="changeDataProp" class="list">Propiedades de datos</h3>
 </div>
 </div>
 <div id="acknowledgments">

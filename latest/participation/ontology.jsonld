@@ -11,6 +11,15 @@
 }, {
   "@id" : "_:genid10",
   "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
+  "http://www.w3.org/2002/07/owl#allValuesFrom" : [ {
+    "@id" : "http://www.w3.org/2004/02/skos/core#Concept"
+  } ],
+  "http://www.w3.org/2002/07/owl#onProperty" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/concerns"
+  } ]
+}, {
+  "@id" : "_:genid11",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
   "http://www.w3.org/2002/07/owl#onClass" : [ {
     "@id" : "http://www.w3.org/2004/02/skos/core#Concept"
   } ],
@@ -22,7 +31,7 @@
     "@value" : "1"
   } ]
 }, {
-  "@id" : "_:genid13",
+  "@id" : "_:genid14",
   "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
   "http://www.w3.org/2002/07/owl#allValuesFrom" : [ {
     "@id" : "https://w3id.org/AgoraOWL/ParticipationIntent"
@@ -31,7 +40,7 @@
     "@id" : "https://w3id.org/AgoraOWL/declaresIntent"
   } ]
 }, {
-  "@id" : "_:genid14",
+  "@id" : "_:genid15",
   "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
   "http://www.w3.org/2002/07/owl#onClass" : [ {
     "@id" : "http://xmlns.com/foaf/0.1/Agent"
@@ -44,7 +53,7 @@
     "@value" : "1"
   } ]
 }, {
-  "@id" : "_:genid15",
+  "@id" : "_:genid16",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -64,7 +73,7 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid23",
+  "@id" : "_:genid24",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDifferent" ],
   "http://www.w3.org/2002/07/owl#distinctMembers" : [ {
     "@list" : [ {
@@ -78,7 +87,7 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid28",
+  "@id" : "_:genid29",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDifferent" ],
   "http://www.w3.org/2002/07/owl#distinctMembers" : [ {
     "@list" : [ {
@@ -98,13 +107,15 @@
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
   "http://www.w3.org/2002/07/owl#unionOf" : [ {
     "@list" : [ {
+      "@id" : "http://www.w3.org/ns/dcat#Dataset"
+    }, {
       "@id" : "https://w3id.org/AgoraOWL/DataApp"
     }, {
       "@id" : "https://w3id.org/AgoraOWL/DataAsset"
     } ]
   } ]
 }, {
-  "@id" : "_:genid7",
+  "@id" : "_:genid8",
   "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
   "http://www.w3.org/2002/07/owl#allValuesFrom" : [ {
     "@id" : "https://w3id.org/AgoraOWL/InputProfile"
@@ -113,22 +124,13 @@
     "@id" : "https://w3id.org/AgoraOWL/refinedBy"
   } ]
 }, {
-  "@id" : "_:genid8",
+  "@id" : "_:genid9",
   "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
   "http://www.w3.org/2002/07/owl#allValuesFrom" : [ {
     "@id" : "https://w3id.org/AgoraOWL/OutputProfile"
   } ],
   "http://www.w3.org/2002/07/owl#onProperty" : [ {
     "@id" : "https://w3id.org/AgoraOWL/refinedBy"
-  } ]
-}, {
-  "@id" : "_:genid9",
-  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
-  "http://www.w3.org/2002/07/owl#allValuesFrom" : [ {
-    "@id" : "http://www.w3.org/2004/02/skos/core#Concept"
-  } ],
-  "http://www.w3.org/2002/07/owl#onProperty" : [ {
-    "@id" : "https://w3id.org/AgoraOWL/concerns"
   } ]
 }, {
   "@id" : "http://purl.org/dc/terms/abstract",
@@ -214,6 +216,9 @@
 }, {
   "@id" : "http://www.w3.org/2004/02/skos/core#topConceptOf",
   "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://www.w3.org/ns/dcat#Dataset",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ]
 }, {
   "@id" : "http://www.w3.org/ns/org#Membership",
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
@@ -730,7 +735,7 @@
   "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
     "@id" : "https://w3id.org/AgoraOWL/ParticipationIntent"
   }, {
-    "@id" : "_:genid7"
+    "@id" : "_:genid8"
   } ]
 }, {
   "@id" : "https://w3id.org/AgoraOWL/Offering",
@@ -752,7 +757,7 @@
   "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
     "@id" : "https://w3id.org/AgoraOWL/ParticipationIntent"
   }, {
-    "@id" : "_:genid8"
+    "@id" : "_:genid9"
   } ]
 }, {
   "@id" : "https://w3id.org/AgoraOWL/OutputProfile",
@@ -798,9 +803,9 @@
     "@value" : "Participation Intent"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
-    "@id" : "_:genid9"
-  }, {
     "@id" : "_:genid10"
+  }, {
+    "@id" : "_:genid11"
   } ],
   "http://www.w3.org/2002/07/owl#disjointUnionOf" : [ {
     "@list" : [ {
@@ -827,9 +832,9 @@
     "@value" : "Perfil de participación"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
-    "@id" : "_:genid13"
-  }, {
     "@id" : "_:genid14"
+  }, {
+    "@id" : "_:genid15"
   } ]
 }, {
   "@id" : "https://w3id.org/AgoraOWL/ParticipationRoleScheme",
@@ -942,10 +947,10 @@
   } ],
   "http://www.w3.org/2004/02/skos/core#definition" : [ {
     "@language" : "en",
-    "@value" : "A tool the other party uses themselves: applications, models, APIs or SaaS. Once in a data space, typically a DataApp."
+    "@value" : "A tool the other party uses themselves: applications, models, APIs or SaaS. Once in a data space, a DataApp (dct:type dctype:Software) if the other party installs and runs it, or a service offered as a catalogue resource (dct:type dctype:Service) if it is called remotely, as SaaS and APIs are."
   }, {
     "@language" : "es",
-    "@value" : "Una herramienta que la otra parte usa por sí misma: aplicaciones, modelos, API o SaaS. Dentro de un espacio de datos, normalmente una DataApp."
+    "@value" : "Una herramienta que la otra parte usa por sí misma: aplicaciones, modelos, API o SaaS. Dentro de un espacio de datos, una DataApp (dct:type dctype:Software) si la otra parte la instala y la ejecuta, o un servicio ofrecido como recurso de catálogo (dct:type dctype:Service) si se la llama a distancia, como los SaaS y las API."
   } ],
   "http://www.w3.org/2004/02/skos/core#inScheme" : [ {
     "@id" : "https://w3id.org/AgoraOWL/IntentKindScheme"
@@ -1122,7 +1127,7 @@
     "@value" : "Optional AgoraOWL module for the participants of a data space: what organisations offer and need before they join (participation profiles and intents), their membership in data spaces (W3C ORG), the roles they seek or play, aligned with the IDSA Reference Architecture Model, the DSSC Blueprint and Simpl-Open, and the verifiable credential in which a data space authority attests their attributes."
   } ],
   "http://purl.org/dc/terms/bibliographicCitation" : [ {
-    "@value" : "Salvachúa Galimberti, M. J.; Khaos Research. (2026). AgoraOWL participation module. Version 1.6.0."
+    "@value" : "Salvachúa Galimberti, M. J.; Khaos Research. (2026). AgoraOWL participation module. Version 1.7.0."
   } ],
   "http://purl.org/dc/terms/created" : [ {
     "@type" : "http://www.w3.org/2001/XMLSchema#date",
@@ -1139,14 +1144,14 @@
     "@id" : "https://w3id.org/AgoraOWL/"
   } ],
   "http://purl.org/dc/terms/issued" : [ {
-    "@value" : "2026-12-15"
+    "@value" : "2026-12-22"
   } ],
   "http://purl.org/dc/terms/license" : [ {
     "@id" : "https://www.apache.org/licenses/LICENSE-2.0"
   } ],
   "http://purl.org/dc/terms/modified" : [ {
     "@type" : "http://www.w3.org/2001/XMLSchema#date",
-    "@value" : "2026-12-15"
+    "@value" : "2026-12-22"
   } ],
   "http://purl.org/dc/terms/title" : [ {
     "@value" : "AgoraOWL participation module"
@@ -1172,13 +1177,13 @@
     "@value" : "Módulo de participación de AgoraOWL"
   } ],
   "http://www.w3.org/2002/07/owl#priorVersion" : [ {
-    "@id" : "https://w3id.org/AgoraOWL/participation/1.5.0"
-  } ],
-  "http://www.w3.org/2002/07/owl#versionIRI" : [ {
     "@id" : "https://w3id.org/AgoraOWL/participation/1.6.0"
   } ],
+  "http://www.w3.org/2002/07/owl#versionIRI" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/participation/1.7.0"
+  } ],
   "http://www.w3.org/2002/07/owl#versionInfo" : [ {
-    "@value" : "1.6.0"
+    "@value" : "1.7.0"
   } ],
   "https://schema.org/creator" : [ {
     "@id" : "https://github.com/MartinM10"
@@ -1223,10 +1228,10 @@
   "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ],
   "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
     "@language" : "es",
-    "@value" : "Cuando el participante ya se ha unido a un espacio de datos, el DataAsset o la DataApp que publica esta oferta. Mantiene la traza desde la intención declarada hasta el recurso publicado."
+    "@value" : "Cuando el participante ya se ha unido a un espacio de datos, el DataAsset, la DataApp o el servicio (un recurso de catálogo, dcat:Dataset en un catálogo DSP, con dct:type dctype:Service) que publica esta oferta. Mantiene la traza desde la intención declarada hasta el recurso publicado."
   }, {
     "@language" : "en",
-    "@value" : "Once the participant has joined a data space, the DataAsset or DataApp that publishes this offering. Keeps the trace from the declared intention to the published resource."
+    "@value" : "Once the participant has joined a data space, the DataAsset, DataApp or service (a catalogue resource, a dcat:Dataset in a DSP catalogue, with dct:type dctype:Service) that publishes this offering. Keeps the trace from the declared intention to the published resource."
   } ],
   "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
     "@id" : "https://w3id.org/AgoraOWL/Offering"

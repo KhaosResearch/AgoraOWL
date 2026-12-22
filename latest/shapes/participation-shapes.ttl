@@ -1,5 +1,6 @@
 @prefix : <https://w3id.org/AgoraOWL/> .
 @prefix dct: <http://purl.org/dc/terms/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
 @prefix org: <http://www.w3.org/ns/org#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
@@ -283,8 +284,8 @@
     ] ;
     sh:property [
         sh:path :realizedBy ;
-        sh:or ( [ sh:class :DataAsset ] [ sh:class :DataApp ] ) ;
-        sh:message "An offering is realised by a :DataAsset or a :DataApp."@en ;
+        sh:or ( [ sh:class :DataAsset ] [ sh:class :DataApp ] [ sh:class dcat:Dataset ] ) ;
+        sh:message "An offering is realised by a :DataAsset, a :DataApp or a service published as a dcat:Dataset."@en ;
     ] .
 
 :NeedShape a sh:NodeShape ;

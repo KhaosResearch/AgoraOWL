@@ -74,7 +74,7 @@ classDiagram
 | `:intentKind` | functional | Values of `:IntentKindScheme`: `:DataIntent`, `:ServiceIntent`, `:SoftwareIntent`, `:CollaborationIntent`. |
 | `:concerns` | ⊑ `dct:subject` | The topic(s), external-first (AGROVOC, EuroVoc, EU Data Theme). |
 | `:refinedBy` | object property | Optional detail as core profiles: Offering → `OutputProfile`, Need → `InputProfile`. |
-| `:realizedBy` | object property | Offering → the `DataAsset` or `DataApp` that publishes it once the participant has joined. |
+| `:realizedBy` | object property | Offering → the `DataAsset`, `DataApp` or service (a `dcat:Dataset` with `dct:type dctype:Service`, since 1.7.0) that publishes it once the participant has joined. |
 | `:DataSpace` | class | ⊑ `org:OrganizationalCollaboration`. The data space as a collaboration of organisations. Candidate to move to the core. |
 | `org:Membership` | reused (W3C ORG) | Taking part in a data space: `org:member` (the agent), `org:organization` (the `:DataSpace`), `org:role` (a value of the role scheme, also typed `org:Role`), `org:memberDuring` (optional `time:Interval`). |
 | `:participantId` | functional, ⊑ `dct:identifier` | On the membership: the DID or EDC participantId the member has in that data space. |

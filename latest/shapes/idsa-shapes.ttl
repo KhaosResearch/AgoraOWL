@@ -30,7 +30,7 @@
 #################################################################
 
 <https://w3id.org/AgoraOWL/idsa-profile/> rdf:type owl:Ontology ;
-    owl:versionInfo "1.6.0" ;
+    owl:versionInfo "1.7.0" ;
     rdfs:label "AgoraOWL IDSA profile shapes"@en ,
                "Shapes del perfil IDSA de AgoraOWL"@es ;
     rdfs:comment "Constrains the subset of the IDSA Information Model that AgoraOWL reuses. Not a replacement for the upstream IDS IM shapes."@en ,

@@ -1,0 +1,1832 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<link rel="stylesheet" href="resources/primer.css" media="screen"/>
+<link rel="stylesheet" href="resources/rec.css" media="screen"/>
+<link rel="stylesheet" href="resources/extra.css" media="screen"/>
+<link rel="stylesheet" href="resources/owl.css" media="screen"/>
+<link rel="stylesheet" href="resources/dark.css" media="(prefers-color-scheme: dark)"/>
+<link rel="stylesheet" href="resources/light.css" media="(prefers-color-scheme: light)"/>
+<link rel="stylesheet" href="resources/slider.css" media="screen"/>
+<meta name="color-scheme" content="dark light">
+<script type="module" src="resources/dark-mode-toggle.mjs"></script><div class="darkmode">
+	<dark-mode-toggle class="slider"></dark-mode-toggle>
+</div>
+ <title>AgoraOWL participation module</title>
+
+
+<!-- SCHEMA.ORG METADATA -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","url":"https://w3id.org/AgoraOWL/","image":"http://vowl.visualdataweb.org/webvowl/#iri=https://w3id.org/AgoraOWL/","name":"AgoraOWL participation module", "headline":"Optional AgoraOWL module for the participants of a data space: what organisations offer and need before they join (participation profiles and intents), their membership in data spaces (W3C ORG), the roles they seek or play, aligned with the IDSA Reference Architecture Model, the DSSC Blueprint and Simpl-Open, and the verifiable credential in which a data space authority attests their attributes.", "dateReleased":"2026-12-02", "dateModified":"2026-12-22", "version":"1.7.0", "license":"https://www.apache.org/licenses/LICENSE-2.0", "author":[{"@type":"Person","name":"Martín J. Salvachúa Galimberti","url":"https://github.com/MartinM10"},{"@type":"Person","name":"Khaos Research Group, Universidad de Málaga","url":"https://khaos.uma.es/"}]}</script>
+
+<script src="resources/jquery.js"></script> 
+<script src="resources/marked.min.js"></script> 
+    <script> 
+function loadHash() {
+  jQuery(".markdown").each(function(el){jQuery(this).after(marked.parse(jQuery(this).text())).remove()});
+	var hash = location.hash;
+	if($(hash).offset()!=null){
+	  $('html, body').animate({scrollTop: $(hash).offset().top}, 0);
+}
+	loadTOC();
+}
+function loadTOC(){
+	//process toc dynamically
+	  var t='<h2>Table of contents</h2><ul>';i = 1;j=0;
+	  jQuery(".list").each(function(){
+		if(jQuery(this).is('h2')){
+			if(j>0){
+				t+='</ul>';
+				j=0;
+			}
+			t+= '<li>'+i+'. <a href=#'+ jQuery(this).attr('id')+'>'+ jQuery(this).ignore("span").text()+'</a></li>';
+			i++;
+		}
+		if(jQuery(this).is('h3')){
+			if(j==0){
+				t+='<ul>';
+			}
+			j++;
+			t+= '<li>'+(i-1)+'.'+j+'. '+'<a href=#'+ jQuery(this).attr('id')+'>'+ jQuery(this).ignore("span").text()+'</a></li>';
+		}
+	  });
+	  t+='</ul>';
+	  $("#toc").html(t); 
+}
+$(function(){
+    loadHash();
+}); $.fn.ignore = function(sel){
+        return this.clone().find(sel||">*").remove().end();
+ }; 
+   </script> 
+  </head> 
+
+<body>
+<div class="container">
+<div class="head">
+<div style="float:right">language <a href="index-en.html"><b>en</b></a> <a href="index-es.html"><b>es</b></a> </div>
+<h1>AgoraOWL participation module</h1>
+<h2>Created on: 2026-12-02</h2>
+
+
+<dl>
+<dt>Modified on: 2026-12-22</dt>
+<dt>This version:</dt>
+<dd><a href="https://w3id.org/AgoraOWL/participation/1.7.0">https://w3id.org/AgoraOWL/participation/1.7.0</a></dd>
+<dt>Latest version:</dt>
+<dd><a href="https://w3id.org/AgoraOWL/participation">https://w3id.org/AgoraOWL/participation</a></dd>
+<dt>Previous version:</dt>
+<dd><a href="https://w3id.org/AgoraOWL/participation/1.6.0">https://w3id.org/AgoraOWL/participation/1.6.0</a></dd>
+<dt>Revision:</dt>
+<dd>1.7.0</dd>
+<dt>Issued on:</dt>
+<dd>2026-12-22</dd>
+<dt>Authors:</dt>
+<dd><a href="https://github.com/MartinM10">Martín J. Salvachúa Galimberti</a></dd><dd><a href="https://khaos.uma.es/">Khaos Research Group, Universidad de Málaga</a></dd>
+
+<dt>Publisher:</dt>
+<dd><a href="https://khaos.uma.es/">Khaos Research Group, Universidad de Málaga</a></dd>
+<dt>Download serialization:</dt><dd><span><a href="ontology.jsonld" target="_blank"><img src="https://img.shields.io/badge/Format-JSON_LD-blue.svg" alt="JSON-LD" /></a> </span><span><a href="ontology.owl" target="_blank"><img src="https://img.shields.io/badge/Format-RDF/XML-blue.svg" alt="RDF/XML" /></a> </span><span><a href="ontology.nt" target="_blank"><img src="https://img.shields.io/badge/Format-N_Triples-blue.svg" alt="N-Triples" /></a> </span><span><a href="ontology.ttl" target="_blank"><img src="https://img.shields.io/badge/Format-TTL-blue.svg" alt="TTL" /></a> </span></dd><dt>License:</dt><dd><a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank"><img src="https://img.shields.io/badge/License-Apache_License_2.0-blue.svg" alt="Apache License 2.0" /></a>
+</dd><!-- <dt>Evaluation:</dt><dd><a href="OOPSevaluation/oopsEval.html#" target="_blank"><img src="https://img.shields.io/badge/Evaluate_with-OOPS! (OntOlogy Pitfall Scanner!)-blue.svg" alt="Evaluate with OOPS!" /></a></dd> --><dt>Cite as:</dt>
+<dd>Salvachúa Galimberti, M. J.; Khaos Research. (2026). AgoraOWL participation module. Version 1.7.0.</dd>
+</dl>
+
+<a href="provenance/provenance-en.html" target="_blank">Provenance of this page</a><hr/>
+</div>
+<div class="status">
+<div>
+<span>Ontology Specification Draft</span>
+</div>
+</div>     <div id="abstract"><h2>Abstract</h2><span class="markdown">
+Optional AgoraOWL module for the participants of a data space: what organisations offer and need before they join (participation profiles and intents), their membership in data spaces (W3C ORG), the roles they seek or play, aligned with the IDSA Reference Architecture Model, the DSSC Blueprint and Simpl-Open, and the verifiable credential in which a data space authority attests their attributes.</span>
+</div>
+<div id="toc"></div> 
+
+<!--INTRODUCTION SECTION-->
+    <div id="introduction"><h2 id="intro" class="list">Introduction <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+<span class="markdown">The participation module describes organisations around a data space. Before they join, a participation profile states what they offer and need (intents of kind data, service, software or collaboration, about AGROVOC, EuroVoc or other concepts) and the roles they seek, so that they can be matched. Joining is a W3C ORG membership. Once in, the data space authority can attest the roles they play, their kind (ADMS publisher type) and their sectors (NACE Rev. 2.1) in a participant attributes credential, which data offers can require in their policies.
+
+Use it together with the core: it is OWL 2 DL with it. Published artefacts: the module (participation.ttl), its JSON-LD context (participation.context.jsonld), and the JSON Schema and JSON-LD context of the credential (participant-attributes-credential.schema.json, participant-attributes-credential.context.jsonld). See also the [core documentation](../index-en.html).</span>
+</div>
+  
+
+<!--OVERVIEW SECTION-->
+    <div id="overview"><h2 id="overv" class="list">AgoraOWL Participation module: Overview <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+<span class="markdown">
+This ontology has the following classes and properties.</span>
+<h4>Classes</h4>
+<ul xmlns:widoco="https://w3id.org/widoco/vocab#"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    class="hlist">
+   <li>
+      <a href="#http://xmlns.com/foaf/0.1/Agent" title="http://xmlns.com/foaf/0.1/Agent">
+         <span>Agent</span>
+      </a>
+   </li>
+   <li>
+      <a href="#DataSpace" title="https://w3id.org/AgoraOWL/DataSpace">Data Space</a>
+   </li>
+   <li>
+      <a href="#http://www.w3.org/ns/org#Membership" title="http://www.w3.org/ns/org#Membership">
+         <span>Membership</span>
+      </a>
+   </li>
+   <li>
+      <a href="#Need" title="https://w3id.org/AgoraOWL/Need">Need</a>
+   </li>
+   <li>
+      <a href="#Offering" title="https://w3id.org/AgoraOWL/Offering">Offering</a>
+   </li>
+   <li>
+      <a href="#http://xmlns.com/foaf/0.1/Organization" title="http://xmlns.com/foaf/0.1/Organization">
+         <span>Organization</span>
+      </a>
+   </li>
+   <li>
+      <a href="#ParticipantAttributesCredential"
+         title="https://w3id.org/AgoraOWL/ParticipantAttributesCredential">Participant attributes credential</a>
+   </li>
+   <li>
+      <a href="#ParticipationIntent" title="https://w3id.org/AgoraOWL/ParticipationIntent">Participation Intent</a>
+   </li>
+   <li>
+      <a href="#ParticipationProfile" title="https://w3id.org/AgoraOWL/ParticipationProfile">Participation Profile</a>
+   </li>
+   <li>
+      <a href="#http://xmlns.com/foaf/0.1/Person" title="http://xmlns.com/foaf/0.1/Person">
+         <span>Person</span>
+      </a>
+   </li>
+</ul><h4>Object Properties</h4><ul xmlns:widoco="https://w3id.org/widoco/vocab#"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    class="hlist">
+   <li>
+      <a href="#activitySector" title="https://w3id.org/AgoraOWL/activitySector">activity sector</a>
+   </li>
+   <li>
+      <a href="#concerns" title="https://w3id.org/AgoraOWL/concerns">concerns</a>
+   </li>
+   <li>
+      <a href="#declaresIntent" title="https://w3id.org/AgoraOWL/declaresIntent">declares intent</a>
+   </li>
+   <li>
+      <a href="#describesParticipant" title="https://w3id.org/AgoraOWL/describesParticipant">describes participant</a>
+   </li>
+   <li>
+      <a href="#intentKind" title="https://w3id.org/AgoraOWL/intentKind">intent kind</a>
+   </li>
+   <li>
+      <a href="#playsRole" title="https://w3id.org/AgoraOWL/playsRole">plays role</a>
+   </li>
+   <li>
+      <a href="#realizedBy" title="https://w3id.org/AgoraOWL/realizedBy">realized by</a>
+   </li>
+   <li>
+      <a href="#refinedBy" title="https://w3id.org/AgoraOWL/refinedBy">refined by</a>
+   </li>
+   <li>
+      <a href="#seeksRole" title="https://w3id.org/AgoraOWL/seeksRole">seeks role</a>
+   </li>
+</ul><h4>Data Properties</h4><ul xmlns:widoco="https://w3id.org/widoco/vocab#"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    class="hlist">
+   <li>
+      <a href="#participantId" title="https://w3id.org/AgoraOWL/participantId">participant identifier</a>
+   </li>
+</ul><h4>Annotation Properties</h4><ul xmlns:widoco="https://w3id.org/widoco/vocab#"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    class="hlist">
+   <li>
+      <a href="#http://purl.org/dc/terms/abstract" title="http://purl.org/dc/terms/abstract">
+         <span>abstract</span>
+      </a>
+   </li>
+   <li>
+      <a href="#http://www.w3.org/2004/02/skos/core#altLabel" title="http://www.w3.org/2004/02/skos/core#altLabel">
+         <span>alt Label</span>
+      </a>
+   </li>
+   <li>
+      <a href="#http://purl.org/dc/terms/bibliographicCitation" title="http://purl.org/dc/terms/bibliographicCitation">
+         <span>bibliographic Citation</span>
+      </a>
+   </li>
+   <li>
+      <a href="#http://www.w3.org/2004/02/skos/core#broader" title="http://www.w3.org/2004/02/skos/core#broader">
+         <span>broader</span>
+      </a>
+   </li>
+   <li>
+      <a href="#http://purl.org/dc/terms/created" title="http://purl.org/dc/terms/created">
+         <span>created</span>
+      </a>
+   </li>
+   <li>
+      <a href="#https://schema.org/creator" title="https://schema.org/creator">
+         <span>creator</span>
+      </a>
+   </li>
+   <li>
+      <a href="#http://www.w3.org/2004/02/skos/core#definition" title="http://www.w3.org/2004/02/skos/core#definition">
+         <span>definition</span>
+      </a>
+   </li>
+   <li>
+      <a href="#http://purl.org/dc/terms/description" title="http://purl.org/dc/terms/description">
+         <span>description</span>
+      </a>
+   </li>
+   <li>
+      <a href="#http://www.w3.org/2004/02/skos/core#editorialNote"
+         title="http://www.w3.org/2004/02/skos/core#editorialNote">
+         <span>editorial Note</span>
+      </a>
+   </li>
+   <li>
+      <a href="#http://www.w3.org/2004/02/skos/core#hasTopConcept"
+         title="http://www.w3.org/2004/02/skos/core#hasTopConcept">
+         <span>has Top Concept</span>
+      </a>
+   </li>
+   <li>
+      <a href="#http://www.w3.org/2004/02/skos/core#inScheme" title="http://www.w3.org/2004/02/skos/core#inScheme">
+         <span>in Scheme</span>
+      </a>
+   </li>
+   <li>
+      <a href="#https://w3id.org/widoco/vocab#introduction" title="https://w3id.org/widoco/vocab#introduction">
+         <span>introduction</span>
+      </a>
+   </li>
+   <li>
+      <a href="#http://purl.org/dc/terms/isPartOf" title="http://purl.org/dc/terms/isPartOf">
+         <span>is Part Of</span>
+      </a>
+   </li>
+   <li>
+      <a href="#http://purl.org/dc/terms/isReplacedBy" title="http://purl.org/dc/terms/isReplacedBy">
+         <span>is Replaced By</span>
+      </a>
+   </li>
+   <li>
+      <a href="#http://purl.org/dc/terms/modified" title="http://purl.org/dc/terms/modified">
+         <span>modified</span>
+      </a>
+   </li>
+   <li>
+      <a href="#https://schema.org/name" title="https://schema.org/name">
+         <span>name</span>
+      </a>
+   </li>
+   <li>
+      <a href="#http://www.w3.org/2004/02/skos/core#narrower" title="http://www.w3.org/2004/02/skos/core#narrower">
+         <span>narrower</span>
+      </a>
+   </li>
+   <li>
+      <a href="#http://www.w3.org/2004/02/skos/core#prefLabel" title="http://www.w3.org/2004/02/skos/core#prefLabel">
+         <span>pref Label</span>
+      </a>
+   </li>
+   <li>
+      <a href="#http://purl.org/vocab/vann/preferredNamespacePrefix"
+         title="http://purl.org/vocab/vann/preferredNamespacePrefix">
+         <span>preferred Namespace Prefix</span>
+      </a>
+   </li>
+   <li>
+      <a href="#http://purl.org/vocab/vann/preferredNamespaceUri" title="http://purl.org/vocab/vann/preferredNamespaceUri">
+         <span>preferred Namespace Uri</span>
+      </a>
+   </li>
+   <li>
+      <a href="#https://schema.org/publisher" title="https://schema.org/publisher">
+         <span>publisher</span>
+      </a>
+   </li>
+   <li>
+      <a href="#http://www.w3.org/2004/02/skos/core#scopeNote" title="http://www.w3.org/2004/02/skos/core#scopeNote">
+         <span>scope Note</span>
+      </a>
+   </li>
+   <li>
+      <a href="#http://www.w3.org/2004/02/skos/core#topConceptOf" title="http://www.w3.org/2004/02/skos/core#topConceptOf">
+         <span>top Concept Of</span>
+      </a>
+   </li>
+</ul><h4>Named Individuals</h4><ul xmlns:widoco="https://w3id.org/widoco/vocab#"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    class="hlist">
+   <li>
+      <a href="#participation" title="https://w3id.org/AgoraOWL/participation">
+         <span>AgoraOWL Participation module</span>
+      </a>
+   </li>
+   <li>
+      <a href="#https://www.apache.org/licenses/LICENSE-2.0" title="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>
+   </li>
+   <li>
+      <a href="#ApplicationProviderRole"
+         title="https://w3id.org/AgoraOWL/ApplicationProviderRole">Application provider</a>
+   </li>
+   <li>
+      <a href="#CollaborationIntent" title="https://w3id.org/AgoraOWL/CollaborationIntent">Collaboration</a>
+   </li>
+   <li>
+      <a href="#DataIntent" title="https://w3id.org/AgoraOWL/DataIntent">Data</a>
+   </li>
+   <li>
+      <a href="#DataConsumerRole" title="https://w3id.org/AgoraOWL/DataConsumerRole">Data consumer</a>
+   </li>
+   <li>
+      <a href="#DataProviderRole" title="https://w3id.org/AgoraOWL/DataProviderRole">Data provider</a>
+   </li>
+   <li>
+      <a href="#DataRecipientRole" title="https://w3id.org/AgoraOWL/DataRecipientRole">Data recipient (deprecated)</a>
+   </li>
+   <li>
+      <a href="#DataRightsHolderRole" title="https://w3id.org/AgoraOWL/DataRightsHolderRole">Data rights holder</a>
+   </li>
+   <li>
+      <a href="#DataSpaceOperatorRole" title="https://w3id.org/AgoraOWL/DataSpaceOperatorRole">Data space operator</a>
+   </li>
+   <li>
+      <a href="#https://khaos.uma.es/" title="https://khaos.uma.es/">
+         <span>https://khaos.uma.es/</span>
+      </a>
+   </li>
+   <li>
+      <a href="#InfrastructureProviderRole"
+         title="https://w3id.org/AgoraOWL/InfrastructureProviderRole">Infrastructure provider</a>
+   </li>
+   <li>
+      <a href="#IntentKindScheme" title="https://w3id.org/AgoraOWL/IntentKindScheme">Intent kinds</a>
+   </li>
+   <li>
+      <a href="#IntermediaryRole" title="https://w3id.org/AgoraOWL/IntermediaryRole">Intermediary</a>
+   </li>
+   <li>
+      <a href="#https://github.com/MartinM10" title="https://github.com/MartinM10">
+         <span>Martin M10</span>
+      </a>
+   </li>
+   <li>
+      <a href="#ParticipationRoleScheme"
+         title="https://w3id.org/AgoraOWL/ParticipationRoleScheme">Participation roles</a>
+   </li>
+   <li>
+      <a href="#ServiceIntent" title="https://w3id.org/AgoraOWL/ServiceIntent">Service</a>
+   </li>
+   <li>
+      <a href="#ServiceProviderRole" title="https://w3id.org/AgoraOWL/ServiceProviderRole">Service provider</a>
+   </li>
+   <li>
+      <a href="#SoftwareIntent" title="https://w3id.org/AgoraOWL/SoftwareIntent">Software</a>
+   </li>
+</ul>
+</div>
+  
+
+<!--DESCRIPTION SECTION-->
+    <div id="description"><h2 id="desc" class="list">AgoraOWL Participation module: Description <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+
+<span class="markdown">Proposal of use, first published with AgoraOWL 1.4.0. Merge it with the core (optionally with alignment.ttl); it is OWL 2 DL with both. Terms may still change in a minor release based on feedback from pre-onboarding matchmaking pilots; the core does not depend on it.</span></div>
+   
+
+<!--CROSSREF SECTION-->
+   <div id="crossref"><h2 id="crossreference" class="list">Cross-reference for AgoraOWL Participation module classes, object properties and data properties <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+This section provides details for each class and property defined by AgoraOWL Participation module.
+<div xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="classes">
+ <h3 id="classes-headline" class="list">Classes</h3>
+ <ul class="hlist">
+  <li><a href="#http://xmlns.com/foaf/0.1/Agent" title="http://xmlns.com/foaf/0.1/Agent"> <span>Agent</span> </a></li>
+  <li><a href="#DataSpace" title="https://w3id.org/AgoraOWL/DataSpace">Data Space</a></li>
+  <li><a href="#http://www.w3.org/ns/org#Membership" title="http://www.w3.org/ns/org#Membership"> <span>Membership</span> </a></li>
+  <li><a href="#Need" title="https://w3id.org/AgoraOWL/Need">Need</a></li>
+  <li><a href="#Offering" title="https://w3id.org/AgoraOWL/Offering">Offering</a></li>
+  <li><a href="#http://xmlns.com/foaf/0.1/Organization" title="http://xmlns.com/foaf/0.1/Organization"> <span>Organization</span> </a></li>
+  <li><a href="#ParticipantAttributesCredential" title="https://w3id.org/AgoraOWL/ParticipantAttributesCredential">Participant attributes credential</a></li>
+  <li><a href="#ParticipationIntent" title="https://w3id.org/AgoraOWL/ParticipationIntent">Participation Intent</a></li>
+  <li><a href="#ParticipationProfile" title="https://w3id.org/AgoraOWL/ParticipationProfile">Participation Profile</a></li>
+  <li><a href="#http://xmlns.com/foaf/0.1/Person" title="http://xmlns.com/foaf/0.1/Person"> <span>Person</span> </a></li>
+ </ul>
+ <div class="entity" id="http://xmlns.com/foaf/0.1/Agent">
+  <h3>Agent<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://xmlns.com/foaf/0.1/Agent</p>
+  <dl class="description">
+   <dt>
+    has sub-classes
+   </dt>
+   <dd>
+    <a href="#http://xmlns.com/foaf/0.1/Organization" title="http://xmlns.com/foaf/0.1/Organization">Organization</a> <sup class="type-c" title="class">c</sup>, <a href="#http://xmlns.com/foaf/0.1/Person" title="http://xmlns.com/foaf/0.1/Person">Person</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    is in domain of
+   </dt>
+   <dd>
+    <a href="#activitySector" title="https://w3id.org/AgoraOWL/activitySector">activity sector</a> <sup class="type-op" title="object property">op</sup>, <a href="#playsRole" title="https://w3id.org/AgoraOWL/playsRole">plays role</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>
+    is in range of
+   </dt>
+   <dd>
+    <a href="#describesParticipant" title="https://w3id.org/AgoraOWL/describesParticipant">describes participant</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>
+    is disjoint with
+   </dt>
+   <dd>
+    <a href="#ParticipantAttributesCredential" title="https://w3id.org/AgoraOWL/ParticipantAttributesCredential">Participant attributes credential</a> <sup class="type-c" title="class">c</sup>, <a href="#ParticipationIntent" title="https://w3id.org/AgoraOWL/ParticipationIntent">Participation Intent</a> <sup class="type-c" title="class">c</sup>, <a href="#ParticipationProfile" title="https://w3id.org/AgoraOWL/ParticipationProfile">Participation Profile</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="DataSpace">
+  <h3>Data Space<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/AgoraOWL/DataSpace</p>
+  <div class="comment">
+   <span class="markdown">A data space seen as a collaboration of the organisations that take part in it, so that taking part is an org:Membership (agent, data space, role, period, participant identifier). Candidate to move to the core when the core describes data spaces.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="http://www.w3.org/ns/org#OrganizationalCollaboration" target="_blank" title="http://www.w3.org/ns/org#OrganizationalCollaboration">Organizational Collaboration</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    is disjoint with
+   </dt>
+   <dd>
+    <a href="#ParticipantAttributesCredential" title="https://w3id.org/AgoraOWL/ParticipantAttributesCredential">Participant attributes credential</a> <sup class="type-c" title="class">c</sup>, <a href="#ParticipationIntent" title="https://w3id.org/AgoraOWL/ParticipationIntent">Participation Intent</a> <sup class="type-c" title="class">c</sup>, <a href="#ParticipationProfile" title="https://w3id.org/AgoraOWL/ParticipationProfile">Participation Profile</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="http://www.w3.org/ns/org#Membership">
+  <h3>Membership<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.w3.org/ns/org#Membership</p>
+  <dl class="description">
+   <dt>
+    is in domain of
+   </dt>
+   <dd>
+    <a href="#participantId" title="https://w3id.org/AgoraOWL/participantId">participant identifier</a> <sup class="type-dp" title="data property">dp</sup>
+   </dd>
+   <dt>
+    is disjoint with
+   </dt>
+   <dd>
+    <a href="#ParticipantAttributesCredential" title="https://w3id.org/AgoraOWL/ParticipantAttributesCredential">Participant attributes credential</a> <sup class="type-c" title="class">c</sup>, <a href="#ParticipationIntent" title="https://w3id.org/AgoraOWL/ParticipationIntent">Participation Intent</a> <sup class="type-c" title="class">c</sup>, <a href="#ParticipationProfile" title="https://w3id.org/AgoraOWL/ParticipationProfile">Participation Profile</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="Need">
+  <h3>Need<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/AgoraOWL/Need</p>
+  <div class="comment">
+   <span class="markdown">Something a participant is looking for: data, a service, software or collaboration. When detailed, it is refined by InputProfiles, the same construct that describes what a DataApp requires.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#ParticipationIntent" title="https://w3id.org/AgoraOWL/ParticipationIntent">Participation Intent</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="Offering">
+  <h3>Offering<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/AgoraOWL/Offering</p>
+  <div class="comment">
+   <span class="markdown">Something a participant can provide to others: data, a service, software or collaboration. When detailed, it is refined by OutputProfiles, the same construct that describes what a DataApp produces.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#ParticipationIntent" title="https://w3id.org/AgoraOWL/ParticipationIntent">Participation Intent</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    is in domain of
+   </dt>
+   <dd>
+    <a href="#realizedBy" title="https://w3id.org/AgoraOWL/realizedBy">realized by</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="http://xmlns.com/foaf/0.1/Organization">
+  <h3>Organization<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://xmlns.com/foaf/0.1/Organization</p>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#http://xmlns.com/foaf/0.1/Agent" title="http://xmlns.com/foaf/0.1/Agent">Agent</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="ParticipantAttributesCredential">
+  <h3>Participant attributes credential<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/AgoraOWL/ParticipantAttributesCredential</p>
+  <div class="comment">
+   <span class="markdown">Verifiable credential in which a data space authority attests what a participant is in that data space: the roles it plays (:playsRole), its kind (dct:type, ADMS publisher type) and its economic sectors (:activitySector, NACE Rev. 2.1). Its credentialSubject is the participant (a foaf:Agent identified by its DID). Data offers can require these attributes in their policies. Since 1.6.0, with a JSON Schema (participant-attributes-credential.schema.json) and a JSON-LD context (participant-attributes-credential.context.jsonld) that map the claims participantRoles, organizationType and sector to these properties.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="https://www.w3.org/2018/credentials#VerifiableCredential" target="_blank" title="https://www.w3.org/2018/credentials#VerifiableCredential">Verifiable Credential</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    is disjoint with
+   </dt>
+   <dd>
+    <a href="#http://www.w3.org/ns/org#Membership" title="http://www.w3.org/ns/org#Membership">Membership</a> <sup class="type-c" title="class">c</sup>, <a href="#http://xmlns.com/foaf/0.1/Agent" title="http://xmlns.com/foaf/0.1/Agent">Agent</a> <sup class="type-c" title="class">c</sup>, <a href="#DataSpace" title="https://w3id.org/AgoraOWL/DataSpace">Data Space</a> <sup class="type-c" title="class">c</sup>, <a href="#ParticipationProfile" title="https://w3id.org/AgoraOWL/ParticipationProfile">Participation Profile</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="ParticipationIntent">
+  <h3>Participation Intent<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/AgoraOWL/ParticipationIntent</p>
+  <div class="comment">
+   <span class="markdown">A declared offering or need of a participant. Exactly one kind (data, service, software or collaboration) and, ideally, one or more topics. Every intent is either an Offering or a Need, never both.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd></dd>
+   <dt>
+    has sub-classes
+   </dt>
+   <dd>
+    <a href="#Need" title="https://w3id.org/AgoraOWL/Need">Need</a> <sup class="type-c" title="class">c</sup>, <a href="#Offering" title="https://w3id.org/AgoraOWL/Offering">Offering</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    is in domain of
+   </dt>
+   <dd>
+    <a href="#concerns" title="https://w3id.org/AgoraOWL/concerns">concerns</a> <sup class="type-op" title="object property">op</sup>, <a href="#intentKind" title="https://w3id.org/AgoraOWL/intentKind">intent kind</a> <sup class="type-op" title="object property">op</sup>, <a href="#refinedBy" title="https://w3id.org/AgoraOWL/refinedBy">refined by</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>
+    is in range of
+   </dt>
+   <dd>
+    <a href="#declaresIntent" title="https://w3id.org/AgoraOWL/declaresIntent">declares intent</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>
+    is disjoint with
+   </dt>
+   <dd>
+    <a href="#http://www.w3.org/ns/org#Membership" title="http://www.w3.org/ns/org#Membership">Membership</a> <sup class="type-c" title="class">c</sup>, <a href="#http://xmlns.com/foaf/0.1/Agent" title="http://xmlns.com/foaf/0.1/Agent">Agent</a> <sup class="type-c" title="class">c</sup>, <a href="#DataSpace" title="https://w3id.org/AgoraOWL/DataSpace">Data Space</a> <sup class="type-c" title="class">c</sup>, <a href="https://w3id.org/AgoraOWL/DataApp" target="_blank" title="https://w3id.org/AgoraOWL/DataApp">Data App</a> <sup class="type-c" title="class">c</sup>, <a href="https://w3id.org/AgoraOWL/DataAsset" target="_blank" title="https://w3id.org/AgoraOWL/DataAsset">Data Asset</a> <sup class="type-c" title="class">c</sup>, <a href="https://w3id.org/AgoraOWL/DataProfile" target="_blank" title="https://w3id.org/AgoraOWL/DataProfile">Data Profile</a> <sup class="type-c" title="class">c</sup>, <a href="https://w3id.org/AgoraOWL/DataSpecification" target="_blank" title="https://w3id.org/AgoraOWL/DataSpecification">Data Specification</a> <sup class="type-c" title="class">c</sup>, <a href="https://w3id.org/AgoraOWL/FieldMapping" target="_blank" title="https://w3id.org/AgoraOWL/FieldMapping">Field Mapping</a> <sup class="type-c" title="class">c</sup>, <a href="#ParticipationProfile" title="https://w3id.org/AgoraOWL/ParticipationProfile">Participation Profile</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="ParticipationProfile">
+  <h3>Participation Profile<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/AgoraOWL/ParticipationProfile</p>
+  <div class="comment">
+   <span class="markdown">What an organisation (or other agent) declares about how it wants to take part in a data space: its activity sector, the roles it seeks and its offerings and needs. One profile describes exactly one agent.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd></dd>
+   <dt>
+    is in domain of
+   </dt>
+   <dd>
+    <a href="#activitySector" title="https://w3id.org/AgoraOWL/activitySector">activity sector</a> <sup class="type-op" title="object property">op</sup>, <a href="#declaresIntent" title="https://w3id.org/AgoraOWL/declaresIntent">declares intent</a> <sup class="type-op" title="object property">op</sup>, <a href="#describesParticipant" title="https://w3id.org/AgoraOWL/describesParticipant">describes participant</a> <sup class="type-op" title="object property">op</sup>, <a href="#seeksRole" title="https://w3id.org/AgoraOWL/seeksRole">seeks role</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>
+    is disjoint with
+   </dt>
+   <dd>
+    <a href="#http://www.w3.org/ns/org#Membership" title="http://www.w3.org/ns/org#Membership">Membership</a> <sup class="type-c" title="class">c</sup>, <a href="#http://xmlns.com/foaf/0.1/Agent" title="http://xmlns.com/foaf/0.1/Agent">Agent</a> <sup class="type-c" title="class">c</sup>, <a href="#DataSpace" title="https://w3id.org/AgoraOWL/DataSpace">Data Space</a> <sup class="type-c" title="class">c</sup>, <a href="#ParticipantAttributesCredential" title="https://w3id.org/AgoraOWL/ParticipantAttributesCredential">Participant attributes credential</a> <sup class="type-c" title="class">c</sup>, <a href="https://w3id.org/AgoraOWL/DataApp" target="_blank" title="https://w3id.org/AgoraOWL/DataApp">Data App</a> <sup class="type-c" title="class">c</sup>, <a href="https://w3id.org/AgoraOWL/DataAsset" target="_blank" title="https://w3id.org/AgoraOWL/DataAsset">Data Asset</a> <sup class="type-c" title="class">c</sup>, <a href="https://w3id.org/AgoraOWL/DataProfile" target="_blank" title="https://w3id.org/AgoraOWL/DataProfile">Data Profile</a> <sup class="type-c" title="class">c</sup>, <a href="https://w3id.org/AgoraOWL/DataSpecification" target="_blank" title="https://w3id.org/AgoraOWL/DataSpecification">Data Specification</a> <sup class="type-c" title="class">c</sup>, <a href="https://w3id.org/AgoraOWL/FieldMapping" target="_blank" title="https://w3id.org/AgoraOWL/FieldMapping">Field Mapping</a> <sup class="type-c" title="class">c</sup>, <a href="#ParticipationIntent" title="https://w3id.org/AgoraOWL/ParticipationIntent">Participation Intent</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="http://xmlns.com/foaf/0.1/Person">
+  <h3>Person<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://xmlns.com/foaf/0.1/Person</p>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#http://xmlns.com/foaf/0.1/Agent" title="http://xmlns.com/foaf/0.1/Agent">Agent</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+</div><div xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="objectproperties">
+ <h3 id="properties" class="list">Object Properties</h3>
+ <ul class="hlist">
+  <li><a href="#activitySector" title="https://w3id.org/AgoraOWL/activitySector">activity sector</a></li>
+  <li><a href="#concerns" title="https://w3id.org/AgoraOWL/concerns">concerns</a></li>
+  <li><a href="#declaresIntent" title="https://w3id.org/AgoraOWL/declaresIntent">declares intent</a></li>
+  <li><a href="#describesParticipant" title="https://w3id.org/AgoraOWL/describesParticipant">describes participant</a></li>
+  <li><a href="#intentKind" title="https://w3id.org/AgoraOWL/intentKind">intent kind</a></li>
+  <li><a href="#playsRole" title="https://w3id.org/AgoraOWL/playsRole">plays role</a></li>
+  <li><a href="#realizedBy" title="https://w3id.org/AgoraOWL/realizedBy">realized by</a></li>
+  <li><a href="#refinedBy" title="https://w3id.org/AgoraOWL/refinedBy">refined by</a></li>
+  <li><a href="#seeksRole" title="https://w3id.org/AgoraOWL/seeksRole">seeks role</a></li>
+ </ul>
+ <div class="entity" id="activitySector">
+  <h3>activity sector<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/AgoraOWL/activitySector</p>
+  <div class="comment">
+   <span class="markdown">Economic activity of the participant, stated on its participation profile or, since 1.6.0, on the agent itself (as in a participant attributes credential). RECOMMENDED: NACE Rev. 2.1 (http://data.europa.eu/ux2/nace2.1/...), whose Spanish adaptation is CNAE. When values are compared as exact text (credential-based policies), state every broader code too (01.26 -&gt; 01.2, 01, A). Not :hasDomainSector, whose domain would classify the profile as a resource.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#http://xmlns.com/foaf/0.1/Agent" title="http://xmlns.com/foaf/0.1/Agent">Agent</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="#ParticipationProfile" title="https://w3id.org/AgoraOWL/ParticipationProfile">Participation Profile</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2004/02/skos/core#Concept" target="_blank" title="http://www.w3.org/2004/02/skos/core#Concept">Concept</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="concerns">
+  <h3>concerns<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/AgoraOWL/concerns</p>
+  <div class="comment">
+   <span class="markdown">A topic the offering or need is about, at whatever level of detail the participant gave (e.g. AGROVOC 'olive', EuroVoc 'olive growing'). External-first: AGROVOC, EuroVoc, EU Data Theme. Sub-property of dct:subject.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has super-properties
+    </dt>
+    <dd>
+     <a href="http://purl.org/dc/terms/subject" target="_blank" title="http://purl.org/dc/terms/subject">subject</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#ParticipationIntent" title="https://w3id.org/AgoraOWL/ParticipationIntent">Participation Intent</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2004/02/skos/core#Concept" target="_blank" title="http://www.w3.org/2004/02/skos/core#Concept">Concept</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="declaresIntent">
+  <h3>declares intent<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/AgoraOWL/declaresIntent</p>
+  <div class="comment">
+   <span class="markdown">Links a profile to one of its offerings or needs. Inverse-functional: an intent belongs to a single profile.</span>
+  </div>
+  <div class="description">
+   <p><strong>has characteristics: </strong> inverse functional</p>
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#ParticipationProfile" title="https://w3id.org/AgoraOWL/ParticipationProfile">Participation Profile</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#ParticipationIntent" title="https://w3id.org/AgoraOWL/ParticipationIntent">Participation Intent</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="describesParticipant">
+  <h3>describes participant<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/AgoraOWL/describesParticipant</p>
+  <div class="comment">
+   <span class="markdown">The agent (usually a foaf:Organization) whose intentions the profile declares.</span>
+  </div>
+  <div class="description">
+   <p><strong>has characteristics: </strong> functional</p>
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#ParticipationProfile" title="https://w3id.org/AgoraOWL/ParticipationProfile">Participation Profile</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#http://xmlns.com/foaf/0.1/Agent" title="http://xmlns.com/foaf/0.1/Agent">Agent</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="intentKind">
+  <h3>intent kind<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/AgoraOWL/intentKind</p>
+  <div class="comment">
+   <span class="markdown">What kind of thing is offered or needed. Values: agoraowl:IntentKindScheme. Functional: an intent has exactly one kind; declare two intents for 'data and a service'.</span>
+  </div>
+  <div class="description">
+   <p><strong>has characteristics: </strong> functional</p>
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#ParticipationIntent" title="https://w3id.org/AgoraOWL/ParticipationIntent">Participation Intent</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2004/02/skos/core#Concept" target="_blank" title="http://www.w3.org/2004/02/skos/core#Concept">Concept</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="playsRole">
+  <h3>plays role<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/AgoraOWL/playsRole</p>
+  <div class="comment">
+   <span class="markdown">A role the agent plays in a data space, as attested by that data space's authority (for example in a :ParticipantAttributesCredential). Values: agoraowl:ParticipationRoleScheme. The counterpart of :seeksRole, which states a role the participant wants. To relate the role to one data space among several, use org:role on its org:Membership.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#http://xmlns.com/foaf/0.1/Agent" title="http://xmlns.com/foaf/0.1/Agent">Agent</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2004/02/skos/core#Concept" target="_blank" title="http://www.w3.org/2004/02/skos/core#Concept">Concept</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="realizedBy">
+  <h3>realized by<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/AgoraOWL/realizedBy</p>
+  <div class="comment">
+   <span class="markdown">Once the participant has joined a data space, the DataAsset, DataApp or service (a catalogue resource, a dcat:Dataset in a DSP catalogue, with dct:type dctype:Service) that publishes this offering. Keeps the trace from the declared intention to the published resource.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Offering" title="https://w3id.org/AgoraOWL/Offering">Offering</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/ns/dcat#Dataset" target="_blank" title="http://www.w3.org/ns/dcat#Dataset">Dataset</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="https://w3id.org/AgoraOWL/DataApp" target="_blank" title="https://w3id.org/AgoraOWL/DataApp">Data App</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="https://w3id.org/AgoraOWL/DataAsset" target="_blank" title="https://w3id.org/AgoraOWL/DataAsset">Data Asset</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="refinedBy">
+  <h3>refined by<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/AgoraOWL/refinedBy</p>
+  <div class="comment">
+   <span class="markdown">Optional detailed description of a data intent as a core DataProfile: OutputProfile for an Offering, InputProfile for a Need (enforced by restrictions on both classes).</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#ParticipationIntent" title="https://w3id.org/AgoraOWL/ParticipationIntent">Participation Intent</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="https://w3id.org/AgoraOWL/DataProfile" target="_blank" title="https://w3id.org/AgoraOWL/DataProfile">Data Profile</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="seeksRole">
+  <h3>seeks role<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/AgoraOWL/seeksRole</p>
+  <div class="comment">
+   <span class="markdown">A role the participant wants to play in a data space. Values: agoraowl:ParticipationRoleScheme.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#ParticipationProfile" title="https://w3id.org/AgoraOWL/ParticipationProfile">Participation Profile</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2004/02/skos/core#Concept" target="_blank" title="http://www.w3.org/2004/02/skos/core#Concept">Concept</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+</div><div xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="dataproperties">
+ <h3 id="dataproperties-headline" class="list">Data Properties</h3>
+ <ul class="hlist">
+  <li><a href="#participantId" title="https://w3id.org/AgoraOWL/participantId">participant identifier</a></li>
+ </ul>
+ <div class="entity" id="participantId">
+  <h3>participant identifier<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/AgoraOWL/participantId</p>
+  <div class="comment">
+   <span class="markdown">The identifier the member has in that data space: its DID (e.g. did:web:...) or the EDC participantId. It belongs to the membership, not to the agent, because the same organisation has a different one in each data space.</span>
+  </div>
+  <div class="description">
+   <p><strong>has characteristics: </strong> functional</p>
+   <dl>
+    <dt>
+     has super-properties
+    </dt>
+    <dd>
+     <a href="http://purl.org/dc/terms/identifier" target="_blank" title="http://purl.org/dc/terms/identifier">identifier</a> <sup class="type-dp" title="data property">dp</sup>
+    </dd>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#http://www.w3.org/ns/org#Membership" title="http://www.w3.org/ns/org#Membership">Membership</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+</div><div xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="annotationproperties">
+ <h3 id="annotationproperties" class="list">Annotation Properties</h3>
+ <ul class="hlist">
+  <li><a href="#http://purl.org/dc/terms/abstract" title="http://purl.org/dc/terms/abstract"> <span>abstract</span> </a></li>
+  <li><a href="#http://www.w3.org/2004/02/skos/core#altLabel" title="http://www.w3.org/2004/02/skos/core#altLabel"> <span>alt Label</span> </a></li>
+  <li><a href="#http://purl.org/dc/terms/bibliographicCitation" title="http://purl.org/dc/terms/bibliographicCitation"> <span>bibliographic Citation</span> </a></li>
+  <li><a href="#http://www.w3.org/2004/02/skos/core#broader" title="http://www.w3.org/2004/02/skos/core#broader"> <span>broader</span> </a></li>
+  <li><a href="#http://purl.org/dc/terms/created" title="http://purl.org/dc/terms/created"> <span>created</span> </a></li>
+  <li><a href="#https://schema.org/creator" title="https://schema.org/creator"> <span>creator</span> </a></li>
+  <li><a href="#http://www.w3.org/2004/02/skos/core#definition" title="http://www.w3.org/2004/02/skos/core#definition"> <span>definition</span> </a></li>
+  <li><a href="#http://purl.org/dc/terms/description" title="http://purl.org/dc/terms/description"> <span>description</span> </a></li>
+  <li><a href="#http://www.w3.org/2004/02/skos/core#editorialNote" title="http://www.w3.org/2004/02/skos/core#editorialNote"> <span>editorial Note</span> </a></li>
+  <li><a href="#http://www.w3.org/2004/02/skos/core#hasTopConcept" title="http://www.w3.org/2004/02/skos/core#hasTopConcept"> <span>has Top Concept</span> </a></li>
+  <li><a href="#http://www.w3.org/2004/02/skos/core#inScheme" title="http://www.w3.org/2004/02/skos/core#inScheme"> <span>in Scheme</span> </a></li>
+  <li><a href="#https://w3id.org/widoco/vocab#introduction" title="https://w3id.org/widoco/vocab#introduction"> <span>introduction</span> </a></li>
+  <li><a href="#http://purl.org/dc/terms/isPartOf" title="http://purl.org/dc/terms/isPartOf"> <span>is Part Of</span> </a></li>
+  <li><a href="#http://purl.org/dc/terms/isReplacedBy" title="http://purl.org/dc/terms/isReplacedBy"> <span>is Replaced By</span> </a></li>
+  <li><a href="#http://purl.org/dc/terms/modified" title="http://purl.org/dc/terms/modified"> <span>modified</span> </a></li>
+  <li><a href="#https://schema.org/name" title="https://schema.org/name"> <span>name</span> </a></li>
+  <li><a href="#http://www.w3.org/2004/02/skos/core#narrower" title="http://www.w3.org/2004/02/skos/core#narrower"> <span>narrower</span> </a></li>
+  <li><a href="#http://www.w3.org/2004/02/skos/core#prefLabel" title="http://www.w3.org/2004/02/skos/core#prefLabel"> <span>pref Label</span> </a></li>
+  <li><a href="#http://purl.org/vocab/vann/preferredNamespacePrefix" title="http://purl.org/vocab/vann/preferredNamespacePrefix"> <span>preferred Namespace Prefix</span> </a></li>
+  <li><a href="#http://purl.org/vocab/vann/preferredNamespaceUri" title="http://purl.org/vocab/vann/preferredNamespaceUri"> <span>preferred Namespace Uri</span> </a></li>
+  <li><a href="#https://schema.org/publisher" title="https://schema.org/publisher"> <span>publisher</span> </a></li>
+  <li><a href="#http://www.w3.org/2004/02/skos/core#scopeNote" title="http://www.w3.org/2004/02/skos/core#scopeNote"> <span>scope Note</span> </a></li>
+  <li><a href="#http://www.w3.org/2004/02/skos/core#topConceptOf" title="http://www.w3.org/2004/02/skos/core#topConceptOf"> <span>top Concept Of</span> </a></li>
+ </ul>
+ <div class="entity" id="http://purl.org/dc/terms/abstract">
+  <h3>abstract<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://purl.org/dc/terms/abstract</p>
+ </div>
+ <div class="entity" id="http://www.w3.org/2004/02/skos/core#altLabel">
+  <h3>alt Label<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.w3.org/2004/02/skos/core#altLabel</p>
+ </div>
+ <div class="entity" id="http://purl.org/dc/terms/bibliographicCitation">
+  <h3>bibliographic Citation<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://purl.org/dc/terms/bibliographicCitation</p>
+ </div>
+ <div class="entity" id="http://www.w3.org/2004/02/skos/core#broader">
+  <h3>broader<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.w3.org/2004/02/skos/core#broader</p>
+ </div>
+ <div class="entity" id="http://purl.org/dc/terms/created">
+  <h3>created<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://purl.org/dc/terms/created</p>
+ </div>
+ <div class="entity" id="https://schema.org/creator">
+  <h3>creator<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://schema.org/creator</p>
+ </div>
+ <div class="entity" id="http://www.w3.org/2004/02/skos/core#definition">
+  <h3>definition<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.w3.org/2004/02/skos/core#definition</p>
+ </div>
+ <div class="entity" id="http://purl.org/dc/terms/description">
+  <h3>description<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://purl.org/dc/terms/description</p>
+ </div>
+ <div class="entity" id="http://www.w3.org/2004/02/skos/core#editorialNote">
+  <h3>editorial Note<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.w3.org/2004/02/skos/core#editorialNote</p>
+ </div>
+ <div class="entity" id="http://www.w3.org/2004/02/skos/core#hasTopConcept">
+  <h3>has Top Concept<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.w3.org/2004/02/skos/core#hasTopConcept</p>
+ </div>
+ <div class="entity" id="http://www.w3.org/2004/02/skos/core#inScheme">
+  <h3>in Scheme<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.w3.org/2004/02/skos/core#inScheme</p>
+ </div>
+ <div class="entity" id="https://w3id.org/widoco/vocab#introduction">
+  <h3>introduction<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/widoco/vocab#introduction</p>
+ </div>
+ <div class="entity" id="http://purl.org/dc/terms/isPartOf">
+  <h3>is Part Of<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://purl.org/dc/terms/isPartOf</p>
+ </div>
+ <div class="entity" id="http://purl.org/dc/terms/isReplacedBy">
+  <h3>is Replaced By<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://purl.org/dc/terms/isReplacedBy</p>
+ </div>
+ <div class="entity" id="http://purl.org/dc/terms/modified">
+  <h3>modified<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://purl.org/dc/terms/modified</p>
+ </div>
+ <div class="entity" id="https://schema.org/name">
+  <h3>name<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://schema.org/name</p>
+ </div>
+ <div class="entity" id="http://www.w3.org/2004/02/skos/core#narrower">
+  <h3>narrower<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.w3.org/2004/02/skos/core#narrower</p>
+ </div>
+ <div class="entity" id="http://www.w3.org/2004/02/skos/core#prefLabel">
+  <h3>pref Label<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.w3.org/2004/02/skos/core#prefLabel</p>
+ </div>
+ <div class="entity" id="http://purl.org/vocab/vann/preferredNamespacePrefix">
+  <h3>preferred Namespace Prefix<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://purl.org/vocab/vann/preferredNamespacePrefix</p>
+ </div>
+ <div class="entity" id="http://purl.org/vocab/vann/preferredNamespaceUri">
+  <h3>preferred Namespace Uri<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://purl.org/vocab/vann/preferredNamespaceUri</p>
+ </div>
+ <div class="entity" id="https://schema.org/publisher">
+  <h3>publisher<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://schema.org/publisher</p>
+ </div>
+ <div class="entity" id="http://www.w3.org/2004/02/skos/core#scopeNote">
+  <h3>scope Note<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.w3.org/2004/02/skos/core#scopeNote</p>
+ </div>
+ <div class="entity" id="http://www.w3.org/2004/02/skos/core#topConceptOf">
+  <h3>top Concept Of<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.w3.org/2004/02/skos/core#topConceptOf</p>
+ </div>
+</div><div xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="namedindividuals">
+ <h3 id="namedindividuals" class="list">Named Individuals</h3>
+ <ul class="hlist">
+  <li><a href="#participation" title="https://w3id.org/AgoraOWL/participation"> <span>AgoraOWL Participation module</span> </a></li>
+  <li><a href="#https://www.apache.org/licenses/LICENSE-2.0" title="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a></li>
+  <li><a href="#ApplicationProviderRole" title="https://w3id.org/AgoraOWL/ApplicationProviderRole">Application provider</a></li>
+  <li><a href="#CollaborationIntent" title="https://w3id.org/AgoraOWL/CollaborationIntent">Collaboration</a></li>
+  <li><a href="#DataIntent" title="https://w3id.org/AgoraOWL/DataIntent">Data</a></li>
+  <li><a href="#DataConsumerRole" title="https://w3id.org/AgoraOWL/DataConsumerRole">Data consumer</a></li>
+  <li><a href="#DataProviderRole" title="https://w3id.org/AgoraOWL/DataProviderRole">Data provider</a></li>
+  <li><a href="#DataRecipientRole" title="https://w3id.org/AgoraOWL/DataRecipientRole">Data recipient (deprecated)</a></li>
+  <li><a href="#DataRightsHolderRole" title="https://w3id.org/AgoraOWL/DataRightsHolderRole">Data rights holder</a></li>
+  <li><a href="#DataSpaceOperatorRole" title="https://w3id.org/AgoraOWL/DataSpaceOperatorRole">Data space operator</a></li>
+  <li><a href="#https://khaos.uma.es/" title="https://khaos.uma.es/"> <span>https://khaos.uma.es/</span> </a></li>
+  <li><a href="#InfrastructureProviderRole" title="https://w3id.org/AgoraOWL/InfrastructureProviderRole">Infrastructure provider</a></li>
+  <li><a href="#IntentKindScheme" title="https://w3id.org/AgoraOWL/IntentKindScheme">Intent kinds</a></li>
+  <li><a href="#IntermediaryRole" title="https://w3id.org/AgoraOWL/IntermediaryRole">Intermediary</a></li>
+  <li><a href="#https://github.com/MartinM10" title="https://github.com/MartinM10"> <span>Martin M10</span> </a></li>
+  <li><a href="#ParticipationRoleScheme" title="https://w3id.org/AgoraOWL/ParticipationRoleScheme">Participation roles</a></li>
+  <li><a href="#ServiceIntent" title="https://w3id.org/AgoraOWL/ServiceIntent">Service</a></li>
+  <li><a href="#ServiceProviderRole" title="https://w3id.org/AgoraOWL/ServiceProviderRole">Service provider</a></li>
+  <li><a href="#SoftwareIntent" title="https://w3id.org/AgoraOWL/SoftwareIntent">Software</a></li>
+ </ul>
+ <div class="entity" id="participation">
+  <h3>AgoraOWL Participation module<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/AgoraOWL/participation</p>
+  <dl class="description">
+   <dt>
+    has facts
+   </dt>
+   <dd>
+    <a href="http://purl.org/dc/terms/license" target="_blank" title="http://purl.org/dc/terms/license">license</a> <sup class="type-op" title="object property">op</sup> <a href="#https://www.apache.org/licenses/LICENSE-2.0" title="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dd>
+    <a href="http://purl.org/dc/terms/issued" target="_blank" title="http://purl.org/dc/terms/issued">issued</a> <sup class="type-dp" title="data property">dp</sup> <span class="literal">"2026-12-22"</span>
+   </dd>
+   <dd>
+    <a href="http://purl.org/dc/terms/title" target="_blank" title="http://purl.org/dc/terms/title">title</a> <sup class="type-dp" title="data property">dp</sup> <span class="literal">"AgoraOWL participation module"</span>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="https://www.apache.org/licenses/LICENSE-2.0">
+  <h3>Apache License 2.0<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://www.apache.org/licenses/LICENSE-2.0</p>
+ </div>
+ <div class="entity" id="ApplicationProviderRole">
+  <h3>Application provider<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/AgoraOWL/ApplicationProviderRole</p>
+  <div class="comment">
+   <span class="markdown">Offers applications that other participants run on data, such as data apps.</span>
+  </div>
+  <dl>
+   <dt>
+    editorial note
+   </dt>
+   <dd>
+    Simpl-Open: Application Provider. Added in 1.5.0.
+   </dd>
+  </dl>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#Concept" target="_blank" title="http://www.w3.org/2004/02/skos/core#Concept">Concept</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/ns/org#Role" target="_blank" title="http://www.w3.org/ns/org#Role">Role</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has facts
+   </dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#broader" target="_blank" title="http://www.w3.org/2004/02/skos/core#broader">broader</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="#ServiceProviderRole" title="https://w3id.org/AgoraOWL/ServiceProviderRole">Service provider</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#definition" target="_blank" title="http://www.w3.org/2004/02/skos/core#definition">definition</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Offers applications that other participants run on data, such as data apps."@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#definition" target="_blank" title="http://www.w3.org/2004/02/skos/core#definition">definition</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Ofrece aplicaciones que otros participantes ejecutan sobre datos, como las apps de datos."@es</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#editorialNote" target="_blank" title="http://www.w3.org/2004/02/skos/core#editorialNote">editorial Note</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Simpl-Open: Application Provider. Added in 1.5.0."@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#inScheme" target="_blank" title="http://www.w3.org/2004/02/skos/core#inScheme">in Scheme</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="#ParticipationRoleScheme" title="https://w3id.org/AgoraOWL/ParticipationRoleScheme">Participation roles</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Application provider"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Proveedor de aplicaciones"@es</span>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="CollaborationIntent">
+  <h3>Collaboration<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/AgoraOWL/CollaborationIntent</p>
+  <div class="comment">
+   <span class="markdown">Joint projects, consortia for funding calls, internships or research cooperation.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#Concept" target="_blank" title="http://www.w3.org/2004/02/skos/core#Concept">Concept</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has facts
+   </dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#definition" target="_blank" title="http://www.w3.org/2004/02/skos/core#definition">definition</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Joint projects, consortia for funding calls, internships or research cooperation."@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#definition" target="_blank" title="http://www.w3.org/2004/02/skos/core#definition">definition</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Proyectos conjuntos, consorcios para convocatorias, prácticas o cooperación en investigación."@es</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#inScheme" target="_blank" title="http://www.w3.org/2004/02/skos/core#inScheme">in Scheme</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="#IntentKindScheme" title="https://w3id.org/AgoraOWL/IntentKindScheme">Intent kinds</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Colaboración"@es</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Collaboration"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#scopeNote" target="_blank" title="http://www.w3.org/2004/02/skos/core#scopeNote">scope Note</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Collaboration is symmetric: offering it and needing it both mean being open to it, so a matcher should treat a collaboration Offering and a collaboration Need on the same topic alike."@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#scopeNote" target="_blank" title="http://www.w3.org/2004/02/skos/core#scopeNote">scope Note</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"La colaboración es simétrica: ofrecerla y necesitarla significan lo mismo, estar abierto a ella, así que un emparejador debe tratar igual una oferta y una necesidad de colaboración sobre el mismo tema."@es</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#topConceptOf" target="_blank" title="http://www.w3.org/2004/02/skos/core#topConceptOf">top Concept Of</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="#IntentKindScheme" title="https://w3id.org/AgoraOWL/IntentKindScheme">Intent kinds</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="DataIntent">
+  <h3>Data<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/AgoraOWL/DataIntent</p>
+  <div class="comment">
+   <span class="markdown">Datasets or data streams. The only kind that can be refined by AgoraOWL profiles.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#Concept" target="_blank" title="http://www.w3.org/2004/02/skos/core#Concept">Concept</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has facts
+   </dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#definition" target="_blank" title="http://www.w3.org/2004/02/skos/core#definition">definition</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Conjuntos o flujos de datos. Es el único tipo que se puede refinar con perfiles de AgoraOWL."@es</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#definition" target="_blank" title="http://www.w3.org/2004/02/skos/core#definition">definition</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Datasets or data streams. The only kind that can be refined by AgoraOWL profiles."@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#inScheme" target="_blank" title="http://www.w3.org/2004/02/skos/core#inScheme">in Scheme</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="#IntentKindScheme" title="https://w3id.org/AgoraOWL/IntentKindScheme">Intent kinds</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Data"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Datos"@es</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#topConceptOf" target="_blank" title="http://www.w3.org/2004/02/skos/core#topConceptOf">top Concept Of</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="#IntentKindScheme" title="https://w3id.org/AgoraOWL/IntentKindScheme">Intent kinds</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="DataConsumerRole">
+  <h3>Data consumer<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/AgoraOWL/DataConsumerRole</p>
+  <div class="comment">
+   <span class="markdown">Obtains and uses data from other participants.</span>
+  </div>
+  <dl>
+   <dt>
+    editorial note
+   </dt>
+   <dd>
+    IDSA RAM 4: Data Consumer. Simpl-Open: Consumer. DSSC Blueprint and the Data Act (Regulation (EU) 2023/2854): data recipient. Added in 1.5.0; replaces :DataRecipientRole.
+   </dd>
+  </dl>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#Concept" target="_blank" title="http://www.w3.org/2004/02/skos/core#Concept">Concept</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/ns/org#Role" target="_blank" title="http://www.w3.org/ns/org#Role">Role</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has facts
+   </dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#altLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#altLabel">alt Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Data recipient"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#altLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#altLabel">alt Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Destinatario de datos"@es</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#definition" target="_blank" title="http://www.w3.org/2004/02/skos/core#definition">definition</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Obtains and uses data from other participants."@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#definition" target="_blank" title="http://www.w3.org/2004/02/skos/core#definition">definition</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Obtiene y usa datos de otros participantes."@es</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#editorialNote" target="_blank" title="http://www.w3.org/2004/02/skos/core#editorialNote">editorial Note</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"IDSA RAM 4: Data Consumer. Simpl-Open: Consumer. DSSC Blueprint and the Data Act (Regulation (EU) 2023/2854): data recipient. Added in 1.5.0; replaces :DataRecipientRole."@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#inScheme" target="_blank" title="http://www.w3.org/2004/02/skos/core#inScheme">in Scheme</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="#ParticipationRoleScheme" title="https://w3id.org/AgoraOWL/ParticipationRoleScheme">Participation roles</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Consumidor de datos"@es</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Data consumer"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#topConceptOf" target="_blank" title="http://www.w3.org/2004/02/skos/core#topConceptOf">top Concept Of</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="#ParticipationRoleScheme" title="https://w3id.org/AgoraOWL/ParticipationRoleScheme">Participation roles</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="DataProviderRole">
+  <h3>Data provider<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/AgoraOWL/DataProviderRole</p>
+  <div class="comment">
+   <span class="markdown">Makes data available to other participants.</span>
+  </div>
+  <dl>
+   <dt>
+    editorial note
+   </dt>
+   <dd>
+    IDSA RAM 4: Data Provider. DSSC Blueprint: data provider. Simpl-Open: Data Provider.
+   </dd>
+  </dl>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#Concept" target="_blank" title="http://www.w3.org/2004/02/skos/core#Concept">Concept</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/ns/org#Role" target="_blank" title="http://www.w3.org/ns/org#Role">Role</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has facts
+   </dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#definition" target="_blank" title="http://www.w3.org/2004/02/skos/core#definition">definition</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Makes data available to other participants."@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#definition" target="_blank" title="http://www.w3.org/2004/02/skos/core#definition">definition</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Pone datos a disposición de otros participantes."@es</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#editorialNote" target="_blank" title="http://www.w3.org/2004/02/skos/core#editorialNote">editorial Note</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"IDSA RAM 4: Data Provider. DSSC Blueprint: data provider. Simpl-Open: Data Provider."@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#inScheme" target="_blank" title="http://www.w3.org/2004/02/skos/core#inScheme">in Scheme</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="#ParticipationRoleScheme" title="https://w3id.org/AgoraOWL/ParticipationRoleScheme">Participation roles</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Data provider"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Proveedor de datos"@es</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#topConceptOf" target="_blank" title="http://www.w3.org/2004/02/skos/core#topConceptOf">top Concept Of</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="#ParticipationRoleScheme" title="https://w3id.org/AgoraOWL/ParticipationRoleScheme">Participation roles</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="DataRecipientRole">
+  <h3>Data recipient (deprecated)<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/AgoraOWL/DataRecipientRole</p>
+  <div class="comment">
+   <span class="markdown">Deprecated in 1.5.0: use :DataConsumerRole, whose alternative label is "data recipient". The shapes still accept it, with a warning.</span>
+  </div>
+  <dl>
+   <dt>
+    Is deprecated
+   </dt>
+   <dd>
+    true
+   </dd>
+  </dl>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#Concept" target="_blank" title="http://www.w3.org/2004/02/skos/core#Concept">Concept</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/ns/org#Role" target="_blank" title="http://www.w3.org/ns/org#Role">Role</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has facts
+   </dt>
+   <dd>
+    <a href="http://purl.org/dc/terms/isReplacedBy" target="_blank" title="http://purl.org/dc/terms/isReplacedBy">is Replaced By</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="#DataConsumerRole" title="https://w3id.org/AgoraOWL/DataConsumerRole">Data consumer</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2002/07/owl#deprecated" target="_blank" title="http://www.w3.org/2002/07/owl#deprecated">deprecated</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"true"^^<a href="http://www.w3.org/2001/XMLSchema#boolean" target="_blank" title="http://www.w3.org/2001/XMLSchema#boolean">boolean</a> </span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#definition" target="_blank" title="http://www.w3.org/2004/02/skos/core#definition">definition</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Deprecated in 1.5.0: use :DataConsumerRole, whose alternative label is "data recipient". The shapes still accept it, with a warning."@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#definition" target="_blank" title="http://www.w3.org/2004/02/skos/core#definition">definition</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Obsoleto en 1.5.0: use :DataConsumerRole, cuya etiqueta alternativa es "destinatario de datos". Las formas lo siguen aceptando, con un aviso."@es</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#inScheme" target="_blank" title="http://www.w3.org/2004/02/skos/core#inScheme">in Scheme</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="#ParticipationRoleScheme" title="https://w3id.org/AgoraOWL/ParticipationRoleScheme">Participation roles</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Data recipient (deprecated)"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Destinatario de datos (obsoleto)"@es</span>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="DataRightsHolderRole">
+  <h3>Data rights holder<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/AgoraOWL/DataRightsHolderRole</p>
+  <div class="comment">
+   <span class="markdown">Has rights or obligations to use, grant access to or share certain data, and may authorise a data provider to make it available.</span>
+  </div>
+  <dl>
+   <dt>
+    editorial note
+   </dt>
+   <dd>
+    DSSC Blueprint: data rights holder. IDSA RAM 4: Data Owner. Added in 1.5.0.
+   </dd>
+  </dl>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#Concept" target="_blank" title="http://www.w3.org/2004/02/skos/core#Concept">Concept</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/ns/org#Role" target="_blank" title="http://www.w3.org/ns/org#Role">Role</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has facts
+   </dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#altLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#altLabel">alt Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Data owner"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#altLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#altLabel">alt Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Propietario de los datos"@es</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#definition" target="_blank" title="http://www.w3.org/2004/02/skos/core#definition">definition</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Has rights or obligations to use, grant access to or share certain data, and may authorise a data provider to make it available."@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#definition" target="_blank" title="http://www.w3.org/2004/02/skos/core#definition">definition</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Tiene derechos u obligaciones para usar, dar acceso o compartir ciertos datos, y puede autorizar a un proveedor de datos a ponerlos a disposición."@es</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#editorialNote" target="_blank" title="http://www.w3.org/2004/02/skos/core#editorialNote">editorial Note</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"DSSC Blueprint: data rights holder. IDSA RAM 4: Data Owner. Added in 1.5.0."@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#inScheme" target="_blank" title="http://www.w3.org/2004/02/skos/core#inScheme">in Scheme</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="#ParticipationRoleScheme" title="https://w3id.org/AgoraOWL/ParticipationRoleScheme">Participation roles</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Data rights holder"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Titular de derechos sobre los datos"@es</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#topConceptOf" target="_blank" title="http://www.w3.org/2004/02/skos/core#topConceptOf">top Concept Of</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="#ParticipationRoleScheme" title="https://w3id.org/AgoraOWL/ParticipationRoleScheme">Participation roles</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="DataSpaceOperatorRole">
+  <h3>Data space operator<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/AgoraOWL/DataSpaceOperatorRole</p>
+  <div class="comment">
+   <span class="markdown">Governs or operates a data space.</span>
+  </div>
+  <dl>
+   <dt>
+    editorial note
+   </dt>
+   <dd>
+    DSSC Blueprint and Simpl-Open: governance authority. IDSA RAM 4: governance body.
+   </dd>
+  </dl>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#Concept" target="_blank" title="http://www.w3.org/2004/02/skos/core#Concept">Concept</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/ns/org#Role" target="_blank" title="http://www.w3.org/ns/org#Role">Role</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has facts
+   </dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#altLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#altLabel">alt Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Autoridad de gobernanza"@es</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#altLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#altLabel">alt Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Governance authority"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#definition" target="_blank" title="http://www.w3.org/2004/02/skos/core#definition">definition</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Gobierna u opera un espacio de datos."@es</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#definition" target="_blank" title="http://www.w3.org/2004/02/skos/core#definition">definition</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Governs or operates a data space."@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#editorialNote" target="_blank" title="http://www.w3.org/2004/02/skos/core#editorialNote">editorial Note</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"DSSC Blueprint and Simpl-Open: governance authority. IDSA RAM 4: governance body."@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#inScheme" target="_blank" title="http://www.w3.org/2004/02/skos/core#inScheme">in Scheme</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="#ParticipationRoleScheme" title="https://w3id.org/AgoraOWL/ParticipationRoleScheme">Participation roles</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Data space operator"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Operador de espacio de datos"@es</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#topConceptOf" target="_blank" title="http://www.w3.org/2004/02/skos/core#topConceptOf">top Concept Of</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="#ParticipationRoleScheme" title="https://w3id.org/AgoraOWL/ParticipationRoleScheme">Participation roles</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="https://khaos.uma.es/">
+  <h3>https://khaos.uma.es/<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://khaos.uma.es/</p>
+ </div>
+ <div class="entity" id="InfrastructureProviderRole">
+  <h3>Infrastructure provider<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/AgoraOWL/InfrastructureProviderRole</p>
+  <div class="comment">
+   <span class="markdown">Provides the compute or storage on which other participants process data.</span>
+  </div>
+  <dl>
+   <dt>
+    editorial note
+   </dt>
+   <dd>
+    Simpl-Open: Infrastructure Provider. Added in 1.5.0.
+   </dd>
+  </dl>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#Concept" target="_blank" title="http://www.w3.org/2004/02/skos/core#Concept">Concept</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/ns/org#Role" target="_blank" title="http://www.w3.org/ns/org#Role">Role</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has facts
+   </dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#broader" target="_blank" title="http://www.w3.org/2004/02/skos/core#broader">broader</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="#ServiceProviderRole" title="https://w3id.org/AgoraOWL/ServiceProviderRole">Service provider</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#definition" target="_blank" title="http://www.w3.org/2004/02/skos/core#definition">definition</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Proporciona la computación o el almacenamiento con los que otros participantes procesan datos."@es</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#definition" target="_blank" title="http://www.w3.org/2004/02/skos/core#definition">definition</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Provides the compute or storage on which other participants process data."@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#editorialNote" target="_blank" title="http://www.w3.org/2004/02/skos/core#editorialNote">editorial Note</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Simpl-Open: Infrastructure Provider. Added in 1.5.0."@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#inScheme" target="_blank" title="http://www.w3.org/2004/02/skos/core#inScheme">in Scheme</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="#ParticipationRoleScheme" title="https://w3id.org/AgoraOWL/ParticipationRoleScheme">Participation roles</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Infrastructure provider"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Proveedor de infraestructura"@es</span>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="IntentKindScheme">
+  <h3>Intent kinds<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/AgoraOWL/IntentKindScheme</p>
+  <div class="comment">
+   <span class="markdown">Kinds of things a participant can offer or need.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#ConceptScheme" target="_blank" title="http://www.w3.org/2004/02/skos/core#ConceptScheme">Concept Scheme</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has facts
+   </dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#definition" target="_blank" title="http://www.w3.org/2004/02/skos/core#definition">definition</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Kinds of things a participant can offer or need."@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#definition" target="_blank" title="http://www.w3.org/2004/02/skos/core#definition">definition</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Tipos de cosas que un participante puede ofrecer o necesitar."@es</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#hasTopConcept" target="_blank" title="http://www.w3.org/2004/02/skos/core#hasTopConcept">has Top Concept</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="#CollaborationIntent" title="https://w3id.org/AgoraOWL/CollaborationIntent">Collaboration</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#hasTopConcept" target="_blank" title="http://www.w3.org/2004/02/skos/core#hasTopConcept">has Top Concept</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="#DataIntent" title="https://w3id.org/AgoraOWL/DataIntent">Data</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#hasTopConcept" target="_blank" title="http://www.w3.org/2004/02/skos/core#hasTopConcept">has Top Concept</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="#ServiceIntent" title="https://w3id.org/AgoraOWL/ServiceIntent">Service</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#hasTopConcept" target="_blank" title="http://www.w3.org/2004/02/skos/core#hasTopConcept">has Top Concept</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="#SoftwareIntent" title="https://w3id.org/AgoraOWL/SoftwareIntent">Software</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Intent kinds"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Tipos de intención"@es</span>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="IntermediaryRole">
+  <h3>Intermediary<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/AgoraOWL/IntermediaryRole</p>
+  <div class="comment">
+   <span class="markdown">Facilitates data sharing between other participants without being the main provider or user.</span>
+  </div>
+  <dl>
+   <dt>
+    editorial note
+   </dt>
+   <dd>
+    DSSC Blueprint: intermediary. IDSA RAM 4 groups the broker, the clearing house and similar roles in its intermediary category.
+   </dd>
+  </dl>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#Concept" target="_blank" title="http://www.w3.org/2004/02/skos/core#Concept">Concept</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/ns/org#Role" target="_blank" title="http://www.w3.org/ns/org#Role">Role</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has facts
+   </dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#definition" target="_blank" title="http://www.w3.org/2004/02/skos/core#definition">definition</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Facilita la compartición de datos entre otros participantes sin ser el proveedor ni el usuario principal."@es</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#definition" target="_blank" title="http://www.w3.org/2004/02/skos/core#definition">definition</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Facilitates data sharing between other participants without being the main provider or user."@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#editorialNote" target="_blank" title="http://www.w3.org/2004/02/skos/core#editorialNote">editorial Note</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"DSSC Blueprint: intermediary. IDSA RAM 4 groups the broker, the clearing house and similar roles in its intermediary category."@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#inScheme" target="_blank" title="http://www.w3.org/2004/02/skos/core#inScheme">in Scheme</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="#ParticipationRoleScheme" title="https://w3id.org/AgoraOWL/ParticipationRoleScheme">Participation roles</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Intermediario"@es</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Intermediary"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#topConceptOf" target="_blank" title="http://www.w3.org/2004/02/skos/core#topConceptOf">top Concept Of</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="#ParticipationRoleScheme" title="https://w3id.org/AgoraOWL/ParticipationRoleScheme">Participation roles</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="https://github.com/MartinM10">
+  <h3>Martin M10<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://github.com/MartinM10</p>
+ </div>
+ <div class="entity" id="ParticipationRoleScheme">
+  <h3>Participation roles<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/AgoraOWL/ParticipationRoleScheme</p>
+  <div class="comment">
+   <span class="markdown">Roles an organisation can seek in a data space (:seeksRole) or play in it (org:role of its org:Membership). Since 1.5.0 the concepts follow the roles used by the IDSA Reference Architecture Model 4, the DSSC Blueprint and Simpl-Open, with the term most of them share as the preferred label. None of them publishes IRIs for its roles, so each correspondence is an editorial note, not a mapping.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#ConceptScheme" target="_blank" title="http://www.w3.org/2004/02/skos/core#ConceptScheme">Concept Scheme</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has facts
+   </dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#definition" target="_blank" title="http://www.w3.org/2004/02/skos/core#definition">definition</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Roles an organisation can seek in a data space (:seeksRole) or play in it (org:role of its org:Membership). Since 1.5.0 the concepts follow the roles used by the IDSA Reference Architecture Model 4, the DSSC Blueprint and Simpl-Open, with the term most of them share as the preferred label. None of them publishes IRIs for its roles, so each correspondence is an editorial note, not a mapping."@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#definition" target="_blank" title="http://www.w3.org/2004/02/skos/core#definition">definition</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Roles que una organización puede buscar en un espacio de datos (:seeksRole) o desempeñar en él (org:role de su org:Membership). Desde 1.5.0 los conceptos siguen los roles del IDSA Reference Architecture Model 4, el DSSC Blueprint y Simpl-Open, con el término que comparten la mayoría como etiqueta preferente. Ninguno publica IRIs para sus roles, así que cada correspondencia es una nota editorial, no una correspondencia formal."@es</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#hasTopConcept" target="_blank" title="http://www.w3.org/2004/02/skos/core#hasTopConcept">has Top Concept</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="#DataConsumerRole" title="https://w3id.org/AgoraOWL/DataConsumerRole">Data consumer</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#hasTopConcept" target="_blank" title="http://www.w3.org/2004/02/skos/core#hasTopConcept">has Top Concept</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="#DataProviderRole" title="https://w3id.org/AgoraOWL/DataProviderRole">Data provider</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#hasTopConcept" target="_blank" title="http://www.w3.org/2004/02/skos/core#hasTopConcept">has Top Concept</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="#DataRightsHolderRole" title="https://w3id.org/AgoraOWL/DataRightsHolderRole">Data rights holder</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#hasTopConcept" target="_blank" title="http://www.w3.org/2004/02/skos/core#hasTopConcept">has Top Concept</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="#DataSpaceOperatorRole" title="https://w3id.org/AgoraOWL/DataSpaceOperatorRole">Data space operator</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#hasTopConcept" target="_blank" title="http://www.w3.org/2004/02/skos/core#hasTopConcept">has Top Concept</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="#IntermediaryRole" title="https://w3id.org/AgoraOWL/IntermediaryRole">Intermediary</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#hasTopConcept" target="_blank" title="http://www.w3.org/2004/02/skos/core#hasTopConcept">has Top Concept</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="#ServiceProviderRole" title="https://w3id.org/AgoraOWL/ServiceProviderRole">Service provider</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Participation roles"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Roles de participación"@es</span>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="ServiceIntent">
+  <h3>Service<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/AgoraOWL/ServiceIntent</p>
+  <div class="comment">
+   <span class="markdown">Work that the provider carries out and whose result it delivers (analysis, logistics, consultancy, deployment, harvesting...).</span>
+  </div>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#Concept" target="_blank" title="http://www.w3.org/2004/02/skos/core#Concept">Concept</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has facts
+   </dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#definition" target="_blank" title="http://www.w3.org/2004/02/skos/core#definition">definition</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Trabajo que realiza el proveedor y cuyo resultado entrega (análisis, logística, consultoría, despliegue, recolección...)."@es</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#definition" target="_blank" title="http://www.w3.org/2004/02/skos/core#definition">definition</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Work that the provider carries out and whose result it delivers (analysis, logistics, consultancy, deployment, harvesting...)."@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#inScheme" target="_blank" title="http://www.w3.org/2004/02/skos/core#inScheme">in Scheme</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="#IntentKindScheme" title="https://w3id.org/AgoraOWL/IntentKindScheme">Intent kinds</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Service"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Servicio"@es</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#scopeNote" target="_blank" title="http://www.w3.org/2004/02/skos/core#scopeNote">scope Note</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Service or software? Ask who runs it. If the provider does the work and hands over a result, it is a service. If the other party uses the tool themselves, by installing it or calling it (SaaS and APIs included), it is software."@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#scopeNote" target="_blank" title="http://www.w3.org/2004/02/skos/core#scopeNote">scope Note</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"¿Servicio o software? Pregunta quién lo ejecuta. Si el proveedor hace el trabajo y entrega un resultado, es un servicio. Si la otra parte usa la herramienta por sí misma, instalándola o llamándola (incluidos SaaS y API), es software."@es</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#topConceptOf" target="_blank" title="http://www.w3.org/2004/02/skos/core#topConceptOf">top Concept Of</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="#IntentKindScheme" title="https://w3id.org/AgoraOWL/IntentKindScheme">Intent kinds</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="ServiceProviderRole">
+  <h3>Service provider<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/AgoraOWL/ServiceProviderRole</p>
+  <div class="comment">
+   <span class="markdown">Offers services or applications that create value from data.</span>
+  </div>
+  <dl>
+   <dt>
+    editorial note
+   </dt>
+   <dd>
+    IDSA RAM 4 and DSSC Blueprint: service provider. Simpl-Open splits it into Application Provider and Infrastructure Provider (the narrower concepts).
+   </dd>
+  </dl>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#Concept" target="_blank" title="http://www.w3.org/2004/02/skos/core#Concept">Concept</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/ns/org#Role" target="_blank" title="http://www.w3.org/ns/org#Role">Role</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has facts
+   </dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#definition" target="_blank" title="http://www.w3.org/2004/02/skos/core#definition">definition</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Offers services or applications that create value from data."@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#definition" target="_blank" title="http://www.w3.org/2004/02/skos/core#definition">definition</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Ofrece servicios o aplicaciones que generan valor a partir de los datos."@es</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#editorialNote" target="_blank" title="http://www.w3.org/2004/02/skos/core#editorialNote">editorial Note</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"IDSA RAM 4 and DSSC Blueprint: service provider. Simpl-Open splits it into Application Provider and Infrastructure Provider (the narrower concepts)."@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#inScheme" target="_blank" title="http://www.w3.org/2004/02/skos/core#inScheme">in Scheme</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="#ParticipationRoleScheme" title="https://w3id.org/AgoraOWL/ParticipationRoleScheme">Participation roles</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#narrower" target="_blank" title="http://www.w3.org/2004/02/skos/core#narrower">narrower</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="#ApplicationProviderRole" title="https://w3id.org/AgoraOWL/ApplicationProviderRole">Application provider</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#narrower" target="_blank" title="http://www.w3.org/2004/02/skos/core#narrower">narrower</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="#InfrastructureProviderRole" title="https://w3id.org/AgoraOWL/InfrastructureProviderRole">Infrastructure provider</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Proveedor de servicios"@es</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Service provider"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#topConceptOf" target="_blank" title="http://www.w3.org/2004/02/skos/core#topConceptOf">top Concept Of</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="#ParticipationRoleScheme" title="https://w3id.org/AgoraOWL/ParticipationRoleScheme">Participation roles</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="SoftwareIntent">
+  <h3>Software<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/AgoraOWL/SoftwareIntent</p>
+  <div class="comment">
+   <span class="markdown">A tool the other party uses themselves: applications, models, APIs or SaaS. Once in a data space, a DataApp (dct:type dctype:Software) if the other party installs and runs it, or a service offered as a catalogue resource (dct:type dctype:Service) if it is called remotely, as SaaS and APIs are.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#Concept" target="_blank" title="http://www.w3.org/2004/02/skos/core#Concept">Concept</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has facts
+   </dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#definition" target="_blank" title="http://www.w3.org/2004/02/skos/core#definition">definition</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"A tool the other party uses themselves: applications, models, APIs or SaaS. Once in a data space, a DataApp (dct:type dctype:Software) if the other party installs and runs it, or a service offered as a catalogue resource (dct:type dctype:Service) if it is called remotely, as SaaS and APIs are."@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#definition" target="_blank" title="http://www.w3.org/2004/02/skos/core#definition">definition</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Una herramienta que la otra parte usa por sí misma: aplicaciones, modelos, API o SaaS. Dentro de un espacio de datos, una DataApp (dct:type dctype:Software) si la otra parte la instala y la ejecuta, o un servicio ofrecido como recurso de catálogo (dct:type dctype:Service) si se la llama a distancia, como los SaaS y las API."@es</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#inScheme" target="_blank" title="http://www.w3.org/2004/02/skos/core#inScheme">in Scheme</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="#IntentKindScheme" title="https://w3id.org/AgoraOWL/IntentKindScheme">Intent kinds</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Software"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Software"@es</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#scopeNote" target="_blank" title="http://www.w3.org/2004/02/skos/core#scopeNote">scope Note</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"La frontera entre servicio y software se explica en la nota de alcance de agoraowl:ServiceIntent."@es</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#scopeNote" target="_blank" title="http://www.w3.org/2004/02/skos/core#scopeNote">scope Note</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"See the scope note of agoraowl:ServiceIntent for the boundary between service and software."@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#topConceptOf" target="_blank" title="http://www.w3.org/2004/02/skos/core#topConceptOf">top Concept Of</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="#IntentKindScheme" title="https://w3id.org/AgoraOWL/IntentKindScheme">Intent kinds</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+  </dl>
+ </div>
+</div><div id="legend">
+<h2>Legend <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+<div   class="entity">
+<sup class="type-c" title="Classes">c</sup>: Classes <br/>
+<sup class="type-op" title="Object Properties">op</sup>: Object Properties <br/>
+<sup class="type-dp" title="Data Properties">dp</sup>: Data Properties <br/>
+<sup class="type-ni" title="Named Individuals">ni</sup>: Named Individuals <br/>
+</div>
+</div>
+</div>
+   
+
+<!--CHANGELOG SECTION-->
+   <div id="changelog"><div id="changelog">
+<h2 id="changes" class="list">Changes from last version</h2>
+<h3 id="changeClass" class="list">Classes</h3>
+<details><summary><u>Added classes</u></summary>
+<ul><li><a href="#http://www.w3.org/ns/dcat#Dataset">http://www.w3.org/ns/dcat#Dataset</a>
+</li>
+</ul></details><h3 id="changeProp" class="list">Object Properties</h3>
+<details><summary><u>Modified object properties</u></summary>
+<ul><li><a href="#realizedBy">https://w3id.org/AgoraOWL/realizedBy</a>
+<ul>
+<li>Added: Range Union of (http://www.w3.org/ns/dcat#Dataset, https://w3id.org/AgoraOWL/DataApp, https://w3id.org/AgoraOWL/DataAsset)</li>
+<li>Added: rdfs:comment "Once the participant has joined a data space, the DataAsset, DataApp or service (a catalogue resource, a dcat:Dataset in a DSP catalogue, with dct:type dctype:Service) that publishes this offering. Keeps the trace from the declared intention to the published resource."@en</li>
+<li>Added: rdfs:comment "Cuando el participante ya se ha unido a un espacio de datos, el DataAsset, la DataApp o el servicio (un recurso de catálogo, dcat:Dataset en un catálogo DSP, con dct:type dctype:Service) que publica esta oferta. Mantiene la traza desde la intención declarada hasta el recurso publicado."@es</li>
+</ul>
+<ul>
+<li>Deleted: Range Union of (https://w3id.org/AgoraOWL/DataApp, https://w3id.org/AgoraOWL/DataAsset)</li>
+<li>Deleted: rdfs:comment "Once the participant has joined a data space, the DataAsset or DataApp that publishes this offering. Keeps the trace from the declared intention to the published resource."@en</li>
+<li>Deleted: rdfs:comment "Cuando el participante ya se ha unido a un espacio de datos, el DataAsset o la DataApp que publica esta oferta. Mantiene la traza desde la intención declarada hasta el recurso publicado."@es</li>
+</ul>
+</li>
+</ul></details><h3 id="changeDataProp" class="list">Data Properties</h3>
+</div>
+</div>
+<div id="acknowledgments">
+<h2 id="ack" class="list">Acknowledgments <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+<p>
+The authors would like to thank <a href="http://www.essepuntato.it/">Silvio Peroni</a> for developing <a href="http://www.essepuntato.it/lode">LODE</a>, a Live OWL Documentation Environment, which is used for representing the Cross Referencing Section of this document and <a href="https://w3id.org/people/dgarijo">Daniel Garijo</a> for developing <a href="https://github.com/dgarijo/Widoco">Widoco</a>, the program used to create the template used in this documentation.</p>
+</div>
+
+
+</div>
+</body>
+</html>

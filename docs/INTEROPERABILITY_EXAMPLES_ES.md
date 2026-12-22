@@ -85,7 +85,9 @@ ex:DistribucionCSV a agoraowl:DataRepresentation, dcat:Distribution ;
 
 ---
 
-## 2. Los Consumidores (DataApps)
+## 2. Los Consumidores (data apps y servicios)
+
+Los ejemplos usan `agoraowl:DataApp`, software que el consumidor despliega y ejecuta (desde la 1.7.0, con `dct:type dctype:Software`). Si la aplicación corre en el proveedor y solo recibe peticiones, es un servicio: un recurso de catálogo con `dct:type dctype:Service` y `dct:conformsTo` hacia su API, con los mismos perfiles de entrada y el mismo resultado de emparejamiento.
 
 ### Aplicación A: Optimización de Riego (SmartAgri)
 

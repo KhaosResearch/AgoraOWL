@@ -2,6 +2,7 @@
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 @prefix dct: <http://purl.org/dc/terms/> .
+@prefix dctype: <http://purl.org/dc/dcmitype/> .
 @prefix ids: <https://w3id.org/idsa/core/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
@@ -26,7 +27,7 @@
 #################################################################
 
 <https://w3id.org/AgoraOWL/shapes/> a owl:Ontology ;
-    owl:versionInfo "1.6.0" ;
+    owl:versionInfo "1.7.0" ;
     rdfs:label "AgoraOWL authoring shapes"@en ;
     sh:declare [ sh:prefix "agoraowl" ; sh:namespace "https://w3id.org/AgoraOWL/"^^xsd:anyURI ] ;
     sh:declare [ sh:prefix "ids" ; sh:namespace "https://w3id.org/idsa/core/"^^xsd:anyURI ] ;
@@ -65,6 +66,55 @@
         sh:message "DataApp SHOULD have :hasOutputProfile for v1.2.1 symmetric profiling."@en ;
         sh:severity sh:Info
     ] .
+
+#################################################################
+### v1.7.0 - Data apps and services
+###
+### A :DataApp keeps its IDS Information Model sense: software the consumer deploys and runs
+### itself. A service that runs at the provider is not a DataApp: it is a catalogue resource
+### whose dct:type is dctype:Service and whose dct:conformsTo points to its API description.
+### Both say what they are with the DCMI Type vocabulary, which DCAT recommends for dct:type.
+#################################################################
+
+:DataAppSoftwareTypeShape a sh:NodeShape ;
+    sh:targetClass :DataApp ;
+    rdfs:label "Data app type shape (v1.7.0)"@en ;
+    sh:property [
+        sh:path dct:type ;
+        sh:hasValue dctype:Software ;
+        sh:severity sh:Warning ;
+        sh:message "A :DataApp SHOULD carry dct:type dctype:Software, so that any catalogue can tell it is software the consumer runs."@en ;
+    ] .
+
+:ProfiledResourceTypeShape a sh:NodeShape ;
+    sh:targetSubjectsOf :hasInputProfile , :hasOutputProfile ;
+    rdfs:label "Profiled resource type shape (v1.7.0)"@en ;
+    sh:or (
+        [ sh:path dct:type ; sh:hasValue dctype:Service ]
+        [ sh:path dct:type ; sh:hasValue dctype:Software ]
+    ) ;
+    sh:severity sh:Warning ;
+    sh:message "A resource with input or output profiles SHOULD state with dct:type what it is: dctype:Service if it runs at the provider, dctype:Software if the consumer deploys and runs it (a :DataApp)."@en .
+
+:ServiceShape a sh:NodeShape ;
+    sh:targetSubjectsOf dct:type ;
+    rdfs:label "Service shape (v1.7.0)"@en ;
+    sh:or (
+        [ sh:not [ sh:path dct:type ; sh:hasValue dctype:Service ] ]
+        [ sh:path dct:conformsTo ; sh:minCount 1 ]
+    ) ;
+    sh:severity sh:Warning ;
+    sh:message "A service (dct:type dctype:Service) SHOULD point dct:conformsTo to the description of its API (e.g., an OpenAPI document), so that consumers know how to call it."@en .
+
+:ServiceIsNotDataAppShape a sh:NodeShape ;
+    sh:targetSubjectsOf dct:type ;
+    rdfs:label "Service is not a data app (v1.7.0)"@en ;
+    sh:or (
+        [ sh:not [ sh:path dct:type ; sh:hasValue dctype:Service ] ]
+        [ sh:not [ sh:class :DataApp ] ]
+    ) ;
+    sh:severity sh:Warning ;
+    sh:message "A service (dct:type dctype:Service) runs at the provider and SHOULD NOT be typed :DataApp, which is software the consumer deploys and runs."@en .
 
 :DataResourceShape a sh:NodeShape ;
     sh:targetClass ids:DataResource ;
@@ -327,7 +377,8 @@
 #################################################################
 
 :ProfileMatchmakingCoherenceShape a sh:NodeShape ;
-    sh:targetClass :DataApp ;
+    # v1.7.0: every resource with input profiles, data app or service, not only :DataApp.
+    sh:targetSubjectsOf :hasInputProfile ;
     rdfs:comment "Verifies that each InputProfile's required specification declares an ObservableProperty."@en ;
     sh:sparql [
         a sh:SPARQLConstraint ;

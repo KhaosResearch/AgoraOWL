@@ -7,23 +7,23 @@
 @base <https://w3id.org/AgoraOWL/participation#> .
 
 <https://w3id.org/AgoraOWL/participation> rdf:type owl:Ontology ;
-                                           owl:versionIRI <https://w3id.org/AgoraOWL/participation/1.6.0> ;
+                                           owl:versionIRI <https://w3id.org/AgoraOWL/participation/1.7.0> ;
                                            <http://purl.org/dc/terms/abstract> "Módulo opcional de AgoraOWL para los participantes de un espacio de datos: qué ofrecen y qué necesitan las organizaciones antes de entrar (perfiles e intenciones de participación), su pertenencia a espacios de datos (W3C ORG), los roles que buscan o desempeñan, alineados con el IDSA Reference Architecture Model, el DSSC Blueprint y Simpl-Open, y la credencial verificable en la que la autoridad de un espacio de datos atestigua sus atributos."@es ,
                                                                                "Optional AgoraOWL module for the participants of a data space: what organisations offer and need before they join (participation profiles and intents), their membership in data spaces (W3C ORG), the roles they seek or play, aligned with the IDSA Reference Architecture Model, the DSSC Blueprint and Simpl-Open, and the verifiable credential in which a data space authority attests their attributes."@en ;
-                                           <http://purl.org/dc/terms/bibliographicCitation> "Salvachúa Galimberti, M. J.; Khaos Research. (2026). AgoraOWL participation module. Version 1.6.0." ;
+                                           <http://purl.org/dc/terms/bibliographicCitation> "Salvachúa Galimberti, M. J.; Khaos Research. (2026). AgoraOWL participation module. Version 1.7.0." ;
                                            <http://purl.org/dc/terms/created> "2026-12-02"^^xsd:date ;
                                            <http://purl.org/dc/terms/description> "Declared intentions of organisations that want to take part in a data space: what they offer and what they need, at a generic level (kind + topic) with an optional refinement into AgoraOWL Input/Output profiles. Optional module, not imported by the core."@en ,
                                                                                   "Intenciones declaradas por organizaciones que quieren participar en un espacio de datos: qué ofrecen y qué necesitan, a nivel genérico (tipo + tema) y con refinamiento opcional en perfiles de entrada y salida de AgoraOWL. Módulo opcional, no importado por el núcleo."@es ;
                                            <http://purl.org/dc/terms/isPartOf> <https://w3id.org/AgoraOWL/> ;
-                                           <http://purl.org/dc/terms/modified> "2026-12-15"^^xsd:date ;
+                                           <http://purl.org/dc/terms/modified> "2026-12-22"^^xsd:date ;
                                            <http://purl.org/vocab/vann/preferredNamespacePrefix> "agoraowl" ;
                                            <http://purl.org/vocab/vann/preferredNamespaceUri> "https://w3id.org/AgoraOWL/" ;
                                            rdfs:comment "Proposal of use, first published with AgoraOWL 1.4.0. Merge it with the core (optionally with alignment.ttl); it is OWL 2 DL with both. Terms may still change in a minor release based on feedback from pre-onboarding matchmaking pilots; the core does not depend on it."@en ,
                                                         "Propuesta de uso, publicada por primera vez con AgoraOWL 1.4.0. Se combina con el núcleo (y, si se desea, con alignment.ttl); es OWL 2 DL en ambos casos. Sus términos pueden cambiar todavía en una versión menor según la experiencia de los pilotos de emparejamiento previo a la incorporación; el núcleo no depende de él."@es ;
                                            rdfs:label "AgoraOWL Participation module"@en ,
                                                       "Módulo de participación de AgoraOWL"@es ;
-                                           owl:priorVersion <https://w3id.org/AgoraOWL/participation/1.5.0> ;
-                                           owl:versionInfo "1.6.0" ;
+                                           owl:priorVersion <https://w3id.org/AgoraOWL/participation/1.6.0> ;
+                                           owl:versionInfo "1.7.0" ;
                                            <https://schema.org/creator> <https://github.com/MartinM10> ,
                                                                         <https://khaos.uma.es/> ;
                                            <https://schema.org/publisher> <https://khaos.uma.es/> ;
@@ -250,12 +250,13 @@ xsd:date rdf:type rdfs:Datatype .
 <https://w3id.org/AgoraOWL/realizedBy> rdf:type owl:ObjectProperty ;
                                        rdfs:domain <https://w3id.org/AgoraOWL/Offering> ;
                                        rdfs:range [ rdf:type owl:Class ;
-                                                    owl:unionOf ( <https://w3id.org/AgoraOWL/DataApp>
+                                                    owl:unionOf ( <http://www.w3.org/ns/dcat#Dataset>
+                                                                  <https://w3id.org/AgoraOWL/DataApp>
                                                                   <https://w3id.org/AgoraOWL/DataAsset>
                                                                 )
                                                   ] ;
-                                       rdfs:comment "Cuando el participante ya se ha unido a un espacio de datos, el DataAsset o la DataApp que publica esta oferta. Mantiene la traza desde la intención declarada hasta el recurso publicado."@es ,
-                                                    "Once the participant has joined a data space, the DataAsset or DataApp that publishes this offering. Keeps the trace from the declared intention to the published resource."@en ;
+                                       rdfs:comment "Cuando el participante ya se ha unido a un espacio de datos, el DataAsset, la DataApp o el servicio (un recurso de catálogo, dcat:Dataset en un catálogo DSP, con dct:type dctype:Service) que publica esta oferta. Mantiene la traza desde la intención declarada hasta el recurso publicado."@es ,
+                                                    "Once the participant has joined a data space, the DataAsset, DataApp or service (a catalogue resource, a dcat:Dataset in a DSP catalogue, with dct:type dctype:Service) that publishes this offering. Keeps the trace from the declared intention to the published resource."@en ;
                                        rdfs:label "materializada en"@es ,
                                                   "realized by"@en .
 
@@ -318,6 +319,10 @@ xsd:date rdf:type rdfs:Datatype .
 
 ###  http://www.w3.org/2004/02/skos/core#ConceptScheme
 <http://www.w3.org/2004/02/skos/core#ConceptScheme> rdf:type owl:Class .
+
+
+###  http://www.w3.org/ns/dcat#Dataset
+<http://www.w3.org/ns/dcat#Dataset> rdf:type owl:Class .
 
 
 ###  http://www.w3.org/ns/org#Membership
@@ -688,8 +693,8 @@ xsd:date rdf:type rdfs:Datatype .
 ###  https://w3id.org/AgoraOWL/SoftwareIntent
 <https://w3id.org/AgoraOWL/SoftwareIntent> rdf:type owl:NamedIndividual ,
                                                     <http://www.w3.org/2004/02/skos/core#Concept> ;
-                                           <http://www.w3.org/2004/02/skos/core#definition> "A tool the other party uses themselves: applications, models, APIs or SaaS. Once in a data space, typically a DataApp."@en ,
-                                                                                            "Una herramienta que la otra parte usa por sí misma: aplicaciones, modelos, API o SaaS. Dentro de un espacio de datos, normalmente una DataApp."@es ;
+                                           <http://www.w3.org/2004/02/skos/core#definition> "A tool the other party uses themselves: applications, models, APIs or SaaS. Once in a data space, a DataApp (dct:type dctype:Software) if the other party installs and runs it, or a service offered as a catalogue resource (dct:type dctype:Service) if it is called remotely, as SaaS and APIs are."@en ,
+                                                                                            "Una herramienta que la otra parte usa por sí misma: aplicaciones, modelos, API o SaaS. Dentro de un espacio de datos, una DataApp (dct:type dctype:Software) si la otra parte la instala y la ejecuta, o un servicio ofrecido como recurso de catálogo (dct:type dctype:Service) si se la llama a distancia, como los SaaS y las API."@es ;
                                            <http://www.w3.org/2004/02/skos/core#inScheme> <https://w3id.org/AgoraOWL/IntentKindScheme> ;
                                            <http://www.w3.org/2004/02/skos/core#prefLabel> "Software"@en ,
                                                                                            "Software"@es ;
@@ -701,7 +706,7 @@ xsd:date rdf:type rdfs:Datatype .
 ###  https://w3id.org/AgoraOWL/participation
 <https://w3id.org/AgoraOWL/participation> rdf:type owl:NamedIndividual ;
                                           <http://purl.org/dc/terms/license> <https://www.apache.org/licenses/LICENSE-2.0> ;
-                                          <http://purl.org/dc/terms/issued> "2026-12-15" ;
+                                          <http://purl.org/dc/terms/issued> "2026-12-22" ;
                                           <http://purl.org/dc/terms/title> "AgoraOWL participation module" .
 
 

@@ -7,19 +7,19 @@
 @base <https://w3id.org/AgoraOWL/alignment/> .
 
 <https://w3id.org/AgoraOWL/alignment/> rdf:type owl:Ontology ;
-                                        owl:versionIRI <https://w3id.org/AgoraOWL/alignment/1.6.0> ;
+                                        owl:versionIRI <https://w3id.org/AgoraOWL/alignment/1.7.0> ;
                                         <http://purl.org/dc/terms/abstract> "Módulo opcional de AgoraOWL que reformula los axiomas rdfs:domain y rdfs:range de propiedades de terceros que usa AgoraOWL (DCAT, DCT, ODRL, IDS Information Model, DQV y otros), fieles a sus vocabularios de origen, para que un razonador solo los aplique cuando se carga este módulo. El núcleo no lo importa."@es ,
                                                                             "Optional AgoraOWL module that restates the rdfs:domain and rdfs:range axioms of third-party properties used by AgoraOWL (DCAT, DCT, ODRL, IDS Information Model, DQV and others), faithful to their source vocabularies, so that a reasoner applies them only when this module is loaded. The core does not import it."@en ;
-                                        <http://purl.org/dc/terms/bibliographicCitation> "Salvachúa Galimberti, M. J.; Khaos Research. (2026). AgoraOWL third-party alignment module. Version 1.6.0." ;
+                                        <http://purl.org/dc/terms/bibliographicCitation> "Salvachúa Galimberti, M. J.; Khaos Research. (2026). AgoraOWL third-party alignment module. Version 1.7.0." ;
                                         <http://purl.org/dc/terms/created> "2026-09-07"^^xsd:date ;
                                         <http://purl.org/dc/terms/isPartOf> <https://w3id.org/AgoraOWL/> ;
-                                        <http://purl.org/dc/terms/modified> "2026-12-15"^^xsd:date ;
+                                        <http://purl.org/dc/terms/modified> "2026-12-22"^^xsd:date ;
                                         rdfs:comment "Módulo opcional que reformula los axiomas rdfs:domain/rdfs:range de propiedades de terceros usadas por AgoraOWL. La ontología núcleo NO lo importa."@es ,
                                                      "Optional module restating rdfs:domain/rdfs:range axioms of third-party properties used by AgoraOWL. NOT imported by the core ontology."@en ;
                                         rdfs:label "AgoraOWL third-party alignment module"@en ,
                                                    "Módulo de alineamiento de AgoraOWL con vocabularios de terceros"@es ;
-                                        owl:priorVersion <https://w3id.org/AgoraOWL/alignment/1.5.0> ;
-                                        owl:versionInfo "1.6.0" ;
+                                        owl:priorVersion <https://w3id.org/AgoraOWL/alignment/1.6.0> ;
+                                        owl:versionInfo "1.7.0" ;
                                         <https://schema.org/creator> <https://github.com/MartinM10> ,
                                                                      <https://khaos.uma.es/> ;
                                         <https://schema.org/publisher> <https://khaos.uma.es/> ;
@@ -671,7 +671,7 @@ xsd:duration rdf:type rdfs:Datatype .
 ###  https://w3id.org/AgoraOWL/alignment/
 <https://w3id.org/AgoraOWL/alignment/> rdf:type owl:NamedIndividual ;
                                        <http://purl.org/dc/terms/license> <https://www.apache.org/licenses/LICENSE-2.0> ;
-                                       <http://purl.org/dc/terms/issued> "2026-12-15" ;
+                                       <http://purl.org/dc/terms/issued> "2026-12-22" ;
                                        <http://purl.org/dc/terms/title> "AgoraOWL third-party alignment module" .
 
 
