@@ -1,0 +1,9 @@
+# MUST WARN (sh:Warning, no Violation): SHACL (term-usage-shapes.ttl, 1.8.0). Three spelling mistakes: a
+# property (:hasMetrics), a class (:DataAppp) and an individual (:Acuracy). SHACL ignores what no shape
+# mentions, so until 1.7.0 they conformed silently.
+@prefix :       <https://w3id.org/AgoraOWL/> .
+@prefix ex:     <http://example.org/> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+
+ex:App a :DataAppp ;
+    :hasMetrics [ :metricType :Acuracy ; :metricValue "0.9"^^xsd:decimal ] .

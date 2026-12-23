@@ -1,4 +1,4 @@
-# AgoraOWL 1.7.0 - Participation module (OPTIONAL, NOT imported by the core) - proposal of use
+# AgoraOWL 1.8.0 - Participation module (OPTIONAL, NOT imported by the core) - proposal of use
 #
 # Purpose
 # -------
@@ -75,8 +75,8 @@
     dct:isPartOf <https://w3id.org/AgoraOWL/> ;
     vann:preferredNamespacePrefix "agoraowl" ;
     vann:preferredNamespaceUri "https://w3id.org/AgoraOWL/" ;
-    owl:versionIRI <https://w3id.org/AgoraOWL/participation/1.7.0> ;
-    owl:versionInfo "1.7.0" ;
+    owl:versionIRI <https://w3id.org/AgoraOWL/participation/1.8.0> ;
+    owl:versionInfo "1.8.0" ;
     rdfs:comment "Proposal of use, first published with AgoraOWL 1.4.0. Merge it with the core (optionally with alignment.ttl); it is OWL 2 DL with both. Terms may still change in a minor release based on feedback from pre-onboarding matchmaking pilots; the core does not depend on it."@en ,
         "Propuesta de uso, publicada por primera vez con AgoraOWL 1.4.0. Se combina con el núcleo (y, si se desea, con alignment.ttl); es OWL 2 DL en ambos casos. Sus términos pueden cambiar todavía en una versión menor según la experiencia de los pilotos de emparejamiento previo a la incorporación; el núcleo no depende de él."@es .
 
@@ -89,15 +89,15 @@
         """El módulo de participación describe a las organizaciones en torno a un espacio de datos. Antes de entrar, un perfil de participación indica qué ofrecen y qué necesitan (intenciones de tipo datos, servicio, software o colaboración, sobre conceptos de AGROVOC, EuroVoc u otros) y los roles que buscan, para poder emparejarlas. Entrar es una pertenencia W3C ORG. Ya dentro, la autoridad del espacio de datos puede atestiguar los roles que desempeñan, su tipo (tipo de publicador ADMS) y sus sectores (NACE Rev. 2.1) en una credencial de atributos de participante, que las ofertas de datos pueden exigir en sus políticas.\n\nSe usa junto con el núcleo: es OWL 2 DL con él. Artefactos publicados: el módulo (participation.ttl), su contexto JSON-LD (participation.context.jsonld), y el JSON Schema y el contexto JSON-LD de la credencial (participant-attributes-credential.schema.json, participant-attributes-credential.context.jsonld). Véase también la [documentación del núcleo](../index-es.html)."""@es ;
     schema:creator <https://github.com/MartinM10> , <https://khaos.uma.es/> ;
     schema:publisher <https://khaos.uma.es/> ;
-    dct:bibliographicCitation "Salvachúa Galimberti, M. J.; Khaos Research. (2026). AgoraOWL participation module. Version 1.7.0." ;
+    dct:bibliographicCitation "Salvachúa Galimberti, M. J.; Khaos Research. (2026). AgoraOWL participation module. Version 1.8.0." ;
     dct:created "2026-12-02"^^xsd:date ;
-    owl:priorVersion <https://w3id.org/AgoraOWL/participation/1.6.0> .
+    owl:priorVersion <https://w3id.org/AgoraOWL/participation/1.7.0> .
 
 <https://w3id.org/AgoraOWL/participation> rdf:type owl:NamedIndividual ;
     dct:title "AgoraOWL participation module" ;
     dct:license <https://www.apache.org/licenses/LICENSE-2.0> ;
-    dct:issued "2026-12-22" ;
-    dct:modified "2026-12-22"^^xsd:date .
+    dct:issued "2026-12-23" ;
+    dct:modified "2026-12-23"^^xsd:date .
 
 <https://github.com/MartinM10> rdf:type owl:NamedIndividual ;
     schema:name "Martín J. Salvachúa Galimberti" .

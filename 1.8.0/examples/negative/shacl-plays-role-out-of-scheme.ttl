@@ -1,0 +1,11 @@
+# MUST FAIL: SHACL (participation-shapes.ttl). An attested role comes from :ParticipationRoleScheme; a
+# sector concept in its place cannot be matched by a policy on roles.
+@prefix :    <https://w3id.org/AgoraOWL/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix nace: <http://data.europa.eu/ux2/nace2.1/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+<did:web:participants.example.org:org> a foaf:Organization ;
+    foaf:name "Org" ;
+    :playsRole nace:A .
+nace:A a skos:Concept .

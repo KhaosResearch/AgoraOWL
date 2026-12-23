@@ -27,7 +27,7 @@
 #################################################################
 
 <https://w3id.org/AgoraOWL/shapes/> a owl:Ontology ;
-    owl:versionInfo "1.7.0" ;
+    owl:versionInfo "1.8.0" ;
     rdfs:label "AgoraOWL authoring shapes"@en ;
     sh:declare [ sh:prefix "agoraowl" ; sh:namespace "https://w3id.org/AgoraOWL/"^^xsd:anyURI ] ;
     sh:declare [ sh:prefix "ids" ; sh:namespace "https://w3id.org/idsa/core/"^^xsd:anyURI ] ;
@@ -746,3 +746,46 @@
             }
         """ ;
     ] .
+
+
+#################################################################
+### v1.8.0 — Documented rules that no shape checked. All of them are warnings.
+###
+### Terms that do not exist or are deprecated are in term-usage-shapes.ttl.
+#################################################################
+
+:ColumnShareShape a sh:NodeShape ;
+    sh:targetSubjectsOf :nullPercentage , :uniquenessRatio ;
+    rdfs:label "Column shares are between 0 and 1 (v1.8.0)"@en ;
+    sh:property [
+        sh:path :nullPercentage ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 1 ;
+        sh:severity sh:Warning ;
+        sh:message ":nullPercentage SHOULD be a proportion between 0 and 1, despite its name: 2 % of nulls is 0.02."@en ;
+    ] ;
+    sh:property [
+        sh:path :uniquenessRatio ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 1 ;
+        sh:severity sh:Warning ;
+        sh:message ":uniquenessRatio SHOULD be a proportion between 0 and 1."@en ;
+    ] .
+
+# Geometries without a reference system cannot be placed on a map. The system may be stated next to the data
+# class or on the dataset, distribution or field mapping it belongs to. Only data are checked: a specification
+# is shared by data in any system, and an app may accept or produce several.
+:GeometryCRSShape a sh:NodeShape ;
+    sh:targetSubjectsOf :declaresDataClass ;
+    rdfs:label "Geometries need a reference system (v1.8.0)"@en ;
+    sh:or (
+        [ sh:not [ sh:path :declaresDataClass ; sh:hasValue locn:Geometry ] ]
+        [ sh:path [ sh:alternativePath ( [ sh:inversePath :mapsToSpecification ] [ sh:inversePath :hasDataSpecification ]
+                                         [ sh:inversePath :hasInputProfile ] [ sh:inversePath :hasOutputProfile ] ) ] ;
+          sh:minCount 1 ]
+        [ sh:path :hasCRS ; sh:minCount 1 ]
+        [ sh:path ( [ sh:alternativePath ( dcat:distribution [ sh:inversePath dcat:distribution ] [ sh:inversePath :hasFieldMapping ] ) ] :hasCRS ) ;
+          sh:minCount 1 ]
+    ) ;
+    sh:severity sh:Warning ;
+    sh:message "Data declared as locn:Geometry SHOULD state their coordinate reference system with :hasCRS."@en .

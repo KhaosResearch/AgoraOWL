@@ -1,62 +1,42 @@
-# AgoraOWL v1.7.0
+# AgoraOWL v1.8.0
 
-**Theme: data apps and services, told apart with standard vocabularies.**
+**Theme: validation that notices mistakes.**
 
-Up to 1.6.0 a service that runs at the provider, and that the consumer only sends requests to, could only be
-described as a `:DataApp`, and describing its inputs or outputs made a reasoner classify it as one. In the
-IDS Information Model, which `:DataApp` specialises, a data app is a software package that the consumer
-deploys and runs itself, close to the data. 1.7.0 keeps that meaning and describes services with the DCMI Type
-vocabulary, the one DCAT recommends for `dct:type`, so that any catalogue, inside or outside the data space,
-can tell what each resource is.
+SHACL ignores what no shape mentions. A dataset with `:hasFieldMaping` conformed as well as one with
+`:hasFieldMapping`, and simply never matched anything. 1.8.0 reports that kind of mistake. The terms and the
+axioms of the ontology do not change.
 
-| What the resource is | How it is described | Standard |
-| --- | --- | --- |
-| A service that runs at the provider | A catalogue resource (a `dcat:Dataset`, as a DSP catalogue presents it) with `dct:type dctype:Service` and `dct:conformsTo` pointing to its API description (e.g. OpenAPI) | DCMI Type, DCAT 3 |
-| Software the consumer deploys and runs | `:DataApp` with `dct:type dctype:Software`; its distribution is the package, e.g. `application/vnd.oci.image.manifest.v1+json` | IDS Information Model, DCMI Type, IANA |
-| The format of what it delivers | `dcat:mediaType` with an IANA media type | DCAT 3, IANA |
-| The data it consumes and produces | `:hasInputProfile`, `:hasOutputProfile` | AgoraOWL (no standard covers it) |
+| What is reported now, always as a warning | Shape |
+| --- | --- |
+| A property, class or individual of AgoraOWL that does not exist, usually a typo | `:UnknownTermShape`, `term-usage-shapes.ttl` |
+| A deprecated property, with its replacement | `:Deprecated…Shape`, `term-usage-shapes.ttl` |
+| `:nullPercentage` or `:uniquenessRatio` outside 0 to 1: 2 % of nulls is `0.02` | `:ColumnShareShape`, `edaan-shapes.ttl` |
+| Data declared as `locn:Geometry` without `:hasCRS` | `:GeometryCRSShape`, `edaan-shapes.ttl` |
 
-```turtle
-@prefix dctype: <http://purl.org/dc/dcmitype/> .
+* **They are warnings.** Whatever conformed to 1.7.0 still conforms. A tool that treats warnings as errors
+  will notice the difference.
+* **`term-usage-shapes.ttl` works on its own.** It carries the list of terms, so the ontology does not have to
+  be loaded. `scripts/generate_term_usage_shapes.py` writes it from the ontology and CI checks that it is up to
+  date. The unknown-term rule needs an engine with SHACL-SPARQL; the rest is SHACL Core.
+* **Every property and class has an example.** The new `examples/governance-example.ttl` covers personal data
+  and impact assessment, certification, quality reports, contacts, performance metrics, app parameters and
+  workflow components. The conformance suite fails if a property or class that is not deprecated appears in no
+  example.
+* **SIEX is no longer in this folder.** Its content has not changed since 1.3.0, so it has its own version and
+  lives in [`src/vocabularies/`](../vocabularies/README.md). Its IRIs do not change, and
+  `https://w3id.org/AgoraOWL/vocabularies/siex` always resolves to the current one.
 
-<urn:asset:irrigation-advice> a dcat:Dataset ;
-    dct:type dctype:Service ;
-    dct:conformsTo <https://example.org/irrigation-advice/openapi.json> ;
-    :hasInputProfile [ a :InputProfile ; :hasDataSpecification <urn:agoraowl:spec:…> ] ;
-    :hasOutputProfile [ a :OutputProfile ; :hasDataSpecification <urn:agoraowl:spec:…> ] .
-```
-
-* **Domains widened.** `:hasInputProfile`, `:hasOutputProfile`, `:hasPerformanceMetric`, `:implementsComponent`
-  and `:parameter` go from `:DataApp` to `:DataApp ⊔ dcat:Resource`, and `:hasMetric` adds `dcat:Resource`.
-  RDFS with the core no longer turns a service into a `:DataApp`.
-* **The endpoint stays out of the catalogue.** The connector hands it over after the contract. This is also why
-  a service is not modelled as a `dcat:DataService` with `dcat:endpointURL`: in a DSP catalogue the data
-  service is the connector itself, and every offered resource is a `dcat:Dataset`.
-* **Participation module.** `:realizedBy` accepts a service published as a `dcat:Dataset`, and the software
-  intent says when it becomes a `:DataApp` and when a service.
-* **Shapes (warnings, they never block publication).** A `:DataApp` without `dct:type dctype:Software`; a
-  resource with profiles that says neither `dctype:Service` nor `dctype:Software`; a service without
-  `dct:conformsTo`; a service also typed `:DataApp`. `:ProfileMatchmakingCoherenceShape` now checks every
-  resource with input profiles, not only data apps. New fixtures: `warn-service-without-api.ttl`,
-  `warn-data-app-without-software-type.ttl`, `warn-service-typed-data-app.ttl`,
-  `warn-profiled-resource-without-type.ttl`.
-* **Conformance suite.** A new inference check: RDFS with the core must never type a service as `:DataApp`.
-  It fails with the 1.6.0 core on the new example `eo-instances.ttl` (Use Case 2b).
-* **JSON-LD context.** Adds the `dctype` prefix.
-
-Compatibility: every 1.6.0 IRI is kept. What changes is that `:DataApp` keeps only its IDS meaning and that a
-resource with profiles is no longer inferred to be one. A provider-run service published as `:DataApp` still
-conforms, with a warning; describe it with `dct:type dctype:Service` instead. The participant attributes
-credential of 1.6.0 is unchanged ([`../1.6.0/README.md`](../1.6.0/README.md)).
+Compatibility: every 1.7.0 IRI is kept. The JSON-LD contexts only change their version. What 1.7.0 introduced
+is in [`../1.7.0/README.md`](../1.7.0/README.md).
 
 ## Documentation pages
 
 | Page | Content |
 | --- | --- |
-| [Core](https://khaosresearch.github.io/AgoraOWL/1.7.0/index-en.html) ([es](https://khaosresearch.github.io/AgoraOWL/1.7.0/index-es.html)) | Classes and properties of `AgoraOWL.ttl` |
-| [Participation module](https://khaosresearch.github.io/AgoraOWL/1.7.0/participation/index-en.html) ([es](https://khaosresearch.github.io/AgoraOWL/1.7.0/participation/index-es.html)) | `participation.ttl`: profiles, intents, memberships, roles, the participant attributes credential |
-| [Alignment module](https://khaosresearch.github.io/AgoraOWL/1.7.0/alignment/index-en.html) ([es](https://khaosresearch.github.io/AgoraOWL/1.7.0/alignment/index-es.html)) | `alignment.ttl`: third-party domain and range axioms |
-| [Vocabularies](https://khaosresearch.github.io/AgoraOWL/1.7.0/vocabularies/) | SKOS vocabularies, one anchor per concept |
+| [Core](https://khaosresearch.github.io/AgoraOWL/1.8.0/index-en.html) ([es](https://khaosresearch.github.io/AgoraOWL/1.8.0/index-es.html)) | Classes and properties of `AgoraOWL.ttl` |
+| [Participation module](https://khaosresearch.github.io/AgoraOWL/1.8.0/participation/index-en.html) ([es](https://khaosresearch.github.io/AgoraOWL/1.8.0/participation/index-es.html)) | `participation.ttl`: profiles, intents, memberships, roles, the participant attributes credential |
+| [Alignment module](https://khaosresearch.github.io/AgoraOWL/1.8.0/alignment/index-en.html) ([es](https://khaosresearch.github.io/AgoraOWL/1.8.0/alignment/index-es.html)) | `alignment.ttl`: third-party domain and range axioms |
+| [Vocabularies](https://khaosresearch.github.io/AgoraOWL/1.8.0/vocabularies/) | SKOS vocabularies, one anchor per concept |
 
 ## What is in this folder
 
@@ -64,19 +44,20 @@ credential of 1.6.0 is unchanged ([`../1.6.0/README.md`](../1.6.0/README.md)).
 | --- | --- |
 | `AgoraOWL.ttl` | The core ontology. OWL 2 DL conformant. |
 | `alignment.ttl` | Optional third-party `domain`/`range` axioms, faithful to their source vocabularies. Not imported by the core. |
-| `context.jsonld` | The JSON-LD context, published at `https://w3id.org/AgoraOWL/1.7.0/context.jsonld` (versioned, recommended) and `https://w3id.org/AgoraOWL/context.jsonld` (latest). The 1.4.0 one plus the `dctype` prefix (1.7.0), so deployments that use `…/1.4.0/context.jsonld` need no change. |
+| `context.jsonld` | The JSON-LD context, published at `https://w3id.org/AgoraOWL/1.8.0/context.jsonld` (versioned, recommended) and `https://w3id.org/AgoraOWL/context.jsonld` (latest). The 1.4.0 one plus the `dctype` prefix (1.7.0), so deployments that use `…/1.4.0/context.jsonld` need no change. |
 | `participation.ttl` | Optional module (proposal of use, since 1.4.0): offerings and needs of organisations that want to join a data space, memberships, roles (1.5.0) and the participant attributes credential (**new in 1.6.0**). |
 | `participation.context.jsonld` | JSON-LD context for the participation module only, so `context.jsonld` (used by EDC) is unaffected. Now maps `playsRole`. |
 | `participant-attributes-credential.schema.json` | Since 1.6.0. JSON Schema of the participant attributes credential, for its `credentialSchema`. |
 | `participant-attributes-credential.context.jsonld` | Since 1.6.0. JSON-LD context of the credential: maps its three claims to AgoraOWL and DCT properties, with IRI values. |
-| `shapes/edaan-shapes.ttl` | Authoring shapes. New in 1.7.0: the data app and service shapes (warnings). |
+| `shapes/edaan-shapes.ttl` | Authoring shapes. Since 1.7.0, the data app and service shapes; **new in 1.8.0**, column shares and geometries without a reference system (warnings). |
+| `shapes/term-usage-shapes.ttl` | **New in 1.8.0.** Warnings about terms that do not exist or are deprecated. Generated from the ontology. |
 | `shapes/edc-connector-shapes.ttl` | The wire profile: validates the `dcat:Dataset` an EDC connector publishes over DSP. |
 | `shapes/participation-shapes.ttl` | Shapes for the participation module. New in 1.6.0: `:AttestedAttributesShape` for the attested roles, type and sectors. |
 | `shapes/idsa-shapes.ttl` | IDS profile shapes. |
 | `shapes/dcat-ap-alignment.ttl`, `shapes/cred-alignment-shapes.ttl` | DCAT-AP and quality (CRED) alignment shapes. |
 | `shapes/compliance/` | The official DCAT-AP and DCAT-AP-ES shapes, unmodified. |
-| `vocabularies/` | Bridge vocabularies: `observed-properties.ttl` (observable properties with labels, acronyms and alignments) and `siex.ttl`. Not imported by the core. |
-| `examples/` | Authoring examples, the EDC payload and its DSP projection, `participation-example.ttl`, the participant attributes credential of 1.6.0 (`participant-attributes-credential.json`, and its graph in `participant-attributes-credential-example.ttl`) and, new in 1.7.0, a service next to a data app in `eo-instances.ttl` (Use Case 2b). |
+| `vocabularies/` | Bridge vocabularies: `observed-properties.ttl` (observable properties with labels, acronyms and alignments). Not imported by the core. SIEX is in [`src/vocabularies/`](../vocabularies/README.md). |
+| `examples/` | Authoring examples, the EDC payload and its DSP projection, `participation-example.ttl`, the participant attributes credential of 1.6.0 (`participant-attributes-credential.json`, and its graph in `participant-attributes-credential-example.ttl`) a service next to a data app in `eo-instances.ttl` (Use Case 2b, 1.7.0) and, **new in 1.8.0**, governance, quality and workflow metadata in `governance-example.ttl`. |
 | `examples/negative/` | Fixtures that MUST be rejected (`owl-*`, `shacl-*`) or MUST warn (`warn-*`). |
 
 Sections 1 to 5 describe what 1.4.0 introduced in the core and the participation module; it still applies.
@@ -184,8 +165,8 @@ In the DSP catalogue the connector types the node `dcat:Dataset` and lifts every
 
 ```bash
 # turn a Management API payload into the graph partners actually see
-python3 scripts/edc_catalog_projection.py src/1.7.0/examples/edc/asset-payload.jsonld \
-        --local-context src/1.7.0/context.jsonld -o /tmp/catalog.ttl
+python3 scripts/edc_catalog_projection.py src/1.8.0/examples/edc/asset-payload.jsonld \
+        --local-context src/1.8.0/context.jsonld -o /tmp/catalog.ttl
 ```
 
 Two EDC behaviours are load-bearing and are documented inline in
@@ -210,7 +191,7 @@ edc.dataspace.profiles.agora.name=agora
 edc.dataspace.profiles.agora.protocol.version=2025-1
 edc.dataspace.profiles.agora.protocol.binding=http
 edc.dataspace.profiles.agora.protocol.namespace=https://w3id.org/dspace/2025/1/
-edc.dataspace.profiles.agora.jsonld.context.urls=https://w3id.org/dspace/2025/1/context.jsonld,https://w3id.org/AgoraOWL/1.7.0/context.jsonld
+edc.dataspace.profiles.agora.jsonld.context.urls=https://w3id.org/dspace/2025/1/context.jsonld,https://w3id.org/AgoraOWL/1.8.0/context.jsonld
 ```
 
 The context compacts correctly together with the DSP 2025-1 context in EDC's own JSON-LD processor

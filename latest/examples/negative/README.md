@@ -44,3 +44,7 @@ positive examples still conform AND that every fixture here is rejected.
 | `warn-data-app-without-software-type.ttl` | SHACL, Warning | a `:DataApp` without `dct:type dctype:Software` (1.7.0) |
 | `warn-service-typed-data-app.ttl` | SHACL, Warning | a service that runs at the provider also typed `:DataApp` (1.7.0) |
 | `warn-profiled-resource-without-type.ttl` | SHACL, Warning | a resource with an input profile that says neither `dctype:Service` nor `dctype:Software` (1.7.0) |
+| `warn-unknown-term.ttl` | SHACL, Warning | a misspelled property, class and individual of AgoraOWL (1.8.0) |
+| `warn-deprecated-term.ttl` | SHACL, Warning | `:profileCRS`, deprecated in favour of `:hasCRS` (1.8.0) |
+| `warn-column-share-as-percentage.ttl` | SHACL, Warning | `:nullPercentage` 2.5 and `:uniquenessRatio` 87 instead of proportions (1.8.0) |
+| `warn-geometry-without-crs.ttl` | SHACL, Warning | a dataset of `locn:Geometry` without `:hasCRS` (1.8.0) |

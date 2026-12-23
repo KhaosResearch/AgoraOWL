@@ -1,0 +1,7 @@
+# MUST WARN (sh:Warning, no Violation): SHACL (edaan-shapes.ttl, 1.8.0). A dataset of geometries that does
+# not say in which coordinate reference system they are.
+@prefix :       <https://w3id.org/AgoraOWL/> .
+@prefix ex:     <http://example.org/> .
+@prefix locn:   <http://www.w3.org/ns/locn#> .
+
+ex:Parcels :declaresDataClass locn:Geometry .

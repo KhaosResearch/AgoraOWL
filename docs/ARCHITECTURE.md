@@ -406,6 +406,15 @@ and `dct:conformsTo` to its API description. The domains of `:hasInputProfile`, 
 describing a service no longer makes a reasoner classify it as a data app. New shapes warn when the type
 is missing or contradictory. See [`src/1.7.0/README.md`](../src/1.7.0/README.md).
 
+## 🧭 What changed in 1.8.0
+
+The terms and axioms do not change; validation notices more mistakes, always as warnings.
+`shapes/term-usage-shapes.ttl` reports AgoraOWL terms that do not exist, which SHACL ignored until now, and
+deprecated ones with their replacement. `shapes/edaan-shapes.ttl` checks that `:nullPercentage` and
+`:uniquenessRatio` are between 0 and 1 and that geometries state their reference system. Every property and
+class has an example, and the conformance suite keeps it so. SIEX has its own version and is published once.
+See [`src/1.8.0/README.md`](../src/1.8.0/README.md).
+
 ---
 
 ## 📁 Repository Structure & Branching Model

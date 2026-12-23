@@ -1,0 +1,11 @@
+# MUST WARN (sh:Warning, no Violation): SHACL (edaan-shapes.ttl, 1.7.0). A service that runs at the provider
+# (dct:type dctype:Service) also typed :DataApp, which is software the consumer deploys and runs.
+@prefix :       <https://w3id.org/AgoraOWL/> .
+@prefix ex:     <http://example.org/> .
+@prefix dct:    <http://purl.org/dc/terms/> .
+@prefix dctype: <http://purl.org/dc/dcmitype/> .
+
+ex:PestAlerts a :DataApp ;
+    dct:title "Pest alerts"@en ;
+    dct:type dctype:Service , dctype:Software ;
+    dct:conformsTo <http://example.org/pest-alerts/openapi.json> .

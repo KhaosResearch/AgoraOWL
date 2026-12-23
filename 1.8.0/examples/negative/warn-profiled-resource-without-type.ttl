@@ -1,0 +1,18 @@
+# MUST WARN (sh:Warning, no Violation): SHACL (edaan-shapes.ttl, 1.7.0). A resource with an input profile
+# that does not say with dct:type whether it is a service (dctype:Service) or software the consumer runs
+# (dctype:Software). Since 1.7.0 the profile alone no longer makes it a :DataApp.
+@prefix :       <https://w3id.org/AgoraOWL/> .
+@prefix ex:     <http://example.org/> .
+@prefix dct:    <http://purl.org/dc/terms/> .
+@prefix dctype: <http://purl.org/dc/dcmitype/> .
+@prefix skos:   <http://www.w3.org/2004/02/skos/core#> .
+
+ex:FrostForecast dct:title "Frost forecast"@en ;
+    :hasInputProfile [ a :InputProfile ; :hasDataSpecification ex:AirTemperature ] .
+
+ex:AirTemperature a :DataSpecification ;
+    :hasFeatureOfInterest ex:Air ;
+    :hasObservableProperty ex:Temperature .
+
+ex:Air a :FeatureOfInterest ; skos:prefLabel "air"@en .
+ex:Temperature a :ObservableProperty ; skos:prefLabel "temperature"@en .

@@ -1,0 +1,335 @@
+# Governance, quality and workflow metadata (AgoraOWL 1.8.0) - authoring example.
+#
+# A cooperative surveys olive farms. The answers include personal data, so what it offers is an anonymised
+# table: who to ask, how it was collected, what it must not be used for, its impact assessment, its quality
+# report and its certification. An app that predicts the yield consumes it, and says how well it performs,
+# which parameters it takes and which workflow component it implements. Two more apps analyse and display
+# the same table. All the organisations, reports and addresses are fictitious.
+
+@prefix : <https://w3id.org/AgoraOWL/> .
+@prefix agrovoc: <http://aims.fao.org/aos/agrovoc/> .
+@prefix bigdat: <https://w3id.org/BIGOWLData/> .
+@prefix bigwf: <https://w3id.org/BIGOWLWorkflows/> .
+@prefix cred: <https://www.w3.org/2018/credentials#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcatap: <http://data.europa.eu/r5r/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix dctype: <http://purl.org/dc/dcmitype/> .
+@prefix dmop: <http://www.e-lico.eu/ontologies/dmo/DMOP/DMOP.owl#> .
+@prefix ex: <http://example.org/governance/> .
+@prefix filetype: <http://publications.europa.eu/resource/authority/file-type/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix ids: <https://w3id.org/idsa/core/> .
+@prefix nuts: <http://data.europa.eu/nuts/code/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix theme: <http://publications.europa.eu/resource/authority/data-theme/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# --- 1. The dataset and its governance -------------------------------------------------------------------
+
+ex:FarmSurvey a :DataAsset , dcat:Dataset ;
+    dct:title "Olive farm survey 2026 (anonymised)"@en , "Encuesta a explotaciones de olivar 2026 (anonimizada)"@es ;
+    :alternativeName "SierraSur survey"@en ;
+    dct:description "Yield and irrigation of 1 200 olive farms, one row per farm, without data that identify the farmer."@en ,
+                    "Rendimiento y riego de 1 200 explotaciones de olivar, una fila por explotación, sin datos que identifiquen a la persona titular."@es ;
+    dct:publisher <http://datos.gob.es/recurso/sector-publico/org/Organismo/U01100001> ;
+    dcat:theme theme:AGRI , <http://datos.gob.es/kos/sector-publico/sector/medio-rural-pesca> ;
+    dcat:keyword "Olive"@en , "Olivar"@es ;
+    :topic agrovoc:c_12926 ;
+    dct:temporal [ a dct:PeriodOfTime ; dcat:startDate "2026-01-01"^^xsd:date ] ;
+    :spatialGranularityConcept nuts:ES616 ;                 # Jaén: one figure per farm, located by province
+
+    # Who to ask. Both are kinds of dcat:contactPoint, so a DCAT catalogue understands them too.
+    :supportContact ex:SupportDesk ;
+    :legalContact ex:LegalOffice ;
+
+    # How it was made and what it is good for.
+    :assetWasDerivedFrom ex:RawFarmSurvey ;
+    :collectionMethod "survey" ;
+    :recommendedUse "Regional yield models and irrigation planning." ;
+    :knownLimitations "Farms under 2 ha are under-represented: they are 9 % of the rows and 31 % of the farms." ;
+
+    # Personal data. The table is anonymised, so the answer is false, and the technique says how. The impact
+    # assessment is published because the original does contain them (see ex:RawFarmSurvey).
+    :containsPersonalData false ;
+    :anonymizationTechnique "k-anonymity (k = 10) over municipality and farm size" ;
+    :hasDPIA <http://example.org/governance/dpia/farm-survey.pdf> ;
+    :securityClassification "Public" ;
+    :auditLogAvailable true ;
+
+    # Access and commercial conditions, for people. The binding terms are those of the ODRL offer.
+    :accessTypeConcept ex:Download ;
+    :paymentModelDescription "Annual subscription, free for research organisations." ;
+    :refundPolicy "Full refund during the first 30 days." ;
+
+    # Evidence by third parties.
+    :externalQualityReport ex:SurveyQualityReport ;
+    :hasCertification ex:SurveyCertification ;
+    :hasCredential ex:SurveyCredential ;
+
+    dcat:distribution ex:FarmSurveyCSV ;
+    ids:representation ex:FarmSurveyCSV .
+
+# The original, with the farmers' names, is described but its access is restricted. Personal data without an
+# impact assessment is a SHACL violation.
+ex:RawFarmSurvey a :DataAsset , dcat:Dataset ;
+    dct:title "Olive farm survey 2026 (original answers)"@en , "Encuesta a explotaciones de olivar 2026 (respuestas originales)"@es ;
+    dct:description "Answers as collected, with the name and address of each farmer. Not offered to third parties."@en ,
+                    "Respuestas tal como se recogieron, con el nombre y la dirección de cada titular. No se ofrece a terceros."@es ;
+    dct:publisher <http://datos.gob.es/recurso/sector-publico/org/Organismo/U01100001> ;
+    dcat:theme theme:AGRI , <http://datos.gob.es/kos/sector-publico/sector/medio-rural-pesca> ;
+    dcat:contactPoint ex:SupportDesk ;
+    :collectionMethod "survey" ;
+    :containsPersonalData true ;
+    :hasDPIA <http://example.org/governance/dpia/farm-survey.pdf> ;
+    :securityClassification "Confidential" ;
+    dcat:distribution ex:RawFarmSurveyFile .
+
+ex:RawFarmSurveyFile a dcat:Distribution ;
+    dct:title "Original answers, restricted access"@en , "Respuestas originales, acceso restringido"@es ;
+    dct:format filetype:CSV ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/text/csv> ;
+    dct:license <http://example.org/governance/licences/internal-use> ;
+    dcat:accessURL <http://example.org/internal/farm-survey-raw.csv> .
+
+ex:FarmSurveyCSV a :DataRepresentation , dcat:Distribution , bigdat:TabularDataSet ;
+    dct:title "Olive farm survey, CSV"@en , "Encuesta a explotaciones de olivar, CSV"@es ;
+    dct:description "One row per farm."@en , "Una fila por explotación."@es ;
+    dct:format filetype:CSV ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/text/csv> ;
+    dct:license <http://publications.europa.eu/resource/authority/licence/CC_BY_4_0> ;
+    dcat:accessURL <http://example.org/downloads/farm-survey.csv> ;
+    dcatap:availability <http://publications.europa.eu/resource/authority/planned-availability/AVAILABLE> ;
+    :isStreaming false ;
+    :hasFieldMapping [
+        a :FieldMapping ;
+        :mapsToSpecification ex:OliveYield ;
+        :mapsField "yield_kg_ha" ;
+        :hasUnit unit:KiloGM-PER-HA ;
+        :hasDataType xsd:decimal ;
+        :hasMetric [
+            a :Metric ;
+            :metricType :Completeness ;
+            :metricValue "0.98"^^xsd:decimal ;
+            :appliesToFeatureConcept ex:YieldColumn          # the metric is about this column only
+        ] , [
+            a :Metric ;
+            :metricType ex:OutlierShare ;                    # a definition of our own, below
+            :metricValue "0.01"^^xsd:decimal
+        ]
+    ] ;
+    # Profile of a column. The two shares are proportions between 0 and 1: 2 % of nulls is 0.02, not 2.
+    bigdat:hasColumn ex:YieldColumn .
+
+# :QualityMetric is the DEFINITION of a metric, the value of :metricType; the measurement is a :Metric.
+ex:OutlierShare a :QualityMetric , :UnitIntervalMetric ;
+    rdfs:label "Share of outliers"@en ;
+    skos:prefLabel "Share of outliers"@en , "Proporción de valores atípicos"@es .
+
+ex:YieldColumn a bigdat:Column , skos:Concept ;
+    skos:prefLabel "yield_kg_ha"@en ;
+    bigdat:hasColumnName "yield_kg_ha" ;
+    :nullPercentage "0.02"^^xsd:decimal ;
+    :uniquenessRatio "0.87"^^xsd:decimal ;
+    :sampleValue "4350.5"^^xsd:decimal .
+
+# --- 2. Quality report, certification and credential -----------------------------------------------------
+
+ex:SurveyQualityReport a :QualityReport ;
+    rdfs:label "Quality report of the olive farm survey"@en ;
+    :qualityReportURI "http://example.org/governance/reports/farm-survey-quality.pdf"^^xsd:anyURI ;
+    :qualityScore 91 ;                                       # out of 100
+    :reportDate "2026-11-15T10:00:00"^^xsd:dateTime ;
+    :reportingEntity ex:Auditor .
+
+ex:SurveyCertification a :CertificationReport ;
+    rdfs:label "Certification of the olive farm survey"@en ;
+    :certificationLevel "Gold" ;
+    :reportDate "2026-11-20T10:00:00"^^xsd:dateTime ;
+    :reportingEntity ex:Auditor .
+
+ex:Auditor a foaf:Agent ;
+    foaf:name "AgroAudit (fictitious)"@en , "AgroAudit (ficticia)"@es ;
+    dct:type <http://purl.org/adms/publishertype/Company> .
+
+ex:SurveyCredential a cred:VerifiableCredential ;
+    cred:issuer <did:web:agroaudit.example.org> ;
+    cred:credentialSubject ex:FarmSurvey ;
+    cred:issuanceDate "2026-11-20T10:00:00"^^xsd:dateTime .
+
+# --- 3. A prediction app and the workflow component it implements ----------------------------------------
+
+ex:YieldPredictor a :PredictionApp , ids:DataApp ;
+    dct:title "Olive yield predictor"@en , "Predictor de rendimiento de olivar"@es ;
+    dct:description "Predicts the yield of the next campaign from the survey."@en , "Predice el rendimiento de la próxima campaña a partir de la encuesta."@es ;
+    dct:publisher <http://datos.gob.es/recurso/sector-publico/org/Organismo/U01100001> ;
+    dcat:theme theme:AGRI , <http://datos.gob.es/kos/sector-publico/sector/medio-rural-pesca> ;
+    dcat:contactPoint ex:SupportDesk ;
+    dct:type dctype:Software ;
+    dcat:distribution ex:YieldPredictorImage ;
+    :hasInputProfile [
+        a :InputProfile ;
+        :declaresDataClass bigdat:TabularDataSet ;
+        :hasDataSpecification ex:OliveYield ;
+        :hasConstraint [                                    # rejected if the candidate is not CSV
+            a :DataConstraint ;
+            :requiresMediaType <https://www.iana.org/assignments/media-types/text/csv> ;
+            :constraintEnforcement :Mandatory
+        ] , [                                               # preferred: accepted, with a note, if unknown
+            a :DataConstraint ;
+            :constraintMetricType :Duplication ;
+            :constraintOperator :LessOrEqual ;
+            :constraintValue "0.05"^^xsd:decimal ;
+            :constraintEnforcement :Preferred
+        ]
+    ] ;
+    :hasOutputProfile [ a :OutputProfile ; :hasDataSpecification ex:CertifiedYieldForecast ] ;
+    :hasPerformanceMetric [
+        a :PerformanceMetric ;
+        rdfs:label "Mean absolute error on the 2025 campaign"@en ;
+        :metricName "MAE" ;
+        :metricValue "310"^^xsd:decimal ;
+        :hasMetricStandard unit:KiloGM-PER-HA
+    ] ;
+    :parameter ex:ForecastHorizon ;
+    :implementsComponent ex:YieldPredictionComponent .
+
+ex:ForecastHorizon a dmop:Parameter ;
+    rdfs:label "Forecast horizon, in months"@en .
+
+# The component says what it takes and what it gives inside a workflow: data here, and the image of the app
+# in the step that builds it.
+ex:YieldPredictionComponent a bigwf:Component ;
+    rdfs:label "Yield prediction"@en ;
+    :consumesDataRepresentation ex:FarmSurveyCSV ;
+    :producesDataRepresentation ex:YieldForecastCSV .
+
+ex:ImageBuildComponent a bigwf:Component ;
+    rdfs:label "Build of the app image"@en ;
+    :consumesAppRepresentation ex:YieldPredictorSource ;
+    :producesAppRepresentation ex:YieldPredictorImage .
+
+ex:YieldPredictorSource a ids:AppRepresentation , dcat:Distribution ;
+    dct:title "Olive yield predictor, source code"@en , "Predictor de rendimiento de olivar, código fuente"@es ;
+    dct:format filetype:ZIP ;
+    dct:license <http://publications.europa.eu/resource/authority/licence/CC_BY_4_0> ;
+    dcat:accessURL <http://example.org/sources/yield-predictor-1.0.0.zip> .
+
+ex:YieldPredictorImage a ids:AppRepresentation , dcat:Distribution ;
+    dct:title "Olive yield predictor, container image"@en , "Predictor de rendimiento de olivar, imagen de contenedor"@es ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/vnd.oci.image.manifest.v1+json> ;
+    dct:license <http://publications.europa.eu/resource/authority/licence/CC_BY_4_0> ;
+    dcat:accessURL <http://example.org/registry/yield-predictor/manifests/1.0.0> .
+
+ex:YieldForecastCSV a :DataRepresentation , dcat:Distribution ;
+    dct:title "Olive yield forecast, CSV"@en , "Previsión de rendimiento de olivar, CSV"@es ;
+    dct:format filetype:CSV ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/text/csv> ;
+    dct:license <http://publications.europa.eu/resource/authority/licence/CC_BY_4_0> ;
+    dcat:accessURL <http://example.org/downloads/yield-forecast.csv> .
+
+# --- 4. The other two kinds of app -----------------------------------------------------------------------
+
+ex:SurveyProfiler a :AnalyzerApp , ids:DataApp ;
+    dct:title "Farm survey profiler"@en , "Perfilador de la encuesta"@es ;
+    dct:description "Finds outliers and gaps in the survey."@en , "Busca valores atípicos y huecos en la encuesta."@es ;
+    dct:publisher <http://datos.gob.es/recurso/sector-publico/org/Organismo/U01100001> ;
+    dcat:theme theme:AGRI , <http://datos.gob.es/kos/sector-publico/sector/medio-rural-pesca> ;
+    dcat:contactPoint ex:SupportDesk ;
+    dct:type dctype:Software ;
+    dcat:distribution ex:SurveyProfilerImage ;
+    :hasInputProfile [ a :InputProfile ; :hasDataSpecification ex:OliveYield ] ;
+    :hasOutputProfile [ a :OutputProfile ; :hasDataSpecification ex:OliveYield ] .
+
+ex:SurveyProfilerImage a ids:AppRepresentation , dcat:Distribution ;
+    dct:title "Farm survey profiler, container image"@en , "Perfilador de la encuesta, imagen de contenedor"@es ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/vnd.oci.image.manifest.v1+json> ;
+    dct:license <http://publications.europa.eu/resource/authority/licence/CC_BY_4_0> ;
+    dcat:accessURL <http://example.org/registry/survey-profiler/manifests/1.0.0> .
+
+ex:YieldMap a :VisualizationApp , ids:DataApp ;
+    dct:title "Olive yield map"@en , "Mapa de rendimiento de olivar"@es ;
+    dct:description "Shows the forecast on a map, without changing it."@en , "Muestra la previsión en un mapa, sin modificarla."@es ;
+    dct:publisher <http://datos.gob.es/recurso/sector-publico/org/Organismo/U01100001> ;
+    dcat:theme theme:AGRI , <http://datos.gob.es/kos/sector-publico/sector/medio-rural-pesca> ;
+    dcat:contactPoint ex:SupportDesk ;
+    dct:type dctype:Software ;
+    dcat:distribution ex:YieldMapImage ;
+    :hasInputProfile [ a :InputProfile ; :hasDataSpecification ex:CertifiedYieldForecast ] ;
+    :hasOutputProfile [
+        a :OutputProfile ;
+        :declaresDataClass bigdat:Image ;                    # the same variable, drawn
+        :hasDataSpecification ex:CertifiedYieldForecast
+    ] .
+
+ex:YieldMapImage a ids:AppRepresentation , dcat:Distribution ;
+    dct:title "Olive yield map, container image"@en , "Mapa de rendimiento de olivar, imagen de contenedor"@es ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/vnd.oci.image.manifest.v1+json> ;
+    dct:license <http://publications.europa.eu/resource/authority/licence/CC_BY_4_0> ;
+    dcat:accessURL <http://example.org/registry/yield-map/manifests/1.0.0> .
+
+# --- 5. From the intention to the published dataset ------------------------------------------------------
+# Before joining the data space the cooperative declared this offering with the participation module. Now it
+# points to the dataset that fulfils it.
+
+ex:SurveyOffering a :Offering ;
+    :intentKind :DataIntent ;
+    :concerns agrovoc:c_12926 ;
+    dct:description "Encuesta anual a explotaciones de olivar."@es ;
+    :realizedBy ex:FarmSurvey .
+
+# --- 6. Specifications -----------------------------------------------------------------------------------
+
+ex:OliveYield a :DataSpecification ;
+    rdfs:label "Olive yield"@en , "Rendimiento del olivar"@es ;
+    :hasFeatureOfInterest agrovoc:c_12926 ;
+    :hasObservableProperty agrovoc:c_10176 .
+
+# A specification that travels with a proof: the auditor signs what the variable means.
+ex:CertifiedYieldForecast a :VerifiableDataSpecification ;
+    rdfs:label "Olive yield forecast"@en , "Previsión de rendimiento del olivar"@es ;
+    :hasFeatureOfInterest agrovoc:c_12926 ;
+    :hasObservableProperty agrovoc:c_10170 ;
+    :hasCredential ex:ForecastCredential .
+
+ex:ForecastCredential a cred:VerifiableCredential ;
+    cred:issuer <did:web:agroaudit.example.org> ;
+    cred:credentialSubject ex:CertifiedYieldForecast ;
+    cred:issuanceDate "2026-11-20T10:00:00"^^xsd:dateTime .
+
+# --- Contacts and stubs for external concepts ------------------------------------------------------------
+
+ex:SupportDesk a vcard:Organization ;
+    vcard:fn "Survey support desk (fictitious)"@en , "Soporte de la encuesta (ficticio)"@es ;
+    vcard:organization-name "Khaos Research"@en , "Khaos Research"@es ;
+    vcard:hasEmail <mailto:support@example.org> ;
+    vcard:hasURL <http://example.org/support> ;
+    vcard:hasTelephone <tel:+34000000000> ;
+    vcard:hasUID <http://datos.gob.es/recurso/sector-publico/org/Organismo/U01100001id/U01100001> .
+
+ex:LegalOffice a vcard:Organization ;
+    vcard:fn "Data protection office (fictitious)"@en , "Oficina de protección de datos (ficticia)"@es ;
+    vcard:organization-name "Khaos Research"@en , "Khaos Research"@es ;
+    vcard:hasEmail <mailto:legal@example.org> ;
+    vcard:hasURL <http://example.org/legal> ;
+    vcard:hasTelephone <tel:+34000000000> ;
+    vcard:hasUID <http://datos.gob.es/recurso/sector-publico/org/Organismo/U01100001id/U01100001> .
+
+ex:Download a skos:Concept ; skos:prefLabel "Download"@en , "Descarga"@es .
+nuts:ES616 a skos:Concept ; skos:prefLabel "Jaén"@es .
+agrovoc:c_12926 a skos:Concept , :FeatureOfInterest ; skos:prefLabel "Olives"@en , "Aceituna"@es .
+agrovoc:c_10176 a skos:Concept , :ObservableProperty ; skos:prefLabel "crop yield"@en , "Rendimiento de cultivos"@es .
+agrovoc:c_10170 a skos:Concept , :ObservableProperty ; skos:prefLabel "crop forecasting"@en , "Previsión de cosechas"@es .
+theme:AGRI a skos:Concept ; skos:prefLabel "Agriculture"@en .
+<http://datos.gob.es/kos/sector-publico/sector/medio-rural-pesca> a skos:Concept ; skos:prefLabel "Medio rural y pesca"@es .
+
+<http://datos.gob.es/recurso/sector-publico/org/Organismo/U01100001> a foaf:Agent ;
+    foaf:name "Universidad de Málaga - Khaos Research Group"@en , "Universidad de Málaga - Grupo de Investigación Khaos"@es ;
+    dct:identifier "U01100001" ;
+    dct:type <http://purl.org/adms/publishertype/Academia-ScientificOrganisation> .
+
+<http://publications.europa.eu/resource/authority/licence/CC_BY_4_0> a dct:LicenseDocument ;
+    dct:type <http://purl.org/adms/licencetype/Attribution> .

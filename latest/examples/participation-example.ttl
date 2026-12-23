@@ -1,4 +1,4 @@
-# Participation module (AgoraOWL 1.7.0, proposal of use) - authoring example.
+# Participation module (AgoraOWL 1.8.0, proposal of use) - authoring example.
 #
 # Four fictitious organisations that are not yet in a data space declare what they offer and what they
 # need. The first three use only the generic level (kind + topics): enough to suggest that the olive
@@ -37,7 +37,7 @@ ex:SierraSurProfile a :ParticipationProfile ;
     dct:description "Somos una cooperativa olivarera. Tenemos diez años de producción de aceituna por parcela en Excel y nos interesa compartirlos."@es ;
     :activitySector nace:0126 ;                       # 01.26 Cultivo de frutos oleaginosos
     :seeksRole :DataProviderRole ;
-    :declaresIntent ex:OliveProductionData .
+    :declaresIntent ex:OliveProductionData , ex:PestAlertProject .
 
 ex:OliveProductionData a :Offering ;
     :intentKind :DataIntent ;
@@ -46,6 +46,11 @@ ex:OliveProductionData a :Offering ;
     dct:description "Producción de aceituna por parcela de los últimos diez años."@es ;
     dct:format filetype:XLSX ;
     prov:wasGeneratedBy ex:OliveAnnotation .
+
+ex:PestAlertProject a :Need ;
+    :intentKind :CollaborationIntent ;
+    :concerns agrovoc:c_5726 ;                        # Control de plagas
+    dct:description "Buscamos socios para un proyecto de alerta de plagas en olivar."@es .
 
 # Provenance: a language model proposed the intent from the free text and a person reviewed it.
 ex:OliveAnnotation a prov:Activity ;
@@ -66,7 +71,7 @@ ex:AgroServiciosProfile a :ParticipationProfile ;
     dct:created "2026-12-01"^^xsd:date ;
     :activitySector nace:0161 ;                       # 01.61 Actividades de apoyo a la agricultura
     :seeksRole :ServiceProviderRole ;
-    :declaresIntent ex:MechanisedHarvest , ex:HarvestPlanning .
+    :declaresIntent ex:MechanisedHarvest , ex:HarvestPlanning , ex:FleetPlanner .
 
 ex:MechanisedHarvest a :Offering ;
     :intentKind :ServiceIntent ;
@@ -77,6 +82,11 @@ ex:HarvestPlanning a :Offering ;
     :intentKind :ServiceIntent ;
     :concerns agrovoc:c_3500 , eurovoc:2131 ;         # Cosecha, oleicultura
     dct:description "Planificación de la cosecha de aceituna."@es .
+
+ex:FleetPlanner a :Offering ;
+    :intentKind :SoftwareIntent ;
+    :concerns agrovoc:c_3500 ;                        # Cosecha
+    dct:description "Programa que reparte la maquinaria entre fincas; cada cliente lo instala en sus equipos."@es .
 
 # --- 3. Supermarket chain: a data need -----------------------------------------------------------------
 
@@ -169,6 +179,7 @@ agrovoc:c_10170 a skos:Concept ; skos:prefLabel "Previsión de cosechas"@es .
 agrovoc:c_28284 a skos:Concept ; skos:prefLabel "Cadena de frío"@es .
 agrovoc:c_7657 a skos:Concept , :ObservableProperty ; skos:prefLabel "Temperatura"@es .
 agrovoc:c_7984 a skos:Concept , :FeatureOfInterest ; skos:prefLabel "Camión"@es .
+agrovoc:c_5726 a skos:Concept ; skos:prefLabel "Control de plagas"@es .
 agrovoc:c_2992 a skos:Concept ; skos:prefLabel "Floración"@es .
 eurovoc:2131 a skos:Concept ; skos:prefLabel "oleicultura"@es .
 nace:0126 a skos:Concept ; skos:notation "01.26" ; skos:prefLabel "Cultivo de frutos oleaginosos"@es .

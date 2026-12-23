@@ -11,7 +11,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 #################################################################
-### Participation module shapes (AgoraOWL 1.7.0, proposal of use)
+### Participation module shapes (AgoraOWL 1.8.0, proposal of use)
 ###
 ### Validate the graph WITHOUT a reasoner, like every other AgoraOWL shape: they target :Offering and
 ### :Need directly instead of their superclass, and they check :refinedBy, which the OWL

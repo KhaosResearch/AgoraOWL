@@ -12,23 +12,23 @@
      xmlns:vocab="https://w3id.org/widoco/vocab#"
      xmlns:schema="https://schema.org/">
     <owl:Ontology rdf:about="https://w3id.org/AgoraOWL/participation">
-        <owl:versionIRI rdf:resource="https://w3id.org/AgoraOWL/participation/1.7.0"/>
+        <owl:versionIRI rdf:resource="https://w3id.org/AgoraOWL/participation/1.8.0"/>
         <terms:abstract xml:lang="es">Módulo opcional de AgoraOWL para los participantes de un espacio de datos: qué ofrecen y qué necesitan las organizaciones antes de entrar (perfiles e intenciones de participación), su pertenencia a espacios de datos (W3C ORG), los roles que buscan o desempeñan, alineados con el IDSA Reference Architecture Model, el DSSC Blueprint y Simpl-Open, y la credencial verificable en la que la autoridad de un espacio de datos atestigua sus atributos.</terms:abstract>
         <terms:abstract xml:lang="en">Optional AgoraOWL module for the participants of a data space: what organisations offer and need before they join (participation profiles and intents), their membership in data spaces (W3C ORG), the roles they seek or play, aligned with the IDSA Reference Architecture Model, the DSSC Blueprint and Simpl-Open, and the verifiable credential in which a data space authority attests their attributes.</terms:abstract>
-        <terms:bibliographicCitation>Salvachúa Galimberti, M. J.; Khaos Research. (2026). AgoraOWL participation module. Version 1.7.0.</terms:bibliographicCitation>
+        <terms:bibliographicCitation>Salvachúa Galimberti, M. J.; Khaos Research. (2026). AgoraOWL participation module. Version 1.8.0.</terms:bibliographicCitation>
         <terms:created rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-12-02</terms:created>
         <terms:description xml:lang="en">Declared intentions of organisations that want to take part in a data space: what they offer and what they need, at a generic level (kind + topic) with an optional refinement into AgoraOWL Input/Output profiles. Optional module, not imported by the core.</terms:description>
         <terms:description xml:lang="es">Intenciones declaradas por organizaciones que quieren participar en un espacio de datos: qué ofrecen y qué necesitan, a nivel genérico (tipo + tema) y con refinamiento opcional en perfiles de entrada y salida de AgoraOWL. Módulo opcional, no importado por el núcleo.</terms:description>
         <terms:isPartOf rdf:resource="https://w3id.org/AgoraOWL/"/>
-        <terms:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-12-22</terms:modified>
+        <terms:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-12-23</terms:modified>
         <vann:preferredNamespacePrefix>agoraowl</vann:preferredNamespacePrefix>
         <vann:preferredNamespaceUri>https://w3id.org/AgoraOWL/</vann:preferredNamespaceUri>
         <rdfs:comment xml:lang="en">Proposal of use, first published with AgoraOWL 1.4.0. Merge it with the core (optionally with alignment.ttl); it is OWL 2 DL with both. Terms may still change in a minor release based on feedback from pre-onboarding matchmaking pilots; the core does not depend on it.</rdfs:comment>
         <rdfs:comment xml:lang="es">Propuesta de uso, publicada por primera vez con AgoraOWL 1.4.0. Se combina con el núcleo (y, si se desea, con alignment.ttl); es OWL 2 DL en ambos casos. Sus términos pueden cambiar todavía en una versión menor según la experiencia de los pilotos de emparejamiento previo a la incorporación; el núcleo no depende de él.</rdfs:comment>
         <rdfs:label xml:lang="en">AgoraOWL Participation module</rdfs:label>
         <rdfs:label xml:lang="es">Módulo de participación de AgoraOWL</rdfs:label>
-        <owl:priorVersion rdf:resource="https://w3id.org/AgoraOWL/participation/1.6.0"/>
-        <owl:versionInfo>1.7.0</owl:versionInfo>
+        <owl:priorVersion rdf:resource="https://w3id.org/AgoraOWL/participation/1.7.0"/>
+        <owl:versionInfo>1.8.0</owl:versionInfo>
         <schema:creator rdf:resource="https://github.com/MartinM10"/>
         <schema:creator rdf:resource="https://khaos.uma.es/"/>
         <schema:publisher rdf:resource="https://khaos.uma.es/"/>
@@ -1087,7 +1087,7 @@ Use it together with the core: it is OWL 2 DL with it. Published artefacts: the 
 
     <owl:NamedIndividual rdf:about="https://w3id.org/AgoraOWL/participation">
         <terms:license rdf:resource="https://www.apache.org/licenses/LICENSE-2.0"/>
-        <terms:issued>2026-12-22</terms:issued>
+        <terms:issued>2026-12-23</terms:issued>
         <terms:title>AgoraOWL participation module</terms:title>
     </owl:NamedIndividual>
     

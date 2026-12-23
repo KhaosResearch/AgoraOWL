@@ -6,6 +6,7 @@
      xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
      xmlns:xml="http://www.w3.org/XML/1998/namespace"
      xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:bibo="http://purl.org/ontology/bibo/"
      xmlns:dcat="http://www.w3.org/ns/dcat#"
      xmlns:foaf="http://xmlns.com/foaf/0.1/"
      xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
@@ -15,27 +16,34 @@
      xmlns:vocab="https://w3id.org/widoco/vocab#"
      xmlns:schema="https://schema.org/">
     <owl:Ontology rdf:about="https://w3id.org/AgoraOWL/">
-        <owl:versionIRI rdf:resource="https://w3id.org/AgoraOWL/1.7.0"/>
+        <owl:versionIRI rdf:resource="https://w3id.org/AgoraOWL/1.8.0"/>
         <r5r:availability rdf:resource="http://publications.europa.eu/resource/authority/planned-availability/AVAILABLE"/>
-        <terms:abstract xml:lang="en">Lightweight ontology for data spaces. Version 1.7.0 tells data apps, software the consumer deploys and runs as in the IDSA Information Model, apart from services that run at the provider, described with dct:type dctype:Service and dct:conformsTo, so that describing a service&apos;s inputs and outputs no longer makes it a data app. The modeling follows alignment with DCAT-AP-ES, the CRED model, and the IDSA Information Model to ensure cross-domain semantic interoperability.</terms:abstract>
-        <terms:abstract xml:lang="es">Ontología ligera para espacios de datos. La versión 1.7.0 distingue las data apps, software que el consumidor despliega y ejecuta como en el IDSA Information Model, de los servicios que corren en el proveedor, descritos con dct:type dctype:Service y dct:conformsTo, de modo que describir las entradas y salidas de un servicio ya no lo convierte en data app. El modelado se alinea con DCAT-AP-ES, el modelo CRED y el IDSA Information Model para asegurar la interoperabilidad semántica entre dominios.</terms:abstract>
-        <terms:bibliographicCitation>Salvachúa Galimberti, M. J.; Khaos Research. (2026). AgoraOWL: An ontology for annotating data-space assets aligned with IDSA and BIGOWL. Version 1.7.0.</terms:bibliographicCitation>
+        <terms:abstract xml:lang="en">Lightweight ontology for data spaces. Version 1.8.0 adds validation warnings for misspelled and deprecated terms and for values out of their documented range, and examples for every property and class; the terms themselves do not change.</terms:abstract>
+        <terms:abstract xml:lang="es">Ontología ligera para espacios de datos. La versión 1.8.0 añade avisos de validación para los términos mal escritos u obsoletos y para los valores fuera de su rango documentado, y ejemplos de todas las propiedades y clases; los términos no cambian.</terms:abstract>
+        <terms:bibliographicCitation>Salvachúa Galimberti, M. J.; Khaos Research. (2026). AgoraOWL: An ontology for annotating data-space assets aligned with IDSA and BIGOWL. Version 1.8.0.</terms:bibliographicCitation>
         <terms:created rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2025-10-10</terms:created>
-        <terms:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-12-22</terms:modified>
+        <terms:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-12-23</terms:modified>
+        <bibo:status rdf:resource="http://purl.org/ontology/bibo/status/published"/>
         <vann:preferredNamespacePrefix>agoraowl</vann:preferredNamespacePrefix>
         <vann:preferredNamespaceUri>https://w3id.org/AgoraOWL/</vann:preferredNamespaceUri>
         <rdfs:label xml:lang="en">AgoraOWL</rdfs:label>
         <rdfs:label xml:lang="es">AgoraOWL</rdfs:label>
-        <owl:priorVersion rdf:resource="https://w3id.org/AgoraOWL/1.6.0"/>
-        <owl:versionInfo>1.7.0</owl:versionInfo>
+        <owl:priorVersion rdf:resource="https://w3id.org/AgoraOWL/1.7.0"/>
+        <owl:versionInfo>1.8.0</owl:versionInfo>
         <schema:codeRepository rdf:resource="https://github.com/KhaosResearch/AgoraOWL"/>
         <schema:creator rdf:resource="https://github.com/MartinM10"/>
         <schema:creator rdf:resource="https://khaos.uma.es/"/>
-        <schema:image rdf:resource="https://raw.githubusercontent.com/KhaosResearch/AgoraOWL/refs/heads/main/images/agoraowl-architecture-1.4.0.svg"/>
+        <schema:image rdf:resource="https://raw.githubusercontent.com/KhaosResearch/AgoraOWL/refs/heads/main/images/agoraowl-architecture.svg"/>
         <schema:publisher rdf:resource="https://khaos.uma.es/"/>
         <vocab:introduction xml:lang="es">AgoraOWL proporciona un vocabulario compacto pero expresivo para describir la semántica operacional de los espacios de datos. Su núcleo describe los activos tal como se publican de verdad en los espacios de datos (conectores EDC, Dataspace Protocol). El módulo opcional de participación describe a las organizaciones antes y después de entrar en un espacio de datos, incluida la credencial en la que la autoridad del espacio atestigua sus atributos.
 
 Documentación de los módulos opcionales: [participación](participation/index-es.html) y [alineamiento](alignment/index-es.html). Los vocabularios tienen sus propias páginas en [vocabularies](vocabularies/).
+
+### Novedades de la v1.8.0
+- **La validación avisa de las erratas**: `term-usage-shapes.ttl` avisa de cualquier propiedad, clase o individuo de AgoraOWL que no exista (hasta ahora SHACL los ignoraba) y de los términos obsoletos, con su sustituto. También hay avisos para `:nullPercentage` y `:uniquenessRatio` fuera de 0 a 1 y para geometrías sin sistema de referencia. Ningún aviso impide publicar.
+- **Ejemplos de todos los términos**: `governance-example.ttl` cubre datos personales, certificación, informes de calidad, contactos, métricas de rendimiento y flujos de trabajo. La integración continua comprueba que ninguna propiedad ni clase se quede sin ejemplo.
+- **SIEX se publica una sola vez**: el vocabulario tiene ahora su propia versión (1.3.0, la última que lo cambió). Los IRI de los conceptos no cambian.
+- Los términos y axiomas de la ontología no cambian.
 
 ### Novedades de la v1.7.0
 - **Data apps y servicios, con vocabulario estándar**: una `:DataApp` conserva su sentido del IDS Information Model, software que el consumidor despliega y ejecuta, y debería llevar `dct:type` `dctype:Software`. Un servicio que corre en el proveedor no es una DataApp: es un recurso de catálogo con `dct:type` `dctype:Service` y `dct:conformsTo` hacia la descripción de su API. Los dominios de `:hasInputProfile`, `:hasOutputProfile`, `:hasPerformanceMetric`, `:implementsComponent` y `:parameter` pasan a ser `:DataApp` o `dcat:Resource`, así que describir un servicio ya no lo clasifica como DataApp. Formas SHACL nuevas (avisos) y prefijo `dctype` en el contexto JSON-LD.
@@ -60,6 +68,12 @@ Documentación de los módulos opcionales: [participación](participation/index-
         <vocab:introduction xml:lang="en">AgoraOWL provides a compact yet expressive vocabulary to describe the operational semantics of data spaces. Its core describes assets as they are actually published in data spaces (EDC connectors, the Dataspace Protocol). The optional participation module describes organisations before and after they join a data space, including the credential in which the data space authority attests their attributes.
 
 Documentation of the optional modules: [participation](participation/index-en.html) and [alignment](alignment/index-en.html). The vocabularies have their own pages under [vocabularies](vocabularies/).
+
+### What&apos;s new in v1.8.0
+- **Validation warns about typos**: `term-usage-shapes.ttl` reports any AgoraOWL property, class or individual that does not exist (SHACL ignored them until now) and the deprecated terms, with their replacement. There are also warnings for `:nullPercentage` and `:uniquenessRatio` outside 0 to 1 and for geometries without a reference system. No warning blocks publication.
+- **Examples of every term**: `governance-example.ttl` covers personal data, certification, quality reports, contacts, performance metrics and workflows. Continuous integration checks that no property or class is left without an example.
+- **SIEX is published once**: the vocabulary now has its own version (1.3.0, the last one that changed it). The concept IRIs do not change.
+- The terms and axioms of the ontology do not change.
 
 ### What&apos;s new in v1.7.0
 - **Data apps and services, with standard vocabularies**: a `:DataApp` keeps its IDS Information Model meaning, software the consumer deploys and runs, and should carry `dct:type` `dctype:Software`. A service that runs at the provider is not a DataApp: it is a catalogue resource with `dct:type` `dctype:Service` and `dct:conformsTo` to its API description. The domains of `:hasInputProfile`, `:hasOutputProfile`, `:hasPerformanceMetric`, `:implementsComponent` and `:parameter` become `:DataApp` or `dcat:Resource`, so describing a service no longer classifies it as a DataApp. New SHACL shapes (warnings) and the `dctype` prefix in the JSON-LD context.
@@ -136,6 +150,13 @@ Documentation of the optional modules: [participation](participation/index-en.ht
 
 
     <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/modified"/>
+    
+
+
+    <!-- http://purl.org/ontology/bibo/status -->
+
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/ontology/bibo/status"/>
     
 
 
@@ -3856,7 +3877,7 @@ Identidad (1.4.0): una DataSpecification se identifica por su par (Feature of In
         <dcat:theme rdf:resource="http://publications.europa.eu/resource/authority/data-theme/TECH"/>
         <terms:description xml:lang="en">AgoraOWL aims to achieve sectoral semantic interoperability within data spaces by decoupling physical data distributions from their semantic specifications. It follows strategic alignment with DCAT-AP-ES, the CRED model, and the IDSA Information Model, is OWL 2 DL conformant, keeps third-party alignment in a separate opt-in module, and specifies matchmaking precisely enough to be executable. For example, a DataApp requiring &apos;Soil Moisture&apos; in percentage can automatically discover and consume a Dataset whose distribution (CSV/Parquet) is semantically mapped to that specification through FieldMappings.</terms:description>
         <terms:description xml:lang="es">El objetivo principal de AgoraOWL es conseguir la interoperabilidad semántica sectorial en los espacios de datos, desacoplando las distribuciones físicas de los activos de sus especificaciones semánticas. Se ha diseñado siguiendo el alineamiento estratégico con DCAT-AP-ES, el modelo CRED y el Information Model de IDSA; es conforme al perfil OWL 2 DL, mantiene el alineamiento con terceros en un módulo opcional y especifica el emparejamiento con precisión suficiente para ser ejecutable. Por ejemplo, una aplicación que requiera &apos;Humedad del Suelo&apos; en porcentaje puede descubrir y consumir automáticamente un Dataset cuya distribución (CSV/Parquet) esté mapeada semánticamente a dicha especificación mediante FieldMappings.</terms:description>
-        <terms:issued>2026-12-22</terms:issued>
+        <terms:issued>2026-12-23</terms:issued>
         <terms:title>AgoraOWL</terms:title>
     </owl:NamedIndividual>
     

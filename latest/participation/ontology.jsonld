@@ -1127,7 +1127,7 @@
     "@value" : "Optional AgoraOWL module for the participants of a data space: what organisations offer and need before they join (participation profiles and intents), their membership in data spaces (W3C ORG), the roles they seek or play, aligned with the IDSA Reference Architecture Model, the DSSC Blueprint and Simpl-Open, and the verifiable credential in which a data space authority attests their attributes."
   } ],
   "http://purl.org/dc/terms/bibliographicCitation" : [ {
-    "@value" : "Salvachúa Galimberti, M. J.; Khaos Research. (2026). AgoraOWL participation module. Version 1.7.0."
+    "@value" : "Salvachúa Galimberti, M. J.; Khaos Research. (2026). AgoraOWL participation module. Version 1.8.0."
   } ],
   "http://purl.org/dc/terms/created" : [ {
     "@type" : "http://www.w3.org/2001/XMLSchema#date",
@@ -1144,14 +1144,14 @@
     "@id" : "https://w3id.org/AgoraOWL/"
   } ],
   "http://purl.org/dc/terms/issued" : [ {
-    "@value" : "2026-12-22"
+    "@value" : "2026-12-23"
   } ],
   "http://purl.org/dc/terms/license" : [ {
     "@id" : "https://www.apache.org/licenses/LICENSE-2.0"
   } ],
   "http://purl.org/dc/terms/modified" : [ {
     "@type" : "http://www.w3.org/2001/XMLSchema#date",
-    "@value" : "2026-12-22"
+    "@value" : "2026-12-23"
   } ],
   "http://purl.org/dc/terms/title" : [ {
     "@value" : "AgoraOWL participation module"
@@ -1177,13 +1177,13 @@
     "@value" : "Módulo de participación de AgoraOWL"
   } ],
   "http://www.w3.org/2002/07/owl#priorVersion" : [ {
-    "@id" : "https://w3id.org/AgoraOWL/participation/1.6.0"
-  } ],
-  "http://www.w3.org/2002/07/owl#versionIRI" : [ {
     "@id" : "https://w3id.org/AgoraOWL/participation/1.7.0"
   } ],
+  "http://www.w3.org/2002/07/owl#versionIRI" : [ {
+    "@id" : "https://w3id.org/AgoraOWL/participation/1.8.0"
+  } ],
   "http://www.w3.org/2002/07/owl#versionInfo" : [ {
-    "@value" : "1.7.0"
+    "@value" : "1.8.0"
   } ],
   "https://schema.org/creator" : [ {
     "@id" : "https://github.com/MartinM10"
