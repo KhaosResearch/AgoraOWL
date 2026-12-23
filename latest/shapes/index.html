@@ -1,0 +1,26 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>AgoraOWL 1.7.0 SHACL shapes</title><style>
+:root{--fg:#1b1f23;--muted:#57606a;--bg:#fff;--card:#f6f8fa;--line:#d0d7de;--link:#0969da}
+@media (prefers-color-scheme:dark){:root{--fg:#e6edf3;--muted:#9198a1;--bg:#0d1117;--card:#161b22;--line:#30363d;--link:#4493f8}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:2rem 1.25rem 5rem}
+h1{font-size:1.6rem;margin:0 0 .25rem}
+.sub{color:var(--muted);margin:0 0 1.5rem}
+a{color:var(--link)}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.85em;word-break:break-all}
+.meta{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:1rem;margin-bottom:1.5rem}
+.meta dl{display:grid;grid-template-columns:max-content 1fr;gap:.35rem 1rem;margin:0}
+.meta dt{color:var(--muted)}.meta dd{margin:0}
+#q{width:100%;padding:.6rem .8rem;font-size:1rem;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
+.concept{border:1px solid var(--line);border-radius:8px;padding:1rem 1.25rem;margin:1rem 0;background:var(--card);scroll-margin-top:1rem}
+.concept:target,.concept.selected{outline:2px solid var(--link)}
+.concept h3{margin:0 0 .25rem;font-size:1.1rem}
+.anchor{text-decoration:none;color:var(--muted);font-weight:400}
+.iri{margin:.1rem 0 .75rem;color:var(--muted)}
+table{border-collapse:collapse;width:100%;overflow-x:auto;display:block}
+th,td{text-align:left;vertical-align:top;padding:.3rem .6rem;border-top:1px solid var(--line);font-size:.92rem}
+th{color:var(--muted);font-weight:600;white-space:nowrap;width:14rem}
+.hint{color:var(--muted);font-size:.9rem}
+.hits{padding-left:1.2rem}.hits li{margin:.15rem 0}
+#filter,#q{width:100%;max-width:32rem;padding:.4rem .6rem;font:inherit}
+</style></head><body><main><h1>AgoraOWL SHACL shapes</h1><p class='sub'>Formas SHACL de AgoraOWL · 1.7.0</p><p>Each file can be used on its own with any SHACL engine. Violations must be fixed; warnings are advice.</p><section class="concept"><h3><a href="./cred-alignment-shapes.ttl">cred-alignment-shapes.ttl</a></h3><p>Alignment with the CRED model of the Spanish Data Office.</p><p class='hint'>6 node shapes</p></section><section class="concept"><h3><a href="./dcat-ap-alignment.ttl">dcat-ap-alignment.ttl</a></h3><p>Alignment with DCAT-AP.</p><p class='hint'>1 node shapes</p></section><section class="concept"><h3><a href="./edaan-shapes.ttl">edaan-shapes.ttl</a></h3><p>Authoring shapes: assets, data apps, services, profiles, field mappings, metrics and governance metadata.</p><p class='hint'>35 node shapes</p></section><section class="concept"><h3><a href="./edc-connector-shapes.ttl">edc-connector-shapes.ttl</a></h3><p>What a dataset published by a data space connector must carry in the Dataspace Protocol catalogue.</p><p class='hint'>7 node shapes</p></section><section class="concept"><h3><a href="./idsa-shapes.ttl">idsa-shapes.ttl</a></h3><p>Alignment with the IDSA Information Model.</p><p class='hint'>5 node shapes</p></section><section class="concept"><h3><a href="./participation-shapes.ttl">participation-shapes.ttl</a></h3><p>The optional participation module: profiles, offerings, needs, memberships and attested attributes.</p><p class='hint'>11 node shapes</p></section><h2>Third-party profiles</h2><p class='hint'>Copies of the official shapes, with their own versions.</p><ul><li><a href='./compliance/dcat-ap/shapes.ttl'>compliance/dcat-ap/shapes.ttl</a></li><li><a href='./compliance/dcat-ap-es/1.0.0/hvd/shacl_common_hvd_shapes.ttl'>compliance/dcat-ap-es/1.0.0/hvd/shacl_common_hvd_shapes.ttl</a></li><li><a href='./compliance/dcat-ap-es/1.0.0/hvd/shacl_dataservice_hvd_shape.ttl'>compliance/dcat-ap-es/1.0.0/hvd/shacl_dataservice_hvd_shape.ttl</a></li><li><a href='./compliance/dcat-ap-es/1.0.0/hvd/shacl_dataset_hvd_shape.ttl'>compliance/dcat-ap-es/1.0.0/hvd/shacl_dataset_hvd_shape.ttl</a></li><li><a href='./compliance/dcat-ap-es/1.0.0/hvd/shacl_distribution_hvd_shape.ttl'>compliance/dcat-ap-es/1.0.0/hvd/shacl_distribution_hvd_shape.ttl</a></li><li><a href='./compliance/dcat-ap-es/1.0.0/shacl_catalog_shape.ttl'>compliance/dcat-ap-es/1.0.0/shacl_catalog_shape.ttl</a></li><li><a href='./compliance/dcat-ap-es/1.0.0/shacl_common_shapes.ttl'>compliance/dcat-ap-es/1.0.0/shacl_common_shapes.ttl</a></li><li><a href='./compliance/dcat-ap-es/1.0.0/shacl_dataservice_shape.ttl'>compliance/dcat-ap-es/1.0.0/shacl_dataservice_shape.ttl</a></li><li><a href='./compliance/dcat-ap-es/1.0.0/shacl_dataset_shape.ttl'>compliance/dcat-ap-es/1.0.0/shacl_dataset_shape.ttl</a></li><li><a href='./compliance/dcat-ap-es/1.0.0/shacl_distribution_shape.ttl'>compliance/dcat-ap-es/1.0.0/shacl_distribution_shape.ttl</a></li><li><a href='./compliance/dcat-ap-es/1.0.0/shacl_imports.ttl'>compliance/dcat-ap-es/1.0.0/shacl_imports.ttl</a></li><li><a href='./compliance/dcat-ap-es/1.0.0/shacl_mdr-vocabularies.shape.ttl'>compliance/dcat-ap-es/1.0.0/shacl_mdr-vocabularies.shape.ttl</a></li><li><a href='./compliance/dcat-ap-es/1.0.0/shacl_mdr_imports.ttl'>compliance/dcat-ap-es/1.0.0/shacl_mdr_imports.ttl</a></li></ul></main></body></html>

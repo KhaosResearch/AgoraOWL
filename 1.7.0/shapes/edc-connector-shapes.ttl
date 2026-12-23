@@ -12,7 +12,7 @@
 
 #################################################################
 #
-#   AgoraOWL 1.6.0 — EDC connector profile
+#   AgoraOWL 1.7.0 — EDC connector profile
 #
 #   Validates the dcat:Dataset that an Eclipse Dataspace Components connector
 #   publishes over the Dataspace Protocol, NOT the Management API asset.

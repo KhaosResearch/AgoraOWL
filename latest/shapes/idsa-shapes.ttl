@@ -12,7 +12,7 @@
 
 #################################################################
 #
-#   AgoraOWL 1.6.0 - IDSA Information Model profile shapes
+#   AgoraOWL 1.7.0 - IDSA Information Model profile shapes
 #
 #   REPLACES the v1.2.1 file, which contained ZERO sh:NodeShape and zero
 #   targets: it was 94 triples of IDS ontology metadata plus 26 owl:imports
