@@ -58,3 +58,5 @@
 /AgoraOWL/1.6.0/participant-attributes-credential.schema.json	application/json	curl/8	GH/1.6.0/participant-attributes-credential.schema.json	REGRESSION any published file of a version
 /AgoraOWL/1.7.0/examples/participation-example.ttl	text/turtle	curl/8	GH/1.7.0/examples/participation-example.ttl	REGRESSION examples
 /AgoraOWL/odrl	text/turtle	curl/8	GH/latest/odrl.ttl	REGRESSION reserved ODRL module IRI
+/AgoraOWL/term-usage/	text/turtle	curl/8	GH/latest/shapes/term-usage-shapes.ttl	NEW ontology IRI of the term usage shapes
+/AgoraOWL/term-usage/	text/html	Mozilla/5.0	GH/latest/shapes/index.html	NEW term usage shapes, browser
