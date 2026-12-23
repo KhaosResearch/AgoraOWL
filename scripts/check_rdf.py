@@ -2,7 +2,7 @@
 """
 RDF Syntax Validator for AgoraOWL.
 
-Validates all Turtle files in the latest version folder under `src/`.
+Validates all Turtle files in the latest version folder under `src/` and the shared vocabularies.
 """
 
 import sys
@@ -62,7 +62,8 @@ def main() -> None:
     valid_files = 0
     has_errors = False
 
-    for file_path in latest_version_path.rglob("*.ttl"):
+    files = [*latest_version_path.rglob("*.ttl"), *(src_path / "vocabularies").glob("*.ttl")]
+    for file_path in files:
         total_files += 1
         if validate_rdf_file(file_path):
             valid_files += 1

@@ -23,9 +23,9 @@ Adhere to these rules in every edit:
 
 ## 3. Standard Procedures
 
-### Procedure A: Generating a New Version (e.g., 1.6.0 → 1.7.0)
+### Procedure A: Generating a New Version (e.g., 1.7.0 → 1.8.0)
 
-1.  Run `python3 scripts/new_version.py 1.7.0` (optionally `--date YYYY-MM-DD`). It copies the latest
+1.  Run `python3 scripts/new_version.py 1.8.0` (optionally `--date YYYY-MM-DD`). It copies the latest
     folder and makes every mechanical edit: version IRIs, `owl:versionInfo`, `owl:priorVersion`, the
     Widoco metadata, the landing pages, `CITATION.cff`, `SECURITY.md` and the root README.
 2.  Fill in every `TODO(release)` it leaves (the prose of the release), then make the release's changes.

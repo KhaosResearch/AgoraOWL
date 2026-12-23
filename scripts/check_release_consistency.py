@@ -28,12 +28,18 @@ Checks:
   8. src/L/examples/negative/README.md lists exactly the fixtures in that folder.
   9. No "TODO(release)" left by new_version.py in the files above.
  10. L is not older than the version in .github/.release-please-manifest.json.
+ 11. Our shapes files (src/L/shapes/*.ttl) that declare owl:versionInfo say L, and no description in the
+     core or the modules names another version. The publication does not rewrite the files.
+ 12. Shared vocabularies (src/vocabularies/): the version is a release up to L, versionInfo and versionIRI
+     agree, L has no copy of them, and the content is the one released with that version.
 
 Usage: python3 scripts/check_release_consistency.py
 """
 import json
 import re
+import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 from rdflib import Graph, Literal, URIRef
@@ -207,6 +213,64 @@ def check_manifest(c: Checker, L: str):
                  f"latest folder src/{L} is older than the released version {released}")
 
 
+def check_shapes_and_prose(c: Checker, L: str):
+    for f in sorted((SRC / L / "shapes").glob("*.ttl")):
+        info = re.findall(r'owl:versionInfo\s+"([^"]+)"', f.read_text(encoding="utf-8"))
+        c.expect(set(info) <= {L}, f.relative_to(ROOT), f"owl:versionInfo is {info}, expected {L}")
+    for name, path in MODULES.items():
+        f = SRC / L / name
+        if not f.exists():
+            continue
+        g = Graph().parse(f, format="turtle")
+        for o in g.objects(URIRef(BASE + path), DCTERMS.description):
+            named = set(re.findall(r"[Vv]ersi(?:on|ón) ([0-9]+\.[0-9]+\.[0-9]+)", str(o)))
+            c.expect(named <= {L}, f.relative_to(ROOT), f"dct:description ({o.language}) names version {sorted(named)}")
+
+
+def body(path: Path) -> str:
+    """The file without its version: what must not change unless the version does."""
+    text = path.read_text(encoding="utf-8")
+    text = re.sub(r'owl:versionInfo\s+"[^"]+"', "", text, count=1)
+    return re.sub(r"owl:versionIRI\s+<[^>]+>", "", text, count=1)
+
+
+def released_copy(name: str, version: str):
+    """The content released with that version: from its folder (up to 1.7.0) or from its git tag."""
+    own = SRC / version / "vocabularies" / name
+    if own.exists():
+        return body(own)
+    show = subprocess.run(["git", "-C", str(ROOT), "show", f"v{version}:src/vocabularies/{name}"], capture_output=True)
+    if show.returncode != 0:
+        return None
+    with tempfile.TemporaryDirectory() as tmp:
+        copy = Path(tmp) / name
+        copy.write_bytes(show.stdout)
+        return body(copy)
+
+
+def check_shared_vocabularies(c: Checker, L: str, all_versions: list):
+    for f in sorted((SRC / "vocabularies").glob("*.ttl")):
+        where = f.relative_to(ROOT)
+        head = "".join(line for _, line in zip(range(60), f.open(encoding="utf-8")))
+        info = re.search(r'owl:versionInfo\s+"([0-9.]+)"', head)
+        viri = re.search(r"owl:versionIRI\s+<([^>]+)>", head)
+        if not info or not viri:
+            c.fail(where, "no owl:versionInfo or owl:versionIRI in the ontology header")
+            continue
+        v = info.group(1)
+        c.expect(viri.group(1) == f"{BASE}{v}/vocabularies/{f.stem}", where,
+                 f"owl:versionIRI is {viri.group(1)}, expected {BASE}{v}/vocabularies/{f.stem}")
+        c.expect(v in all_versions, where, f"version {v} is not a folder under src/")
+        if vkey(L) > vkey("1.7.0"):
+            c.expect(not (SRC / L / "vocabularies" / f.name).exists(), where, f"src/{L}/vocabularies/ has a copy of it")
+        released = released_copy(f.name, v)
+        if released is not None:
+            c.expect(body(f) == released, where, f"the content differs from the one released with {v}: set "
+                     "owl:versionInfo and owl:versionIRI to the version that will publish the change")
+        elif v != L:
+            print(f"[warn] {where}: no v{v} to compare with (shallow clone?)")
+
+
 def main() -> int:
     all_versions = versions()
     L = all_versions[-1]
@@ -221,6 +285,8 @@ def main() -> int:
     check_negative_fixtures(c, L)
     check_todos(c, L)
     check_manifest(c, L)
+    check_shapes_and_prose(c, L)
+    check_shared_vocabularies(c, L, all_versions)
     if c.errors:
         print(f"[FAIL] release consistency of {L} (previous {P}): {len(c.errors)} problem(s)")
         for e in c.errors:

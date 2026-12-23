@@ -1,145 +1,144 @@
 ## 📐 Architecture Overview
 
+![AgoraOWL architecture](../images/agoraowl-architecture.svg)
+
+_Figure 1: Data assets describe their fields (supply); data apps and services describe what they take in and what they give (demand). Both sides point to the same data specifications, and that shared point is what makes matchmaking possible._
+
+The figures below go into one part each: the catalogue and workflow context, the matchmaking flow and the classes.
+
+### 🗂 Catalogue and workflow context
+
 ```mermaid
-graph TB
-    subgraph DataSpace ["Data Space Layer (Real World)"]
-        DS["Data Space Assets<br/>(Datasets, Files)"]
-        AP["Applications/Services<br/>(Algos, Models)"]
+flowchart LR
+    subgraph Catalogue ["Catalogue (DCAT-AP 3.0, CRED / UNE 0087)"]
+        CAT["dcat:Catalog"]
+        SRV["dcat:DataService<br/>(access point)"]
+        DCAT["dcat:Dataset<br/>(every offered resource)"]
+        POL["odrl:Offer<br/>(usage conditions)"]
+        AGN["foaf:Agent<br/>(publisher)"]
     end
 
-    subgraph Semantic ["Semantic Layer (Ontology)"]
-        subgraph CRED ["CRED / UNE 0087 Compliance (v1.2.1)"]
-            CAT["dcat:Catalog<br/>(Federated Registry)"]
-            SRV["dcat:DataService<br/>(Access Interface)"]
-            POL["odrl:Policy / Offer<br/>(Usage Rights)"]
-            AGN["foaf:Agent<br/>(Publisher/Provider)"]
-        end
-
-        subgraph Compliance ["IDSA Alignment (Base)"]
-            DCAT["dcat:Dataset<br/>(Discovery)"]
-            DR_IDSA["ids:DataResource"]
-            DA_IDSA["ids:DataApp"]
-            AR_IDSA["ids:AppResource"]
-        end
-
-        subgraph AgoraOWL ["AgoraOWL (Deep Semantics)"]
-            DA[":DataAsset<br/>(Supply)"]
-            Apps[":DataApp<br/>(Demand)"]
-
-            subgraph Matchmaking ["Symmetric Matchmaking"]
-                Spec[":DataSpecification<br/>(key: FOI + OP)"]
-                Prof[":DataProfile<br/>(superclass of the ports)"]
-                Mapping[":FieldMapping<br/>(Bridge Layer)"]
-                InputProf[":InputProfile<br/>(App Input Port)"]
-                OutputProf[":OutputProfile<br/>(App Output Port)"]
-                Cons[":DataConstraint<br/>(Thresholds)"]
-            end
-
-            subgraph Metadata ["Distribution Metadata"]
-                Res["Technical Resolutions / CRS"]
-            end
-
-            subgraph Meaning ["Semantic Core"]
-                OP[":ObservableProperty<br/>(Meaning)"]
-                FOI[":FeatureOfInterest<br/>(Subject)"]
-            end
-
-            Metric[":Metric"]
-            Repr[":DataRepresentation<br/>(Distribution)"]
-        end
-
-        subgraph BIGOWL ["BIGOWL (Workflow)"]
-            WF["bigwf:Workflow"]
-            Comp["bigwf:Component"]
-        end
+    subgraph AgoraOWL ["AgoraOWL"]
+        DA[":DataAsset"]
+        APP[":DataApp<br/>(dctype:Software)"]
+        SVC["Service<br/>(dctype:Service)"]
     end
 
-    %% Relationships
-    DS -->|"described as"| DR_IDSA
-    DR_IDSA -->|"specialized by"| DA
-    DA -.->|"mapped to"| DCAT
+    subgraph Workflow ["Workflow and provenance (BIGOWL, PROV-O)"]
+        COMP["bigwf:Component"]
+        WF["bigwf:Workflow"]
+        RUN["prov:Activity"]
+    end
+
     CAT -- "dcat:dataset" --> DCAT
     CAT -- "dcat:service" --> SRV
     SRV -- "dcat:servesDataset" --> DCAT
-
     DCAT -- "odrl:hasPolicy" --> POL
     DCAT -- "dct:publisher" --> AGN
 
-    AP -->|"described as"| DA_IDSA
-    DA_IDSA -->|"specialized by"| Apps
-    AR_IDSA -->|"specialized by"| Apps
+    DA -. "published as" .-> DCAT
+    APP -. "published as" .-> DCAT
+    SVC -. "published as" .-> DCAT
 
-    DA -- "dcat:distribution" --> Repr
-    DA -- "hasFieldMapping (single layout)" --> Mapping
-    Repr -- "hasFieldMapping (per-distribution layout)" --> Mapping
-    Mapping -- "mapsToSpecification" --> Spec
-    Mapping -- "mapsField" --> Field["Physical Field"]
-    Mapping -- "hasUnit / hasDataType" --> U["Unit / Type"]
+    APP -- ":implementsComponent" --> COMP
+    COMP -- "part of" --> WF
+    DA -- "prov:wasGeneratedBy" --> RUN
+    RUN -- "prov:wasAssociatedWith" --> APP
 
-    Apps -- "hasInputProfile" --> InputProf
-    InputProf -- "hasDataSpecification" --> Spec
-    InputProf -- "hasConstraint" --> Cons
-    InputProf -.->|"subclass of"| Prof
-    OutputProf -.->|"subclass of"| Prof
-
-    Apps -- "hasOutputProfile" --> OutputProf
-    OutputProf -- "hasDataSpecification" --> Spec
-
-    Spec -- "hasFeatureOfInterest" --> FOI
-    Spec -- "hasObservableProperty" --> OP
-
-    Repr -- "resolution / CRS" --> Res
-
-    Mapping -- "hasMetric" --> Metric
-    Metric -- "hasMetricStandard" --> QUDT["QUDT / SKOS"]
-    Metric -- "measuresProperty" --> OP
-
-    DA -.->|"prov:wasGeneratedBy"| Run["prov:Activity"]
-    Run -.->|"prov:wasAssociatedWith"| Apps
-    DA -.->|"assetWasDerivedFrom"| DA
-
-    Apps -- "implementsComponent" --> Comp
-    Comp -->|"part of"| WF
-
-    %% Styling
-    classDef space fill:#e3f2fd,stroke:#1565c0,stroke-width:2px
-    classDef idsa fill:#fce4ec,stroke:#c2185b,stroke-width:2px
-    classDef agoraowl fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px
-    classDef bigowl fill:#fffde7,stroke:#fbc02d,stroke-width:2px
-    classDef cred fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2.5px
-    classDef core fill:#ffffff,stroke:#2e7d32,stroke-width:1px,stroke-dasharray: 5 5
-
-    class DS,AP space
-    class DR_IDSA,DA_IDSA,AR_IDSA idsa
-    class DA,Repr,Apps,Spec,Prof,Mapping,InputProf,OutputProf,Cons,OP,FOI,Metric agoraowl
-    class WF,Comp bigowl
-    class CAT,SRV,POL,AGN cred
-    class Matchmaking,Metadata,Meaning core
+    classDef catalogue fill:#f3e5f5,stroke:#7b1fa2,color:#1f2933
+    classDef supply fill:#cfe8fb,stroke:#3a86bf,color:#1f2933
+    classDef demand fill:#fde3c8,stroke:#d0813a,color:#1f2933
+    classDef workflow fill:#fdf0c0,stroke:#b98f1f,color:#1f2933
+    class CAT,SRV,DCAT,POL,AGN catalogue
+    class DA supply
+    class APP,SVC demand
+    class COMP,WF,RUN workflow
 ```
 
-## 🖼 Architecture diagram
+_Figure 2: How the resources AgoraOWL describes appear in a catalogue, and how an app and the data it produces connect to a workflow._
 
-![AgoraOWL architecture — IDS ↔ BIGOWL (v1.4.0)](../images/agoraowl-architecture-1.4.0.svg)
+### 🔄 Semantic Matchmaking Flow
 
-_Figure 1: High-level architecture showing how AgoraOWL maps IDSA concepts to BIGOWL components, all wrapped within a CRED / DCAT-AP 3.0 compliant cataloguing layer._
+```mermaid
+flowchart LR
+    subgraph Supply ["Supply"]
+        Asset[":DataAsset"]
+        Dist["dcat:Distribution"]
+        Map[":FieldMapping<br/>(field, unit, data type)"]
+        Metric[":Metric"]
+        Asset -- "dcat:distribution" --> Dist
+        Asset -- ":hasFieldMapping<br/>(single layout)" --> Map
+        Dist -- ":hasFieldMapping<br/>(layout per distribution)" --> Map
+        Map -- ":hasMetric" --> Metric
+    end
 
-### 🔄 Semantic Matchmaking Flow (v1.4.0)
+    Spec{{":DataSpecification<br/>(key: feature of interest<br/>+ observable property)"}}
 
-![Matchmaking flow concept](../images/AgoraOWL-v1-matchmaking-flow.jpeg)
+    subgraph Demand ["Demand"]
+        App[":DataApp or service"]
+        InProf[":InputProfile"]
+        OutProf[":OutputProfile"]
+        Cons[":DataConstraint"]
+        App -- ":hasInputProfile" --> InProf
+        App -- ":hasOutputProfile" --> OutProf
+        InProf -- ":hasConstraint" --> Cons
+    end
 
-_Figure 2: Conceptual flow between the supply side (field mappings on the dataset or on a distribution), the demand side (app ports and constraints) and the shared specifications, identified by feature of interest + observable property._
+    Map -- ":mapsToSpecification" --> Spec
+    InProf -- ":hasDataSpecification" --> Spec
+    OutProf -- ":hasDataSpecification" --> Spec
+    Cons -. "checked against the field and its metrics" .-> Map
 
-### 🧬 Class Diagram (v1.4.0)
+    classDef supply fill:#cfe8fb,stroke:#3a86bf,color:#1f2933
+    classDef demand fill:#fde3c8,stroke:#d0813a,color:#1f2933
+    classDef core fill:#bfe6c9,stroke:#2f8f4e,color:#1f2933,stroke-width:3px
+    class Asset,Dist,Map,Metric supply
+    class App,InProf,OutProf,Cons demand
+    class Spec core
+```
 
-![Detailed Class Diagram](../images/AgoraOWL-v1-class-diagram.jpeg)
+_Figure 3: A dataset can feed an app or a service when a field mapping and an input profile reach the same specification and the constraints hold. The normative steps are in [Matchmaking Specification](#6-matchmaking-specification-normative-steps)._
 
-_Figure 3: Core classes and relationships in version 1.4.0. The unit lives in the field mapping (and in constraints), the data class in the profile, and a specification is identified by its (feature of interest, observable property) pair._
+### 🧬 Class Diagram
 
-### Architecture overview
+```mermaid
+classDiagram
+    direction LR
+    class DataSpecification {
+        key: FeatureOfInterest + ObservableProperty
+    }
+    class Service {
+        dcat:Dataset with dct:type dctype:Service
+        no class of its own
+    }
 
-The figure above shows how AgoraOWL connects real-world data-space assets with semantic models from IDSA, BIGOWL, and the **CRED (UNE 0087:2025)** recommendations.
+    DataAsset --> Distribution : dcat distribution
+    DataAsset --> FieldMapping : hasFieldMapping
+    Distribution --> FieldMapping : hasFieldMapping
 
-### CRED / DCAT-AP 3.0 Alignment (v1.2.1)
+    FieldMapping --> Unit : hasUnit
+    FieldMapping --> Metric : hasMetric
+    FieldMapping --> DataSpecification : mapsToSpecification
+
+    DataSpecification --> FeatureOfInterest : hasFeatureOfInterest
+    DataSpecification --> ObservableProperty : hasObservableProperty
+
+    DataApp --> InputProfile : hasInputProfile
+    DataApp --> OutputProfile : hasOutputProfile
+    Service --> InputProfile : hasInputProfile
+    Service --> OutputProfile : hasOutputProfile
+
+    DataProfile <|-- InputProfile
+    DataProfile <|-- OutputProfile
+    DataProfile --> DataSpecification : hasDataSpecification
+    DataProfile --> DataClass : declaresDataClass
+    InputProfile --> DataConstraint : hasConstraint
+    DataConstraint --> Unit : requiresUnit
+```
+
+_Figure 4: Core classes. The unit lives in the field mapping (and in constraints), the data class in the profile, and a specification is identified by its (feature of interest, observable property) pair._
+
+### CRED / DCAT-AP 3.0 Alignment (since v1.2.1)
 
 As of version 1.2.1, AgoraOWL provides an alignment layer for the **Spanish Data Office (CRED)**, the **UNE 0087:2025** standard, and **DCAT-AP 3.0**. Conformance to a specific application profile must be established by running the corresponding official SHACL suite.
 
@@ -293,7 +292,7 @@ By separating the **Meaning** (Specification), **Structure** (FieldMapping), and
 ---
 
 > **Domain-Specific Catalogs: SIEX (FEGA)**
-> Although AgoraOWL follows a "Zero-Local" vocabulary policy, we include a strategic exception for the **[SIEX (Spain)](https://www3.sede.fega.gob.es/bdcsixpor/catalogos)** catalogs. These codes are essential for the Spanish agricultural sector and government aid (CAP/PAC). Since no official RDF version exists, we curate them locally via automated CSV-to-SKOS transformation to support Spanish agri-food data spaces.
+> Although AgoraOWL follows a "Zero-Local" vocabulary policy, we include a strategic exception for the **[SIEX (Spain)](https://www3.sede.fega.gob.es/bdcsixpor/catalogos)** catalogs. These codes are essential for the Spanish agricultural sector and government aid (CAP/PAC). Since no official RDF version exists, we curate them locally via automated CSV-to-SKOS transformation to support Spanish agri-food data spaces. The vocabulary has its own version and is published once: see [`src/vocabularies/README.md`](../src/vocabularies/README.md).
 
 ### Workflow perspective with BIGOWL
 
@@ -452,8 +451,8 @@ and changelog generation.
 
    - **Structure of `main`**:
      - `/src/`
-       - `1.6.0/` (Latest stable ontology, modules and vocabularies)
-       - `1.5.0/`, `1.4.0/`, ... (Previously released versions, kept immutable)
+       - `X.Y.Z/` (One folder per version; the highest is the latest stable one, the others are kept as released)
+       - `vocabularies/` (Shared vocabularies, with their own version: SIEX)
      - `/.github/workflows/` (The CI/CD workflows)
 
 4. **Merging the release-please PR** is what actually cuts the release: it
@@ -472,8 +471,9 @@ and changelog generation.
    folder in place (`/latest/` is only replaced when X.Y.Z is the newest).
 
    - **Structure**:
-     - `/latest/` (A mirror of the most recent version)
-     - `/1.6.0/`, `/1.5.0/`, `/1.4.0/`, ... (One folder per released version: the core pages
+     - `/latest/` (A mirror of the most recent version, plus the shared vocabularies in full: other versions only
+       link to them, unless they changed them)
+     - `/X.Y.Z/` (One folder per released version: the core pages
        `index-en.html` / `index-es.html`, the module pages under `participation/` and `alignment/`,
        the vocabulary pages under `vocabularies/`, and the published artefacts)
      - `.nojekyll` (Disables Jekyll on GitHub Pages)
@@ -485,7 +485,7 @@ and changelog generation.
 This repository includes a Docker-based local validation environment to check the ontology and its vocabularies _before_ creating a new release.
 
 The validation pipeline (`scripts/local-validate.sh`, the same steps as `.github/workflows/validate.yml`)
-runs against the **latest version folder** under `src/` (e.g. `src/1.6.0/`):
+runs against the **latest version folder**, the highest `src/X.Y.Z/`:
 
 1. **RDF syntax** (`scripts/check_rdf.py`): every `*.ttl` file of the version folder, its
    vocabularies, examples and shapes must parse.
@@ -503,7 +503,8 @@ Both also run `scripts/check_release_consistency.py`: every place that names the
 pages, versions page, `CITATION.cff`, `SECURITY.md`, root README, Widoco metadata, negative-fixture table)
 must agree with the latest folder, and no `TODO(release)` left by `scripts/new_version.py` may remain. The
 CI workflow also checks that the DSP projection of the EDC example is up to date
-(`scripts/check_projection_sync.py`) and that the vocabulary pages build (`scripts/generate_vocab_docs.py`).
+(`scripts/check_projection_sync.py`), that the participant attributes credential conforms to its JSON Schema
+(`scripts/check_credential_schema.py`) and that the vocabulary pages build (`scripts/generate_vocab_docs.py`).
 
 If any step fails, the script stops with a non-zero exit code.
 
@@ -514,7 +515,7 @@ All local validations run in the same Docker image, defined by the root-level `D
 - Base image: `eclipse-temurin:17-jdk-jammy` (JDK 17)
 - Installs:
   - `python3`, `python3-pip`
-  - Python packages: `rdflib`, `pyshacl`
+  - Python packages: the pinned ones in `scripts/requirements.txt`
   - `wget` to download `robot.jar`
 - Downloads ROBOT to:
   - `/opt/robot/robot.jar`
@@ -536,7 +537,7 @@ Both scripts:
    docker build -t agoraowl-validator -f Dockerfile .
    ```
 
-2. Detect the latest version under `src/` (e.g. `src/1.6.0/`).
+2. Detect the latest version under `src/`.
 
 3. Run the steps listed above. The Windows script (`local-validate.bat`) runs a subset (syntax, SHACL,
    consistency); use the shell script or the CI workflow for the full set.

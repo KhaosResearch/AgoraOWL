@@ -53,7 +53,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install Python dependencies
-        run: pip install --quiet rdflib
+        run: pip install --quiet -r scripts/requirements.txt
 
       - name: Download Widoco
         run: wget -O widoco.jar https://github.com/dgarijo/Widoco/releases/download/v1.4.25/widoco-1.4.25-jar-with-dependencies_JDK-17.jar
@@ -66,6 +66,13 @@ jobs:
           if [ ! -d "src/$V" ]; then
             echo "ERROR: release $V has no matching src/$V directory. Create the versioned ontology before publishing the release."
             exit 1
+          fi
+          # From 1.7.0 the sources are published as they are: check_release_consistency.py makes sure every
+          # version in them is right. This rewriting also changed the versions of third-party files (the
+          # official DCAT-AP-ES shapes), so it only stays for older folders, which were released with it.
+          if [ "$(printf '%s\n' 1.7.0 "$V" | sort -V | head -n1)" = "1.7.0" ]; then
+            echo "--- $V is published without changes ---"
+            exit 0
           fi
           echo "Updating version references to $V in TTL files..."
           # Find all TTL files in the versioned source directory
@@ -175,7 +182,11 @@ jobs:
           # A fragment such as .../vocabularies/observed-properties#ndvi is never
           # sent to the server, so a redirect cannot resolve it. These pages carry
           # one anchor per concept (or a sharded lookup for SIEX's 82k concepts).
-          python3 scripts/generate_vocab_docs.py --version "$V" --out build/vocab-docs
+          # Shared vocabularies (src/vocabularies/) go in full to build/vocab-docs-latest.
+          python3 scripts/generate_vocab_docs.py --version "$V" --out build/vocab-docs --latest-out build/vocab-docs-latest
+
+      - name: Generate the shapes page
+        run: python3 scripts/generate_shapes_index.py --version "${{ steps.get_version.outputs.VERSION_NO_V }}" --out build/shapes-index
 
       - name: Prepare files for deployment
         id: prep
@@ -236,6 +247,7 @@ jobs:
           mkdir -p deploy/$DEST_VERSION/shapes
           if [ -d "src/$DEST_VERSION/shapes" ]; then
             cp -r "src/$DEST_VERSION/shapes/." "deploy/$DEST_VERSION/shapes/"
+            cp build/shapes-index/index.html "deploy/$DEST_VERSION/shapes/index.html"
           fi
 
           echo "Copying examples..."
@@ -286,6 +298,10 @@ jobs:
             echo "Syncing 'latest'..."
             rm -rf deploy/latest
             cp -r deploy/$DEST_VERSION deploy/latest
+            # Shared vocabularies: always the current ones, over the redirect pages of this version.
+            if [ -d build/vocab-docs-latest ]; then
+              cp -r build/vocab-docs-latest/. deploy/latest/vocabularies/
+            fi
           else
             echo "Not syncing 'latest': $DEST_VERSION is not the newest version ($NEWEST)"
           fi

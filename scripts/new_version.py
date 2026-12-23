@@ -6,7 +6,7 @@
 Copies the latest folder src/P to src/NEW and updates:
 
 * the ontologies (core, modules, vocabularies): owl:versionIRI, owl:versionInfo,
-  owl:priorVersion, the header comments, and the metadata Widoco reads
+  owl:priorVersion, the header comments (also of our shapes), and the metadata Widoco reads
   (dct:issued, dct:modified, the citation's version and year);
 * the JSON Schemas' $id, and the version paths of src/NEW/README.md;
 * src/NEW/index.html (badge and "View previous version"), src/index.html (hero,
@@ -100,7 +100,9 @@ def stub_core_prose(path, P, NEW):
 
 def update_version_folder(P, NEW, date):
     dst = SRC / NEW
-    shutil.copytree(SRC / P, dst, ignore=shutil.ignore_patterns("__pycache__"))
+    # Shared vocabularies (src/vocabularies/) have their own version: not copied to the version folders.
+    shared = [f.name for f in (SRC / "vocabularies").glob("*.ttl")]
+    shutil.copytree(SRC / P, dst, ignore=shutil.ignore_patterns("__pycache__", *shared))
 
     for name in MODULES:
         if (dst / name).exists():
@@ -108,6 +110,13 @@ def update_version_folder(P, NEW, date):
     for vocab in sorted((dst / "vocabularies").glob("*.ttl")):
         update_ontology(vocab, P, NEW, date, is_module=False)
     stub_core_prose(dst / "AgoraOWL.ttl", P, NEW)
+
+    # Our own shapes, not the third-party profiles under shapes/compliance/.
+    for shapes in sorted((dst / "shapes").glob("*.ttl")):
+        t = shapes.read_text(encoding="utf-8")
+        t = re.sub(rf'owl:versionInfo(\s+)"{re.escape(P)}"', rf'owl:versionInfo\g<1>"{NEW}"', t, count=1)
+        t = re.sub(rf"^(#+\s.*AgoraOWL ){re.escape(P)}\b", rf"\g<1>{NEW}", t, count=1, flags=re.M)
+        shapes.write_text(t, encoding="utf-8")
 
     for example in sorted((dst / "examples").glob("*.ttl")):
         t = example.read_text(encoding="utf-8")

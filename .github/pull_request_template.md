@@ -15,20 +15,16 @@ Please include a summary of the changes and the problem that is fixed.
 - What is the goal of this PR?
 - Any specific design decisions?
 
-## Checklist (for New Versions)
+## Checklist (only if `src/X.Y.Z/` is new or changes)
 
-If this PR introduces a new release (e.g., v0.0.2), please verify the following based on `CONTRIBUTING.md`:
+The full steps are in [`CONTRIBUTING.md`](../CONTRIBUTING.md). CI checks most of them.
 
-- [ ] **Directory**: A new folder `src/X.Y.Z/` exists with all assets.
-- [ ] **Ontology Version**: `AgoraOWL.ttl` has updated:
-  - [ ] `owl:versionIRI`
-  - [ ] `owl:versionInfo`
-  - [ ] `owl:priorVersion`
-- [ ] **Vocabulary Imports**: All `owl:imports` point to the new version path (`.../X.Y.Z/...`).
-- [ ] **Vocabularies**: Each file in `vocabularies/` has updated `@base` and `owl:Ontology` URI.
-- [ ] **Changelog**: `CHANGELOG.md` is updated with an `[Unreleased]` section detailing changes.
-- [ ] **Validation**: Local validation (`scripts/local-validate.sh` / `validate_shacl.py`) passes.
-- [ ] **Examples**: Included examples (e.g., `test-consistency.ttl`) are valid against the new ontology.
+- [ ] The version folder was created with `python3 scripts/new_version.py X.Y.Z` and every `TODO(release)` is written.
+- [ ] Shared vocabularies (`src/vocabularies/`) are not copied into the version folder. If one of them changed, its own version is the one of this release.
+- [ ] The title of the PR is a Conventional Commit: `feat:` or `fix:` publish a release, `docs:`, `ci:` and `chore:` do not. `CHANGELOG.md` and the version number are written by release-please.
+- [ ] `scripts/local-validate.sh` passes.
+- [ ] New terms appear in an example, and new shapes have a case in `examples/negative/`.
+- [ ] The diagrams still match the ontology (`images/agoraowl-architecture.svg` and the Mermaid ones in `docs/`).
 
 ## Checklist (General)
 

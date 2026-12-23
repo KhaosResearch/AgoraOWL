@@ -24,8 +24,15 @@ Two strategies, chosen by size:
     by the first two hex digits of the SHA-1 of the fragment, so a lookup
     downloads roughly 1/256th of the vocabulary.
 
+Shared vocabularies (src/vocabularies/, see its README) are not copied to every version. For version V:
+
+  * <out>/ gets the full pages of a shared vocabulary only when V is the release that last changed it;
+    otherwise a small page that sends the browser to /latest/, keeping the concept in the URL.
+  * <latest-out>/ always gets the full pages and the Turtle file. Deploy it over /latest/vocabularies/.
+
 Usage:
     python3 scripts/generate_vocab_docs.py [--version 1.3.0] [--out build/vocab-docs]
+                                           [--latest-out build/vocab-docs-latest]
 """
 
 import argparse
@@ -33,6 +40,7 @@ import hashlib
 import html
 import json
 import re
+import shutil
 import sys
 from pathlib import Path
 
@@ -328,15 +336,44 @@ def build_page(name: str, version: str, base: str, title: dict, description: dic
     )
 
 
+def write_redirect(entry: dict, out_dir: Path) -> None:
+    """Page of a shared vocabulary in a version that did not change it. GitHub Pages cannot redirect, and a
+    plain meta refresh would lose the concept in the fragment, so a script does it when there is one."""
+    name = entry["name"]
+    target = f"../../latest/vocabularies/{name}.html"
+    page = (
+        "<!doctype html><html lang='en'><head><meta charset='utf-8'>"
+        f"<title>{html.escape(entry['title'])}</title>"
+        f"<link rel='canonical' href='{target}'>"
+        f"<script>location.replace({json.dumps(target)} + location.hash)</script>"
+        f"<noscript><meta http-equiv='refresh' content='0; url={target}'></noscript></head>"
+        f"<body><p>This vocabulary has its own version ({html.escape(entry['version'])}) and is published once: "
+        f"<a href='{target}'>{html.escape(entry['title'])}</a>.</p></body></html>"
+    )
+    (out_dir / f"{name}.html").write_text(page, encoding="utf-8")
+    print(f"[vocab-docs] {name}: shared, last changed in {entry['version']}, redirect to latest")
+
+
+def ontology_version(path: Path) -> str:
+    """owl:versionInfo from the head of the file: the shared vocabularies are too large to parse twice."""
+    with path.open(encoding="utf-8") as handle:
+        for _, line in zip(range(60), handle):
+            match = re.search(r'owl:versionInfo\s+"([0-9.]+)"', line)
+            if match:
+                return match.group(1)
+    raise SystemExit(f"{path}: no owl:versionInfo in its first 60 lines")
+
+
 def write_index(entries: list[dict], version: str, out_dir: Path) -> None:
     """Landing page for https://w3id.org/AgoraOWL/vocabularies/."""
     cards = "".join(
-        f'<section class="concept"><h3><a href="./{html.escape(e["name"])}.html">'
+        f'<section class="concept"><h3><a href="{e["path"]}{html.escape(e["name"])}.html">'
         f'{html.escape(e["title"])}</a></h3>'
         f'<p class="iri"><code>{html.escape(e["base"])}</code></p>'
-        f'<table><tr><th>Concepts</th><td>{e["concepts"]}</td></tr>'
+        f'<table><tr><th>Version</th><td>{html.escape(e["version"])}</td></tr>'
+        f'<tr><th>Concepts</th><td>{e["concepts"]}</td></tr>'
         f'<tr><th>Schemes</th><td>{html.escape(", ".join(e["schemes"])) or "-"}</td></tr>'
-        f'<tr><th>Turtle</th><td><a href="./{html.escape(e["name"])}.ttl">'
+        f'<tr><th>Turtle</th><td><a href="{e["path"]}{html.escape(e["name"])}.ttl">'
         f'{html.escape(e["name"])}.ttl</a></td></tr></table></section>'
         for e in entries
     )
@@ -403,7 +440,7 @@ def process(path: Path, version: str, out_dir: Path, inline_limit: int) -> dict:
     mode = "inline anchors" if inline else f"sharded index ({shards} shards)"
     size = (out_dir / f"{name}.html").stat().st_size // 1024
     print(f"[vocab-docs] {name}: {len(records)} concepts, {mode}, page {size} KB")
-    return {"name": name, "base": base, "title": title.get("en") or name,
+    return {"name": name, "base": base, "title": title.get("en") or name, "version": version, "path": "./",
             "concepts": len(records), "schemes": schemes}
 
 
@@ -411,6 +448,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--version", default=None)
     parser.add_argument("--out", default=None, help="output directory (default: build/vocab-docs)")
+    parser.add_argument("--latest-out", default=None,
+                        help="output directory of the shared vocabularies (default: <out>-latest)")
     parser.add_argument("--inline-limit", type=int, default=500,
                         help="render every concept into the page below this many concepts")
     args = parser.parse_args()
@@ -424,6 +463,21 @@ def main() -> int:
     out_dir = Path(args.out) if args.out else ROOT / "build" / "vocab-docs"
     entries = [process(path, version, out_dir, args.inline_limit)
                for path in sorted(vocab_dir.glob("*.ttl"))]
+
+    latest_out = Path(args.latest_out) if args.latest_out else out_dir.with_name(out_dir.name + "-latest")
+    for path in sorted((ROOT / "src" / "vocabularies").glob("*.ttl")):
+        if (vocab_dir / path.name).exists():   # up to 1.7.0 the version folder has its own copy
+            continue
+        own_version = ontology_version(path)
+        entry = process(path, own_version, latest_out, args.inline_limit)
+        shutil.copy(path, latest_out / path.name)
+        if own_version == version:
+            shutil.copytree(latest_out, out_dir, dirs_exist_ok=True)
+        else:
+            entry["path"] = "../../latest/vocabularies/"
+            write_redirect(entry, out_dir)
+        entries.append(entry)
+    entries.sort(key=lambda e: e["name"])
     if entries:
         write_index(entries, version, out_dir)
     print(f"[vocab-docs] written to {out_dir}")

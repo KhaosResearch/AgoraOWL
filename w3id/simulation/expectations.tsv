@@ -35,7 +35,7 @@
 /AgoraOWL/vocabularies	text/html	Mozilla/5.0	GH/latest/vocabularies/index.html	NEW vocabulary index
 /AgoraOWL/1.3.0/vocabularies/	text/html	Mozilla/5.0	GH/1.3.0/vocabularies/index.html	NEW versioned index
 /AgoraOWL/participation	text/turtle	curl/8	GH/latest/participation.ttl	NEW 1.4.0 participation module IRI
-/AgoraOWL/participation	text/html,application/xhtml+xml	Mozilla/5.0	GH/latest/participation.ttl	NEW 1.4.0 module IRI, browser (turtle only)
+/AgoraOWL/participation	text/html,application/xhtml+xml	Mozilla/5.0	GH/latest/participation/index-en.html	CHANGED module IRI, browser gets its page
 /AgoraOWL/participation/1.4.0	text/turtle	curl/8	GH/1.4.0/participation.ttl	NEW 1.4.0 module versionIRI
 /AgoraOWL/participation.context.jsonld	application/ld+json	curl/8	GH/latest/participation.context.jsonld	NEW 1.4.0 module context
 /AgoraOWL/1.4.0/participation.context.jsonld	application/ld+json	curl/8	GH/1.4.0/participation.context.jsonld	NEW 1.4.0 module context, versioned
@@ -44,3 +44,17 @@
 /AgoraOWL/alignment/1.4.0	text/turtle	curl/8	GH/1.4.0/alignment.ttl	NEW alignment module versionIRI
 /AgoraOWL/1.4.0	text/turtle	curl/8	GH/1.4.0/ontology.ttl	versioned turtle 1.4.0
 /AgoraOWL/Offering	text/turtle	curl/8	GH/latest/ontology.ttl	module term falls back to the core turtle (documented limitation)
+/AgoraOWL/alignment/	text/html	Mozilla/5.0	GH/latest/alignment/index-en.html	CHANGED module IRI, browser gets its page
+/AgoraOWL/alignment/	text/turtle	curl/8	GH/latest/alignment.ttl	REGRESSION module IRI, turtle
+/AgoraOWL/alignment/1.7.0	text/turtle	curl/8	GH/1.7.0/alignment.ttl	REGRESSION module versionIRI
+/AgoraOWL/shapes/	text/html	Mozilla/5.0	GH/latest/shapes/index.html	NEW shapes page
+/AgoraOWL/shapes	text/turtle	curl/8	GH/latest/shapes/edaan-shapes.ttl	CHANGED ontology IRI of the authoring shapes
+/AgoraOWL/1.7.0/shapes/	text/html	Mozilla/5.0	GH/1.7.0/shapes/index.html	NEW versioned shapes page
+/AgoraOWL/shapes/edaan-shapes.ttl	text/turtle	curl/8	GH/latest/shapes/edaan-shapes.ttl	REGRESSION shapes file
+/AgoraOWL/edc-profile/	text/turtle	curl/8	GH/latest/shapes/edc-connector-shapes.ttl	NEW ontology IRI of the connector shapes
+/AgoraOWL/idsa-profile/	text/turtle	curl/8	GH/latest/shapes/idsa-shapes.ttl	NEW ontology IRI of the IDSA shapes
+/AgoraOWL/vocabularies/siex	text/turtle	curl/8	GH/latest/vocabularies/siex.ttl	REGRESSION shared vocabulary
+/AgoraOWL/1.3.0/vocabularies/siex	text/turtle	curl/8	GH/1.3.0/vocabularies/siex.ttl	REGRESSION versionIRI of SIEX
+/AgoraOWL/1.6.0/participant-attributes-credential.schema.json	application/json	curl/8	GH/1.6.0/participant-attributes-credential.schema.json	REGRESSION any published file of a version
+/AgoraOWL/1.7.0/examples/participation-example.ttl	text/turtle	curl/8	GH/1.7.0/examples/participation-example.ttl	REGRESSION examples
+/AgoraOWL/odrl	text/turtle	curl/8	GH/latest/odrl.ttl	REGRESSION reserved ODRL module IRI

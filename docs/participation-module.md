@@ -1,11 +1,11 @@
 # Participation module (proposal of use, since AgoraOWL 1.4.0)
 
-`src/1.6.0/participation.ttl` · shapes `src/1.6.0/shapes/participation-shapes.ttl` ·
-example `src/1.6.0/examples/participation-example.ttl` · context `src/1.6.0/participation.context.jsonld` ·
-[documentation page](https://khaosresearch.github.io/AgoraOWL/1.6.0/participation/index-en.html)
+`src/X.Y.Z/participation.ttl` · shapes `src/X.Y.Z/shapes/participation-shapes.ttl` ·
+example `src/X.Y.Z/examples/participation-example.ttl` · context `src/X.Y.Z/participation.context.jsonld` ·
+[documentation page](https://khaosresearch.github.io/AgoraOWL/latest/participation/index-en.html)
 
 Ontology IRI `https://w3id.org/AgoraOWL/participation`, version IRI
-`https://w3id.org/AgoraOWL/participation/1.6.0`. Optional: the core does not import it and does not
+`https://w3id.org/AgoraOWL/participation/X.Y.Z`. Optional: the core does not import it and does not
 depend on it. First published with 1.4.0; 1.5.0 aligned the participation roles with IDSA, the DSSC
 Blueprint and Simpl-Open, and 1.6.0 added the participant attributes credential (§3, decision 15).
 
@@ -45,7 +45,7 @@ classDiagram
     ParticipationIntent --> "*" Concept : concerns (AGROVOC, EuroVoc)
     Offering --> "*" OutputProfile : refinedBy
     Need --> "*" InputProfile : refinedBy
-    Offering --> "*" DataAsset_or_DataApp : realizedBy
+    Offering --> "*" DataAsset_DataApp_or_Service : realizedBy
     Agent <|-- Organization
     Agent <|-- Person
     Membership --> "1" Agent : org member

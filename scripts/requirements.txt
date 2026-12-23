@@ -1,0 +1,6 @@
+# Python dependencies of scripts/, for the CI workflows and the validation image (Dockerfile).
+# Pinned: a new release of the SHACL engine must not change what validates without a commit here.
+rdflib==7.6.0
+pyshacl==0.40.0
+owlrl==7.6.2
+jsonschema==4.26.0
