@@ -7,7 +7,9 @@ Asserts both directions:
   * every positive example still conforms, and
   * every negative fixture is actually REJECTED by the layer that owns it, and
   * every warning fixture (warn-*.ttl) raises at least one sh:Warning and no sh:Violation, so
-    SHOULD-level rules are tested too instead of being silently ignored.
+    SHOULD-level rules are tested too instead of being silently ignored, and
+  * the examples use only terms that exist and are not deprecated, and between them use every property
+    and class of the ontology (since 1.8.0).
 
 The second half is the point. Until v1.3.0 the repository only contained
 passing fixtures, so a validator that accepted everything would have looked
@@ -33,7 +35,7 @@ from pathlib import Path
 
 from pyshacl import validate
 import owlrl
-from rdflib import DCTERMS, Graph, Namespace, RDF, OWL, URIRef
+from rdflib import DCTERMS, Graph, Namespace, RDF, RDFS, OWL, URIRef
 from rdflib.collection import Collection
 
 SH = Namespace("http://www.w3.org/ns/shacl#")
@@ -128,6 +130,38 @@ def services_made_data_apps(data_file: Path, ontology: Graph) -> list[str]:
     graph += ontology
     owlrl.DeductiveClosure(owlrl.RDFS_Semantics).expand(graph)
     return [str(s) for s in services if (s, RDF.type, AGORAOWL_DATA_APP) in graph]
+
+
+AGORAOWL = "https://w3id.org/AgoraOWL/"
+
+
+def terms_without_example(base: Path, examples: list[Path]) -> list[str]:
+    """Properties and classes, not deprecated, that no positive example uses. A class counts when one of its
+    subclasses is used, and when its individuals belong to the ontology (e.g. :ConstraintOperator) and one
+    of them is."""
+    ontology = Graph()
+    for name in ("AgoraOWL.ttl", "participation.ttl", "alignment.ttl"):
+        if (base / name).exists():
+            ontology.parse(base / name, format="turtle")
+    data = Graph()
+    for example in examples:
+        data.parse(example, format="turtle")
+    used = set(data.predicates()) | set(data.objects())
+
+    def is_term(node) -> bool:
+        return isinstance(node, URIRef) and re.fullmatch(re.escape(AGORAOWL) + r"[A-Za-z][\w-]*", str(node)) is not None
+
+    kinds = (OWL.ObjectProperty, OWL.DatatypeProperty, OWL.Class)
+    terms = {s for kind in kinds for s in ontology.subjects(RDF.type, kind) if is_term(s)}
+    missing = []
+    for term in terms:
+        if (term, OWL.deprecated, None) in ontology:
+            continue
+        below = set(ontology.transitive_subjects(RDFS.subClassOf, term))
+        members = {m for c in below for m in ontology.subjects(RDF.type, c)}
+        if not used & (below | members):
+            missing.append(str(term)[len(AGORAOWL):])
+    return sorted(missing)
 
 
 def find_robot() -> list[str] | None:
@@ -235,10 +269,29 @@ def main() -> int:
         if wrong:
             failures.append(f"inference {example.name}: {len(wrong)} service(s) inferred as :DataApp")
 
+    usage_file = base / "shapes" / "term-usage-shapes.ttl"
+    usage = load_shapes([usage_file])
+    if usage_file.exists():  # since 1.8.0
+        examples = sorted((base / "examples").glob("*.ttl")) + [projection]
+        print("\n-- terms: the examples MUST NOT use unknown or deprecated terms")
+        for example in examples:
+            results = shacl_results([example], usage, None, "none")
+            count = n_results(results, SH.Warning) + n_results(results, SH.Violation)
+            print(f"   {'PASS' if not count else 'FAIL'}  {example.name}" + ("" if not count else f"  ({count} warnings)"))
+            if count:
+                failures.append(f"terms {example.name}: {count} unknown or deprecated term(s)")
+
+        print("\n-- terms: every property and class that is not deprecated MUST appear in an example")
+        missing = terms_without_example(base, examples)
+        print(f"   {'PASS' if not missing else 'FAIL'}  {len(missing)} without an example" + (f": {', '.join(missing)}" if missing else ""))
+        if missing:
+            failures.append(f"terms without an example: {', '.join(missing)}")
+
     print("\n-- negative: SHACL fixtures MUST be rejected")
     combined = Graph()
     combined += own
     combined += connector
+    combined += usage
     for fixture in sorted((base / "examples" / "negative").glob("shacl-*.ttl")):
         ok, count = run_shacl([fixture], combined, None, "rdfs")
         rejected = not ok

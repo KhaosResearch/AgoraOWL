@@ -135,6 +135,9 @@ def main() -> None:
         version_dir / "shapes" / "participation-shapes.ttl",
     ]
 
+    if (version_dir / "shapes" / "term-usage-shapes.ttl").exists():  # since 1.8.0
+        shape_files.append(version_dir / "shapes" / "term-usage-shapes.ttl")
+
     missing_shapes = [shape for shape in shape_files if not shape.exists()]
     if missing_shapes:
         print("[FAIL] Missing SHACL shape files:")
@@ -167,6 +170,7 @@ def main() -> None:
         (examples_dir / "cred-asset-example.ttl", "turtle"),
         (examples_dir / "energy-example.ttl", "turtle"),
         (examples_dir / "participation-example.ttl", "turtle"),
+        (examples_dir / "governance-example.ttl", "turtle"),
     ]
 
     if include_official_examples and official_examples_dir.exists():

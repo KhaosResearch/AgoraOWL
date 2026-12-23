@@ -1,0 +1,6 @@
+# MUST WARN (sh:Warning, no Violation): SHACL (term-usage-shapes.ttl, 1.8.0). :profileCRS is deprecated in
+# favour of :hasCRS; it keeps working, with advice.
+@prefix :       <https://w3id.org/AgoraOWL/> .
+@prefix ex:     <http://example.org/> .
+
+ex:Orthophoto :profileCRS "EPSG:4326" .

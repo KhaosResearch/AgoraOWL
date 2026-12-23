@@ -3,11 +3,11 @@
 [![Deploy Ontology to GitHub Pages](https://github.com/KhaosResearch/AgoraOWL/actions/workflows/deploy-docs.yml/badge.svg)](https://github.com/KhaosResearch/AgoraOWL/actions/workflows/deploy-docs.yml)
 [![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-1f6feb)](https://khaosresearch.github.io/AgoraOWL/)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-green.svg)](LICENSE)
-[![Ontology Version](https://img.shields.io/badge/stable-1.7.0-blue.svg)](src/1.7.0/)
+[![Ontology Version](https://img.shields.io/badge/stable-1.8.0-blue.svg)](src/1.8.0/)
 [![PURL](https://img.shields.io/badge/purl-w3id.org-blue)](https://w3id.org/AgoraOWL/)
-[![SHACL Validation](https://img.shields.io/badge/SHACL-Conformant-success)](src/1.7.0/shapes/edaan-shapes.ttl)
+[![SHACL Validation](https://img.shields.io/badge/SHACL-Conformant-success)](src/1.8.0/shapes/edaan-shapes.ttl)
 [![DCAT-AP-ES Alignment](https://img.shields.io/badge/DCAT--AP--ES-Alignment-brightgreen.svg)](https://github.com/datosgobes/DCAT-AP-ES)
-[![OWL 2 DL](https://img.shields.io/badge/OWL_2-DL_conformant-blueviolet.svg)](src/1.7.0/AgoraOWL.ttl)
+[![OWL 2 DL](https://img.shields.io/badge/OWL_2-DL_conformant-blueviolet.svg)](src/1.8.0/AgoraOWL.ttl)
 
 > **Sectoral Semantic Interoperability for Data Spaces**: Decoupling domain logic from technical schemas to enable automated matchmaking.
 
@@ -23,6 +23,7 @@
 - **Decoupled Architecture**: A reusable `DataSpecification` (feature of interest + observable property) is linked to the physical layout of a dataset or distribution through `FieldMappings`, preventing schema leakage.
 - **Technical Matchmaking**: Support for unit-aware, quality-aware, and data-type-aware constraints for formal interoperability, with an explicit enforcement policy for constraints that cannot be evaluated.
 - **OWL 2 DL Conformant**: The core ontology asserts no logical axiom over third-party vocabulary properties; that alignment lives in an optional, opt-in module (`alignment.ttl`).
+- **Validation that notices mistakes (1.8.0)**: SHACL warnings for AgoraOWL terms that do not exist or are deprecated, ready to use without loading the ontology.
 - **Eclipse EDC Connector Profile**: A published JSON-LD context and dedicated SHACL shapes validate the `dcat:Dataset` graph an EDC connector actually publishes over the Dataspace Protocol.
 - **Participation module (optional)**: What organisations offer and need before joining a data space, their memberships and roles (aligned with IDSA, the DSSC Blueprint and Simpl-Open), and a verifiable credential in which a data space authority attests a participant's roles, kind and sectors.
 
@@ -98,7 +99,7 @@ AgoraOWL reinforces the **[Marco de Interoperabilidad Técnico (MIT)](https://cr
 - **[Interoperability Examples (ES)](docs/INTEROPERABILITY_EXAMPLES_ES.md)**: Real-world Spanish scenarios.
 - **[Interactive Documentation (WIDOCO)](https://khaosresearch.github.io/AgoraOWL/latest/index-en.html)**: the core, plus one page per optional module ([participation](https://khaosresearch.github.io/AgoraOWL/latest/participation/index-en.html), [alignment](https://khaosresearch.github.io/AgoraOWL/latest/alignment/index-en.html)).
 - **[Vocabularies](https://khaosresearch.github.io/AgoraOWL/latest/vocabularies/)**: the SKOS vocabularies, one anchor per concept, searchable by label or code.
-- **[Version-specific README (v1.7.0)](src/1.7.0/README.md)**: data apps and services told apart with the DCMI Type vocabulary (previous: [v1.6.0](src/1.6.0/README.md)).
+- **[Version-specific README (v1.8.0)](src/1.8.0/README.md)**: validation warnings for misspelled and deprecated terms, and examples of every property and class (previous: [v1.7.0](src/1.7.0/README.md)).
 - **[Core review for 1.4.0](docs/core-review-1.4.0.md)**: Every finding of the review against real connector data, and the decision taken.
 - **[Participation module](docs/participation-module.md)**: Optional module (proposal of use) for organisations that want to join a data space.
 

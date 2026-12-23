@@ -5,6 +5,7 @@ We provide security fixes for the following versions:
 
 | Version  | Supported |
 |---------:|:---------:|
+| 1.8.x    | ✅        |
 | 1.7.x    | ✅        |
 | 1.6.x    | ✅        |
 | 1.5.x    | ✅        |

@@ -1,0 +1,10 @@
+# MUST WARN (sh:Warning, no Violation): SHACL (edaan-shapes.ttl, 1.8.0). Two shares written as percentages:
+# both are documented as proportions between 0 and 1.
+@prefix :       <https://w3id.org/AgoraOWL/> .
+@prefix bigdat: <https://w3id.org/BIGOWLData/> .
+@prefix ex:     <http://example.org/> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+
+ex:Column a bigdat:Column ;
+    :nullPercentage "2.5"^^xsd:decimal ;
+    :uniquenessRatio "87"^^xsd:decimal .

@@ -26,6 +26,7 @@ import argparse
 import datetime as dt
 import re
 import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -238,6 +239,8 @@ def main():
     update_version_folder(P, NEW, date)
     update_versions_page(P, NEW, date)
     update_root_files(P, NEW, date)
+    # Its messages name the version, and its list comes from the ontology.
+    subprocess.run([sys.executable, str(ROOT / "scripts" / "generate_term_usage_shapes.py"), "--version", NEW], check=True)
 
     print(f"src/{NEW} prepared from src/{P} (date {date}).")
     print(f"Fill in every {TODO} (python3 scripts/check_release_consistency.py lists them), then:")
