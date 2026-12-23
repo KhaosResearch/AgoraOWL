@@ -5,15 +5,15 @@ from rdflib.namespace import SKOS, DCTERMS, RDFS, XSD, OWL
 import re
 
 # Namespaces
-SIEX_ONT = URIRef("https://w3id.org/AgoraOWL/0.8.0/vocabularies/siex")
-SIEX_DEF = Namespace("https://w3id.org/AgoraOWL/0.8.0/vocabularies/siex#")
+SIEX_ONT = URIRef("https://w3id.org/AgoraOWL/vocabularies/siex")
+SIEX_DEF = Namespace("https://w3id.org/AgoraOWL/vocabularies/siex#")
 EDAAN = Namespace("https://w3id.org/AgoraOWL/")
 
 # Paths relative to this script's location
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 PROJECT_ROOT = os.path.dirname(SCRIPT_DIR)
 CSV_DIR = os.environ.get("SIEX_CSV_DIR", os.path.abspath(os.path.join(PROJECT_ROOT, "..", "..", "Catalogos_csv")))
-BASE_ONTOLOGY = os.path.join(PROJECT_ROOT, "src", "0.8.0", "vocabularies", "siex.ttl")
+BASE_ONTOLOGY = os.path.join(PROJECT_ROOT, "src", "vocabularies", "siex.ttl")
 
 def clean_id(raw_str):
     if not raw_str: return ""
@@ -218,7 +218,7 @@ def generate_rdf():
 
     print("Serializing graph...")
     out = g.serialize(format="turtle")
-    match = re.search(r"@prefix (\w+): <https://w3id\.org/AgoraOWL/0\.8\.0/vocabularies/siex> \.", out)
+    match = re.search(r"@prefix (\w+): <https://w3id\.org/AgoraOWL/vocabularies/siex> \.", out)
     if match:
         prefix_name = match.group(1)
         if "@prefix siex:" not in out:

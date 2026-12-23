@@ -19,6 +19,9 @@ docker_run python3 /app/scripts/check_rdf.py
 echo -e "\n--- 🚀 Running release consistency check (scripts/check_release_consistency.py) ---"
 docker_run python3 /app/scripts/check_release_consistency.py
 
+echo -e "\n--- 🚀 Validating the participant attributes credential (scripts/check_credential_schema.py) ---"
+docker_run python3 /app/scripts/check_credential_schema.py
+
 echo -e "\n--- 🚀 Running SHACL validation (scripts/validate_shacl.py) ---"
 docker_run python3 /app/scripts/validate_shacl.py
 

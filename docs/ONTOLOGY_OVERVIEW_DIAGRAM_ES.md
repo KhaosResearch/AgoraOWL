@@ -1,8 +1,8 @@
 # AgoraOWL - Diagramas de Arquitectura y Capas
 
-Este documento presenta los diagramas que reflejan la arquitectura **simétrica de 4 capas** adoptada en la versión 1.2.1, actualizados a la v1.4.0.
+Este documento presenta los diagramas que reflejan la arquitectura **simétrica de 4 capas** adoptada en la versión 1.2.1, actualizados a la v1.7.0.
 
-> **Vigencia (v1.7.0):** las capas y los diagramas siguen vigentes. La v1.7.0 distingue las data apps de los servicios: una `:DataApp` es software que el consumidor despliega y ejecuta (`dct:type dctype:Software`), y un servicio que corre en el proveedor es un recurso de catálogo con `dct:type dctype:Service` y `dct:conformsTo` hacia su API, con los mismos perfiles de entrada y salida. Donde un diagrama dice DataApp en el lado de la demanda, vale igual para un servicio. Ver [ARCHITECTURE.md](ARCHITECTURE.md#-what-changed-in-170).
+> **Vigencia (v1.7.0):** las capas siguen vigentes. La v1.7.0 distingue las data apps de los servicios: una `:DataApp` es software que el consumidor despliega y ejecuta (`dct:type dctype:Software`), y un servicio que corre en el proveedor es un recurso de catálogo con `dct:type dctype:Service` y `dct:conformsTo` hacia su API, con los mismos perfiles de entrada y salida. Los diagramas ya incluyen los servicios. Ver [ARCHITECTURE.md](ARCHITECTURE.md#-what-changed-in-170).
 
 > **Vigencia (v1.6.0):** el núcleo no ha cambiado desde la v1.4.0, así que este documento sigue vigente. Las v1.5.0 y v1.6.0 solo amplían el módulo opcional de participación (roles alineados con IDSA, DSSC y Simpl-Open, y la credencial de atributos de participante): véase [participation-module.md](participation-module.md).
 
@@ -59,7 +59,7 @@ graph TD
     end
 
     subgraph Capa4 ["Capa 4: Requisitos y Ofertas (Profiles)"]
-        App[":DataApp"]
+        App[":DataApp o servicio"]
         Prof[":DataProfile"]
         InProf[":InputProfile"]
         OutProf[":OutputProfile"]
@@ -79,9 +79,9 @@ graph TD
 
 ---
 
-## 2️⃣ Jerarquía de Clases: IDSA → AgoraOWL (v1.4.0)
+## 2️⃣ Jerarquía de Clases: IDSA → AgoraOWL
 
-La versión 1.2.1 consolidó el perfilado simétrico para aplicaciones. Desde la v1.4.0, una `:DataApp` es a la vez el software (`ids:DataApp`) y el recurso de catálogo que lo ofrece (`ids:AppResource`).
+La versión 1.2.1 consolidó el perfilado simétrico para aplicaciones. Desde la v1.4.0, una `:DataApp` es a la vez el software (`ids:DataApp`) y el recurso de catálogo que lo ofrece (`ids:AppResource`). Un servicio que corre en el proveedor no tiene clase propia: es un `dcat:Dataset` con `dct:type dctype:Service` y usa los mismos perfiles.
 
 ```mermaid
 flowchart TD
@@ -98,6 +98,7 @@ flowchart TD
 
     DataAsset[":DataAsset"]
     DataApp[":DataApp"]
+    Service["Servicio<br/>(dcat:Dataset, dctype:Service)"]
     FieldMap[":FieldMapping"]
     DataSpec[":DataSpecification"]
 
@@ -110,10 +111,18 @@ flowchart TD
     AR --> DataApp
     DA_IDSA --> DataApp
 
+    DataAsset -- "hasFieldMapping" --> FieldMap
+    FieldMap -- "mapsToSpecification" --> DataSpec
     DataApp -- "hasInputProfile" --> InProf
     DataApp -- "hasOutputProfile" --> OutProf
+    Service -- "hasInputProfile" --> InProf
+    Service -- "hasOutputProfile" --> OutProf
+    InProf -- "hasDataSpecification" --> DataSpec
+    OutProf -- "hasDataSpecification" --> DataSpec
 
+    classDef dcat fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
     class R,DR,AR,DA_IDSA idsa
+    class Service dcat
     class DataAsset,DataApp,FieldMap,DataSpec,InProf,OutProf agoraowl
 ```
 
@@ -121,7 +130,7 @@ flowchart TD
 
 ## 3️⃣ Matchmaking: Simetría entre Oferta y Demanda
 
-Desde la v1.2.1, el matchmaking es bidireccional, permitiendo descubrir qué activos alimentan una App y qué Apps pueden procesar un Activo.
+Desde la v1.2.1, el matchmaking es bidireccional, permitiendo descubrir qué activos alimentan una app o un servicio y cuáles de ellos pueden procesar un activo.
 
 ```mermaid
 flowchart LR
@@ -134,7 +143,7 @@ flowchart LR
     Mapping["🔗 FieldMapping"]
     Spec["🎯 DataSpecification<br/>(clave: FOI + OP)"]
 
-    App["⚙️ DataApp<br/>(Demand)"]
+    App["⚙️ DataApp o servicio<br/>(Demand)"]
     InProf["📋 InputProfile"]
     Cons["⚠️ DataConstraint"]
 

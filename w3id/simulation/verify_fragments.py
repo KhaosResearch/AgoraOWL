@@ -46,12 +46,13 @@ CONTAINER = "agoraowl-w3id-e2e"
 REMOTE_BASE = "https://khaosresearch.github.io/AgoraOWL"
 LOCAL_BASE = "/gh"
 
+# {V} is the newest version folder of src/, the only one the simulated tree has besides latest/.
 CASES = [
     ("/AgoraOWL/vocabularies/observed-properties#ndvi", "ndvi",
      "unversioned PID resolves to latest and lands on the concept"),
     ("/AgoraOWL/vocabularies/observed-properties#soilMoisture", "soilMoisture",
      "another concept in the same document"),
-    ("/AgoraOWL/1.3.0/vocabularies/observed-properties#ndwi", "ndwi",
+    ("/AgoraOWL/{V}/vocabularies/observed-properties#ndwi", "ndwi",
      "versioned PID lands on that version's page"),
     ("/AgoraOWL/latest/vocabularies/observed-properties#repiloIncidence", "repiloIncidence",
      "explicit 'latest' segment"),
@@ -59,6 +60,8 @@ CASES = [
      "82k-concept vocabulary, resolved from the sharded index at runtime"),
     ("/AgoraOWL/vocabularies/siex#siex_CropVariety_1-1460", "siex_CropVariety_1-1460",
      "deep concept in the largest scheme"),
+    ("/AgoraOWL/{V}/vocabularies/siex#siex_MeasurementUnit_9", "siex_MeasurementUnit_9",
+     "shared vocabulary asked by version: its page, or the redirect to latest that keeps the concept"),
 ]
 
 PROBE = """
@@ -94,6 +97,7 @@ def build_gh_tree(dest: Path) -> str:
          if d.is_dir() and d.name[0].isdigit() and d.name.count(".") == 2),
         key=lambda v: [int(p) for p in v.split(".")])[-1]
     vocab_docs = ROOT / "build" / "vocab-docs"
+    vocab_latest = ROOT / "build" / "vocab-docs-latest"
     if not vocab_docs.is_dir():
         print("[e2e] generating vocabulary documentation first ...")
         subprocess.run([sys.executable, str(ROOT / "scripts" / "generate_vocab_docs.py")], check=True)
@@ -108,6 +112,10 @@ def build_gh_tree(dest: Path) -> str:
         if source.exists():
             shutil.copy(source, dest / version / artefact)
     shutil.copytree(dest / version, dest / "latest")
+    # Shared vocabularies (src/vocabularies/) are published in full under latest/.
+    # Up to 1.7.0 every version carries its own copy and the folder does not exist.
+    if vocab_latest.is_dir():
+        shutil.copytree(vocab_latest, dest / "latest" / "vocabularies", dirs_exist_ok=True)
     print(f"[e2e] local gh-pages tree built from src/{version} (+ latest)")
     return version
 
@@ -216,7 +224,7 @@ def main() -> int:
     chrome = None
     port = free_port()
     try:
-        build_gh_tree(gh_dir)
+        version = build_gh_tree(gh_dir)
         localised_rules(rules_dir)
         start_container(port, rules_dir, gh_dir)
         wait_http(port)
@@ -225,6 +233,7 @@ def main() -> int:
         chrome = Chrome(profile)
         failures = []
         for path, fragment, note in CASES:
+            path = path.replace("{V}", version)
             url = f"http://127.0.0.1:{port}{path}"
             info = chrome.visit(url, fragment)
             ok = info.get("found") and info.get("id") == fragment
@@ -243,7 +252,7 @@ def main() -> int:
         from rdflib import Graph, URIRef
         rdf_cases = [
             ("/AgoraOWL/vocabularies/observed-properties", "ndvi"),
-            ("/AgoraOWL/1.3.0/vocabularies/observed-properties", "ndwi"),
+            (f"/AgoraOWL/{version}/vocabularies/observed-properties", "ndwi"),
         ]
         for path, fragment in rdf_cases:
             request = urllib.request.Request(f"http://127.0.0.1:{port}{path}",

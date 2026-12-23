@@ -13,7 +13,8 @@ RUN apt-get update && apt-get install -y \
 
 # Instalar paquetes de Python
 RUN pip3 install --upgrade pip
-RUN pip3 install rdflib pyshacl
+COPY scripts/requirements.txt /tmp/requirements.txt
+RUN pip3 install -r /tmp/requirements.txt
 
 # Descargar ROBOT en un directorio que NO se monta como volumen
 WORKDIR /opt/robot

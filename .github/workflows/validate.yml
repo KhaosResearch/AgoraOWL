@@ -1,15 +1,9 @@
 name: Validate ontology
 
+# No path filter: the version checks also read docs/ and the workflows, and a required check that does not
+# run would block the pull request.
 on:
   pull_request:
-    paths:
-      - "src/**"
-      - "scripts/**"
-      - ".github/workflows/validate.yml"
-      - ".github/.release-please-manifest.json"
-      - "README.md"
-      - "CITATION.cff"
-      - "SECURITY.md"
   push:
     branches: [main]
   workflow_dispatch:
@@ -26,6 +20,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-tags: true   # check_release_consistency.py compares the shared vocabularies with their release
+          fetch-depth: 0
 
       - uses: actions/setup-python@v5
         with:
@@ -37,7 +34,7 @@ jobs:
           java-version: "17"
 
       - name: Install Python dependencies
-        run: pip install --quiet rdflib pyshacl
+        run: pip install --quiet -r scripts/requirements.txt
 
       - name: Cache ROBOT
         id: robot-cache
@@ -99,12 +96,16 @@ jobs:
       - name: EDC catalogue projection is up to date
         run: python3 scripts/check_projection_sync.py
 
+      - name: Participant attributes credential against its JSON Schema
+        run: python3 scripts/check_credential_schema.py
+
       # 6. The vocabulary documentation generator runs at release time, so a
       #    breakage here would block a release. Catch it on the PR instead.
       - name: Vocabulary documentation builds
         run: |
           python3 scripts/generate_vocab_docs.py --out /tmp/vocab-docs
           test -f /tmp/vocab-docs/index.html
+          python3 scripts/generate_shapes_index.py --out /tmp/shapes-index
 
       # 7. Every place that names the current version (landing pages, versions page,
       #    CITATION.cff, SECURITY.md, root README, Widoco metadata, negative-fixture

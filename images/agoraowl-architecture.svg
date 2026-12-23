@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 860" width="1200" height="860" role="img" aria-labelledby="t d">
+<title id="t">AgoraOWL architecture</title>
+<desc id="d">Data assets describe their fields with field mappings; data apps and services describe their inputs and outputs with profiles and constraints. Both point to the same data specifications, a feature of interest and an observable property taken from shared vocabularies. The participation and alignment modules are optional.</desc>
+<style>
+text{font-family:Inter,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;fill:#1f2933;text-anchor:middle}
+.h{font-size:15px;font-weight:600}.s{font-size:12.5px;fill:#52606d}
+.lt{font-size:15px;font-weight:700;text-anchor:start;fill:#323f4b}
+.el{font-size:12.5px;font-weight:600;fill:#3e4c59}
+.l{stroke-width:1.5}.n{stroke-width:1.5}
+.l.std{fill:#f7eef9;stroke:#b48ac4}.n.std{fill:#ead7f0;stroke:#8e5aa3}
+.l.ago{fill:#f1f9f3;stroke:#7dbb8d}.n.sup{fill:#cfe8fb;stroke:#3a86bf}.n.dem{fill:#fde3c8;stroke:#d0813a}.n.cor{fill:#bfe6c9;stroke:#2f8f4e;stroke-width:2.5}
+.l.voc{fill:#fffaeb;stroke:#d9b44a}.n.voc{fill:#fdf0c0;stroke:#b98f1f}
+.l.opt{fill:#f5f7fa;stroke:#9aa5b1;stroke-dasharray:6 5}.n.opt{fill:#e4e7eb;stroke:#7b8794}
+.e{fill:none;stroke:#52606d;stroke-width:1.8;marker-end:url(#a)}.d{stroke-dasharray:6 5}
+</style>
+<defs><marker id="a" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9z" fill="#52606d"/></marker></defs>
+<rect width="1200" height="860" fill="#fff"/>
+<rect x="30" y="30" width="1140" height="130" rx="12" class="l std"/>
+<text x="46" y="56" class="lt">Standard classes AgoraOWL builds on</text>
+<rect x="70" y="75" width="270" height="62" rx="8" class="n std"/>
+<text x="205.0" y="102.0" class="h">ids:DataResource</text>
+<text x="205.0" y="121.0" class="s">dcat:Dataset</text>
+<rect x="465" y="75" width="270" height="62" rx="8" class="n std"/>
+<text x="600.0" y="102.0" class="h">ids:DataApp + ids:AppResource</text>
+<text x="600.0" y="121.0" class="s">IDS Information Model</text>
+<rect x="860" y="75" width="270" height="62" rx="8" class="n std"/>
+<text x="995.0" y="102.0" class="h">dcat:Dataset</text>
+<text x="995.0" y="121.0" class="s">dct:type dctype:Service</text>
+<rect x="30" y="220" width="1140" height="420" rx="12" class="l ago"/>
+<text x="46" y="246" class="lt">AgoraOWL core</text>
+<rect x="70" y="265" width="270" height="66" rx="8" class="n sup"/>
+<text x="205.0" y="294.0" class="h">:DataAsset</text>
+<text x="205.0" y="313.0" class="s">supply: the data that exists</text>
+<rect x="465" y="265" width="270" height="66" rx="8" class="n dem"/>
+<text x="600.0" y="294.0" class="h">:DataApp</text>
+<text x="600.0" y="313.0" class="s">software the consumer runs</text>
+<rect x="860" y="265" width="270" height="66" rx="8" class="n dem"/>
+<text x="995.0" y="294.0" class="h">Service (no class of its own)</text>
+<text x="995.0" y="313.0" class="s">runs at the provider</text>
+<path d="M205 265 L205 143" class="e"/>
+<text x="213" y="195" class="el" style="text-anchor:start">subclass of</text>
+<path d="M600 265 L600 143" class="e"/>
+<text x="608" y="195" class="el" style="text-anchor:start">subclass of</text>
+<path d="M995 265 L995 143" class="e"/>
+<text x="1003" y="195" class="el" style="text-anchor:start">described as</text>
+<rect x="70" y="410" width="270" height="66" rx="8" class="n sup"/>
+<text x="205.0" y="439.0" class="h">:FieldMapping</text>
+<text x="205.0" y="458.0" class="s">field, unit, data type, metrics</text>
+<rect x="465" y="410" width="270" height="66" rx="8" class="n dem"/>
+<text x="600.0" y="439.0" class="h">:InputProfile / :OutputProfile</text>
+<text x="600.0" y="458.0" class="s">what goes in, what comes out</text>
+<rect x="860" y="410" width="270" height="66" rx="8" class="n dem"/>
+<text x="995.0" y="439.0" class="h">:DataConstraint</text>
+<text x="995.0" y="458.0" class="s">operator, threshold, unit, policy</text>
+<path d="M205 331 L205 404" class="e"/>
+<text x="213" y="372" class="el" style="text-anchor:start">:hasFieldMapping</text>
+<path d="M600 331 L600 404" class="e"/>
+<text x="608" y="361" class="el" style="text-anchor:start">:hasInputProfile / :hasOutputProfile</text>
+<path d="M995 331 L995 378 L680 378 L680 404" class="e"/>
+<path d="M735 443 L854 443" class="e"/>
+<text x="795" y="433" class="el" style="text-anchor:middle">:hasConstraint</text>
+<rect x="270" y="545" width="400" height="66" rx="8" class="n cor"/>
+<text x="470.0" y="574.0" class="h">:DataSpecification</text>
+<text x="470.0" y="593.0" class="s">shared meaning: supply and demand meet here</text>
+<path d="M205 476 L205 510 L370 510 L370 539" class="e"/>
+<text x="213" y="502" class="el" style="text-anchor:start">:mapsToSpecification</text>
+<path d="M600 476 L600 539" class="e"/>
+<text x="608" y="512" class="el" style="text-anchor:start">:hasDataSpecification</text>
+<rect x="30" y="700" width="730" height="130" rx="12" class="l voc"/>
+<text x="46" y="726" class="lt">Vocabularies (external first)</text>
+<rect x="70" y="745" width="310" height="62" rx="8" class="n voc"/>
+<text x="225.0" y="772.0" class="h">Feature of interest</text>
+<text x="225.0" y="791.0" class="s">AGROVOC, SIEX...</text>
+<rect x="410" y="745" width="310" height="62" rx="8" class="n voc"/>
+<text x="565.0" y="772.0" class="h">Observable property</text>
+<text x="565.0" y="791.0" class="s">AGROVOC, observed-properties...</text>
+<path d="M330 611 L330 739" class="e"/>
+<text x="322" y="680" class="el" style="text-anchor:end">:hasFeatureOfInterest</text>
+<path d="M565 611 L565 739" class="e"/>
+<text x="573" y="680" class="el" style="text-anchor:start">:hasObservableProperty</text>
+<rect x="790" y="700" width="380" height="130" rx="12" class="l opt"/>
+<text x="806" y="726" class="lt">Optional modules</text>
+<rect x="810" y="745" width="165" height="62" rx="8" class="n opt"/>
+<text x="892.5" y="772.0" class="h">participation</text>
+<text x="892.5" y="791.0" class="s">who offers and needs</text>
+<rect x="985" y="745" width="165" height="62" rx="8" class="n opt"/>
+<text x="1067.5" y="772.0" class="h">alignment</text>
+<text x="1067.5" y="791.0" class="s">third-party axioms</text>
+</svg>
