@@ -23,9 +23,9 @@ Adhere to these rules in every edit:
 
 ## 3. Standard Procedures
 
-### Procedure A: Generating a New Version (e.g., 1.7.0 → 1.8.0)
+### Procedure A: Generating a New Version (e.g., 1.8.0 → 1.9.0)
 
-1.  Run `python3 scripts/new_version.py 1.8.0` (optionally `--date YYYY-MM-DD`). It copies the latest
+1.  Run `python3 scripts/new_version.py 1.9.0` (optionally `--date YYYY-MM-DD`). It copies the latest
     folder and makes every mechanical edit: version IRIs, `owl:versionInfo`, `owl:priorVersion`, the
     Widoco metadata, the landing pages, `CITATION.cff`, `SECURITY.md` and the root README.
 2.  Fill in every `TODO(release)` it leaves (the prose of the release), then make the release's changes.
@@ -38,7 +38,8 @@ Adhere to these rules in every edit:
 1.  **Ontology**: Add definition to `AgoraOWL.ttl`.
 2.  **Alignment**: Map it to DQV (`dqv:Metric` / `dqv:QualityMeasurement`) or PROV (`prov:Activity`) if applicable.
 3.  **SHACL**: Add a targeted shape in `shapes/edaan-shapes.ttl` or the relevant compliance-shape directory.
-4.  **Example**: Update `examples/` to demonstrate the new property.
+4.  **Term list**: Run `python3 scripts/generate_term_usage_shapes.py`, or the new term is reported as unknown.
+5.  **Example**: Use the new term in `examples/`: the conformance suite fails if a property or class has none.
 
 ### Check scripts
 

@@ -1,0 +1,14 @@
+# MUST FAIL: OWL reasoning (1.4.0). A measurement is not its definition: :hasMetric expects a :Metric
+# (a value with :metricType and :metricValue), and :Completeness is a :MetricType. :Metric and
+# :MetricType are disjoint, so pointing :hasMetric straight at the definition is a contradiction.
+@prefix :     <https://w3id.org/AgoraOWL/> .
+@prefix ex:   <http://example.org/> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+
+<http://example.org/negative/metric-type-as-measurement> rdf:type owl:Ontology ;
+    owl:imports <https://w3id.org/AgoraOWL/> .
+
+ex:Mapping rdf:type :FieldMapping ;
+    :mapsField "yield" ;
+    :hasMetric :Completeness .

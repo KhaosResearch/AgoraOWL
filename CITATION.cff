@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: "If you use this ontology, please cite it as below."
 title: "AgoraOWL: An ontology for annotating data-space assets aligned with IDSA and BIGOWL"
-abstract: "AgoraOWL is a lightweight, modular ontology for describing data-space assets (datasets, data apps, policies, processes) aligned with the IDSA Information Model and connected to BIGOWL. Version 1.4.0 aligns the core with how assets are published through Eclipse EDC and the Dataspace Protocol, makes data specifications reusable by identifying them by feature of interest and observable property, strengthens the discriminating OWL axioms, and adds an optional participation module to describe what organisations offer and need before joining a data space. Version 1.5.0 aligns the participation roles with IDSA, the DSSC Blueprint and Simpl-Open, and version 1.6.0 adds a verifiable credential in which a data space authority attests a participant's roles, kind of organisation and economic sectors. Version 1.7.0 tells data apps, software the consumer deploys and runs, apart from services that run at the provider, with the DCMI Type vocabulary, so that describing a service's inputs and outputs no longer makes it a data app."
-version: 1.7.0
-date-released: 2026-12-22
+abstract: "AgoraOWL is a lightweight, modular ontology for describing data-space assets (datasets, data apps, policies, processes) aligned with the IDSA Information Model and connected to BIGOWL. Version 1.4.0 aligns the core with how assets are published through Eclipse EDC and the Dataspace Protocol, makes data specifications reusable by identifying them by feature of interest and observable property, strengthens the discriminating OWL axioms, and adds an optional participation module to describe what organisations offer and need before joining a data space. Version 1.5.0 aligns the participation roles with IDSA, the DSSC Blueprint and Simpl-Open, and version 1.6.0 adds a verifiable credential in which a data space authority attests a participant's roles, kind of organisation and economic sectors. Version 1.7.0 tells data apps, software the consumer deploys and runs, apart from services that run at the provider, with the DCMI Type vocabulary, so that describing a service's inputs and outputs no longer makes it a data app. Version 1.8.0 adds validation warnings for misspelled and deprecated terms and examples of every property and class."
+version: 1.8.0
+date-released: 2026-12-23
 authors:
   - family-names: "Salvachúa Galimberti"
     given-names: "Martín Jerónimo"

@@ -99,6 +99,9 @@ jobs:
       - name: Participant attributes credential against its JSON Schema
         run: python3 scripts/check_credential_schema.py
 
+      - name: List of terms in term-usage-shapes.ttl is up to date
+        run: python3 scripts/generate_term_usage_shapes.py --check
+
       # 6. The vocabulary documentation generator runs at release time, so a
       #    breakage here would block a release. Catch it on the PR instead.
       - name: Vocabulary documentation builds
